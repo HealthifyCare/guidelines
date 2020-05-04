@@ -31,4 +31,5 @@ type Rules =
     | Comparison of Comparator
     | IfElse of Rules * Rules * Rules
     | Recommendation of Recommendation
+    | Multiple of Rules list
 

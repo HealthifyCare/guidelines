@@ -83,13 +83,13 @@ let parser (xs: ShapeData.Row list) =
         | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (terminatorParser x)) grades
         | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators grades
         | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators (grades |> Map.add x.Id (gradeParser x))
-    let rec buildRules (xs: ShapeData.Row list) (nodes: {| Decisions: Map<int, Rules>; Terminators: Map<int, Rules>; Grades: Map<int, Grade>; Lines: ShapeData.Row list  |}) =
-        match xs with
-        | [] -> failwith "Should always exit from terminal/grade"
-        | x::xs' when x.``Text Area 1``.ToLower() = "yes" ->
+    let rec buildRules (sourceId: int option) (destId: int option) (xs: ShapeData.Row list) (nodes: {| Decisions: Map<int, Rules>; Terminators: Map<int, Rules>; Grades: Map<int, Grade>; Lines: ShapeData.Row list  |}) =
+        match xs, sourceId, destId with
+        | [], _, _ -> failwith "Should always exit from terminal/grade"
+        | x::xs', None, None when x.``Text Area 1``.ToLower() = "yes" ->
             let source = x.``Line Source`` |> int
             let destination = x.``Line Destination`` |> int
-            //IfElse(nodes.Decisions.[source], )
+            IfElse(nodes.Decisions.[source],  )
             // to do
             0
    
