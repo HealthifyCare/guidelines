@@ -15,7 +15,7 @@ let extractRows (path: string) : (ShapeData.Row list) =
 let terminatorParser (content: ShapeData.Row) =
     match ((content.``Text Area 1``).Trim()) with
     | "Rejection" -> Recommendation Rejection
-    | x -> Recommendation (Screening x)
+    | x -> Recommendation (Recommendation.Other x)
     
 let decisionParser (content: ShapeData.Row) =
     let rec rulesAnd (xs: Rules list) =
@@ -46,16 +46,16 @@ let decisionParser (content: ShapeData.Row) =
             rules |> rulesOr
         | x when x.Contains(">=") ->                 
             let [|a; b|] = x.Split(">=")
-            Comparison (GTE(BiometricType a, BiometricValue b))
+            Comparison (GTE(BiometricType.Other a, BiometricMeasure.Other b))
         | x when x.Contains("<=") ->
             let [|a; b|] = x.Split("<=")
-            Comparison (LTE(BiometricType a, BiometricValue b))
+            Comparison (LTE(BiometricType.Other a, BiometricMeasure.Other b))
         | x when x.Contains("<") ->
             let [|a; b|] = x.Split("<")
-            Comparison (LT(BiometricType a, BiometricValue b))
+            Comparison (LT(BiometricType.Other a, BiometricMeasure.Other b))
         | x when x.Contains(">") ->
             let [|a; b|] = x.Split(">")
-            Comparison (GT(BiometricType a, BiometricValue b))
+            Comparison (GT(BiometricType.Other a, BiometricMeasure.Other b))
         | x when x.Contains("[") && x.Contains("]") ->
             let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
             let codeWithDesc = CodeWithDescription(code, description)
@@ -89,9 +89,11 @@ let parser (xs: ShapeData.Row list) =
         | x::xs', None, None when x.``Text Area 1``.ToLower() = "yes" ->
             let source = x.``Line Source`` |> int
             let destination = x.``Line Destination`` |> int
-            IfElse(nodes.Decisions.[source],  )
-            // to do
-            0
+            let condition = nodes.Decisions.[source]
+            let yesBranch = buildRules (Some destination) None xs nodes
+            let noBranch = condition
+            IfElse(condition, yesBranch, noBranch)            
+            
    
     0
     

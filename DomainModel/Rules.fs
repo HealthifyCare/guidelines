@@ -13,16 +13,21 @@ type Grade =
 type Recommendation =
     | Rejection
     | ScreeningICD of ICD 
-    | Screening of string 
+    | Screening of string
+    | InterventionICD of ICD
+    | Intervention of string
     | EveryXYears of Recommendation * int
     | WithGrade of Grade * Recommendation
+    | SelectOne of Recommendation list
+    | All of Recommendation list
+    | Other of string
 
 type Comparator =
-    | GT of Biometrics * Biometrics
-    | LT of Biometrics * Biometrics
-    | GTE of Biometrics * Biometrics
-    | LTE of Biometrics * Biometrics
-    | EQ of Biometrics * Biometrics  
+    | GT of BiometricType * BiometricMeasure
+    | LT of BiometricType * BiometricMeasure
+    | GTE of BiometricType * BiometricMeasure
+    | LTE of BiometricType * BiometricMeasure
+    | EQ of BiometricType * BiometricMeasure
     
 type Rules =
     | AND of Rules * Rules
@@ -31,5 +36,7 @@ type Rules =
     | Comparison of Comparator
     | IfElse of Rules * Rules * Rules
     | Recommendation of Recommendation
+    | PositiveRecommendationResult of Recommendation
+    | NegativeRecommendationResult of Recommendation
     | Multiple of Rules list
 

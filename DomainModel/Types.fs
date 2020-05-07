@@ -24,7 +24,9 @@ let convertWeeksToYears (weeks: float<week>) = weeks / weeksPerYear
 let convertWeeksToMonths (weeks: float<week>) = weeks/ weeksPerMonth
 let convertMonthsToYears (months: float<month>) = months / monthsPerYear
 
-type Age =
+type Count = Count of int
+
+type Duration =
     | Years of (float<year>)
     | Months of float<month>
     | Weeks of float<week>
@@ -41,14 +43,11 @@ type Weight =
     | Lbs of float<lb>
     | G of float<g>
     
-type Height =
+type Length =
     | Cm of float<cm>
     | Meters of float<m>
     | Feet of float<ft>
     | Inch of float<inch>
-    
-type WaistCircumference =
-    WaistCircumference of float<cm>
     
 type ICD =
     | Code of string
@@ -63,21 +62,27 @@ type Score =
     | BMI of float
     | Other of string * float
 
-type Biometrics =
-    | Age of Age
+type BiometricType =
+    | Age
+    | Sex
+    | Weight
+    | Height
+    | WaistCircumference
+    | Score
+    | Other of string
+    
+type BiometricMeasure =
+    | Duration of Duration
     | Sex of Sex
     | Weight of Weight
-    | Height of Height
-    | WaistCircumference of WaistCircumference
-    | Score of Score
-    | Other of string * float
-    | BiometricType of string
-    | BiometricValue of string
+    | Length of Length
+    | Count of Count
+    | Other of string
     
-type Patient = {
-    Biometrics: Biometrics list
-    MedicalCondition: MedicalCondition list
-}
+
+
+    
+
 
 
 

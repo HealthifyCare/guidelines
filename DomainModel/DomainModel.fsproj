@@ -7,9 +7,9 @@
 
     <ItemGroup>
         <Compile Include="Types.fs" />
-        <Compile Include="Program.fs" />
         <Compile Include="Rules.fs" />
         <Compile Include="Parser.fs" />
+        <Compile Include="Program.fs" />
     </ItemGroup>
 
     <ItemGroup>
