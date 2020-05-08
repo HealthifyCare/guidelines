@@ -28,7 +28,7 @@ let decisionParser (content: ShapeData.Row) =
         match xs with
         | [] -> failwith "Empty is not valid option"
         | [x] -> x
-        | x::xs' -> OR(x, rulesAnd xs')        
+        | x::xs' -> OR(x, rulesOr xs')        
     
     let rec hfun (text: string) =
         match text.Trim() with
@@ -116,19 +116,19 @@ let parser (xs: ShapeData.Row list) =
         | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (terminatorParser x)) grades
         | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators grades
         | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators (grades |> Map.add x.Id (gradeParser x))
-    let rec buildRules (sourceId: int option) (destId: int option) (xs: ShapeData.Row list) (nodes: {| Decisions: Map<int, Rules>; Terminators: Map<int, Rules>; Grades: Map<int, Grade>; Lines: ShapeData.Row list  |}) =
-        match xs, sourceId, destId with
-        | [], _, _ -> failwith "Should always exit from terminal/grade"
-        | x::xs', None, None when x.``Text Area 1``.ToLower() = "yes" ->
-            let source = x.``Line Source`` |> int
-            let destination = x.``Line Destination`` |> int
-            let condition = nodes.Decisions.[source]
-            let yesBranch = buildRules (Some destination) None xs nodes
-            let noBranch = condition
-            IfElse(condition, yesBranch, noBranch)            
+        | _::xs' -> extractNodes xs' decisions terminators grades
+    let skeleton = skeletonParser xs   
+    let nodesData = extractNodes xs Map.empty Map.empty Map.empty
+    let rec parseBySkeleton (shapeData: ShapeDataHelper.ShapeData) =
+        match shapeData with
+        | Terminator (NodeIndex i) -> nodesData.Terminators.[i]
+        | Process (NodeIndex i, shapeData') -> parseBySkeleton shapeData'
+        | Decision(NodeIndex i, yes, no) -> IfElse(nodesData.Decisions.[i], parseBySkeleton yes, parseBySkeleton no)
+            
+            
             
    
-    0
+    parseBySkeleton skeleton
     
 
 
