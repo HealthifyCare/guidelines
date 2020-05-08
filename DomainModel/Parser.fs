@@ -1,12 +1,12 @@
 ﻿module Parser
-open System.Reflection.Metadata
 open FSharp.Data
 
-open Microsoft.VisualBasic.FileIO
 open Types
 open Rules
+open ShapeDataHelper
 
 type ShapeData = CsvProvider<"data/Skin Cancer.tsv">
+
 
 let extractRows (path: string) : (ShapeData.Row list) =
     let rows = ShapeData.Load path |> fun x -> x.Rows
@@ -74,6 +74,39 @@ let gradeParser (content: ShapeData.Row) =
     | "Grade D Recommendation" -> GradeD
     | "Grade I Recommendation" -> GradeI
     | x -> Unknown x
+
+let skeletonParser (xs: ShapeData.Row list) =
+    let nodesNames = ["Terminator"; "Decision"; "Process" ]
+    let nodesMap =
+        xs
+        |> List.filter (fun x -> nodesNames |> List.exists (fun node -> node = (x.Name.Trim())))
+        |> List.map (fun x -> x.Id, x.Name.Trim() |> NodeType.FromString)
+        |> Map.ofList
+    let lines =
+        xs
+        |> List.filter (fun x -> x.Name.Trim() = "Line")
+        |> List.map (fun x -> x.``Line Source`` |> int, x.``Line Destination`` |> int, x.``Text Area 1``)    
+    let linesMap =
+        lines
+        |> List.groupBy (fun (s,d,branch) -> s)
+        |> Map.ofList
+    let rec makeSkeleton (node: int) =
+        if not (linesMap.ContainsKey node)
+        then (Terminator (NodeIndex node))
+        else
+            let currentNode =
+                linesMap.[node]
+                |> List.sortByDescending (fun (_,_,z) -> z)
+            match currentNode with
+            | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
+            | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
+    
+    let sources = lines |> List.map (fun (s, _, _) -> s) |> List.distinct
+    let destinations = lines |> List.map (fun (_,d,_) -> d) |> List.distinct
+    let origin = sources |> List.find (fun x -> destinations |> List.contains x |> not)
+    makeSkeleton origin
+
+
 
 let parser (xs: ShapeData.Row list) =
     let rec extractNodes (xs: ShapeData.Row list) (decisions: Map<int, Rules>) (terminators: Map<int, Rules>) (grades: Map<int, Grade>) =

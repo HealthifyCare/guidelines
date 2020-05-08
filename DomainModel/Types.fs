@@ -1,7 +1,5 @@
 ﻿module Types
 
-open Microsoft.VisualBasic.FileIO
-
 [<Measure>] type week
 [<Measure>] type month
 [<Measure>] type year
