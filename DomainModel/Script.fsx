@@ -13,4 +13,7 @@ open Parser
 let testData = Parser.ShapeData.GetSample().Rows |> Seq.toList
 
 let skeleton = skeletonParser testData
-parser testData 
+
+let guideline = parser testData
+
+guideline |> string

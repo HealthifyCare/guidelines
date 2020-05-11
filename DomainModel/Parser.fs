@@ -46,22 +46,30 @@ let decisionParser (content: ShapeData.Row) =
             rules |> rulesOr
         | x when x.Contains(">=") ->                 
             let [|a; b|] = x.Split(">=")
-            Comparison (GTE(BiometricType.Other a, BiometricMeasure.Other b))
+            let bt = BiometricType.Other a |> BiometricType.AutoParse
+            let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
+            Comparison (GTE(bt, bm))
         | x when x.Contains("<=") ->
             let [|a; b|] = x.Split("<=")
-            Comparison (LTE(BiometricType.Other a, BiometricMeasure.Other b))
+            let bt = BiometricType.Other a |> BiometricType.AutoParse
+            let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
+            Comparison (LTE(bt, bm))
         | x when x.Contains("<") ->
             let [|a; b|] = x.Split("<")
-            Comparison (LT(BiometricType.Other a, BiometricMeasure.Other b))
+            let bt = BiometricType.Other a |> BiometricType.AutoParse
+            let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
+            Comparison (LT(bt, bm))
         | x when x.Contains(">") ->
             let [|a; b|] = x.Split(">")
-            Comparison (GT(BiometricType.Other a, BiometricMeasure.Other b))
+            let bt = BiometricType.Other a |> BiometricType.AutoParse
+            let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
+            Comparison (GT(bt, bm))
         | x when x.Contains("[") && x.Contains("]") ->
             let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
-            let codeWithDesc = CodeWithDescription(code, description)
+            let codeWithDesc = CodeWithDescription(code, description.Trim())
             let medCondIcd = MedicalConditionICD codeWithDesc
             MedicalConditionRule medCondIcd
-        | x -> MedicalConditionRule(MedicalCondition x)
+        | x -> MedicalConditionRule(MedicalCondition (x.Trim()))
             
                 
     hfun content.``Text Area 1``

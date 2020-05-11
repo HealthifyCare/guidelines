@@ -28,7 +28,7 @@ type Comparator =
     | GTE of BiometricType * BiometricMeasure
     | LTE of BiometricType * BiometricMeasure
     | EQ of BiometricType * BiometricMeasure
-    
+
 type Rules =
     | AND of Rules * Rules
     | OR of Rules * Rules
