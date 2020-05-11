@@ -1,6 +1,6 @@
 ﻿
 #r "netstandard"
-#r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3\lib\netstandard2.0\FSharp.Data.dll"
+#r @"/home/algunion/.nuget/packages/fsharp.data/3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 open System
 #load "Types.fs"
 #load "Rules.fs"
@@ -13,3 +13,4 @@ open Parser
 let testData = Parser.ShapeData.GetSample().Rows |> Seq.toList
 
 let skeleton = skeletonParser testData
+parser testData 
