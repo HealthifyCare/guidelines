@@ -1,6 +1,7 @@
 ﻿module Types
 open System
 
+
 [<Measure>] type week
 [<Measure>] type month
 [<Measure>] type year
@@ -60,12 +61,18 @@ type Score =
     | BMI
     | Other of string
 
+type BloodTest =
+    | Glucose
+    | LDLCholesterol
+    | HDLCholesterol
+
 type BiometricType =
     | Age
     | Sex
     | Weight
     | Height
     | WaistCircumference
+    | BloodTest of BloodTest
     | Score of Score
     | Other of string
 with
