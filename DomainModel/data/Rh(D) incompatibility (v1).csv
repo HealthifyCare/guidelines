@@ -1,0 +1,34 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
+1,Page,,,,,,,,,Page 1
+2,Text,Standard,1,,,,,,,Rh incompatibility
+3,Note,Flowchart Shapes,1,,,,,,,"Simplified version (pentru ca nu sunt sigura  daca toate recomandarile, inclusiv cele de tratament, trebuiau redate in schema)"
+4,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
+5,Decision,Flowchart Shapes,1,,,,,,,"Sex=F AND [Z33.1:Pregnant state, incidental]"
+6,Process,Flowchart Shapes,1,,,,,,,Grade A recommendation
+7,Process,Flowchart Shapes,1,,,,,,,[Z34: Encounter for supervision of normal pregnancy]
+8,Text,Standard,1,,,,,,,[Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies]
+9,Decision,Flowchart Shapes,1,,,,,,,"[Z67.91: Unspecified blood type, Rh negative] AND [unsensitized]"
+10,Terminator,Flowchart Shapes,1,,,,,,,rejection
+11,Decision,Flowchart Shapes,1,,,,,,,Rh(D) negative biological father
+12,Decision,Flowchart Shapes,1,,,,,,,>=[Z3A.24: 24 weeks gestation of pregnancy] AND <=[Z3A.28: 28 weeks gestation of pregnancy]
+13,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation
+14,Terminator,Flowchart Shapes,1,,,,,,,[O36.01: Maternal care for anti-D [Rh] antibodies]
+15,Decision,Flowchart Shapes,1,,,,,,,>[Z3A.28: 28 weeks gestation of pregnancy]
+16,Terminator,Flowchart Shapes,1,,,,,,,rejection
+17,Delay,Flowchart Shapes,1,,,,,,,Delay
+18,Line,,1,,,4,5,None,Arrow,
+19,Line,,1,,,5,6,None,Arrow,Yes
+20,Line,,1,,,6,7,None,Arrow,
+21,Line,,1,,,7,8,None,Arrow,
+22,Line,,1,,,8,9,None,Arrow,
+23,Line,,1,,,5,10,None,Arrow,No
+24,Line,,1,,,9,11,None,Arrow,Yes
+25,Line,,1,,,9,10,None,Arrow,No
+26,Line,,1,,,11,12,None,Arrow,no
+27,Line,,1,,,11,10,None,Arrow,yes
+28,Line,,1,,,12,13,None,Arrow,Yes
+29,Line,,1,,,13,14,None,Arrow,
+30,Line,,1,,,12,15,None,Arrow,No
+31,Line,,1,,,15,16,None,Arrow,Yes
+32,Line,,1,,,15,17,None,Arrow,No
+33,Line,,1,,,17,12,None,Arrow,
