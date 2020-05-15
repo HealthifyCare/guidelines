@@ -1,0 +1,162 @@
+{
+    "questions": [
+        {
+            "id": "has_cancer",
+            "type": "yesno",
+            "answer_type": "bool",
+            "valid_interval": {},
+            "uom": []
+        },
+        {
+            "id": "systolic_bp",
+            "type": "numerical",
+            "answer_type": "float",
+            "valid_interval": {
+                "mmHg": [
+                    60.0,
+                    400.0
+                ]
+            },
+            "uom": [
+                "mmHg"
+            ]
+        },
+        {
+            "id": "glycemia",
+            "type": "numerical",
+            "answer_type": "float",
+            "valid_interval": {
+                "mmol/L": [
+                    1.0,
+                    200.0
+                ],
+                "mg/dL": [
+                    30.0,
+                    3000.0
+                ]
+            },
+            "uom": [
+                "mmol/L",
+                "mg/dL"
+            ]
+        },
+        {
+            "id": "tabacco_packs",
+            "type": "count",
+            "answer_type": "integer",
+            "valid_interval": {
+                "packs": [
+                    0,
+                    10
+                ]
+            },
+            "uom": [
+                "packs"
+            ]
+        },
+        {
+            "id": "generic_count",
+            "type": "count",
+            "answer_type": "integer",
+            "valid_interval": {
+                "interval": [
+                    0,
+                    10
+                ]
+            },
+            "uom": []
+        },
+        {
+            "id": "bmi_score",
+            "type": "numeric",
+            "answer_type": "float",
+            "valid_interval": {
+                "interval": [
+                    7,
+                    190
+                ]
+            },
+            "uom": []
+        },
+        {
+            "id": "cancer_type",
+            "type": "single_select",
+            "answer_type": "string",
+            "valid_interval": {},
+            "uom": []
+        },
+        {
+            "id": "cancer_type",
+            "type": "single_select",
+            "answer_type": "string",
+            "valid_interval": {
+                "interval": [
+                    "x",
+                    "y",
+                    "z"
+                ]
+            },
+            "uom": []
+        },
+        {
+            "id": "diseases",
+            "type": "multiple_select",
+            "answer_type": "list",
+            "valid_interval": {},
+            "uom": []
+        },
+        {
+            "id": "diseases",
+            "type": "multiple_select",
+            "answer_type": "list",
+            "valid_interval": {
+                "interval": [
+                    "x",
+                    "y",
+                    "z"
+                ]
+            },
+            "uom": []
+        },
+        {
+            "id": "last_mammogram",
+            "type": "date",
+            "answer_type": "date",
+            "valid_interval": {},
+            "uom": []
+        },
+        {
+            "id": "blood_pressure",
+            "group": [
+                {
+                    "id": "systolic_bp",
+                    "type": "numerical",
+                    "answer_type": "float",
+                    "valid_interval": {
+                        "mmHg": [
+                            60.0,
+                            400.0
+                        ]
+                    },
+                    "uom": [
+                        "mmHg"
+                    ]
+                },
+                {
+                    "id": "diastolic_bp",
+                    "type": "numerical",
+                    "answer_type": "float",
+                    "valid_interval": {
+                        "mmHg": [
+                            10.0,
+                            400.0
+                        ]
+                    },
+                    "uom": [
+                        "mmHg"
+                    ]
+                }
+            ]
+        }
+    ]
+}

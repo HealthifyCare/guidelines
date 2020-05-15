@@ -18,4 +18,3 @@ type ShapeData =
     | Terminator of NodeIndex    
     | Decision of NodeIndex * ShapeData * ShapeData
     | Process of NodeIndex * ShapeData
-
