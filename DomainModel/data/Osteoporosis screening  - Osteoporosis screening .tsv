@@ -1,0 +1,27 @@
+Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	Source Arrow	Destination Arrow	Text Area 1
+1	Page									Page 1
+2	MinimalTextBlock	Standard	1							
+3	Decision	Flowchart Shapes	1							Sex = F
+4	Decision	Flowchart Shapes	1							Age >= 65
+5	Decision	Flowchart Shapes	1							[N95.1: Menopausal and female climacteric states]
+6	Decision	Flowchart Shapes	1							Parental history of hip fracture OR [F10.10: Alcohol abuse, uncomplicated] OR [F17.200: Nicotine dependence, unspecified, uncomplicated] OR [R63.6: Underweight]
+7	Decision	Flowchart Shapes	1							OST score < 2 OR ORAI score >=9 OR OSIRIS score < 1 OR SCORE score >= 6 OR FRAX >= 9.3
+8	Terminator	Flowchart Shapes	1							rejection
+9	Decision	Flowchart Shapes	1							NOT metabolic bone disease OR untreated hyperthyroidism OR [Z79.5: Long term (current) use of steroids] OR [Z79.811: Long term (current) use of aromatase inhibitors] OR [Z79.818: Long term (current) use of other agents affecting estrogen receptors and estrogen levels]
+10	Process	Flowchart Shapes	1							Recommendation Grade B
+11	Text	Standard	1							Osteoporosis is a condition decreasing the density of bone especially in women after menopause. It can also affect men, progressing with age and reaching significant levels at older ages.  The fragility of bones increases the risk of hip fractures which often have complications and increase risk of death. 1 in 3 men who experience a hip fracture will die within 1 year.   Certain conditions increase the risk of osteoporosis and require special monitoring, therefore this general assessment cannot be used to rule out the need of undergoing osteoporosis screening. These are: Metabolic bone disease Untreated hyperthyroidism Long term use of glucocorticoids Long term use of aromatase inhibitors Long term use of gonadotropin-releasing hormone agonists  Adopting  a weekly regime of 120-300 minutes of exercise for muscle strengthening and balance significantly reduces the risk of falling and the risk of osteoporotic fractures.  Potential harms: Overall, the potential harms associated with osteoporosis screening are small. They may be due to false positive and false negatives; False positive means receiving a diagnosis of osteoporosis without having it and receiving unnecessary treatment. False negative means ruling out osteoporosis while having it and not receiving further treatment.  Benefits: Diagnosing and treating Osteoporosis is of net benefit for increasing bone density and reducing fractures.  Notes: OST, ORAI, OSIRIS SCORE and FRAX are tools used to evaluate the risk of osteoporosis and fracture. Values crossing the treshold for increased osteoporosis risk indicate the requirement of osteoporosis screening.  The  scores can be found in table 2 at: https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening  Central DXA - central dual-energy x-ray absorptiometry (DXA) of the hip and lumbar spine is the most commonly used and most studied screening test to assess the bone mineral density (BMD)  by radiography of the spine and hip.  Harms and disadvantages: exposure to radiation;  Benefits: most studied and used and therefore a refference test for initiating osteoporosis treatment. Most treatment guidelines define the treatment treshold based on Central DXA measured BMD.  Peripheral DXA -  peripheral dual-energy x-ray absorbtiometry (DXA) is a test using radiography of peripheral sites (lower forearm and heel) to measure BMD. Has similar accuracy to central DXA. Harms and disadvantages: exposure to radiation; Benefits: measured with portable device making accesibility to test easier;  QUS - quantitative ultrasound  uses ultrasound evaluation of peripheral sites (most commonly calcaneus bone of the heel) to evaluate osteoporosis; Harms and disadvantages: does not measure BMD and is not routinely used to determine the treshold for treatment. Additional DXA testing is ususlly required to initiate treatment; Benefits: no radiation exposure;  the test is done with a portable device making accesibility to test easier;
+12	Process	Flowchart Shapes	1							[Z13.820: Encounter for screening for osteoporosis]
+13	Terminator	Flowchart Shapes	1							Central DXA OR Peripheral DXA OR QUS
+14	Line		1			3	4	None	Arrow	Yes
+15	Line		1			4	9	None	Arrow	Yes
+16	Line		1			4	5	None	Arrow	No
+17	Line		1			5	6	None	Arrow	Yes
+18	Line		1			6	7	None	Arrow	Yes
+19	Line		1			3	8	None	Arrow	No
+20	Line		1			5	8	None	Arrow	No
+21	Line		1			6	8	None	Arrow	No
+22	Line		1			7	9	None	Arrow	Yes
+23	Line		1			7	8	None	Arrow	No
+24	Line		1			9	10	None	Arrow	Yes
+25	Line		1			10	12	None	Arrow	
+26	Line		1			12	13	None	Arrow	

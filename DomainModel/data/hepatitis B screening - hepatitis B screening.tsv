@@ -1,0 +1,31 @@
+Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	Source Arrow	Destination Arrow	Text Area 1
+1	Page									Page 1
+2	Decision	Flowchart Shapes	1							Age >=13
+3	Decision	Flowchart Shapes	1							born in US
+4	Decision	Flowchart Shapes	1							[B20: Human immunodeficiency virus [HIV] disease OR injection drug users OR man who has sex with men OR household contact of person with HBV OR sexual partener of person with HBV OR [Z99.2: Dependence on renal dialysis] OR [Z92.25: Personal history of immunosupression therapy]
+5	Decision	Flowchart Shapes	1							NOT Hepatitis B vaccinated as infant AND  parents born in country with hepatitis B prevalence >=8%
+6	Decision	Flowchart Shapes	1							born in country with hepatitis B prevalence >=2%
+7	Decision	Flowchart Shapes	1							[Z33.1:Pregnant state, incidental]
+8	Process	Flowchart Shapes	1							Recommendation Grade B
+9	Text	Standard	1							Hepatitis B is a viral disease which very often has a chronic course. It is most prevalent in communities with origins in regions of the world where Hepatitis B is prevalent, or certain communities and settings at high risk. Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer.   One of the key elements of Hepatits B preventions is vaccination, which is regularly done at birth since the 90’s in most countries. and should be given if living in a high risk envinronment.   Potential harms: Potential harms are associated with screening and the stigma of being investigated for Hepatitis B. The risks associated with the screening procedures are very low.  Benefits: The treatment of Hepatits B has net benefits in reducing contagion, complications and mortality associated with the disease.  NOTES: Screening test for Hepatitis B infection is based on HBs antigen testing and followed by neutralizing confirmatory test if positive; Antibody testing is an additional panel of tests used to distinguish between infection and immunity wether naturally acquired or by vaccination.  
+10	Terminator	Flowchart Shapes	1							Rejection
+11	Process	Flowchart Shapes	1							Consult: www.uspreventive servicestaskforce.org/uspstf/uspshepbpg.htm.
+12	Process	Flowchart Shapes	1							[Z11.59: Encounter for screening for other viral diseases]
+13	Terminator	Flowchart Shapes	1							Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)
+14	Terminator	Flowchart Shapes	1							screening for HBsAg AND neutralizing confirmatory test for HBV
+15	Line		1			3	5	None	Arrow	Yes
+16	Line		1			3	6	None	Arrow	No
+17	Line		1			2	7	None	Arrow	Yes
+18	Line		1			7	11	None	Arrow	Yes
+19	Line		1			7	4	None	Arrow	No
+20	Line		1			4	8	None	Arrow	Yes
+21	Line		1			4	3	None	Arrow	No
+22	Line		1			5	8	None	Arrow	Yes
+23	Line		1			6	8	None	Arrow	Yes
+24	Line		1			8	12	None	Arrow	
+25	Line		1			5	10	None	Arrow	No
+26	Line		1			2	10	None	Arrow	No
+27	Line		1			6	10	None	Arrow	No
+28	Line		1			11	10	None	Arrow	
+29	Line		1			12	13	None	Arrow	
+30	Line		1			12	14	None	Arrow	

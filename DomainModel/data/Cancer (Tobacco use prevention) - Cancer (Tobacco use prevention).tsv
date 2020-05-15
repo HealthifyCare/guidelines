@@ -1,0 +1,20 @@
+Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	Source Arrow	Destination Arrow	Text Area 1
+1	Page									Page 1
+2	Text	Standard	1							Cancer (Tobacco use prevention)
+3	Sticky Note	Standard	1							Benefits and Harms of Screening Adequate evidence that behavioral counseling interventions can have a moderate effect in preventing initiation of tobacco use in school-aged children and adolescents.
+4	Sticky Note	Standard	1							Disease Risk Factors All youth are considered at risk of initiating tobacco use. The following risk factors may increase the risk of tobacco use in youth: being male, white race, not college-bound, from a rural area, having parents with lower levels of education, parental smoking, having childhood friends who smoke, being an older adolescent, experiencing highly stressful events, and perceiving tobacco use as low risk.
+5	Sticky Note	Standard	1							Screening Methods and Treatment Various behavioral counseling intervention types are effective in preventing tobacco initiation in children, including face-to-face counseling, telephone counseling, and computer-based and print-based interventions.
+6	Sticky Note	Standard	1							Prevalence and Importance Tobacco use is the leading cause of preventable death in the US. Tobacco use via electronic cigarettes (e-cigarettes) is quickly rising and is now more common among youth than cigarette smoking. e-Cigarette products usually contain nicotine, which is addictive, raising concerns about e-cigarette use and nicotine addiction in children. Ever use of e-cigarettes is associated with increased risk of ever use of combustible tobacco products. In addition, as the degree of e-cigarette use increases, frequency and intensity of smoking cigarettes also increases. Exposure to nicotine during adolescence can harm the developing brain, which may affect brain function and cognition, attention, and mood; thus, minimizing nicotine exposure from any tobacco product in youth is important.
+7	Decision	Flowchart Shapes	1							ever smoker
+8	Process	Flowchart Shapes	1							Grade I Recommendation
+9	Process	Flowchart Shapes	1							Grade B Recommendation
+10	Terminator	Flowchart Shapes	1							Rejection
+11	Decision	Flowchart Shapes	1							age < 18
+12	Terminator	Flowchart Shapes	1							Encounter for behavioral counseling interventions to prevent tobacco use
+13	Sticky Note	Standard	1							Ever smoker= someone who has smoked 100 or more cigarettes.
+14	Line		1			7	9	None	Arrow	No
+15	Line		1			7	8	None	Arrow	Yes
+16	Line		1			9	12	None	Arrow	
+17	Line		1				10	None	Arrow	
+18	Line		1			11	7	None	Arrow	Yes
+19	Line		1			11	10	None	Arrow	No

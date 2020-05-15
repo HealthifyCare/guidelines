@@ -1,0 +1,28 @@
+Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	Source Arrow	Destination Arrow	Text Area 1
+1	Page									Page 1
+2	Text	Standard	1							Screening for Hepatitis C Virus Infection in Adolescents and Adults
+3	Process	Flowchart Shapes	1							Select potential screening candidate
+4	Decision	Flowchart Shapes	1							age >=18 AND <=79
+5	Decision	Flowchart Shapes	1							[K76.9: Liver disease, unspecified]  OR [R94.5: Abnormal results of liver function studies]
+6	Terminator	Flowchart Shapes	1							Rejection
+7	Process	Flowchart Shapes	1							Grade B recommendation
+8	Terminator	Flowchart Shapes	1							[Z11.59: Encounter for screening for other viral diseases] 1-time screening
+9	Decision	Flowchart Shapes	1							[F19.10: Other psychoactive substance abuse, uncomplicated]
+10	Terminator	Flowchart Shapes	1							[Z11.59: Encounter for screening for other viral diseases] periodical screening.
+11	Process	Flowchart Shapes	1							Grade B recommendation
+12	Decision	Flowchart Shapes	1							[Z33.1:Pregnant state, incidental] 
+13	Decision	Flowchart Shapes	1							[F19.10: Other psychoactive substance abuse, uncomplicated]
+14	Terminator	Flowchart Shapes	1							Rejection
+15	Line		1			3	4	None	Arrow	
+16	Line		1			4	5	None	Arrow	Yes
+17	Line		1			5	6	None	Arrow	Yes
+18	Line		1			7	8	None	Arrow	
+19	Line		1			5	9	None	Arrow	No
+20	Line		1			9	11	None	Arrow	Yes
+21	Line		1			9	7	None	Arrow	No
+22	Line		1			10	10	None	Arrow	
+23	Line		1			4	13	None	Arrow	No
+24	Line		1			13	10	None	Arrow	Yes
+25	Line		1			13	12	None	Arrow	No
+26	Line		1			12	8	None	Arrow	Yes
+27	Line		1			12	14	None	Arrow	No
