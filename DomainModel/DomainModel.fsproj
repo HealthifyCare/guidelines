@@ -1,21 +1,17 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <OutputType>Exe</OutputType>
-        <TargetFramework>netcoreapp3.1</TargetFramework>
-    </PropertyGroup>
-
-    <ItemGroup>
-        <Compile Include="Types.fs" />
-        <Compile Include="Rules.fs" />
-        <Compile Include="ShapeDataHelper.fs" />
-        <Compile Include="Parser.fs" />
-        <Compile Include="Program.fs" />
-        <None Include="Script.fsx" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <PackageReference Include="FSharp.Data" Version="3.3.3" />
-    </ItemGroup>
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Types.fs" />
+    <Compile Include="Rules.fs" />
+    <Compile Include="ShapeDataHelper.fs" />
+    <Compile Include="Parser.fs" />
+    <None Include="Script.fsx" />
+    <Compile Include="UoM.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FSharp.Data" Version="3.3.3" />
+  </ItemGroup>
 </Project>

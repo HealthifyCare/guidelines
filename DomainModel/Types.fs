@@ -1,6 +1,7 @@
 ﻿module Types
 open System
 
+[<Measure>] type Day
 [<Measure>] type Week
 [<Measure>] type Month
 [<Measure>] type Year
@@ -29,7 +30,8 @@ type Count = Count of int
 type Duration =
     | Years of (float<Year>)
     | Months of float<Month>
-    | Weeks of float<Week>    
+    | Weeks of float<Week>   
+    | Days of float<Day> 
     
 type Sex =
     | Male
