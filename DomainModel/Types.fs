@@ -1,37 +1,31 @@
 ﻿module Types
 open System
 
-[<Measure>] type Day
-[<Measure>] type Week
-[<Measure>] type Month
-[<Measure>] type Year
-[<Measure>] type Kg
-[<Measure>] type G
-[<Measure>] type Mg
-[<Measure>] type Lb
-[<Measure>] type M
-[<Measure>] type Cm
-[<Measure>] type Inch
-[<Measure>] type Ft
-[<Measure>] type L
-[<Measure>] type DL
-[<Measure>] type MMOL
-
-let monthsPerYear = 12.0<Month/Year>
-let weeksPerMonth = 4.0<Week/Month>
-let weeksPerYear = 52.0<Week/Year>
-
-let convertWeeksToYears (weeks: float<Week>) = weeks / weeksPerYear
-let convertWeeksToMonths (weeks: float<Week>) = weeks/ weeksPerMonth
-let convertMonthsToYears (months: float<Month>) = months / monthsPerYear
+[<Measure>] type hour
+[<Measure>] type day
+[<Measure>] type week
+[<Measure>] type month
+[<Measure>] type year
+[<Measure>] type kg
+[<Measure>] type g
+[<Measure>] type mg
+[<Measure>] type lb
+[<Measure>] type m
+[<Measure>] type cm
+[<Measure>] type inch
+[<Measure>] type ft
+[<Measure>] type l
+[<Measure>] type dL
+[<Measure>] type mmol
 
 type Count = Count of int
 
 type Duration =
-    | Years of (float<Year>)
-    | Months of float<Month>
-    | Weeks of float<Week>   
-    | Days of float<Day> 
+    | Years of (float<year>)
+    | Months of float<month>
+    | Weeks of float<week>   
+    | Days of float<day> 
+    | Hours of float<hour>
     
 type Sex =
     | Male
@@ -39,16 +33,16 @@ type Sex =
     | Other of string
     
 type Weight =
-    | Kg of float<Kg>
-    | Lb of float<Lb>
-    | G of float<G>
-    | MG of float<Mg>
+    | Kg of float<kg>
+    | Lb of float<lb>
+    | G of float<g>
+    | MG of float<mg>
     
 type Length =
-    | Cm of float<Cm>
-    | Meters of float<M>
-    | Feet of float<Ft>
-    | Inch of float<Inch>
+    | Cm of float<cm>
+    | Meters of float<m>
+    | Feet of float<ft>
+    | Inch of float<inch>
     
 type ICD =
     | Code of string
@@ -106,13 +100,13 @@ with
             let ageMeasure = s.Trim().ToLower()
             let withLetters = ageMeasure |> String.exists(fun c -> c |> Char.IsLetter)
             match withLetters, ageMeasure with
-            | false, ageMeasure -> match Double.TryParse(ageMeasure) with | true, i -> Duration(Years(i * 1.0<Year>)) | _, _ -> failwith ("Invalid age " + s)
+            | false, ageMeasure -> match Double.TryParse(ageMeasure) with | true, i -> Duration(Years(i * 1.0<year>)) | _, _ -> failwith ("Invalid age " + s)
             | true, ageMeasure when ageMeasure.Contains("month") -> 
                 let ageValue = ageMeasure.Split(" ").[0] |> float
-                Months(ageValue * 1.0<Month>) |> Duration
+                Months(ageValue * 1.0<month>) |> Duration
             | true, ageMeasure when ageMeasure.Contains("week") ->
                 let ageValue = ageMeasure.Split(" ").[0] |> float
-                Weeks(ageValue * 1.0<Week> ) |> Duration
+                Weeks(ageValue * 1.0<week> ) |> Duration
             | _, _ -> failwith ("Invalid age value... " + s)
         | BiometricType.Sex, Other s when s.Trim().ToLower() = "m" -> Sex(Sex.Male) 
         | BiometricType.Sex, Other s when s.Trim().ToLower() = "f" -> Sex(Sex.Female) 
@@ -121,48 +115,48 @@ with
             match weightMeasure with
             | wm when wm.Contains("kg") -> 
                 let weightValue = wm.Split("kg").[0] |> float
-                Weight(Weight.Kg(weightValue * 1.0<Kg>))
+                Weight(Weight.Kg(weightValue * 1.0<kg>))
             | wm when wm.Contains("lb") -> 
                 let weightValue = wm.Split("lb").[0] |> float
-                Weight(Weight.Lb(weightValue * 1.0<Lb>))
+                Weight(Weight.Lb(weightValue * 1.0<lb>))
             | wm when wm.Contains("mg") -> 
                 let weightValue = wm.Split("mg").[0] |> float
-                Weight(Weight.MG(weightValue * 1.0<Mg>))
+                Weight(Weight.MG(weightValue * 1.0<mg>))
             | wm when wm.Contains("g") -> 
                 let weightValue = wm.Split("g").[0] |> float
-                Weight(Weight.G(weightValue * 1.0<G>))
+                Weight(Weight.G(weightValue * 1.0<g>))
             | _ -> failwith "Check your UOM for weight!"
         | BiometricType.Height, Other s ->
             let heightMeasure = s.Trim().ToLower()
             match heightMeasure with
             | hm when hm.Contains("cm") ->
                 let heightValue = hm.Split("cm").[0] |> float
-                Length(Length.Cm(heightValue * 1.0<Cm>))
+                Length(Length.Cm(heightValue * 1.0<cm>))
             | hm when hm.Contains("m") ->
                 let heightValue = hm.Split("m").[0] |> float
-                Length(Length.Meters(heightValue * 1.0<M>))
+                Length(Length.Meters(heightValue * 1.0<m>))
             | hm when hm.Contains("ft") ->
                 let heightValue = hm.Split("ft").[0] |> float
-                Length(Length.Feet(heightValue * 1.0<Ft>))
+                Length(Length.Feet(heightValue * 1.0<ft>))
             | hm when hm.Contains("inch") ->
                 let heightValue = hm.Split("inch").[0] |> float
-                Length(Length.Inch(heightValue * 1.0<Inch>))
+                Length(Length.Inch(heightValue * 1.0<inch>))
             | _ -> failwith "Check your UOM for length!"
         | BiometricType.WaistCircumference, Other s ->
             let heightMeasure = s.Trim().ToLower()
             match heightMeasure with
             | hm when hm.Contains("cm") ->
                 let heightValue = hm.Split("cm").[0] |> float
-                Length(Length.Cm(heightValue * 1.0<Cm>))
+                Length(Length.Cm(heightValue * 1.0<cm>))
             | hm when hm.Contains("m") ->
                 let heightValue = hm.Split("m").[0] |> float
-                Length(Length.Meters(heightValue * 1.0<M>))
+                Length(Length.Meters(heightValue * 1.0<m>))
             | hm when hm.Contains("ft") ->
                 let heightValue = hm.Split("ft").[0] |> float
-                Length(Length.Feet(heightValue * 1.0<Ft>))
+                Length(Length.Feet(heightValue * 1.0<ft>))
             | hm when hm.Contains("inch") ->
                 let heightValue = hm.Split("inch").[0] |> float
-                Length(Length.Inch(heightValue * 1.0<Inch>))
+                Length(Length.Inch(heightValue * 1.0<inch>))
             | _ -> failwith "Check your UOM for length!"
         | BiometricType.Score _, Other s ->
             match Double.TryParse(s) with
