@@ -15,6 +15,6 @@ Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	So
 14	Line		1			7	9	None	Arrow	No
 15	Line		1			7	8	None	Arrow	Yes
 16	Line		1			9	12	None	Arrow	
-17	Line		1				10	None	Arrow	
+17	Line		1			8	10	None	Arrow	
 18	Line		1			11	7	None	Arrow	Yes
 19	Line		1			11	10	None	Arrow	No

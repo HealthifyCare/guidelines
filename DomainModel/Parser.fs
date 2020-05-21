@@ -5,7 +5,10 @@ open Types
 open Rules
 open ShapeDataHelper
 
-type ShapeData = CsvProvider<"data/Skin Cancer.tsv">
+[<Literal>]
+let TemplatePath = DATADIR + "Skin Cancer.tsv"
+
+type ShapeData = CsvProvider<TemplatePath>
 
 
 let extractRows (path: string) : (ShapeData.Row list) =
@@ -104,14 +107,18 @@ let skeletonParser (xs: ShapeData.Row list) =
             match nodesMap.[node] with
             | NodeType.Delay -> Delay (NodeIndex node)
             | NodeType.Terminator -> Terminator (NodeIndex node)
+            | x -> failwith ("Should not happen " + x.ToString())
         
         else
             let currentNode =
                 linesMap.[node]
                 |> List.sortByDescending (fun (_,_,z) -> z)
+            printfn "%A -- %A" nodesMap.[node] currentNode
             match currentNode with
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
             | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
+            | [(_,d,_)] when nodesMap.[node] = NodeType.Delay -> Delay (NodeIndex node)
+            | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'])
     
     let sources = lines |> List.map (fun (s, _, _) -> s) |> List.distinct
     let destinations = lines |> List.map (fun (_,d,_) -> d) |> List.distinct

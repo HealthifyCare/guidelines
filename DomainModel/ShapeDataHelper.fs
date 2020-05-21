@@ -21,3 +21,4 @@ type ShapeData =
     | Decision of NodeIndex * ShapeData * ShapeData
     | Process of NodeIndex * ShapeData
     | Delay of NodeIndex
+    | Multiple of ShapeData list
