@@ -12,6 +12,7 @@ type Grade =
     
 type Recommendation =
     | Rejection
+    | Delay
     | ScreeningICD of ICD 
     | Screening of string
     | InterventionICD of ICD
@@ -19,7 +20,7 @@ type Recommendation =
     | EveryXYears of Recommendation * int
     | WithGrade of Grade * Recommendation
     | SelectOne of Recommendation list
-    | All of Recommendation list
+    | Multiple of Recommendation list
     | Other of string
 
 type Comparator =

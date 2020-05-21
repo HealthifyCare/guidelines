@@ -84,7 +84,7 @@ let gradeParser (content: ShapeData.Row) =
     | x -> Unknown x
 
 let skeletonParser (xs: ShapeData.Row list) =
-    let nodesNames = ["Terminator"; "Decision"; "Process" ]
+    let nodesNames = ["Terminator"; "Decision"; "Process"; "Delay" ]
     let nodesMap =
         xs
         |> List.filter (fun x -> nodesNames |> List.exists (fun node -> node = (x.Name.Trim())))
@@ -100,7 +100,11 @@ let skeletonParser (xs: ShapeData.Row list) =
         |> Map.ofList
     let rec makeSkeleton (node: int) =
         if not (linesMap.ContainsKey node)
-        then (Terminator (NodeIndex node))
+        then 
+            match nodesMap.[node] with
+            | NodeType.Delay -> Delay (NodeIndex node)
+            | NodeType.Terminator -> Terminator (NodeIndex node)
+        
         else
             let currentNode =
                 linesMap.[node]
@@ -117,19 +121,21 @@ let skeletonParser (xs: ShapeData.Row list) =
 
 
 let parser (xs: ShapeData.Row list) =
-    let rec extractNodes (xs: ShapeData.Row list) (decisions: Map<int, Rules>) (terminators: Map<int, Rules>) (grades: Map<int, Grade>) =
+    let rec extractNodes (xs: ShapeData.Row list) (decisions: Map<int, Rules>) (terminators: Map<int, Rules>) (delays: Map<int, int>) (grades: Map<int, Grade>) =
         match xs with
-        | [] -> {| Decisions = decisions; Terminators = terminators; Grades = grades; Lines = []  |}
-        | x::_ when x.Name = "Line" -> {| Decisions = decisions; Terminators = terminators; Grades = grades; Lines = xs  |}
-        | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (terminatorParser x)) grades
-        | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators grades
-        | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators (grades |> Map.add x.Id (gradeParser x))
-        | _::xs' -> extractNodes xs' decisions terminators grades
+        | [] -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = []  |}
+        | x::_ when x.Name = "Line" -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = xs  |}
+        | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (terminatorParser x)) delays grades
+        | x::xs' when x.Name = "Delay" -> extractNodes xs' decisions terminators (delays |> Map.add x.Id (x.Id)) grades
+        | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators delays grades
+        | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators delays (grades |> Map.add x.Id (gradeParser x))
+        | _::xs' -> extractNodes xs' decisions terminators delays grades
     let skeleton = skeletonParser xs   
-    let nodesData = extractNodes xs Map.empty Map.empty Map.empty
+    let nodesData = extractNodes xs Map.empty Map.empty Map.empty Map.empty
     let rec parseBySkeleton (shapeData: ShapeDataHelper.ShapeData) =
         match shapeData with
         | Terminator (NodeIndex i) -> nodesData.Terminators.[i]
+        | Delay (NodeIndex i) -> Rules.Recommendation Recommendation.Delay
         | Process (NodeIndex i, shapeData') -> parseBySkeleton shapeData'
         | Decision(NodeIndex i, yes, no) -> IfElse(nodesData.Decisions.[i], parseBySkeleton yes, parseBySkeleton no)
             
