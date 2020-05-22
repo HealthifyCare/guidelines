@@ -6,7 +6,7 @@ Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	So
 5	Decision	Flowchart Shapes	1							Sex=F AND [Z33.1:Pregnant state, incidental]
 6	Process	Flowchart Shapes	1							Grade A recommendation
 7	Process	Flowchart Shapes	1							[Z34: Encounter for supervision of normal pregnancy]
-8	Text	Standard	1							[Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies]
+8	Process	Flowchart Shapes	1							[Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies]
 9	Decision	Flowchart Shapes	1							[Z67.91: Unspecified blood type, Rh negative] AND [unsensitized]
 10	Terminator	Flowchart Shapes	1							rejection
 11	Decision	Flowchart Shapes	1							Rh(D) negative biological father

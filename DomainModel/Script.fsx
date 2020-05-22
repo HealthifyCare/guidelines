@@ -1,5 +1,4 @@
-﻿
-#r "netstandard"
+﻿#r "netstandard"
 #r @"/home/algunion/.nuget/packages/fsharp.data/3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 open System
 #load "FileUtils.fs"
@@ -24,14 +23,6 @@ let skeletons =
     |> List.map (fun d -> printfn "%A" d.File; skeletonParser d.ShapeData)
 
 
-
-
-let testData = Parser.ShapeData.GetSample().Rows |> Seq.toList
-
-let skeleton = skeletonParser testData
-
-let guideline = parser testData
-
-skeleton
-
-guideline |> string
+let parsed =
+    guidelinesShapeData
+    |> List.map (fun d -> printfn "%A" d.File; parser d.ShapeData)

@@ -7,7 +7,7 @@ Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	So
 6	MinimalTextBlock	Standard	1							Example of direction towards behavioural intervention You could ask your phyisician to give you some adivice on somking quitting . It would only take around 10 minutes  You could seek participating in counseling programs These could be personal or in groups, by telephone,computer based programs  or with the help  of print materials  
 7	MinimalTextBlock	Standard	1							There is inadequate evidence on the benefit of ENDS to acheieve tobacco cessation in adults or improve perinatal outcomes in infants Potential concerns raised in iterature include the unknown safety and toxicity of their components and aerosols , and poisoning in children who mishandle nicotine cartridges.  How the ingredients in ENDS may affect a fetus is also unknown.
 8	Decision	Flowchart Shapes	1							Age>= 18
-9	Rectangle	Geometric Shapes	1							Select potential screening candidate
+9	Process	Geometric Shapes	1							Select potential screening candidate
 10	Process	Flowchart Shapes	1							Grade A Recommendation
 11	Process	Flowchart Shapes	1							Grade   Recommendation
 12	Terminator	Flowchart Shapes	1							Rejection

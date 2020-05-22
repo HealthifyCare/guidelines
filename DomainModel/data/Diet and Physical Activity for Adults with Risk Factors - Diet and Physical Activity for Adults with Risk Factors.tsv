@@ -4,7 +4,7 @@ Id	Name	Shape Library	Page ID	Contained By	Group	Line Source	Line Destination	So
 3	Decision	Flowchart Shapes	1							age >=18
 4	Terminator	Flowchart Shapes	1							Rejection
 5	Decision	Flowchart Shapes	1							BMI >=25
-6	Decision	Flowchart Shapes	1							[I10: Essential (primary ) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR [E88.81: Metabolic syndrome] Or [R73: Elevated blood glucose level]
+6	Decision	Flowchart Shapes	1							[I10: Essential (primary ) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR [E88.81: Metabolic syndrome] OR [R73: Elevated blood glucose level]
 7	Process	Flowchart Shapes	1							Grade B recommendation
 8	Terminator	Flowchart Shapes	1							[Recommended behavioral counseling for healthful diet and physical activity] OR [Z71.3: Dietary counseling and surveillance] OR [Z71.82: Exercise counseling]
 9	Decision	Flowchart Shapes	1							[F17.200: Nicotine dependence, unspecified, uncomplicated]

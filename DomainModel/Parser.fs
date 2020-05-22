@@ -67,7 +67,7 @@ let decisionParser (content: ShapeData.Row) =
             let bt = BiometricType.Other a |> BiometricType.AutoParse
             let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
             Comparison (GT(bt, bm))
-        | x when x.Contains("[") && x.Contains("]") ->
+        | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
             let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
             let codeWithDesc = CodeWithDescription(code, description.Trim())
             let medCondIcd = MedicalConditionICD codeWithDesc
@@ -102,6 +102,7 @@ let skeletonParser (xs: ShapeData.Row list) =
         |> List.groupBy (fun (s,d,branch) -> s)
         |> Map.ofList
     let rec makeSkeleton (node: int) =
+        //printfn "Node %A" node
         if not (linesMap.ContainsKey node)
         then 
             match nodesMap.[node] with
@@ -113,7 +114,7 @@ let skeletonParser (xs: ShapeData.Row list) =
             let currentNode =
                 linesMap.[node]
                 |> List.sortByDescending (fun (_,_,z) -> z)
-            printfn "%A -- %A" nodesMap.[node] currentNode
+            //printfn "%A -- %A" nodesMap.[node] currentNode
             match currentNode with
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
             | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
@@ -129,6 +130,7 @@ let skeletonParser (xs: ShapeData.Row list) =
 
 let parser (xs: ShapeData.Row list) =
     let rec extractNodes (xs: ShapeData.Row list) (decisions: Map<int, Rules>) (terminators: Map<int, Rules>) (delays: Map<int, int>) (grades: Map<int, Grade>) =
+        //printfn "\n%A\n" xs
         match xs with
         | [] -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = []  |}
         | x::_ when x.Name = "Line" -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = xs  |}
@@ -137,11 +139,14 @@ let parser (xs: ShapeData.Row list) =
         | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators delays grades
         | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators delays (grades |> Map.add x.Id (gradeParser x))
         | _::xs' -> extractNodes xs' decisions terminators delays grades
+        | _ -> failwith "Check the matching logic..."
     let skeleton = skeletonParser xs   
     let nodesData = extractNodes xs Map.empty Map.empty Map.empty Map.empty
     let rec parseBySkeleton (shapeData: ShapeDataHelper.ShapeData) =
+        printfn "%A" shapeData
         match shapeData with
         | Terminator (NodeIndex i) -> nodesData.Terminators.[i]
+        | Multiple [ Terminator (NodeIndex i); Terminator (NodeIndex ii)] -> Rules.Multiple [nodesData.Terminators.[i]] //Rules.Multiple [nodesData.Terminators.[i]; nodesData.Terminators.[ii]]
         | Delay (NodeIndex i) -> Rules.Recommendation Recommendation.Delay
         | Process (NodeIndex i, shapeData') -> parseBySkeleton shapeData'
         | Decision(NodeIndex i, yes, no) -> IfElse(nodesData.Decisions.[i], parseBySkeleton yes, parseBySkeleton no)

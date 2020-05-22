@@ -161,5 +161,5 @@ with
         | BiometricType.Score _, Other s ->
             match Double.TryParse(s) with
             | true, v -> Score(v)
-            | false, _ -> failwith "Check the validity of the score value..."
+            | false, _ -> Other s //failwith "Check the validity of the score value..."
         | BiometricType.Other _, Other _ -> bm

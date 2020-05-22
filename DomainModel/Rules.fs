@@ -20,7 +20,7 @@ type Recommendation =
     | EveryXYears of Recommendation * int
     | WithGrade of Grade * Recommendation
     | SelectOne of Recommendation list
-    | Multiple of Recommendation list
+    | Multiples of Recommendation list
     | Other of string
 
 type Comparator =
