@@ -26,3 +26,6 @@ let skeletons =
 let parsed =
     guidelinesShapeData
     |> List.map (fun d -> printfn "%A" d.File; parser d.ShapeData)
+
+parsed 
+|> List.map extr

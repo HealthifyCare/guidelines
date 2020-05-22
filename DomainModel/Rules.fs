@@ -10,17 +10,17 @@ type Grade =
     | GradeI
     | Unknown of string
     
-type Recommendation =
+type RoadmapRecommendation =
     | Rejection
     | Delay
     | ScreeningICD of ICD 
     | Screening of string
     | InterventionICD of ICD
     | Intervention of string
-    | EveryXYears of Recommendation * int
-    | WithGrade of Grade * Recommendation
-    | SelectOne of Recommendation list
-    | Multiples of Recommendation list
+    | EveryXYears of {| Recommendation: RoadmapRecommendation; Interval: Duration |}
+    | WithGrade of Grade * RoadmapRecommendation
+    | SelectOne of RoadmapRecommendation list
+    | Multiples of RoadmapRecommendation list
     | Other of string
 
 type Comparator =
@@ -33,11 +33,12 @@ type Comparator =
 type Rules =
     | AND of Rules * Rules
     | OR of Rules * Rules
+    | NOT of Rules
     | MedicalConditionRule of MedicalCondition
     | Comparison of Comparator
     | IfElse of Rules * Rules * Rules
-    | Recommendation of Recommendation
-    | PositiveRecommendationResult of Recommendation
-    | NegativeRecommendationResult of Recommendation
+    | Recommendation of RoadmapRecommendation
+    | PositiveRecommendationResult of RoadmapRecommendation
+    | NegativeRecommendationResult of RoadmapRecommendation
     | Multiple of Rules list
 

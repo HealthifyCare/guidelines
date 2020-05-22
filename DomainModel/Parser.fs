@@ -1,4 +1,5 @@
 ﻿module Parser
+open System
 open FSharp.Data
 
 open Types
@@ -15,12 +16,24 @@ let extractRows (path: string) : (ShapeData.Row list) =
     let rows = ShapeData.Load path |> fun x -> x.Rows
     rows |> Seq.toList    
 
-let terminatorParser (content: ShapeData.Row) =
-    match ((content.``Text Area 1``).Trim()) with
-    | "Rejection" -> Recommendation Rejection
-    | x -> Recommendation (Recommendation.Other x)
-    
-let decisionParser (content: ShapeData.Row) =
+// let terminatorParser (content: ShapeData.Row) =
+//     match ((content.``Text Area 1``).Trim()) with
+//     | "Rejection" -> Recommendation Rejection
+//     | x -> Recommendation (Other x)
+
+let rulesToRecommendations (rules: Rules) =
+    let rec hfun (rules: Rules) =
+        match rules with
+        | Recommendation Rejection -> RoadmapRecommendation.Rejection   
+        | MedicalConditionRule (MedicalCondition s) -> (Screening s)     
+        | MedicalConditionRule (MedicalConditionICD icd) -> (ScreeningICD icd)
+        | AND(rule, rules') -> Multiples [hfun rule; hfun rules']
+        | OR (rule, rules') -> SelectOne [ hfun rule; hfun rules']
+        | _ -> failwith ("Should not be part of recommendation: " + (rules.ToString()))
+
+    hfun rules
+
+let contentParser (content: ShapeData.Row) =
     let rec rulesAnd (xs: Rules list) =
         match xs with
         | [] -> failwith "Empty is not valid option"
@@ -35,6 +48,7 @@ let decisionParser (content: ShapeData.Row) =
     
     let rec hfun (text: string) =
         match text.Trim() with
+        | x when x.ToLower() = "rejection" -> Recommendation Rejection        
         | x when x.Contains("AND") ->
             let rules =
                 x.Split("AND")
@@ -67,15 +81,32 @@ let decisionParser (content: ShapeData.Row) =
             let bt = BiometricType.Other a |> BiometricType.AutoParse
             let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
             Comparison (GT(bt, bm))
+        | x when x.Contains("=") ->
+            let [|a; b|] = x.Split("=")
+            let bt = BiometricType.Other a |> BiometricType.AutoParse
+            let bm = BiometricMeasure.AutoParse bt (BiometricMeasure.Other b)
+            Comparison (EQ(bt, bm))
         | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
             let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
             let codeWithDesc = CodeWithDescription(code, description.Trim())
             let medCondIcd = MedicalConditionICD codeWithDesc
             MedicalConditionRule medCondIcd
+        | x when x.Contains("[") && x.Contains("]") && x.Contains(" ") ->
+            let splitted = x.Replace("[", "").Replace("]", "").Split(" ")
+            let code = splitted.[0].Trim()
+            let description = String.Join(" ", splitted.[1..] |> Array.map (fun y -> y.Trim()))
+            //let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(" ")
+            let codeWithDesc = CodeWithDescription(code, description.Trim())
+            let medCondIcd = MedicalConditionICD codeWithDesc
+            MedicalConditionRule medCondIcd        
         | x -> MedicalConditionRule(MedicalCondition (x.Trim()))
             
-                
-    hfun content.``Text Area 1``
+    match content.Name = "Terminator" with
+    | false -> hfun content.``Text Area 1``
+    | true -> Recommendation (rulesToRecommendations (hfun content.``Text Area 1``))
+    
+    
+    
     
 let gradeParser (content: ShapeData.Row) =
     match content.``Text Area 1``.Trim() with
@@ -134,9 +165,9 @@ let parser (xs: ShapeData.Row list) =
         match xs with
         | [] -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = []  |}
         | x::_ when x.Name = "Line" -> {| Decisions = decisions; Terminators = terminators; Delays = delays; Grades = grades; Lines = xs  |}
-        | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (terminatorParser x)) delays grades
+        | x::xs' when x.Name = "Terminator" -> extractNodes xs' decisions (terminators |> Map.add x.Id (contentParser x)) delays grades
         | x::xs' when x.Name = "Delay" -> extractNodes xs' decisions terminators (delays |> Map.add x.Id (x.Id)) grades
-        | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (decisionParser x)) terminators delays grades
+        | x::xs' when x.Name = "Decision" -> extractNodes xs' (decisions |> Map.add x.Id (contentParser x)) terminators delays grades
         | x::xs' when x.Name = "Process" -> extractNodes xs' decisions terminators delays (grades |> Map.add x.Id (gradeParser x))
         | _::xs' -> extractNodes xs' decisions terminators delays grades
         | _ -> failwith "Check the matching logic..."
@@ -147,14 +178,28 @@ let parser (xs: ShapeData.Row list) =
         match shapeData with
         | Terminator (NodeIndex i) -> nodesData.Terminators.[i]
         | Multiple [ Terminator (NodeIndex i); Terminator (NodeIndex ii)] -> Rules.Multiple [nodesData.Terminators.[i]] //Rules.Multiple [nodesData.Terminators.[i]; nodesData.Terminators.[ii]]
-        | Delay (NodeIndex i) -> Rules.Recommendation Recommendation.Delay
+        | Delay (NodeIndex i) -> Recommendation RoadmapRecommendation.Delay
         | Process (NodeIndex i, shapeData') -> parseBySkeleton shapeData'
-        | Decision(NodeIndex i, yes, no) -> IfElse(nodesData.Decisions.[i], parseBySkeleton yes, parseBySkeleton no)
-            
-            
+        | Decision(NodeIndex i, yes, no) -> IfElse(nodesData.Decisions.[i], parseBySkeleton yes, parseBySkeleton no)           
             
    
     parseBySkeleton skeleton
+
+let extractPossibleRoadmap (rules: Rules) =
+    let recs = new ResizeArray<RoadmapRecommendation>()
+    let rec hfun (rules: Rules) =
+        match rules with
+        | Recommendation r -> recs.Add r
+        | AND(r1, r2) -> hfun r1; hfun r2
+        | OR(r1, r2) -> hfun r1; hfun r2
+        | NOT _ -> ()
+        | MedicalConditionRule _ -> ()
+        | Comparison _ -> ()
+        | IfElse (_, r1, r2) -> hfun r1; hfun r2
+        | PositiveRecommendationResult r -> recs.Add r
+        | NegativeRecommendationResult r -> recs.Add r
+        | Rules.Multiple xs -> xs |> List.iter hfun
+    recs |> Seq.toList
     
 
 
