@@ -199,6 +199,8 @@ let extractPossibleRoadmap (rules: Rules) =
         | PositiveRecommendationResult r -> recs.Add r
         | NegativeRecommendationResult r -> recs.Add r
         | Rules.Multiple xs -> xs |> List.iter hfun
+    hfun rules
+    //printfn "%A" recs
     recs |> Seq.toList
     
 

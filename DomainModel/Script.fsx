@@ -25,7 +25,16 @@ let skeletons =
 
 let parsed =
     guidelinesShapeData
-    |> List.map (fun d -> printfn "%A" d.File; parser d.ShapeData)
+    |> List.map (fun d -> printfn "%A" d.File; {| d with Parsed = parser d.ShapeData |})
+
+parsed |> List.length
 
 parsed 
-|> List.map extr
+|> List.map extractPossibleRoadmap
+|> List.concat
+|> List.distinct
+|> List.sort
+
+
+
+
