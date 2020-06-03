@@ -1,39 +1,0 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Decision,Flowchart Shapes,1,,,,,,,Age >= 55 AND Age <= 80
-3,Decision,Flowchart Shapes,1,,,,,,,Pack-year >=30
-4,Decision,Flowchart Shapes,1,,,,,,,"[F17.21 Nicotine dependence, cigarettes] OR [[F7.211: Nicotine dependence, cigarettes, in remission] AND duration  of [F7.211: Nicotine dependence, cigarettes, in remission] <= 15 years] "
-5,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-6,Process,Flowchart Shapes,1,,,,,,,Recommendation Grade B 
-7,Text,Standard,1,,,,,,,"Lung cancer is the third cancer responsible for mortality in the US and 85% of them are due to smoking. The critical element for lung cancer prevention is smoking cessation. Various helpful resources for quitting smoking are available at https://www.cdc.gov/tobacco/campaign/tips/.
-Starting at 30 pack-year, the benefit of screening is higher as the pack-year score increases.  
-There are additional risk factors which were not included in this screening eligibility test. However, having any of these risk factors prompts screening even more and the benefits of screening are higher.
-The risk factors are 
-Chronic obstructive lung disease
-History of pulmonary fibrosis
-Radon exposure
-Long term cancer survivor
-Family history of chronic obstructive lung disease
-Family history of pulmonary fibrosis 
-The screening may not be useful to you if your health limits the treatment of an eventual diagnosed cancer. These conditions are:
-Life limiting comorbid conditions
-Poor functional status which limits surgery options 
-Potential harms:
-Potential harms are due to false positives, overdiagnosis, incidental findings and repeated radiation exposure.
-False positive means that suspect lesions may be identified and require additional investigations of which some are invasive and the lesion proves to be benign.
-Overdiagnosis is when malignant tumors which would not have been symptomatic during lifetime are identified and treated. Whether a discovered cancer will be silent for all remaining lifetime can never be foreseen and is a statistical conclusion.
-Incidental findings mean that lesions and pathologies other than cancer may be diagnosed leading to anxiety and excessive treatment of an illness which would not have been clinical. 
-Benefits: 
-The benefits of lung cancer screening stem from the early diagnosis of cancer. Most lung cancer cases are diagnosed at a late phase which has a poor prognosis. Survival rates of patients which are diagnosed at a latter phase decrease dramatically whereas in the beginning phases surgical treatment is most often available and has good results. 
-Notes:
-LDCT - Low Dose Computer Tomography is an immagistic test with lower radiation exposure than regular CT scan. Radiation exposure associated with LDCT ranges from 0.61 to 1.5 mSv per scan. To provide context, annual background radiation exposure in the United States averages 2.4 mSv, radiation exposure from mammography is 0.7 mSv, and radiation exposure from head computed tomography is 1.7mSv."
-8,Process,Flowchart Shapes,1,,,,,,,[Z12.2: Encounter for screening for malignant neoplasm of respiratory organs] every 1 years
-9,Terminator,Flowchart Shapes,1,,,,,,,LDCT
-10,Line,,1,,,2,3,None,Arrow,Yes
-11,Line,,1,,,3,4,None,Arrow,Yes
-12,Line,,1,,,4,6,None,Arrow,Yes
-13,Line,,1,,,2,5,None,Arrow,No
-14,Line,,1,,,3,5,None,Arrow,No
-15,Line,,1,,,4,5,None,Arrow,No
-16,Line,,1,,,6,8,None,Arrow,
-17,Line,,1,,,8,9,None,Arrow,
