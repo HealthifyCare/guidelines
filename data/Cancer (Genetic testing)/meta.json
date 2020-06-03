@@ -1,0 +1,7 @@
+{
+    "Guideline": "BRCA-Related Cancer: Risk Assessment, Genetic Counseling, and Genetic Testing",
+    "Multistage": false,
+    "Stages": [ "Mutations in the BRCA1/2 genes cluster " ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=brca-related-cancer-risk-assessment-genetic-counseling-and-genetic-testing",
+    "GuidelineInfo": "B: The USPSTF recommends that primary care clinicians assess women with a personal or family history of breast, ovarian, tubal, or peritoneal cancer or who have an ancestry associated with breast cancer susceptibility 1 and 2 (BRCA1/2) gene mutations with an appropriate brief familial risk assessment tool. Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing."
+}

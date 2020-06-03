@@ -1,0 +1,7 @@
+{
+    "Guideline": "Breast Cancer: Screening",
+    "Multistage": false,
+    "Stages": [ "mammography" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=breast-cancer-screening",
+    "GuidelineInfo": "B: The USPSTF recommends biennial screening mammography for women aged 50 to 74 years."
+}

@@ -1,0 +1,7 @@
+{
+    "Guideline": "Human Immunodeficiency Virus (HIV) Infection: Screening",
+    "Multistage": true,
+    "Stages": [ "antigen/antibody immunoassay that detects HIV-1 and HIV-2 antibodies and the HIV-1 p24 antigen", "supplemental testing after a reactive assay to differentiate between HIV-1 and HIV-2 antibodies", "HIV-1 nucleic acid test is recommended to differentiate acute HIV-1 infection from a false-positive test result" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/human-immunodeficiency-virus-hiv-infection-screening",
+    "GuidelineInfo": "A: The USPSTF recommends that clinicians screen for HIV infection in all pregnant persons, including those who present in labor or at delivery whose HIV status is unknown. A: The USPSTF recommends that clinicians screen for HIV infection in adolescents and adults aged 15 to 65 years. Younger adolescents and older adults who are at increased risk of infection should also be screened."
+}
