@@ -1,0 +1,35 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
+1,Page,,,,,,,,,Page 1
+2,Text,Standard,1,,,,,,,High Blood Pressure
+3,Decision,Flowchart Shapes,1,,,,,,,age >= 18
+4,Process,Flowchart Shapes,1,,,,,,,[Screening for high blood pressure] every 1 years
+5,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation
+6,Terminator,Flowchart Shapes,1,,,,,,,Rejection
+7,Terminator,Flowchart Shapes,1,,,,,,,Ambulatory blood pressure measurement OR Home blood pressure measurement
+8,Process,Flowchart Shapes,1,,,,,,, Blood pressure measurement
+9,Decision,Flowchart Shapes,1,,,,,,,"[R03.0: Elevated blood-presure reading, without diagnosis of hypertension]"
+10,Decision,Flowchart Shapes,1,,,,,,,age >= 40
+11,Decision,Flowchart Shapes,1,,,,,,,"Systolic blood pressure >= 130 mmHg  OR Diastolic blood pressure >= 85 mmHg  OR [E66.9: Obesity, unspecified] OR [E66.3: Overweight] OR African Americans"
+12,Process,Flowchart Shapes,1,,,,,,,[Screening for high blood pressure] every 3 to 5 years 
+13,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation
+14,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
+Prevalence of hypertension rates increase with age, from 7.3% in persons aged 18 to 39 years to 32.4% in those aged 40 to 59 years and to 65.0% in those aged 60 years or older. High blood pressure is a major contributing risk factor to heart failure, heart attack, stroke, and chronic kidney disease"
+15,Sticky Note,Standard,1,,,,,,,"Benefits of Screening
+The benefits of screening for high blood pressure in adults to prevent cardiovascular morbidity and mortality are substantial and that the harms of screening are small."
+16,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+Advancing age is the most important risk factor for high blood pressure. Also overweight or obese, and African Americans ethnicity respresnt risk factors for high blood pressure."
+17,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+Blood pressure measurement represents a quick method of examination of blood pressure. This can be realized from home or from ambulatory. 2 measurements taken while the patient was seated, allowed for at least 5 minutes between entry into the office and blood pressure measurement, used an appropriately sized arm cuff, and placed the patient’s arm at the level of the right atrium during measurement"
+18,Line,,1,,,3,10,None,Arrow,Yes
+19,Line,,1,,,3,6,None,Arrow,No
+20,Line,,1,,,5,4,None,Arrow,
+21,Line,,1,,,9,6,None,Arrow, No
+22,Line,,1,,,9,7,None,Arrow,Yes
+23,Line,,1,,,8,9,None,Arrow,
+24,Line,,1,,,4,8,None,Arrow,
+25,Line,,1,,,10,5,None,Arrow,Yes
+26,Line,,1,,,10,11,None,Arrow,No
+27,Line,,1,,,13,12,None,Arrow,
+28,Line,,1,,,11,5,None,Arrow,Yes
+29,Line,,1,,,11,13,None,Arrow,No
+30,Line,,1,,,12,8,None,Arrow,

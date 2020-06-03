@@ -1,0 +1,7 @@
+{
+    "Guideline": "Weight Loss to Prevent Obesity-Related Morbidity and Mortality in Adults: Behavioral Interventions",
+    "Multistage": false,
+    "Stages": [ "BMI" ],
+    "GuidelineUrl": "https://uspreventiveservicestaskforce.org/uspstf/recommendation/obesity-in-adults-interventions",
+    "GuidelineInfo": "The USPSTF recommends that clinicians offer or refer adults with a body mass index (BMI) of 30 or higher (calculated as weight in kilograms divided by height in meters squared) to intensive, multicomponent behavioral interventions."
+}
