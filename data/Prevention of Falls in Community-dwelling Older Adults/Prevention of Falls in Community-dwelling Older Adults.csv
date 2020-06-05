@@ -1,0 +1,45 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
+1,Page,,,,,,,,,Page 1
+2,Decision,Flowchart Shapes,1,,,,,,,Age >= 65
+3,Decision,Flowchart Shapes,1,,,,,,,[Z91.81: History of falling] OR [R26: Abnormalities of gait and mobility] OR [Z74.09: Other reduced mobility] OR TUG test >= 13.5
+4,Terminator,Flowchart Shapes,1,,,,,,,Rejection
+5,Decision,Flowchart Shapes,1,,,,,,,"NOT [E55.9: Vitamin D deficiency, unspecified] AND NOT [M81.0: Age-related osteoporosis without current pathological fracture] AND community-dwelling"
+6,Process,Flowchart Shapes,1,,,,,,,Interventions to Prevent Falls
+7,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation
+8,Terminator,Flowchart Shapes,1,,,,,,,Exercise interventions
+9,Process,Flowchart Shapes,1,,,,,,,Grade C recommendation
+10,Terminator,Flowchart Shapes,1,,,,,,,multifactiorial interventions
+11,Process,Flowchart Shapes,1,,,,,,,Grade D recommendation
+12,Terminator,Flowchart Shapes,1,,,,,,,NOT vitamin D supplementation
+13,Text,Standard,1,,,,,,,"Falls are the leading cause of injury-related morbidity and mortality among older adults in the United States. In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity.
+
+Exercise Interventions
+Exercise interventions refer to physical activities done in order to decrease the risk of falls. They include individual and group classes and physical therapy;  The most common exercise are gait, balance, and functional training, resistance training, flexibility, and endurance training. 
+The US Department of Health and Human Services guidelines recommended at least 150 minutes per week of moderate intensity or 75 minutes per week of vigorous intensity aerobic physical activity and muscle strengthening activities twice per week. 
+Group based exercise, multiple-exercise components, and exercises emphasising strength or resistance have the highest impact on falls prevention.
+
+Multifactorial Interventions
+Multifactorial interventions include an initial assessment of modifiable risk factors for falls and subsequent customized interventions based on the initial evaluation. 
+The initial assessment evaluates balance, gait, vision, postural blood pressure, medication, environment, cognition, and psychological health.
+The intervention is performed by different professionals  and is based on group or individual exercise, psychological interventions (cognitive behavioral therapy), nutrition therapy, education, medication management, urinary incontinence management, environmental modification, physical or occupational therapy, social or community services, and referral to specialists for possible comorbidities. 
+
+Exercise interventions have proved a moderate benefit compared to the multifactorial interventions which have a smaller benefit.
+
+The benefit of undergoing interventions for prevention of falls is a reduction of probability of falls, of number of falls and of injurious falls. 
+
+Vitamin D supplementation:
+There is no proven benefit to vitamin D supplementation in elderly people who do not have an indentified Vitamin D deficiency. Scarce studies indicate that vitamin D supplementation does not decrease the risk of falls and may actually increase the risk of injurious falls, however, this conclusion has not been further confirmed in more extensive research. 
+
+"
+14,Line,,1,,,2,5,None,Arrow,Yes
+15,Line,,1,,,2,4,None,Arrow,No
+16,Line,,1,,,5,3,None,Arrow,Yes
+17,Line,,1,,,5,4,None,Arrow,No
+18,Line,,1,,,3,6,None,Arrow,Yes
+19,Line,,1,,,6,7,None,Arrow,
+20,Line,,1,,,7,8,None,Arrow,
+21,Line,,1,,,6,9,None,Arrow,
+22,Line,,1,,,9,10,None,Arrow,
+23,Line,,1,,,6,11,None,Arrow,
+24,Line,,1,,,11,12,None,Arrow,
+25,Line,,1,,,3,4,None,Arrow,No

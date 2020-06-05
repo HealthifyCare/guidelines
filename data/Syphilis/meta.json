@@ -1,0 +1,7 @@
+{
+    "Guideline": "Syphilis Infection in Nonpregnant Adults and Adolescents: Screening",
+    "Multistage": true,
+    "Stages": [ "VDRL test OR RPR test", "FTA-ABS test OR TP-PA test" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/syphilis-infection-in-nonpregnant-adults-and-adolescents",
+    "GuidelineInfo": "A: The USPSTF recommends screening for syphilis infection in persons who are at increased risk for infection."
+}

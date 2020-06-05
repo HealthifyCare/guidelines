@@ -1,0 +1,40 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
+1,Page,,,,,,,,,Page 1
+2,Text,Standard,1,,,,,,,Gestational Diabetes Mellitus
+3,Sticky Note,Standard,1,,,,,,,"Benefits of Screening
+treatment of screen-detected GDM with dietary modifications, glucose monitoring, and insulin (if needed) can significantly reduce the risk of preeclampsia, fetal macrosomia, and shoulder dystocia. When these outcomes are considered collectively, there is a moderate net benefit for both mother and infant."
+4,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+Several factors increase a woman's risk for developing gestational diabetes mellitus, including obesity, increased maternal age, history of gestational diabetes mellitus, family history of diabetes, and belonging to an ethnic group that has increased risk for developing type 2 diabetes mellitus (Hispanic, Native American, South or East Asian, African American, or Pacific Island descent).
+Factors associated with a lower risk for developing gestational diabetes mellitus include age younger than 25 to 30 years, white race, a body mass index (BMI) of 25 kg/m2or less, no family history (that is, in a first-degree relative) of diabetes, and no history of glucose intolerance or adverse pregnancy outcomes related to gestational diabetes mellitus."
+5,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+Screening: In the 2-step approach, the 50-g oral glucose challenge test is administered between 24 and 28 weeks of gestation in a nonfasting state. If the screening threshold is met or exceeded (7.22 mmol/L [130 mg/dL], 7.50 mmol/L [135 mg/dL], or 7.77 mmol/L [140 mg/dL]), patients receive the oral glucose tolerance test. A diagnosis of GDM is made when 2 or more glucose levels meet or exceed the specified glucose thresholds. In the 1-step approach, a 75-g glucose load is administered after fasting and plasma glucose levels are evaluated after 1 and 2 hours. GDM is diagnosed if 1 glucose value falls at or above the specified glucose threshold.  Treatment: Initial treatment includes moderate physical activity, dietary changes, support from diabetes educators and nutritionists, and glucose monitoring. If the patient's glucose is not controlled after these initial interventions, she may be prescribed medication (either insulin or oral hypoglycemic agents), have increased surveillance in prenatal care, and have changes in delivery management."
+6,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
+Gestational diabetes mellitus is glucose intolerance discovered during pregnancy. The prevalence of GDM in the United States is 1% to 25%, depending on patient demographics and diagnostic thresholds. Pregnant women with gestational diabetes are at increased risk for maternal and fetal complications, including preeclampsia, fetal macrosomia (which can cause shoulder dystocia and birth injury), and neonatal hypoglycemia. Women with GDM are also at increased risk for developing type 2 diabetes mellitus; approximately 15% to 60% of women develop type 2 diabetes within 5 to 15 years of delivery."
+7,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental]"
+8,Decision,Flowchart Shapes,1,,,,,,,[E10: Type 1 diabetes mellitus] OR [E11: Type 2 diabetes mellitus]
+9,Terminator,Flowchart Shapes,1,,,,,,,Rejection
+10,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > 24 weeks
+11,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation
+12,Process,Flowchart Shapes,1,,,,,,,[Z13.1 Encounter for screening for diabetes mellitus]
+13,Terminator,Flowchart Shapes,1,,,,,,,"[Oral glucose tolerance
+test] "
+14,Sticky Note,Standard,1,,,,,,,"The oral glucose tolerance test is done in the morning in a fasting state; blood glucose concentration is measured 2 hours after ingestion of a 75-g oral glucose load.
+"
+15,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 28 weeks
+16,Process,Flowchart Shapes,1,,,,,,,2-step screening strategy
+17,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
+18,Decision,Flowchart Shapes,1,,,,,,,oral glucose challenge test
+19,Line,,1,,,7,8,None,Arrow,Yes
+20,Line,,1,,,7,9,None,Arrow,No
+21,Line,,1,,,8,10,None,Arrow,No
+22,Line,,1,,,8,9,None,Arrow,Yes
+23,Line,,1,,,10,11,None,Arrow,No
+24,Line,,1,,,11,9,None,Arrow,
+25,Line,,1,,,10,17,None,Arrow,Yes
+26,Line,,1,,,12,15,None,Arrow,
+27,Line,,1,,,15,16,None,Arrow,Yes
+28,Line,,1,,,16,18,None,Arrow,
+29,Line,,1,,,15,13,None,Arrow,No
+30,Line,,1,,,17,12,None,Arrow,
+31,Line,,1,,,18,13,None,Arrow,Positive
+32,Line,,1,,,18,9,None,Arrow,Negative

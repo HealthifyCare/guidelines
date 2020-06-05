@@ -1,0 +1,7 @@
+{
+    "Guideline": "Latent Tuberculosis Infection: Screening",
+    "Multistage": true,
+    "Stages": [ "TST", "IGRA" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/latent-tuberculosis-infection-screening",
+    "GuidelineInfo": "B: The USPSTF recommends screening for latent tuberculosis infection (LTBI) in populations at increased risk."
+}

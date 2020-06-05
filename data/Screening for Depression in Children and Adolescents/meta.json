@@ -1,0 +1,7 @@
+{
+    "Guideline": "Depression in Children and Adolescents: Screening",
+    "Multistage": false,
+    "Stages": [ "PHQ-A", "BDI" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/depression-in-children-and-adolescents-screening",
+    "GuidelineInfo": "B: The USPSTF recommends screening for major depressive disorder (MDD) in adolescents aged 12 to 18 years. Screening should be implemented with adequate systems in place to ensure accurate diagnosis, effective treatment, and appropriate follow-up."
+}

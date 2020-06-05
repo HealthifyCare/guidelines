@@ -1,0 +1,7 @@
+{
+    "Guideline": "Gestational Diabetes Mellitus, Screening",
+    "Multistage": true,
+    "Stages": [ "OGCT", "OGTT" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/gestational-diabetes-mellitus-screening",
+    "GuidelineInfo": "B: The USPSTF recommends screening for gestational diabetes mellitus (GDM) in asymptomatic pregnant women after 24 weeks of gestation."
+}
