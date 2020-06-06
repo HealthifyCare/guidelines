@@ -1,0 +1,7 @@
+{
+    "Guideline": "Healthful Diet and Physical Activity for Cardiovascular Disease Prevention in Adults Without Known Risk Factors: Behavioral Counseling",
+    "Multistage": false,
+    "Stages": [ "[Z71.3: Dietary counseling and surveillance] AND [Z71.82: Exercise counseling]" ],
+    "GuidelineUrl": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/healthful-diet-and-physical-activity-for-cardiovascular-disease-prevention-in-adults-without-known-risk-factors-behavioral-counseling",
+    "GuidelineInfo": "C: The USPSTF recommends that primary care professionals individualize the decision to offer or refer adults without obesity who do not have hypertension, dyslipidemia, abnormal blood glucose levels, or diabetes to behavioral counseling to promote a healthful diet and physical activity. Existing evidence indicates a positive but small benefit of behavioral counseling for the prevention of cardiovascular disease (CVD) in this population. Persons who are interested and ready to make behavioral changes may be most likely to benefit from behavioral counseling."
+}
