@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj": {}
+  },
+  "projects": {
+    "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj",
+        "projectName": "guidelines",
+        "projectPath": "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj",
+        "packagesPath": "/home/algunion/.nuget/packages/",
+        "outputPath": "/home/algunion/code/healtify_guidelines/guidelines/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/algunion/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp3.1"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netcoreapp3.1": {
+            "projectReferences": {}
+          }
+        }
+      },
+      "frameworks": {
+        "netcoreapp3.1": {
+          "dependencies": {
+            "FSharp.Core": {
+              "target": "Package",
+              "version": "[4.7.1, )",
+              "generatePathProperty": true
+            },
+            "FSharp.Data": {
+              "target": "Package",
+              "version": "[3.3.3, )",
+              "generatePathProperty": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/3.1.301/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

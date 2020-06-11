@@ -1,0 +1,21 @@
+[<AutoOpen>]
+module Utils
+
+type MaybeBuilder() =
+
+    member this.Bind(x, f) = 
+        match x with
+        | None -> None
+        | Some a -> f a
+
+    member this.Return(x) = 
+        Some x
+   
+let maybe = MaybeBuilder()
+
+let trimlow (s: string) = s.Trim().ToLower()
+
+let trim (s: string) = s.Trim()
+
+type System.String with
+    member this.WithDroppedExtremes = this.[1..this.Length-2]

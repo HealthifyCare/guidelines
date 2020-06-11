@@ -1,0 +1,8 @@
+/home/algunion/code/healtify_guidelines/guidelines/bin/Debug/netcoreapp3.1/guidelines.deps.json
+/home/algunion/code/healtify_guidelines/guidelines/bin/Debug/netcoreapp3.1/guidelines.dll
+/home/algunion/code/healtify_guidelines/guidelines/bin/Debug/netcoreapp3.1/guidelines.pdb
+/home/algunion/code/healtify_guidelines/guidelines/obj/Debug/netcoreapp3.1/guidelines.fsprojAssemblyReference.cache
+/home/algunion/code/healtify_guidelines/guidelines/obj/Debug/netcoreapp3.1/guidelines.AssemblyInfoInputs.cache
+/home/algunion/code/healtify_guidelines/guidelines/obj/Debug/netcoreapp3.1/guidelines.AssemblyInfo.fs
+/home/algunion/code/healtify_guidelines/guidelines/obj/Debug/netcoreapp3.1/guidelines.dll
+/home/algunion/code/healtify_guidelines/guidelines/obj/Debug/netcoreapp3.1/guidelines.pdb

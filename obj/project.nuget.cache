@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "MHyWtzD3K1XVyhZzAQ1ZwzvLDtrjPimiykrhhOnE300bIjvIw5Q++kj2Js+nXc5mJC6i/FgGu50CaphB1TOLQA==",
+  "success": true,
+  "projectFilePath": "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj",
+  "expectedPackageFiles": [
+    "/home/algunion/.nuget/packages/fsharp.core/4.7.1/fsharp.core.4.7.1.nupkg.sha512",
+    "/home/algunion/.nuget/packages/fsharp.data/3.3.3/fsharp.data.3.3.3.nupkg.sha512"
+  ],
+  "logs": []
+}
