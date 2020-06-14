@@ -154,11 +154,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj",
+      "projectUniqueName": "/home/algunion/code/guidelines/guidelines.fsproj",
       "projectName": "guidelines",
-      "projectPath": "/home/algunion/code/healtify_guidelines/guidelines/guidelines.fsproj",
+      "projectPath": "/home/algunion/code/guidelines/guidelines.fsproj",
       "packagesPath": "/home/algunion/.nuget/packages/",
-      "outputPath": "/home/algunion/code/healtify_guidelines/guidelines/obj/",
+      "outputPath": "/home/algunion/code/guidelines/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/algunion/.nuget/NuGet/NuGet.Config"

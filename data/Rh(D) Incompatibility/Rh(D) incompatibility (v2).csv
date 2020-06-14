@@ -11,13 +11,13 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 10,Decision,Flowchart Shapes,1,,,,,,,Rh(D) negative biological father
 11,Terminator,Flowchart Shapes,1,,,,,,,rejection
 12,Decision,Flowchart Shapes,1,,,,,,,[amniocentesis done] OR [O04.80: (Induced) termination of pregnancy with unspecified complications] OR [O03: Spontaneous abortion]
-13,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation >=[Z3A.24: 24 weeks gestation of pregnancy] AND  weeks of gestation <= [Z3A.28: 28 weeks gestation of pregnancy]
-14,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < [Z3A.13: 13 weeks gestation of pregnancy]
+13,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation >= 24 weeks AND  weeks of gestation <= 28 weeks
+14,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 13 weeks
 15,Terminator,Flowchart Shapes,1,,,,,,,Administration of a 50 mcg dose of Rh(D) Immunoglobulin
 16,Decision,Flowchart Shapes,1,,,,,,,[unsensitized]
 17,Terminator,Flowchart Shapes,1,,,,,,,Administration of a  300 mcg dose of Rh(D) Immunoglobulin
 18,Delay,Flowchart Shapes,1,,,,,,,Delay
-19,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > [Z3A.28: 28 weeks gestation of pregnancy]
+19,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > 28 weeks
 20,Decision,Flowchart Shapes,1,,,,,,,hours after delivery < 72
 21,Decision,Flowchart Shapes,1,,,,,,,Rh(D) positive infant
 22,Terminator,Flowchart Shapes,1,,,,,,,rejection

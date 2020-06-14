@@ -2,7 +2,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 1,Page,,,,,,,,,Page 1
 2,Decision,Flowchart Shapes,1,,,,,,,sex=M
 3,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-4,Decision,Flowchart Shapes,1,,,,,,,age >=55 AND <=69
+4,Decision,Flowchart Shapes,1,,,,,,,age >=55 AND age <=69
 5,Process,Flowchart Shapes,1,,,,,,,Grade C recommendation
 6,Terminator,Flowchart Shapes,1,,,,,,,[Z12.5:Encounter for screening for malignant neoplasm of prostate] 
 7,Process,Flowchart Shapes,1,,,,,,,Grade D recommendation
