@@ -6,42 +6,41 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 -screening for colorectal cancer in adults aged 50 to 75 years reduces colorectal cancer mortality.
 -The harms of screening for colorectal cancer in adults aged 50 to 75 years are small. The majority of harms result from the use of colonoscopy, either as the screening test oras follow-up for positive findings detected by other screening tests. The rate of serious adverse events from colorectal cancer screening increases with age.1 Thus, the harms of screening for colorectal cancer in adults 76 years and older are small to moderate.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 4,Decision,Flowchart Shapes,1,,,,,,,Age>=50 AND Age <=85,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-5,Rectangle,Geometric Shapes,1,,,,,,,Select potential screening candidate,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-6,Text,Standard,1,,,,,,,"General Information
+5,Text,Standard,1,,,,,,,"General Information
 Colorectal cancer is the second leading cause of cancer death in the US
 Despite the availability of several effective screening options, nearly one-third of eligible adults have never been screened
 
 Most cases of colorectal cancer occur among adults older than 50 years;.
 Male sex ,black race ,and Alaska native are also associated with higher colorectal cancer incidence and mortality
 A family or personal history of known genetic disorders that predisposes to a high lifetime risk of colorectal cancer (such as Lynch syndrome or familial adenomatous polyposis), a personal history of inflammatory bowel disease, a previous adenomatous polyp, or previous colorectal cancer or colon polyps indicates the need of a more early and frequent screening schedule.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-7,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-8,Text,Standard,1,,,,,,,"Additional information: 
+6,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7,Text,Standard,1,,,,,,,"Additional information: 
 
 The screening tests are not presented n any preferred or ranked order; rather, the goal is to maximize the total number of persons who are screened because that will have he largest effect on reducing colorectal cancer deaths.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-9,Decision,Flowchart Shapes,1,,,,,,,Age>75,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-10,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-11,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-12,Text,Standard,1,,,,,,,"The decision to screen for colorectal cancer in adults aged 76 to 85 years should be an individual one, taking into account the patient’s overall health and prior screening history 
+8,Decision,Flowchart Shapes,1,,,,,,,Age>75,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11,Text,Standard,1,,,,,,,"The decision to screen for colorectal cancer in adults aged 76 to 85 years should be an individual one, taking into account the patient’s overall health and prior screening history 
 Adults between 76 -85 who have never been screened are more likely to benefit
 Screening would be most appropriate among adults who (1) are healthy enough to undergo treatment if colorectal cancer is detected and (2) do not have comorbid conditions that would significantly limit their life expectancy.
 ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-13,Process,Flowchart Shapes,1,,,,,,,[Z12.11 Encounter for screening for malignant neoplasm of colon],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-14,Sticky Note,Standard,1,,,,,,,"MAJOR ISSUE --- not for special situations familial history , diseases",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-15,Decision,Flowchart Shapes,1,,,,,,,"Lynch Syndrome OR [Family history of Lynch Syndrome or Familial adenomatous polyposis] OR [D12:Benign neoplasm of colon, rectum, anus and anal canal] OR Family history of colorectal cancer OR [Z85.03 Personal history of malignant neoplasm of large intestine] OR [Z85.04Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus] OR [C18 :Malignant neoplasm of colon] OR
+12,Process,Flowchart Shapes,1,,,,,,,[Z12.11 Encounter for screening for malignant neoplasm of colon],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,Sticky Note,Standard,1,,,,,,,"MAJOR ISSUE --- not for special situations familial history , diseases",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14,Decision,Flowchart Shapes,1,,,,,,,"Lynch Syndrome OR [Family history of Lynch Syndrome or Familial adenomatous polyposis] OR [D12:Benign neoplasm of colon, rectum, anus and anal canal] OR Family history of colorectal cancer OR [Z85.03 Personal history of malignant neoplasm of large intestine] OR [Z85.04Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus] OR [C18 :Malignant neoplasm of colon] OR
 	[C19:Malignant neoplasm of rectosigmoid junction] OR
 	[C20 :Malignant neoplasm of rectum] OR
 	[C21:Malignant neoplasm of anus and anal canal] OR [K50: Crohn's disease] OR [K51: Ulcerative colitis]",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-16,Terminator,Flowchart Shapes,1,,,,,,,Other guideline,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-17,Terminator,Flowchart Shapes,1,,,,,,,[Fecal occult blood test] OR [Fecal immunochemical test] OR [Fecal DNA test] OR [Flexible sigmoidoscopy] OR [Colonoscopy] OR [CT Colonography],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-18,Table,Tables,1,,,,,,,Screening method,Among top 4 best benefit-harm balance,Frequency,Fecal occult blood test,NO,every 1 years,Fecal immunochemical tests (FIT),YES,every 1 years,Stool DNA testing,NO,every 3 years,NO,NO,,,Higher chance of a positive result with no existing cancer than FIT which will result in colonoscopy; may lead to overly intensive surveillance,HIgher chance of finding a possible cancer than FIT,If positive result a colonoscopy is mandatory,,,Flexible sigmoidoscopy,NO,every 3-5 years,YES,+/-,NO,NO,Colonic perforation(1/10.000 examinations); Bleeding(2 major bleeding episodes/10.000 examinations),,test availability declined,,,Flexible sigmoidoscopy wtih FIT,YES,every 10 years AND every 1 years,YES,+/-,NO,NO,Colonic perforation(1/10.000 examinations); Bleeding(2 major bleeding episodes/10.000 examinations),,,,,Colonoscopy,YES,every 10 years,YES,YES,NO ,NO,"Bowel preparation necesary( unpleasant, dehydration, electrolyte imbalances);Sedation(cardiovascular events);Infection;Colon perforation(4/10.000 screening colonoscopies); Bleeding(8 major bleeding episodes/10.000screening colonoscopies)",Can identify colon polyps.Diagnostic biopsy can be performed during the same examination in the case of a positive finding,,,majoirtatea celorlalti zic ca colonoscopia e superioara,CT Colonography,YES,every 5 years,NO,NO,NO,NO,"Unnecessary diagnostic extra-testing or treatment of other extracolonic findings of no importance, or that would never threaten the patient`s health or would become apparent without screening;Radiation / examination= 7mSv(annual background exposure of person in US =3mSv)",,If positive result a colonoscopy is mandatory,,,,,,,,,,,,,,,Bowel preparation,Anesthesia,Performed at home(sample mailed to laboratory),Personal handling of stool,Potential Harms,Other benefits,Information,Specific tests recommended,,NO,NO,YES,YES,,,If positive result a colonoscopy is mandatory,Hemoccult SENSA,,NO,NO,YES,YES,,,If positive result a colonoscopy is mandatory,OC-FIT-CHECK(Polymedco) has the best test performance,
-19,Text,Standard,1,,,,,,,"Fecal occult blood test
+15,Terminator,Flowchart Shapes,1,,,,,,,Other guideline,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,Terminator,Flowchart Shapes,1,,,,,,,[Fecal occult blood test] OR [Fecal immunochemical test] OR [Fecal DNA test] OR [Flexible sigmoidoscopy] OR [Colonoscopy] OR [CT Colonography],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,Table,Tables,1,,,,,,,Screening method,Among top 4 best benefit-harm balance,Frequency,Fecal occult blood test,NO,every 1 years,Fecal immunochemical tests (FIT),YES,every 1 years,Stool DNA testing,NO,every 3 years,NO,NO,,,Higher chance of a positive result with no existing cancer than FIT which will result in colonoscopy; may lead to overly intensive surveillance,HIgher chance of finding a possible cancer than FIT,If positive result a colonoscopy is mandatory,,,Flexible sigmoidoscopy,NO,every 3-5 years,YES,+/-,NO,NO,Colonic perforation(1/10.000 examinations); Bleeding(2 major bleeding episodes/10.000 examinations),,test availability declined,,,Flexible sigmoidoscopy wtih FIT,YES,every 10 years AND every 1 years,YES,+/-,NO,NO,Colonic perforation(1/10.000 examinations); Bleeding(2 major bleeding episodes/10.000 examinations),,,,,Colonoscopy,YES,every 10 years,YES,YES,NO ,NO,"Bowel preparation necesary( unpleasant, dehydration, electrolyte imbalances);Sedation(cardiovascular events);Infection;Colon perforation(4/10.000 screening colonoscopies); Bleeding(8 major bleeding episodes/10.000screening colonoscopies)",Can identify colon polyps.Diagnostic biopsy can be performed during the same examination in the case of a positive finding,,,majoirtatea celorlalti zic ca colonoscopia e superioara,CT Colonography,YES,every 5 years,NO,NO,NO,NO,"Unnecessary diagnostic extra-testing or treatment of other extracolonic findings of no importance, or that would never threaten the patient`s health or would become apparent without screening;Radiation / examination= 7mSv(annual background exposure of person in US =3mSv)",,If positive result a colonoscopy is mandatory,,,,,,,,,,,,,,,Bowel preparation,Anesthesia,Performed at home(sample mailed to laboratory),Personal handling of stool,Potential Harms,Other benefits,Information,Specific tests recommended,,NO,NO,YES,YES,,,If positive result a colonoscopy is mandatory,Hemoccult SENSA,,NO,NO,YES,YES,,,If positive result a colonoscopy is mandatory,OC-FIT-CHECK(Polymedco) has the best test performance,
+18,Text,Standard,1,,,,,,,"Fecal occult blood test
 Not among top 4 best benefit-harm balance
 Needs repeating every year
 Doesn`t require bowel preparation or anesthesia
 Can be performed at home but involves personal handling of stool
 If the result is positive a colonoscopy is the next step
 Specific test recommendation: Hemoccult SENSA",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-20,Text,Standard,1,,,,,,,"Fecal immunochemical tests (FIT)
+19,Text,Standard,1,,,,,,,"Fecal immunochemical tests (FIT)
 Among top 4 best benefit-harm balance
 Needs repeating every year
 Doesn`t require bowel preparation or anesthesia
@@ -49,7 +48,7 @@ Can be performed at home but involves personal handling of stool
 If the result is positive a colonoscopy is the next step
 Specific test recommendation: 
 OC-FIT-CHECK(Polymedco)",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-21,Text,Standard,1,,,,,,,"Stool DNA testing
+20,Text,Standard,1,,,,,,,"Stool DNA testing
 Not among top 4 best benefit-harm balance
 Needs repeating every 3 years
 Doesn`t require bowel preparation or anesthesia
@@ -57,21 +56,21 @@ Cannot be performed at home and does not involve personal handling of stool.
 If the result is positive a colonoscopy is the next step
 Higher chance of a positive result with no existing cancer than FIT which will result in colonoscopy; may lead to overly intensive surveillance
 HIgher chance of finding a possible cancer than FIT",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-22,Text,Standard,1,,,,,,,"Flexible sigmoidocopy
+21,Text,Standard,1,,,,,,,"Flexible sigmoidocopy
 Not among top 4 best benefit-harm balance
 Needs repeating every 3-5 years
 Requires a degree of bowel preparation and may or may not involve anesthesia
 Cannot be performed at home and does not involve personal handling of stool.
 Risks:Colonic perforation(1/10.000 examinations); Bleeding(2 major bleeding episodes/10.000 examinations)
 If done every 10 years with FIT every year is one of top 4 best beneift harm balance procedures",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-23,Text,Standard,1,,,,,,,"Colonoscopy
+22,Text,Standard,1,,,,,,,"Colonoscopy
 Among top 4 best benefit-harm balance
 Needs repeating every 10 years
 Requires bowel preparation and may require anesthesia
 Cannot be performed at home and does not involve personal handling of stool
 Risks:Bowel preparation necesary( unpleasant, dehydration, electrolyte imbalances);Sedation(cardiovascular events);Infection;Colon perforation(4/10.000 screening colonoscopies); Bleeding(8 major bleeding episodes/10.000screening colonoscopies)
 Benefits:Diagnostic biopsy can be performed during the same examination in the case of a positive finding",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-24,Text,Standard,1,,,,,,,"CT Colonography
+23,Text,Standard,1,,,,,,,"CT Colonography
 Among top 4 best benefit-harm balance
 Needs repeating every 5 years
 Doesn`t require bowel preparation or anesthesia
@@ -79,15 +78,16 @@ Cannot be performed at home and does not involve personal handling of stool.
 If the result is positive a colonoscopy is the next step
 
 Risks:Other extracolonic might be found some of which will lead to unnecessary diagnostic extra-testing or treatment as they would be of no importance, would never threaten the patient`s health or would become apparent without screening;Radiation/ examination= 7mSv(annual background exposure of person in US =3mSv)",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-25,Terminator,Flowchart Shapes,1,,,,,,,Individualized follow-up,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-26,Line,,1,,,4,7,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-27,Line,,1,,,4,9,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-28,Line,,1,,,9,11,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-29,Line,,1,,,9,10,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-30,Line,,1,,,10,13,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-31,Line,,1,,,11,25,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-32,Line,,1,,,5,15,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-33,Line,,1,,,15,4,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-34,Line,,1,,,15,16,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-35,Line,,1,,,13,17,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-36,Line,,1,,,8,8,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24,Terminator,Flowchart Shapes,1,,,,,,,Individualized follow-up,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26,Line,,1,,,4,6,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27,Line,,1,,,4,8,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28,Line,,1,,,8,10,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29,Line,,1,,,8,9,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30,Line,,1,,,9,12,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31,Line,,1,,,10,24,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32,Line,,1,,,25,14,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33,Line,,1,,,14,4,None,Arrow,No,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34,Line,,1,,,14,15,None,Arrow,Yes,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35,Line,,1,,,12,16,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36,Line,,1,,,7,7,None,Arrow,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -42,38 +42,38 @@ Treatment with cognitive behavioral therapy(CBT) improves clinical outcomes in p
 Therefore, the USPSTF concludes that the overall magnitude of harms is small to moderate
 
  Costs on an individual may include emotional suffering, reduced quality of personal relationships, possible adverse effects from treatment,cost of  mental health and medical visits and medications,time away from work and lost wages, and cost oft ransportation"
-6,Rectangle,Geometric Shapes,1,,,,,,,Select potential screening candidate
-7,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-8,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-9,Decision,Flowchart Shapes,1,,,,,,,"age >= 18 years OR [Z33.1:Pregnant state, incidental] OR [Woman after birth]"
-10,Decision,Flowchart Shapes,1,,,,,,,Geriatric patient
-11,Decision,Flowchart Shapes,1,,,,,,,Geriatric Depression Scale OR  [Z13.31: Encounter for screening for depression]
-12,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]"
-13,Decision,Flowchart Shapes,1,,,,,,,Edinburgh Postnatal Depression Scale OR  [Z13.31: Encounter for screening for depression]
-14,Decision,Flowchart Shapes,1,,,,,,,"Patient Health Questionnaire 
+6,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
+7,Terminator,Flowchart Shapes,1,,,,,,,Rejection
+8,Decision,Flowchart Shapes,1,,,,,,,"age >= 18 years OR [Z33.1:Pregnant state, incidental] OR [Woman after birth]"
+9,Decision,Flowchart Shapes,1,,,,,,,Geriatric patient
+10,Decision,Flowchart Shapes,1,,,,,,,Geriatric Depression Scale OR  [Z13.31: Encounter for screening for depression]
+11,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]"
+12,Decision,Flowchart Shapes,1,,,,,,,Edinburgh Postnatal Depression Scale OR  [Z13.31: Encounter for screening for depression]
+13,Decision,Flowchart Shapes,1,,,,,,,"Patient Health Questionnaire 
  OR Hospital Anxiety and Depression Scale OR  [Z13.31: Encounter for screening for depression]"
-15,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
-16,Text,Standard,1,,,,,,,"Recommendations from other 
+14,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
+15,Text,Standard,1,,,,,,,"Recommendations from other 
 
 
 
 TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers for postpartum depression at the infant’s 1-, 2-, and 4-monthvisits"
+16,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
 17,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
-18,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
+18,Terminator,Flowchart Shapes,1,,,,,,,Rejection
 19,Terminator,Flowchart Shapes,1,,,,,,,Rejection
 20,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-21,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-22,Line,,1,,,7,10,None,Arrow,
-23,Line,,1,,,9,8,None,Arrow,No
-24,Line,,1,,,6,9,None,Arrow,
-25,Line,,1,,,9,7,None,Arrow,No
-26,Line,,1,,,10,11,None,Arrow,Yes
-27,Line,,1,,,10,12,None,Arrow,No
-28,Line,,1,,,11,19,None,Arrow,Negative
-29,Line,,1,,,11,18,None,Arrow,Posititve
-30,Line,,1,,,12,13,None,Arrow,Yes
-31,Line,,1,,,13,17,None,Arrow,Positive
-32,Line,,1,,,13,20,None,Arrow,Negative
-33,Line,,1,,,12,14,None,Arrow,No
-34,Line,,1,,,14,15,None,Arrow,Positive
-35,Line,,1,,,14,21,None,Arrow,Negative
+21,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
+22,Line,,1,,,6,9,None,Arrow,
+23,Line,,1,,,8,7,None,Arrow,No
+24,Line,,1,,,21,8,None,Arrow,
+25,Line,,1,,,8,6,None,Arrow,No
+26,Line,,1,,,9,10,None,Arrow,Yes
+27,Line,,1,,,9,11,None,Arrow,No
+28,Line,,1,,,10,18,None,Arrow,Negative
+29,Line,,1,,,10,17,None,Arrow,Posititve
+30,Line,,1,,,11,12,None,Arrow,Yes
+31,Line,,1,,,12,16,None,Arrow,Positive
+32,Line,,1,,,12,19,None,Arrow,Negative
+33,Line,,1,,,11,13,None,Arrow,No
+34,Line,,1,,,13,14,None,Arrow,Positive
+35,Line,,1,,,13,20,None,Arrow,Negative

@@ -90,12 +90,13 @@ let skeletonParser (xs: ShapeData.Row list) =
             let currentNode =
                 linesMap.[node]
                 |> List.sortByDescending (fun (_,_,z) -> z)
-            //printfn "%A -- %A" nodesMap.[node] currentNode
+            printfn "%A -- %A" nodesMap.[node] currentNode
             match currentNode with
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
             | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
             | [(_,d,_)] when nodesMap.[node] = NodeType.Delay -> Delay (NodeIndex node)
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'])
+            | [(_,d,_);(_,d',_); (_,d'',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'; makeSkeleton d''])
     
     let sources = lines |> List.map (fun (s, _, _) -> s) |> List.distinct
     let destinations = lines |> List.map (fun (_,d,_) -> d) |> List.distinct
