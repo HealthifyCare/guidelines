@@ -62,6 +62,46 @@ let parseBiometricRule (s: string) =
     let parsers = seq { parseComparator; parseSex; parseMedicalCondition }
     parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
     
+let skeletonParser (xs: ShapeData.Row list) =
+    let nodesNames = ["Terminator"; "Decision"; "Process"; "Delay" ]
+    let nodesMap =
+        xs
+        |> List.filter (fun x -> nodesNames |> List.exists (fun node -> node = (x.Name.Trim())))
+        |> List.map (fun x -> x.Id, x.Name.Trim() |> NodeType.FromString)
+        |> Map.ofList
+    let lines =
+        xs
+        |> List.filter (fun x -> x.Name.Trim() = "Line")
+        |> List.map (fun x -> x.``Line Source`` |> int, x.``Line Destination`` |> int, x.``Text Area 1``)    
+    let linesMap =
+        lines
+        |> List.groupBy (fun (s,d,branch) -> s)
+        |> Map.ofList
+    let rec makeSkeleton (node: int) =
+        //printfn "Node %A" node
+        if not (linesMap.ContainsKey node)
+        then 
+            match nodesMap.[node] with
+            | NodeType.Delay -> Delay (NodeIndex node)
+            | NodeType.Terminator -> Terminator (NodeIndex node)
+            | x -> failwith ("Should not happen " + x.ToString())
+        
+        else
+            let currentNode =
+                linesMap.[node]
+                |> List.sortByDescending (fun (_,_,z) -> z)
+            //printfn "%A -- %A" nodesMap.[node] currentNode
+            match currentNode with
+            | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
+            | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
+            | [(_,d,_)] when nodesMap.[node] = NodeType.Delay -> Delay (NodeIndex node)
+            | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'])
+    
+    let sources = lines |> List.map (fun (s, _, _) -> s) |> List.distinct
+    let destinations = lines |> List.map (fun (_,d,_) -> d) |> List.distinct
+    let origin = sources |> List.find (fun x -> destinations |> List.contains x |> not)
+    makeSkeleton origin
+
 
 let decisionParser (tokens: Token list) =
     let rec rulesAnd (xs: LogicalRules list) =

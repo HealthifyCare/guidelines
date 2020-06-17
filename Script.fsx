@@ -33,7 +33,7 @@ let decisions =
     |> List.collect (Directory.EnumerateFiles >> Seq.toList)
     |> List.filter (fun file -> Path.GetExtension file = ".csv")
     |> List.map (fun file -> {| Path = file; Rows = (extractRows file) |> List.filter (fun row -> row.Name = "Decision") |> List.map ((fun row -> row.``Text Area 1``) >> tokenize) |})
-    
+    |> List.map (fun x -> {| x with Decisions = x.Rows |> List.map decisionParser |})
 
 for e in decisions do
     printfn "%A" e.Path
