@@ -15,8 +15,7 @@ let extractRows (path: string) : (ShapeData.Row list) =
     let rows = ShapeData.Load path |> fun x -> x.Rows
     rows |> Seq.toList
 
-let parseComparator (s: string) =
-    printfn "%A" s
+let parseComparator (s: string) =    
     let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
     let comp = comps |> List.tryFind(fun (c, t) -> s.Contains c)
     match comp with
@@ -28,7 +27,6 @@ let parseComparator (s: string) =
             match withLetters with
             | true -> 
                 let numPart = b |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
-                printfn "%A" numPart
                 let uomPart = b |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
                 numPart |> Decimal.Parse, Some (trim uomPart)
             | false -> b |> Decimal.Parse, None
@@ -51,6 +49,7 @@ let parseSex (s: string) =
     | _ -> None
 
 let parseMedicalCondition (s: string) =
+    printfn "%A" s
     match s with
     | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
         let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")

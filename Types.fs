@@ -84,5 +84,6 @@ type LogicalRules =
 type SelectionRules =
     | Decision of LogicalRules * {| Yes: SelectionRules; No: SelectionRules |}
     | Rejection
+    | RejectionWithGrade of Grade
     | Recommendation of Recommendation
 

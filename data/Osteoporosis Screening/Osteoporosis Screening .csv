@@ -5,7 +5,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 4,Decision,Flowchart Shapes,1,,,,,,,Age >= 65
 5,Decision,Flowchart Shapes,1,,,,,,,[N95.1: Menopausal and female climacteric states]
 6,Decision,Flowchart Shapes,1,,,,,,,"Parental history of hip fracture OR [F10.10: Alcohol abuse, uncomplicated] OR [F17.200: Nicotine dependence, unspecified, uncomplicated] OR [R63.6: Underweight]"
-7,Decision,Flowchart Shapes,1,,,,,,,OST score < 2 OR ORAI score >=9 OR OSIRIS score < 1 OR SCORE score >= 6 OR FRAX >= 9.3
+7,Decision,Flowchart Shapes,1,,,,,,,OST score < 2 OR AI score >=9 OR OSIRIS score < 1 OR SCORE score >= 6 OR FRAX >= 9.3
 8,Terminator,Flowchart Shapes,1,,,,,,,rejection
 9,Decision,Flowchart Shapes,1,,,,,,,NOT (metabolic bone disease OR untreated hyperthyroidism OR [Z79.5: Long term (current) use of steroids] OR [Z79.811: Long term (current) use of aromatase inhibitors] OR [Z79.818: Long term (current) use of other agents affecting estrogen receptors and estrogen levels])
 10,Process,Flowchart Shapes,1,,,,,,,Recommendation Grade B 
