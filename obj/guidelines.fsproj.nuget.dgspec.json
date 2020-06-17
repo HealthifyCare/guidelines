@@ -1,25 +1,27 @@
 {
   "format": 1,
   "restore": {
-    "/home/algunion/code/guidelines/guidelines.fsproj": {}
+    "D:\\Code\\guidelines\\guidelines.fsproj": {}
   },
   "projects": {
-    "/home/algunion/code/guidelines/guidelines.fsproj": {
+    "D:\\Code\\guidelines\\guidelines.fsproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/algunion/code/guidelines/guidelines.fsproj",
+        "projectUniqueName": "D:\\Code\\guidelines\\guidelines.fsproj",
         "projectName": "guidelines",
-        "projectPath": "/home/algunion/code/guidelines/guidelines.fsproj",
-        "packagesPath": "/home/algunion/.nuget/packages/",
-        "outputPath": "/home/algunion/code/guidelines/obj/",
+        "projectPath": "D:\\Code\\guidelines\\guidelines.fsproj",
+        "packagesPath": "C:\\Users\\mariu\\.nuget\\packages\\",
+        "outputPath": "D:\\Code\\guidelines\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/algunion/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\mariu\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "netcoreapp3.1"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -57,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/3.1.301/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.301\\RuntimeIdentifierGraph.json"
         }
       }
     }

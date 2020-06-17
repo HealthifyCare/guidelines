@@ -9,7 +9,7 @@ open Tokenizer
 [<Literal>]
 let TemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
 
-type ShapeData = CsvProvider<TemplatePath>
+type ShapeData = FSharp.Data.CsvProvider<TemplatePath>
 
 let extractRows (path: string) : (ShapeData.Row list) =
     let rows = ShapeData.Load path |> fun x -> x.Rows
@@ -23,13 +23,13 @@ let parseComparator (s: string) =
     | None -> None
     | Some (c,t) -> 
         let [|a;b|] = s.Split(c)
-        let withLetters = b |> String.exists(fun c -> c |> Char.IsLetter)
+        let withLetters = b |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
         let numValue, uom = 
             match withLetters with
             | true -> 
-                let numPart = b |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter)) |> (fun chars -> String.Join("", chars))
+                let numPart = b |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
                 printfn "%A" numPart
-                let uomPart = b |> trim |> Seq.toList |> Seq.skipWhile (Char.IsLetter >> not) |> (fun chars -> String.Join("", chars))
+                let uomPart = b |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
                 numPart |> Decimal.Parse, Some (trim uomPart)
             | false -> b |> Decimal.Parse, None
 
@@ -87,6 +87,7 @@ let decisionParser (tokens: Token list) =
         | tkn::SimpleToken "AND"::xs -> AND(hfun [tkn], hfun xs)
         | tkn::SimpleToken "OR"::xs -> OR(hfun [tkn], hfun xs)
         | SimpleToken "NOT"::tkn::[] -> Not(hfun [tkn])
+        | SimpleToken "NOT"::tkn::Empty::[] -> Not(hfun [tkn])
         | SimpleToken "NOT"::tkn::SimpleToken "AND"::xs -> AND(hfun [SimpleToken "NOT"; tkn], hfun xs)
         | SimpleToken "NOT"::tkn::SimpleToken "OR"::xs -> OR(hfun [SimpleToken "NOT"; tkn], hfun xs)
         | _ -> failwith ("Unmatched token: " + (tokens |> string))

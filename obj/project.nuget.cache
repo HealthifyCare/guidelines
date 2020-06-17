@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "iJY4Nu/ljQbbElHAhBk4G40cGmG4MYsysphMBJzgW44MZQIIVnWf5DnpIkKoxlcdqZPeCYpGTjwD27QKwCJnRw==",
+  "dgSpecHash": "4SkUdkRiuo/zGhmzhhq2RSJ3JJdu7Ws0evua8Y0YFve8UZYcq5GvQxYiTRATTdLgkEX3v6z4BwHap2XmLCuVMg==",
   "success": true,
-  "projectFilePath": "/home/algunion/code/guidelines/guidelines.fsproj",
+  "projectFilePath": "D:\\Code\\guidelines\\guidelines.fsproj",
   "expectedPackageFiles": [
-    "/home/algunion/.nuget/packages/fsharp.core/4.7.1/fsharp.core.4.7.1.nupkg.sha512",
-    "/home/algunion/.nuget/packages/fsharp.data/3.3.3/fsharp.data.3.3.3.nupkg.sha512"
+    "C:\\Users\\mariu\\.nuget\\packages\\fsharp.core\\4.7.1\\fsharp.core.4.7.1.nupkg.sha512",
+    "C:\\Users\\mariu\\.nuget\\packages\\fsharp.data\\3.3.3\\fsharp.data.3.3.3.nupkg.sha512"
   ],
   "logs": []
 }

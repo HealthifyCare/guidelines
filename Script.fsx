@@ -1,5 +1,5 @@
 #r "netstandard"
-#r @"/home/algunion/.nuget/packages/fsharp.data/3.3.3/lib/netstandard2.0/FSharp.Data.dll"
+#r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 
 #load "FileUtils.fs"
 #load "Utils.fs"
@@ -13,8 +13,9 @@ open Tokenizer
 open Parser
 open System
 open System.IO
+open FSharp.Data
 
-extractRows TemplatePath
+let csv = extractRows TemplatePath
 
 let content =
     DATADIR
