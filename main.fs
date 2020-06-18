@@ -24,6 +24,8 @@ let main args =
     let skeletons =
         content
         |> List.map (fun x -> printfn "%A" x.File; {|x with Skeleton = x.Rows |> skeletonParser |})
+    Console.WriteLine(skeletons)
+    //File.WriteAllText("intermediary_files/skeleton.txt", skeletons |> string)
     Console.ReadLine() |> ignore
     0
 

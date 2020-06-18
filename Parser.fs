@@ -77,8 +77,14 @@ let skeletonParser (xs: ShapeData.Row list) =
         lines
         |> List.groupBy (fun (s,d,branch) -> s)
         |> Map.ofList
+    
     let rec makeSkeleton (node: int) =
         //printfn "Node %A" node
+        let makeMultipleSkeleton xs = 
+            match xs with
+            | [(_,d,_)] -> makeSkeleton d
+            | xs' -> xs' |> List.map (fun (_,d,_) -> makeSkeleton d) |> Multiple
+        
         if not (linesMap.ContainsKey node)
         then 
             match nodesMap.[node] with
@@ -93,6 +99,11 @@ let skeletonParser (xs: ShapeData.Row list) =
             printfn "%A -- %A" nodesMap.[node] currentNode
             match currentNode with
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
+            | xs when nodesMap.[node] = NodeType.Decision -> 
+                let (yes, no) = xs |> List.partition (fun (_, _, x) -> x = "Yes")
+                let yesSkeleton = makeMultipleSkeleton yes
+                let noSkeleton = makeMultipleSkeleton no
+                Decision(NodeIndex node, yesSkeleton, noSkeleton)
             | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
             | [(_,d,_)] when nodesMap.[node] = NodeType.Delay -> Delay (NodeIndex node)
             | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'])
