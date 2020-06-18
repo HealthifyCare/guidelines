@@ -7,17 +7,19 @@ open System
 open System.IO
 open FSharp.Data
 
+let getContent() = 
+    DATADIR
+    |> Directory.EnumerateDirectories
+    |> Seq.toList
+    |> List.collect (Directory.EnumerateFiles >> Seq.toList)
+    |> List.filter (fun file -> Path.GetExtension file = ".csv")
+    |> List.map (fun file -> {| File = file |> Path.GetFileNameWithoutExtension; Rows = extractRows file |})
+
 [<EntryPointAttribute>]
 let main args =
     let csv = extractRows TemplatePath
 
-    let content =
-        DATADIR
-        |> Directory.EnumerateDirectories
-        |> Seq.toList
-        |> List.collect (Directory.EnumerateFiles >> Seq.toList)
-        |> List.filter (fun file -> Path.GetExtension file = ".csv")
-        |> List.map (fun file -> {| File = file |> Path.GetFileNameWithoutExtension; Rows = extractRows file |})
+    let content = getContent()        
 
     let skeletons =
         content
