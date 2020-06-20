@@ -41,7 +41,7 @@ let decisions =
 for e in decisions do
     printfn "%A" e.Path
     for tokens in e.Rows do
-        decisionParser tokens |> ignore
+        decisionParser tokens |> printfn "%A"
     
 
 
