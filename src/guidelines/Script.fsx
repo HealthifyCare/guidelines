@@ -7,7 +7,7 @@
 #load "ShapeDataHelper.fs"
 #load "Tokenizer.fs"
 #load "Parser.fs"
-
+open Guidelines
 open Types
 open Tokenizer
 open Parser
@@ -42,8 +42,13 @@ for e in decisions do
     printfn "%A" e.Path
     for tokens in e.Rows do
         decisionParser tokens |> printfn "%A"
-    
 
+open System
+let generateRandomValidDate () =
+    let iniTick = DateTime(1940, 1, 1).Ticks |> float
+    let nowTick = DateTime.Now.Ticks |> float
+    let rnd = Random()
+    (rnd.NextDouble() * (nowTick - iniTick)) + iniTick |> int64 |> DateTime
 
 
 

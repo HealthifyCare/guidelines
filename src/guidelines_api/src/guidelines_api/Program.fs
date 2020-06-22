@@ -1,4 +1,4 @@
-module guidelines_api.App
+module Api
 
 open System
 open System.IO
@@ -8,6 +8,9 @@ open Microsoft.AspNetCore.Hosting
 open Microsoft.Extensions.Logging
 open Microsoft.Extensions.DependencyInjection
 open Giraffe
+
+open Guidelines
+open Model
 
 // ---------------------------------
 // Models
