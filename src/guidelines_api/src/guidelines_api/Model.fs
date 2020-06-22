@@ -3,7 +3,7 @@ open System
 
 open Guidelines
 //open Guidelines
-//open RandomEntityGenerator
+open RandomEntityGenerator
 
 [<CLIMutable>]
 type User = {
@@ -16,12 +16,14 @@ type User = {
     static member RandomUser() = 
         let rnd = Random()
         let iniTick = DateTime(1940, 1, 1).Ticks      
-        //generateRandomValidDate() 
-        //let rndDate = generateRandomValidDate()
-        //let 
-
-        0
-        // {
-        //     Id = Guid.NewGuid() |> string
-        //     DateBirth: 
-        // }
+        let rndDate = generateRandomValidDate()
+        let rndSex = if rnd.NextDouble() > 0.5 then "F" else "M"
+        let rndWeight = rnd.Next(45, 120) |> float
+        let rndHeight = rnd.Next(130, 210) |> float
+        {
+            Id = Guid.NewGuid() |> string
+            DateBirth = rndDate
+            Sex = rndSex
+            Weight = {| Value = rndWeight; UoM = "kg"|}
+            Height = {| Value = rndHeight; UoM = "cm" |}
+        }

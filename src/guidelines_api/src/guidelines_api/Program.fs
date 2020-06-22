@@ -8,9 +8,13 @@ open Microsoft.AspNetCore.Hosting
 open Microsoft.Extensions.Logging
 open Microsoft.Extensions.DependencyInjection
 open Giraffe
+open Giraffe.Serialization
+open Newtonsoft.Json
 
 open Guidelines
 open Model
+open Microsoft.AspNetCore.Http
+open FSharp.Control.Tasks
 
 // ---------------------------------
 // Models
@@ -58,12 +62,32 @@ let indexHandler (name : string) =
     let view      = Views.index model
     htmlView view
 
+let handleRandomUser =
+    fun next ctx ->
+        json (User.RandomUser()) next ctx
+
+let handlerNewUser : HttpHandler = 
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {
+            // Binds a JSON payload to a User object
+            let! user = ctx.BindJsonAsync<User>()
+            printfn "%A" user 
+
+            // Sends the object back to the client
+            return! Successful.OK user next ctx
+        }
+
 let webApp =
     choose [
         GET >=>
             choose [
                 route "/" >=> indexHandler "world"
                 routef "/hello/%s" indexHandler
+                route "/randomuser" >=> handleRandomUser
+            ]
+        POST >=>
+            choose [
+                route "/newuser" >=> handlerNewUser
             ]
         setStatusCode 404 >=> text "Not Found" ]
 
