@@ -1,10 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
     <TargetFramework>netcoreapp3.1</TargetFramework>
   </PropertyGroup>
+
   <ItemGroup>
-    <Content Include="settings.json" />
     <Compile Include="FileUtils.fs" />
     <Compile Include="Types.fs" />
     <Compile Include="Utils.fs" />
@@ -12,10 +12,9 @@
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="Parser.fs" />
     <None Include="Script.fsx" />
-    <Compile Include="main.fs" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
     <PackageReference Include="FSharp.Data" Version="3.3.3" />
   </ItemGroup>
+
 </Project>
