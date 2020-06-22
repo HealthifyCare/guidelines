@@ -1,4 +1,4 @@
-#r "netstandard"
+//#r "netstandard"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 
 #load "FileUtils.fs"
