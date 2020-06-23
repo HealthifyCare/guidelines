@@ -10,10 +10,10 @@ module Parser =
     [<Literal>]
     let TemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
 
-    type ShapeData = FSharp.Data.CsvProvider<TemplatePath>
+    type ShapeDataProvider = FSharp.Data.CsvProvider<TemplatePath>
 
-    let extractRows (path: string) : (ShapeData.Row list) =
-        let rows = ShapeData.Load path |> fun x -> x.Rows
+    let extractRows (path: string) : (ShapeDataProvider.Row list) =
+        let rows = ShapeDataProvider.Load path |> fun x -> x.Rows
         rows |> Seq.toList
 
     let parseComparator (s: string) =    
@@ -63,7 +63,7 @@ module Parser =
         let parsers = seq { parseComparator; parseSex; parseMedicalCondition }
         parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
         
-    let skeletonParser (xs: ShapeData.Row list) =
+    let skeletonParser (xs: ShapeDataProvider.Row list) =
         let nodesNames = ["Terminator"; "Decision"; "Process"; "Delay" ]
         let nodesMap =
             xs
@@ -145,3 +145,40 @@ module Parser =
             | _ -> failwith ("Unmatched token: " + (tokens |> string))
             
         hfun tokens
+
+    let parseGrade (s: string) =
+        match s with
+        | "Grade A Recommendation" -> GradeA |> Some
+        | "Grade B Recommendation" -> GradeB |> Some
+        | "Grade C Recommendation" -> GradeC |> Some
+        | "Grade I Recommendation" -> GradeI |> Some
+        | "Grade D Recommendation" -> GradeD |> Some
+        | _ -> None
+
+    let parseTerminator (grade: Grade option) (s: string) = 
+        match grade, s.Trim() with
+        | None, "rejection" -> Rejection
+        | Some grade, "rejection" -> RejectionWithGrade grade
+        | None, text -> Recommendation(Raw({| Text = text; Grade = NoGrade |}))
+        | Some grade, text -> Recommendation(Raw({| Text = text; Grade = grade |}))
+    
+    let guidelineParser (path: string) =
+        let rows = extractRows path
+        let dictMap = rows |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList
+        let skeleton = skeletonParser rows
+        let rec internalParser (shape: ShapeData) =
+            match shape with
+            | Process(ni, Terminator(ni')) -> 
+                let grade = parseGrade dictMap.[ni].``Text Area 1``
+                parseTerminator grade dictMap.[ni'].``Text Area 1``                
+            | Terminator(ni) -> Recommendation(Raw({| Text = dictMap.[ni].``Text Area 1``; Grade = NoGrade |}))
+            | Decision(ni, yes, no) -> 
+                let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
+                SelectionRules.Decision(decision, {| Yes = internalParser yes; No = internalParser no |})
+            | Process(_, rest) -> internalParser rest
+            | Multiple(xs) -> SelectionRules.Multiple(xs |> List.map internalParser)
+            | Delay(_) -> SelectionRules.Delay
+            | _ -> failwith ("Failed Shape: " + (shape |> string))
+        internalParser skeleton
+
+        

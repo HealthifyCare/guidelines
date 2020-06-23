@@ -13,6 +13,8 @@ open Newtonsoft.Json
 
 open Guidelines
 open Model
+open RandomEntityGenerator
+open GuidelinesGlobal
 open Microsoft.AspNetCore.Http
 open FSharp.Control.Tasks
 
@@ -66,6 +68,14 @@ let handleRandomUser =
     fun next ctx ->
         json (User.RandomUser()) next ctx
 
+let handleGuidelines =
+    fun next ctx ->
+        json (GUIDELINES) next ctx
+
+let handleRandomRoadmap =
+    fun next ctx ->
+        json (generateRandomRoadmap()) next ctx
+
 let handlerNewUser : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
@@ -83,6 +93,8 @@ let webApp =
             choose [
                 route "/" >=> indexHandler                
                 route "/randomuser" >=> handleRandomUser
+                route "/randomroadmap" >=> handleRandomRoadmap
+                route "/guidelines" >=> handleGuidelines                
             ]
         POST >=>
             choose [

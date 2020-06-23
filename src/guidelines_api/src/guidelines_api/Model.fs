@@ -2,7 +2,6 @@ module Model
 open System
 
 open Guidelines
-//open Guidelines
 open RandomEntityGenerator
 
 [<CLIMutable>]
@@ -14,9 +13,8 @@ type User = {
     Height: {| Value: float; UoM: string |}
 } with
     static member RandomUser() = 
-        let rnd = Random()
-        let iniTick = DateTime(1940, 1, 1).Ticks      
-        let rndDate = generateRandomValidDate()
+        let rnd = Random()            
+        let rndDate = generateRandomValidBirthDate()
         let rndSex = if rnd.NextDouble() > 0.5 then "F" else "M"
         let rndWeight = rnd.Next(45, 120) |> float
         let rndHeight = rnd.Next(130, 210) |> float

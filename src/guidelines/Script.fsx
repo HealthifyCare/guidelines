@@ -1,5 +1,7 @@
-//#r "netstandard"
+#r "netstandard"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
+
+
 
 #load "FileUtils.fs"
 #load "Utils.fs"
@@ -43,12 +45,12 @@ for e in decisions do
     for tokens in e.Rows do
         decisionParser tokens |> printfn "%A"
 
-open System
-let generateRandomValidDate () =
-    let iniTick = DateTime(1940, 1, 1).Ticks |> float
-    let nowTick = DateTime.Now.Ticks |> float
-    let rnd = Random()
-    (rnd.NextDouble() * (nowTick - iniTick)) + iniTick |> int64 |> DateTime
+skeletons |> List.map (fun sk -> sk.Skeleton)
 
-
-
+let selections = 
+    DATADIR
+    |> Directory.EnumerateDirectories
+    |> Seq.toList
+    |> List.collect (Directory.EnumerateFiles >> Seq.toList)
+    |> List.filter (fun file -> Path.GetExtension file = ".csv")
+    |> List.map guidelineParser

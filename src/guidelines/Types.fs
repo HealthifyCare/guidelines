@@ -29,6 +29,7 @@ module Types =
     type Recommendation =
         | Intervention of {| Grade: Grade; Intervention: Intervention |}
         | Screening of {| Grade: Grade; ScreeningTest: ScreeningTest |}
+        | Raw of {| Grade: Grade; Text: string |}
 
     type Comparator =
         | GreaterThan
@@ -44,6 +45,7 @@ module Types =
         
     type ScoreType =
         | BMI
+        | Other of string
 
     type BiometricType =
         | SBP
@@ -86,14 +88,37 @@ module Types =
     type SelectionRules =
         | Decision of LogicalRules * {| Yes: SelectionRules; No: SelectionRules |}
         | Rejection
+        | Delay
         | RejectionWithGrade of Grade
         | Recommendation of Recommendation
+        | Multiple of SelectionRules list
 
     type User = {
         Id: string
+        DateBirth: DateTime
         Age: AgeMeasure
         Sex: SexMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
+        MedicalConditions: MedicalCondition list
+        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure |} list
+        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure|} list
+    }
+
+    type UserRecommendation = {
+        ScreeningId: string
+        RecommendationId: string
+        Name: string
+        Why: string
+        What: string
+        When: DateTime
+        Where: {| Longitue: float; Latitude: float |}
+        Description: string
+        Risks: string list
+    }
+
+    type Roadmap = {
+        UserId: string
+        UserRecommendations: UserRecommendation list
     }
 

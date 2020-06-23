@@ -9,10 +9,12 @@
     <Compile Include="Tokenizer.fs" />
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="Parser.fs" />
-    <None Include="Script.fsx" />
+    <Compile Include="GuidelinesGlobal.fs" />
+    <None Include="Script.fs" />
     <Compile Include="RandomEntityGenerator.fs" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Update="FSharp.Core" Version="4.7" />
     <PackageReference Include="FSharp.Data" Version="3.3.3" />
   </ItemGroup>
 </Project>
