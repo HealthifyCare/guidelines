@@ -56,11 +56,11 @@ module Views =
 // Web app
 // ---------------------------------
 
-let indexHandler (name : string) =
-    let greetings = sprintf "Hello %s, from Giraffe!" name
-    let model     = { Text = greetings }
-    let view      = Views.index model
-    htmlView view
+let indexHandler =
+    let greetings = sprintf "Welcome to Roadmap Generation API"
+    let model     = {| Root = greetings |}
+    fun next ctx ->
+        json model next ctx
 
 let handleRandomUser =
     fun next ctx ->
@@ -81,8 +81,7 @@ let webApp =
     choose [
         GET >=>
             choose [
-                route "/" >=> indexHandler "world"
-                routef "/hello/%s" indexHandler
+                route "/" >=> indexHandler                
                 route "/randomuser" >=> handleRandomUser
             ]
         POST >=>
