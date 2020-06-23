@@ -7,6 +7,7 @@ open Microsoft.AspNetCore.Cors.Infrastructure
 open Microsoft.AspNetCore.Hosting
 open Microsoft.Extensions.Logging
 open Microsoft.Extensions.DependencyInjection
+open Microsoft.AspNetCore.Cors
 open Giraffe
 open Giraffe.Serialization
 open Newtonsoft.Json
@@ -115,7 +116,7 @@ let errorHandler (ex : Exception) (logger : ILogger) =
 // ---------------------------------
 
 let configureCors (builder : CorsPolicyBuilder) =
-    builder.WithOrigins("http://localhost:8080")
+    builder.WithOrigins([|"http://localhost:8080"; "http://localhost:80"|])
            .AllowAnyMethod()
            .AllowAnyHeader()
            |> ignore
@@ -147,7 +148,7 @@ let main _ =
         .UseKestrel()
         .UseContentRoot(contentRoot)
         .UseIISIntegration()
-        .UseWebRoot(webRoot)
+        .UseWebRoot(webRoot)        
         .UseUrls("http://0.0.0.0:80")
         .Configure(Action<IApplicationBuilder> configureApp)
         .ConfigureServices(configureServices)
