@@ -9,9 +9,11 @@
     <Compile Include="Tokenizer.fs" />
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="Parser.fs" />
-    <Compile Include="GuidelinesGlobal.fs" />
-    <None Include="Script.fs" />
+    <Compile Include="GuidelinesGlobal.fs" />    
     <Compile Include="RandomEntityGenerator.fs" />
+    <Compile Include="Questions.fs" />
+    <Compile Include="RoadmapGenerator.fs" />
+    <None Include="Script.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="FSharp.Core" Version="4.7" />
