@@ -108,6 +108,8 @@ module Types =
     type UserRecommendation = {
         ScreeningId: string
         RecommendationId: string
+        Importance: string
+        Type: string
         Name: string
         Why: string
         What: string

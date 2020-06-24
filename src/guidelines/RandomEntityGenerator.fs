@@ -19,10 +19,14 @@ module RandomEntityGenerator =
     let generateRandomRecommendation () =
         let rnd = Random()
         let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
+        let importance = [| "life-saving"; "well-being"; "personal choice"  |]
+        let testType = [| "screening"; "test"; "genetic"; "behavior" |]
         let screeningDate = generateFutureScreeningDate()
         {
             ScreeningId = Guid.NewGuid() |> string
             RecommendationId = Guid.NewGuid() |> string
+            Importance = importance.[rnd.Next(importance.Length)]
+            Type = testType.[rnd.Next(testType.Length)]
             Name = "Screening Name"
             Why = "TBD"
             What = "TBD"
