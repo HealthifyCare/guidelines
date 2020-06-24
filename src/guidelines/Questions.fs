@@ -4,6 +4,13 @@ module Questions =
     open Newtonsoft.Json
     open Fleece.Newtonsoft
 
+    type QuestionType =
+        | YesNo
+        | Numerical
+        | Count
+        | SingleSelect
+    
+    
     type StringQuestion = {
         Id: string
         QuestionType: string
