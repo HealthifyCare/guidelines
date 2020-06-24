@@ -116,7 +116,7 @@ let errorHandler (ex : Exception) (logger : ILogger) =
 // ---------------------------------
 
 let configureCors (builder : CorsPolicyBuilder) =
-    builder.WithOrigins([|"http://localhost:8080"; "http://localhost:80"|])
+    builder.WithOrigins([|"http://localhost:8080"; "http://localhost:80"; "localhost:4600"|])
            .AllowAnyMethod()
            .AllowAnyHeader()
            |> ignore

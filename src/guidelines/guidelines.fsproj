@@ -17,6 +17,8 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="FSharp.Core" Version="4.7" />
-    <PackageReference Include="FSharp.Data" Version="3.3.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+    <PackageReference Include="Fleece.NewtonsoftJson" Version="0.8.0" />
+    <PackageReference Include="FSharp.Data" Version="3.3.3" />    
   </ItemGroup>
 </Project>
