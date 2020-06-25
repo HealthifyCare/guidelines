@@ -19,7 +19,7 @@ module RandomEntityGenerator =
     let generateRandomRecommendation () =
         let rnd = Random()
         let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
-        let importance = [| "life-saving"; "well-being"; "personal choice"  |]
+        let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
         let testType = [| "screening"; "test"; "genetic"; "behavior" |]
         let screeningDate = generateFutureScreeningDate()
         {
