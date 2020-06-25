@@ -9,11 +9,17 @@ module Questions =
         | Numerical
         | Count
         | SingleSelect
+
+    type AnswerType =
+        | Float
+        | Count
+        | Bool
+        | Integer
     
     
     type StringQuestion = {
         Id: string
-        QuestionType: string
+        QuestionType: QuestionType
         AnswerType: string
         ValidInterval: string
     }

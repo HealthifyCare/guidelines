@@ -6,7 +6,7 @@
             "answer_type": "bool",
             "valid_interval": {},
             "uom": []
-        },
+        },                
         {
             "id": "systolic_bp",
             "type": "numerical",
@@ -19,6 +19,35 @@
             },
             "uom": [
                 "mmHg"
+            ]
+        },
+        {
+            "id": "glycemia",
+            "type": "numerical",
+            "answer_type": "float",
+            "validation": [
+                {
+                    "interval": [1.0, 200.0],
+                    "uom": "mmol/L"
+                },
+                {
+                    "interval": [30.0, 3000.0],
+                    "uom": "mg/dL"
+                }
+            ],
+            "valid_interval": {
+                "mmol/L": [
+                    1.0,
+                    200.0
+                ],
+                "mg/dL": [
+                    30.0,
+                    3000.0
+                ]
+            },
+            "uom": [
+                "mmol/L",
+                "mg/dL"
             ]
         },
         {
