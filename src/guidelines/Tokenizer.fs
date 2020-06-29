@@ -23,12 +23,12 @@ module Tokenizer =
         let token = s.[..endIndex]
         let rest = s.[endIndex + 1 ..]
         {|Token = token |> trim; Rest = rest |> trim|}
-
+    
     let extractToNextToken (s: String) =
         let validPredefined = ["NOT"; "AND"; "OR"]
         let nextTokensIndex = 
-            validPredefined 
-            |> List.map (fun token -> s.IndexOf token)
+            validPredefined
+            |> List.map s.IndexOf
             |> List.filter (fun i -> i > 0)        
         match nextTokensIndex with
         | [] -> {|Token = s; Rest = "" |}

@@ -36,6 +36,26 @@ module RandomEntityGenerator =
             Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
     }
 
+    let generateRealisticRecommendation offset =
+        let rnd = Random()
+        let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
+        let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
+        let testType = [| "screening"; "test"; "genetic"; "behavior" |]
+        let screeningDate = DateTime.Now.AddMonths(offset)
+        {
+            ScreeningId = Guid.NewGuid() |> string
+            RecommendationId = Guid.NewGuid() |> string
+            Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
+            Type = "screening" //testType.[rnd.Next(testType.Length)]
+            Name = "Screening Name"
+            Why = "TBD"
+            What = "TBD"
+            When = screeningDate
+            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Description = "Long Description - the text user will see" 
+            Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+    }
+
     let generateRandomRoadmap () =
         let rnd = Random()
         let roadmap = 
