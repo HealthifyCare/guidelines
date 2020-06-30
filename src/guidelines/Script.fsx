@@ -76,8 +76,12 @@ let rec extractRec (sr: SelectionRules) =
     |> List.filter (fun x -> x <> "Rejection" && x <> "rejection")
     |> List.distinct
 
-let recs = selections |> List.map extractRec
+let recs = 
+    selections 
+    |> List.collect extractRec
+    |> List.map tokenize
     
+//File.WriteAllLines(DATADIR + "recomm.txt", recs)
     
 
 

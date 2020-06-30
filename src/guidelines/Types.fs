@@ -7,17 +7,13 @@ module Types =
         Description: string
     }
 
-    type ScreeningTest = {
-        Description: string
-        OneTime: bool
-        Periodicity: int option
-        ICD: ICD option
-    }
-
-    type Intervention = {
-        Description: string
-    }
-
+    type RecommendationType =
+        | Screening
+        | Behavior
+        | Treatment
+        | Test
+        | Genetic   
+    
     type Grade =
         | GradeA
         | GradeB
@@ -25,11 +21,21 @@ module Types =
         | GradeD
         | GradeI
         | NoGrade
+    
+    type Recommendation = {
+        Type: RecommendationType
+        Grade: Grade
+        Description: string
+        OneTime: bool
+        Periodicity: int option
+        ICD: ICD option
+    }    
 
-    type Recommendation =
-        | Intervention of {| Grade: Grade; Intervention: Intervention |}
-        | Screening of {| Grade: Grade; ScreeningTest: ScreeningTest |}
-        | Raw of {| Grade: Grade; Text: string |}
+    type GuidelineRecommendation =
+        | Recommendation of Recommendation
+        | Multiple of Recommendation list
+        | Single of Recommendation list
+        | Raw of {| Grade: Grade; Text: string |}            
 
     type Comparator =
         | GreaterThan
@@ -90,7 +96,7 @@ module Types =
         | Rejection
         | Delay
         | RejectionWithGrade of Grade
-        | Recommendation of Recommendation
+        | GuidelineRecommendation of GuidelineRecommendation
         | Multiple of SelectionRules list
 
     type User = {

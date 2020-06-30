@@ -49,6 +49,14 @@ module Parser =
             | x -> Sex (Other x) |> Some
         | _ -> None
 
+    
+    let parseICD (s: string) =
+        match s with
+        | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
+            let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
+            ICD {Code = code; Description = description |> trim} |> Some
+        | _ -> None
+    
     let parseMedicalCondition (s: string) =
         printfn "%A" s
         match s with
@@ -155,12 +163,43 @@ module Parser =
         | "Grade D Recommendation" -> GradeD |> Some
         | _ -> None
 
+    
+    // every 2 years
+    
+    let parseRecommendation (grade: Grade) (text: String) (periodicity: String) =
+        let icd = parseICD text
+        let period =
+            match periodicity with
+            | 
+
+
+        match icd, periodicity with
+        | None, 
+
+
+    // let parseRawRecommendation (r: Recommendation) =
+    //     let rec hfun (tkns: Token list) =
+    //         match tkns with
+    //         | SimpleToken tkn::Empty ->
+        
+        
+        
+        
+    //     match r with
+    //         | Raw x ->
+    //             let tokens = x.Text |> tokenize
+
+    //             Raw x
+    //         | _ -> r
+    
+    
+    
     let parseTerminator (grade: Grade option) (s: string) = 
         match grade, s.Trim() with
-        | None, "rejection" -> Rejection
-        | Some grade, "rejection" -> RejectionWithGrade grade
-        | None, text -> Recommendation(Raw({| Text = text; Grade = NoGrade |}))
-        | Some grade, text -> Recommendation(Raw({| Text = text; Grade = grade |}))
+        | None, s' when s'.ToLower() = "rejection" -> Rejection
+        | Some grade, s' when s'.ToLower() = "rejection" -> RejectionWithGrade grade
+        | None, text -> GuidelineRecommendation(Raw({| Text = text; Grade = NoGrade |}))
+        | Some grade, text -> GuidelineRecommendation(Raw({| Text = text; Grade = grade |}))
     
     let guidelineParser (path: string) =
         let rows = extractRows path
@@ -171,7 +210,7 @@ module Parser =
             | Process(ni, Terminator(ni')) -> 
                 let grade = parseGrade dictMap.[ni].``Text Area 1``
                 parseTerminator grade dictMap.[ni'].``Text Area 1``                
-            | Terminator(ni) -> Recommendation(Raw({| Text = dictMap.[ni].``Text Area 1``; Grade = NoGrade |}))
+            | Terminator(ni) -> GuidelineRecommendation(Raw({| Text = dictMap.[ni].``Text Area 1``; Grade = NoGrade |}))
             | Decision(ni, yes, no) -> 
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
                 SelectionRules.Decision(decision, {| Yes = internalParser yes; No = internalParser no |})
