@@ -22,12 +22,18 @@ module Types =
         | GradeI
         | NoGrade
     
+    type Periodicity =
+        | Nothing
+        | OneTime
+        | Periodical
+        | Repeated
+        | EveryXYears of int
+    
     type Recommendation = {
         Type: RecommendationType
         Grade: Grade
         Description: string
-        OneTime: bool
-        Periodicity: int option
+        Periodicity: Periodicity
         ICD: ICD option
     }    
 

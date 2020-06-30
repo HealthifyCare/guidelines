@@ -54,7 +54,7 @@ module Parser =
         match s with
         | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
             let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
-            ICD {Code = code; Description = description |> trim} |> Some
+            {Code = code; Description = description |> trim} |> Some
         | _ -> None
     
     let parseMedicalCondition (s: string) =
@@ -164,33 +164,71 @@ module Parser =
         | _ -> None
 
     
-    // every 2 years
-    
     let parseRecommendation (grade: Grade) (text: String) (periodicity: String) =
         let icd = parseICD text
+        let description =
+            match icd with
+            | Some x -> x.Description
+            | _ -> text.WithoutSquareBrackets
+        
         let period =
-            match periodicity with
-            | 
+            match periodicity |> trimlow with
+            | "1-time screening" -> OneTime
+            | "periodical screening" -> Periodical
+            | "repeated" -> Repeated
+            | x when x.StartsWith "every" && x.EndsWith "years" -> 
+                let y = x.Replace("every", "").Replace("years", "") |> int
+                EveryXYears y
+            | _ -> Nothing
+
+        let recommendationType =
+            match description |> trimlow with
+            | x when x.Contains("counseling") -> Behavior
+            | x when x.Contains("intervention") -> Behavior
+            | x when x.Contains("screening") -> Screening
+            | x when x.Contains("psychotherapy") -> Treatment
+            | x when x.Contains("administration") -> Treatment
+            | x when x.Contains("topical fluoride varnish") -> Treatment
+            | x when x.Contains("pharmacotherapy") -> Treatment
+            | x when x.Contains("collaborative") && x.Contains("care") -> Treatment
+            | x when x.Contains("electronic nicotine delivery systems") -> Behavior
+            | x when x.Contains("treatment") -> Treatment
+            | x when x.Contains("bupropion") -> Treatment
+            | x when x.Contains("nicotine replacement") -> Behavior
+            | _ -> Screening
+
+        {
+            Type = recommendationType
+            Grade = grade
+            Description = description
+            Periodicity = period
+            ICD = icd
+        }        
 
 
-        match icd, periodicity with
-        | None, 
+    let parseRawRecommendation (r: Recommendation) =
+        let rec hfun (tkns: Token list) =
+            match tkns with
+            | SimpleToken tkn::Empty::[] -> parseRecommendation r.Grade tkn "" |> Recommendation
+            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation r.Grade tkn "Repeated" |> Recommendation
+            
+            // | tkns' when tkns' |> List.contains (SimpleToken "AND") -> 
+            //     let noand = tkns' |> List.filter (fun x -> x <> SimpleToken "AND")
+            //     let recs = noand |> List.map (fun x -> [x]) |> List.map hfun
+            //     let extracted = recs |> List.map (fun x -> match x with Recommendation r -> r)
+            //     GuidelineRecommendation.Multiple extracted
+            // | tkns' when tkns' |> List.contains (SimpleToken "OR") -> 
+            //     let noand = tkns' |> List.filter (fun x -> x <> SimpleToken "OR")
+            //     let recs = noand |> List.map (fun x -> [x]) |> List.map hfun
+            //     let extracted = recs |> List.map (fun x -> match x with Recommendation r -> r)
+            //     GuidelineRecommendation.Single extracted
 
-
-    // let parseRawRecommendation (r: Recommendation) =
-    //     let rec hfun (tkns: Token list) =
-    //         match tkns with
-    //         | SimpleToken tkn::Empty ->
+        0
         
         
         
         
-    //     match r with
-    //         | Raw x ->
-    //             let tokens = x.Text |> tokenize
 
-    //             Raw x
-    //         | _ -> r
     
     
     

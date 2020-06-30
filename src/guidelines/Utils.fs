@@ -21,4 +21,8 @@ module Utils =
 
     type System.String with
         member this.WithDroppedExtremes = this.[1..this.Length-2]
+        member this.WithoutSquareBrackets = 
+            match this.Trim() with
+            | x when x.StartsWith("[") && x.EndsWith("]") -> x.WithDroppedExtremes
+            | x -> x
 
