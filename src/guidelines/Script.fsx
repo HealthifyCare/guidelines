@@ -55,7 +55,7 @@ let selections =
     |> List.filter (fun file -> Path.GetExtension file = ".csv")
     |> List.map guidelineParser
 
-let extractTextFromRaw (x: Recommendation) =
+let extractTextFromRaw (x: GuidelineRecommendation) =
     match x with 
     | Raw x -> x.Text
     | _ -> "Rejection"
@@ -63,23 +63,20 @@ let extractTextFromRaw (x: Recommendation) =
 let rec extractRec (sr: SelectionRules) =
     let rec hfun sr =
         match sr with
-        | Recommendation r -> [r]
+        | GuidelineRecommendation r -> [r]
         | Rejection -> []
         | Delay -> []
         | RejectionWithGrade _ -> []
         | Decision (_, yesno) -> (hfun yesno.Yes) @ (hfun yesno.No)
         | Multiple xs -> xs |> List.collect hfun
 
-    sr 
-    |> hfun 
-    |> List.map extractTextFromRaw
-    |> List.filter (fun x -> x <> "Rejection" && x <> "rejection")
-    |> List.distinct
+    sr |> hfun 
+    
 
 let recs = 
     selections 
     |> List.collect extractRec
-    |> List.map tokenize
+    |> List.map parseRawRecommendation
     
 //File.WriteAllLines(DATADIR + "recomm.txt", recs)
     
@@ -108,3 +105,6 @@ let recs =
 // let dta = delta vs2 vs1 vc2 vc1
 // r1 / r2
 // (r2 + dta) / r1
+
+let xs = [1..10]
+xs.[0..2]

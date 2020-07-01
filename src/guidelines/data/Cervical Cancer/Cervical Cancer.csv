@@ -11,7 +11,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 10,Terminator,Flowchart Shapes,1,,,,,,,Individualized follow-up
 11,Decision,Flowchart Shapes,1,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR Diethylstilbestrol treatment"
 12,Terminator,Flowchart Shapes,1,,,,,,,Individualized follow-up
-13,Terminator,Flowchart Shapes,1,,,,,,, High-risk human papillomavirus testing AND Cervical cytology every 5 years
+13,Terminator,Flowchart Shapes,1,,,,,,, High-risk human papillomavirus testing AND [Cervical cytology] every 5 years
 14,Text,Standard,1,,,,,,,
 15,Sticky Note,Standard,1,,,,,,,"Certain risk factors further increase risk for cervical cancer, including HIV infection, a compromised immune system, in utero exposure to diethylstilbestrol, and previous treatment of a high-grade precancerous lesion or cervical cancer. Women with these risk factors should receive individualized follow-up."
 16,Sticky Note,Standard,1,,,,,,,"Benefits: All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.

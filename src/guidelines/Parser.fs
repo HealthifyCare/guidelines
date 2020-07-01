@@ -203,41 +203,41 @@ module Parser =
             Description = description
             Periodicity = period
             ICD = icd
-        }        
+        }
 
-
-    let parseRawRecommendation (r: Recommendation) =
-        let rec hfun (tkns: Token list) =
+    let parseRawRecommendation (r: GuidelineRecommendation) =
+        let rec hfun (grade: Grade) (tkns: Token list)  =
             match tkns with
-            | SimpleToken tkn::Empty::[] -> parseRecommendation r.Grade tkn "" |> Recommendation
-            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation r.Grade tkn "Repeated" |> Recommendation
-            
-            // | tkns' when tkns' |> List.contains (SimpleToken "AND") -> 
-            //     let noand = tkns' |> List.filter (fun x -> x <> SimpleToken "AND")
-            //     let recs = noand |> List.map (fun x -> [x]) |> List.map hfun
-            //     let extracted = recs |> List.map (fun x -> match x with Recommendation r -> r)
-            //     GuidelineRecommendation.Multiple extracted
-            // | tkns' when tkns' |> List.contains (SimpleToken "OR") -> 
-            //     let noand = tkns' |> List.filter (fun x -> x <> SimpleToken "OR")
-            //     let recs = noand |> List.map (fun x -> [x]) |> List.map hfun
-            //     let extracted = recs |> List.map (fun x -> match x with Recommendation r -> r)
-            //     GuidelineRecommendation.Single extracted
-
-        0
-        
-        
-        
-        
-
-    
-    
+            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" |> Recommendation
+            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" |> Recommendation
+            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated" |> Recommendation
+            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" |> Recommendation
+            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period |> Recommendation
+            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period |> Recommendation
+            | tkns' when tkns' |> List.contains (SimpleToken "AND") -> 
+                let splitted = tkns' |> splitListAtElement (SimpleToken "AND")
+                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
+                GuidelineRecommendation.Multiple parsed
+            | tkns' when tkns' |> List.contains (SimpleToken "OR") -> 
+                let splitted = tkns' |> splitListAtElement (SimpleToken "OR")
+                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
+                GuidelineRecommendation.Single parsed
+        match r with
+        | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
+        | _ -> r    
     
     let parseTerminator (grade: Grade option) (s: string) = 
         match grade, s.Trim() with
         | None, s' when s'.ToLower() = "rejection" -> Rejection
         | Some grade, s' when s'.ToLower() = "rejection" -> RejectionWithGrade grade
-        | None, text -> GuidelineRecommendation(Raw({| Text = text; Grade = NoGrade |}))
-        | Some grade, text -> GuidelineRecommendation(Raw({| Text = text; Grade = grade |}))
+        | None, text -> 
+            (Raw({| Text = text; Grade = NoGrade |}))
+            |> parseRawRecommendation
+            |> GuidelineRecommendation
+        | Some grade, text -> 
+            (Raw({| Text = text; Grade = grade |})) 
+            |> parseRawRecommendation
+            |> GuidelineRecommendation
     
     let guidelineParser (path: string) =
         let rows = extractRows path
@@ -248,7 +248,7 @@ module Parser =
             | Process(ni, Terminator(ni')) -> 
                 let grade = parseGrade dictMap.[ni].``Text Area 1``
                 parseTerminator grade dictMap.[ni'].``Text Area 1``                
-            | Terminator(ni) -> GuidelineRecommendation(Raw({| Text = dictMap.[ni].``Text Area 1``; Grade = NoGrade |}))
+            | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1``
             | Decision(ni, yes, no) -> 
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
                 SelectionRules.Decision(decision, {| Yes = internalParser yes; No = internalParser no |})

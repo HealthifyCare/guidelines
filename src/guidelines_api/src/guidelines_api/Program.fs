@@ -77,6 +77,10 @@ let handleRandomRoadmap =
     fun next ctx ->
         json (generateRandomRoadmap()) next ctx
 
+let handleRealisticRoadmap =
+    fun next ctx ->
+        json (generateRealisticRoadmap()) next ctx
+
 let handlerNewUser : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
@@ -95,6 +99,7 @@ let webApp =
                 route "/" >=> indexHandler                
                 route "/randomuser" >=> handleRandomUser
                 route "/randomroadmap" >=> handleRandomRoadmap
+                route "/realisticroadmap" >=> handleRealisticRoadmap
                 route "/guidelines" >=> handleGuidelines                
             ]
         POST >=>

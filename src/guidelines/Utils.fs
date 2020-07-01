@@ -3,6 +3,19 @@ namespace Guidelines
 module Utils =
     open System
 
+    let splitListAtElement splitElement xs =
+        let rec hfun xs acc =
+            match xs with
+            | [] -> acc |> List.rev
+            | xs' ->
+                match xs |> List.tryFindIndex (fun x -> x = splitElement) with
+                | None -> (xs::acc) |> List.rev
+                | Some i -> 
+                    let before = xs.[0..i-1]
+                    let rest = xs.[i+1..]
+                    hfun rest (before::acc)
+        hfun xs []
+
     type MaybeBuilder() =
 
         member this.Bind(x, f) = 
@@ -25,4 +38,6 @@ module Utils =
             match this.Trim() with
             | x when x.StartsWith("[") && x.EndsWith("]") -> x.WithDroppedExtremes
             | x -> x
+
+    
 

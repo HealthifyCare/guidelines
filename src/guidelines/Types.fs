@@ -12,7 +12,15 @@ module Types =
         | Behavior
         | Treatment
         | Test
-        | Genetic   
+        | Genetic 
+    with
+        override this.ToString() =  
+            match this with
+            | Screening -> "screening"
+            | Behavior -> "behavior"
+            | Treatment -> "treatment"
+            | Test -> "test"
+            | Genetic -> "genetic"
     
     type Grade =
         | GradeA

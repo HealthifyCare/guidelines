@@ -3,6 +3,7 @@ namespace Guidelines
 module RandomEntityGenerator =
     open System
     open Types
+    open GuidelinesGlobal
 
     let generateRandomValidBirthDate () =
         let iniTick = DateTime(1940, 1, 1).Ticks |> float
@@ -36,26 +37,54 @@ module RandomEntityGenerator =
             Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
     }
 
+    let recommendationToUserRecommendation screeningId screeningDate risks (recomm: Recommendation) = 
+        
+        {
+            ScreeningId = screeningId
+            RecommendationId = Guid.NewGuid() |> string
+            Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
+            Type = recomm.Type |> string //testType.[rnd.Next(testType.Length)]
+            Name = recomm.Description
+            Why = "TBD"
+            What = "TBD"
+            When = screeningDate
+            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Description = "Long Description - the text user will see" 
+            Risks = risks
+        }
+    
+    
     let generateRealisticRecommendation offset =
         let rnd = Random()
         let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
         let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
         let testType = [| "screening"; "test"; "genetic"; "behavior" |]
         let screeningDate = DateTime.Now.AddMonths(offset)
+        let recomm = RECOMMENDATIONS.[rnd.Next(0, RECOMMENDATIONS.Length)]
+        let screeningId = Guid.NewGuid() |> string
+        match recomm with
+        | Recommendation r -> 
+            let rsks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+            [ recommendationToUserRecommendation screeningId screeningDate rsks r ]
+        | GuidelineRecommendation.Multiple rs ->
+            let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+            [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
+        | GuidelineRecommendation.Single rs ->
+            let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+            [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
+        | _ -> []
+    let generateRealisticRoadmap () =
+        let rnd = Random()
+        let offsets = 
+            [ for _ in 2 .. 12 -> rnd.Next(1, 13) ] 
+            |> List.distinct
+            |> List.sort
+        let roadmap = [ for offset in offsets -> generateRealisticRecommendation offset] |> List.concat
         {
-            ScreeningId = Guid.NewGuid() |> string
-            RecommendationId = Guid.NewGuid() |> string
-            Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
-            Type = "screening" //testType.[rnd.Next(testType.Length)]
-            Name = "Screening Name"
-            Why = "TBD"
-            What = "TBD"
-            When = screeningDate
-            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
-            Description = "Long Description - the text user will see" 
-            Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
-    }
-
+            UserId = Guid.NewGuid() |> string
+            UserRecommendations = roadmap
+        }
+    
     let generateRandomRoadmap () =
         let rnd = Random()
         let roadmap = 
