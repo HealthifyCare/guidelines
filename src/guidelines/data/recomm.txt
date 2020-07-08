@@ -10,7 +10,7 @@ Breastfeeding supporting intervention
 Encounter for behavioral counseling interventions to prevent tobacco use
 Individualized follow-up
 [Cervical cytology alone] every 3 years
- High-risk human papillomavirus testing AND Cervical cytology every 5 years
+ High-risk human papillomavirus testing AND [Cervical cytology] every 5 years
  [High-risk human papillomavirus testing alone] every 5 years
 NAAT for Chlamydia AND NAAT for Gonorheea
 Other guideline

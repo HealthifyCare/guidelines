@@ -29,3 +29,20 @@ module GuidelinesGlobal =
         GUIDELINES 
         |> List.collect extractRec
 
+    [<Literal>]
+    let QuestionsTemplate = DATADIR + "Questions Formulation - qs.tsv"
+
+    type QuestionsData = FSharp.Data.CsvProvider<QuestionsTemplate, "\t">
+    let questionsMap = 
+        QuestionsData.GetSample()
+        |> fun x -> x.Rows
+        |> Seq.toList
+        |> List.map (fun row -> row.Content, row.Question)
+        |> Map.ofList
+
+    let QUESTIONS = 
+        QuestionsData.GetSample()
+        |> fun x -> x.Rows
+        |> Seq.toList
+        |> List.map (fun row -> row.Question)
+

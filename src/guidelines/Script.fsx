@@ -1,4 +1,5 @@
 #r "netstandard"
+//#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.5\netstandard.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 
 
@@ -78,33 +79,6 @@ let recs =
     |> List.collect extractRec
     |> List.map parseRawRecommendation
     
-//File.WriteAllLines(DATADIR + "recomm.txt", recs)
-    
+// questions
 
 
-// let add x y = x + y
-// let square x = x * x
-// let do_twice f x = f (f x)
-// printfn "%A" (do_twice square 5)
-
-// let r vs ct cd vc : float = (vs + ct + cd) / vc
-// let delta vs1 vs2 vc1 vc2 = ((vs1 / vc1) - (vs2 / vc2)) * 0.05
-
-// let vs1 = 1_000_000.0
-// let vs2 = 2_000_000.0
-// let ct1 = 100_000.0
-// let ct2 = 200_000.0
-// let vc1 = 700_000.0
-// let vc2 = 1_800_000.0
-// let cd1 = 55_000.0
-// let cd2 = 110_000.0
-
-// let r1 = r vs1 ct1 cd1 vc1
-// let r2 = r vs2 ct2 cd2 vc2
-
-// let dta = delta vs2 vs1 vc2 vc1
-// r1 / r2
-// (r2 + dta) / r1
-
-let xs = [1..10]
-xs.[0..2]

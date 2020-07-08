@@ -79,15 +79,13 @@ module Questions =
         | Bool of bool
         | Float of float
         | Count of int
-        | Integer of int
         | SingleSelect of string
         | MultipleSelect of string list
     with
         static member JsonObjCodec =
-            Bool <!> jreq "answer" (function Bool(v) -> Some v | _ -> None)
+            Bool <!> jreq "answer" (function Bool(v) -> Some v | _ -> None)            
+            <|> (Count <!> jreq "answer" (function Count v -> Some v | _ -> None))            
             <|> (Float <!> jreq "answer" (function Float v -> Some v | _ -> None))
-            <|> (Count <!> jreq "answer" (function Count v -> Some v | _ -> None))
-            <|> (Integer <!> jreq "answer" (function Integer i -> Some i | _ -> None))
             <|> (SingleSelect <!> jreq "answer" (function SingleSelect s -> Some s | _ -> None))
             <|> (MultipleSelect <!> jreq "answer" (function MultipleSelect xs -> Some xs | _ -> None))
             <|> (NA <!> jreq "answer" (function NA _ -> Some "NA" | _ -> None))
