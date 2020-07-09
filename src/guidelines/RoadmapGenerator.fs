@@ -60,8 +60,74 @@ module RoadmapGenerator =
                         Content = NA ""
                     }
             }
-
-    
+        | Biometric(bt, comp, bm) when bt = BiometricType.SBP -> 
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.Numerical
+                Content = "Please indicate your most recent blood pressure readings."
+                AnswerType = AnswerType.Integer
+                Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.Now
+                        Content = NA ""
+                    }
+            } 
+        | Biometric(bt, comp, bm) when bt = BiometricType.DBP -> 
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.Numerical
+                Content = "Please indicate your most recent blood pressure readings."
+                AnswerType = AnswerType.Integer
+                Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.Now
+                        Content = NA ""
+                    }
+            }
+        | MedicalCondition(ICD{Code = code; Description = desc}) ->  
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.YesNo
+                Content = "Is the following condition true in your case? Condition: " + desc
+                AnswerType = AnswerType.Bool
+                Validation = []
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.Now
+                        Content = NA ""
+                    }
+            }
+        | MedicalCondition(MedicalCondition.Other desc) ->  
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.YesNo
+                Content = "Is the following condition true in your case? Condition: " + desc
+                AnswerType = AnswerType.Bool
+                Validation = []
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.Now
+                        Content = NA ""
+                    }
+            }    
     
     let generateNextQuestion (selectionRules: SelectionRules list) =
         
