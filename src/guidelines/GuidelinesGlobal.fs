@@ -20,7 +20,7 @@ module GuidelinesGlobal =
             | Rejection -> []
             | Delay -> []
             | RejectionWithGrade _ -> []
-            | Decision (_, yesno) -> (hfun yesno.Yes) @ (hfun yesno.No)
+            | Decision decision -> (hfun decision.Branches.Yes) @ (hfun decision.Branches.No)
             | Multiple xs -> xs |> List.collect hfun
 
         sr |> hfun     

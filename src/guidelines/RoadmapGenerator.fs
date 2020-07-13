@@ -129,6 +129,22 @@ module RoadmapGenerator =
                     }
             }    
     
+    let rec extractMedicalConditions (lr: LogicalRules) =
+        match lr with
+        | Singlet (MedicalCondition mc) -> [mc]
+        | Singlet _ -> []
+        | AND(a,b) -> extractMedicalConditions a @ extractMedicalConditions b
+        | OR(a,b) -> extractMedicalConditions a @ extractMedicalConditions b
+        | Any lrs -> lrs |> List.collect extractMedicalConditions
+        | All lrs -> lrs |> List.collect extractMedicalConditions
+        | Not lr -> extractMedicalConditions lr
+    
+    let logicalRulesToQuestion (lr: LogicalRules) =
+        match lr with
+        | Singlet br -> [(br |> biometricRuleToQuestion |> Simple)]
+        
+        
+    
     let generateNextQuestion (selectionRules: SelectionRules list) =
         
         0

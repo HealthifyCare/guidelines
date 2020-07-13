@@ -109,7 +109,7 @@ module Questions =
             <*> jreq "content" (Some << fun x -> x.Content)
 
     
-    type SimpleQuestion = {
+    type SimpleQuestion = {        
         Id: string
         QuestionType: QuestionType
         Content: string
@@ -120,7 +120,7 @@ module Questions =
     } with
         static member JsonObjCodec =
             fun id qt co at vi so ans -> { 
-                Id = id 
+                Id = id                 
                 QuestionType = qt |> QuestionType.FromString
                 Content = co 
                 AnswerType = at |> AnswerType.FromString
@@ -128,7 +128,7 @@ module Questions =
                 SelectOptions = so
                 AnswerRecipient = ans
             }
-            <!> jreq "id" (Some << fun x -> x.Id)            
+            <!> jreq "id" (Some << fun x -> x.Id)          
             <*> jreq "question_type"  (Some << fun x -> string x.QuestionType)
             <*> jreq "content" (Some << fun x -> x.Content)
             <*> jreq "answer_type" (Some << fun x -> string x.AnswerType)
@@ -138,18 +138,21 @@ module Questions =
 
     type ComplexQuestion = {
         Id: string
+        DecisionId: string
         QuestionType: QuestionType
         Content: string
         SubQuestions: SimpleQuestion list
     } with
         static member JsonObjCodec =
-            fun id qt co sq -> {
+            fun id di qt co sq -> {
                 Id = id
+                DecisionId = di
                 QuestionType = qt |> QuestionType.FromString
                 Content = co
                 SubQuestions = sq
             }
             <!> jreq "id" (Some << fun x -> x.Id)
+            <*> jreq "decision_id" (Some << fun x -> x.DecisionId)
             <*> jreq "question_type" (Some << fun x -> x.QuestionType |> string)
             <*> jreq "content" (Some << fun x -> x.Content)
             <*> jreq "sub_questions" (Some << fun x -> x.SubQuestions)

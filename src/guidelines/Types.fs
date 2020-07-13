@@ -106,7 +106,7 @@ module Types =
         | Singlet of BiometricRules
         
     type SelectionRules =
-        | Decision of LogicalRules * {| Yes: SelectionRules; No: SelectionRules |}
+        | Decision of {| LogicalRules: LogicalRules; Branches :  {| Yes: SelectionRules; No: SelectionRules |} |}
         | Rejection
         | Delay
         | RejectionWithGrade of Grade

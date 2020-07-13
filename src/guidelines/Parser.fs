@@ -36,6 +36,7 @@ module Parser =
             | "age", age, None -> Age(t, Years age) |> Some
             | "age", age, Some uom when uom.Contains("week") -> Age(t, Weeks age) |> Some
             | "age", age, Some uom when uom.Contains("month") -> Age(t, Months age) |> Some
+            | "age", age, Some uom when uom.Contains("year") -> Age(t, Years age) |> Some
             | "bmi", score, None -> Score(BMI, t, score) |> Some
             | s, numValue, uom -> Biometric(Specified s, t, { Value = numValue; UoM = uom}) |> Some
 
@@ -251,7 +252,7 @@ module Parser =
             | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1``
             | Decision(ni, yes, no) -> 
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
-                SelectionRules.Decision(decision, {| Yes = internalParser yes; No = internalParser no |})
+                SelectionRules.Decision( {| LogicalRules = decision; Branches = {| Yes = internalParser yes; No = internalParser no |} |})
             | Process(_, rest) -> internalParser rest
             | Multiple(xs) -> SelectionRules.Multiple(xs |> List.map internalParser)
             | Delay(_) -> SelectionRules.Delay
