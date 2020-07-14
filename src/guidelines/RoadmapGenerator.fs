@@ -22,7 +22,7 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             }
@@ -39,7 +39,7 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             }
@@ -56,7 +56,7 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             }
@@ -65,7 +65,7 @@ module RoadmapGenerator =
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent blood pressure readings."
+                Content = "Please indicate your most recent systolic blood pressure readings."
                 AnswerType = AnswerType.Integer
                 Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
                 SelectOptions = []
@@ -73,7 +73,7 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             } 
@@ -82,7 +82,7 @@ module RoadmapGenerator =
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent blood pressure readings."
+                Content = "Please indicate your most recent diastolic blood pressure readings."
                 AnswerType = AnswerType.Integer
                 Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
                 SelectOptions = []
@@ -90,7 +90,24 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
+                        Content = NA ""
+                    }
+            }
+        | Biometric(Specified s, comp, bm) -> 
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.Numerical
+                Content = sprintf "Please indicate your most recent value for %s." s
+                AnswerType = AnswerType.Float
+                Validation = [ ]
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             }
@@ -107,7 +124,7 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
             }
@@ -124,25 +141,72 @@ module RoadmapGenerator =
                     { 
                         Id = Guid.NewGuid() |> string
                         SourceQuestionId = qid
-                        LastMod = DateTime.Now
+                        LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                     }
-            }    
+            }
+        | BiometricRules.Score(stype, comparator, scoreMeasure) ->   
+            let qid = Guid.NewGuid() |> string
+            {
+                Id = qid
+                QuestionType = QuestionType.AutoSolve
+                Content = "This question is solved by the algorithm!"
+                AnswerType = AnswerType.Score
+                Validation = []
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = Guid.NewGuid() |> string
+                        SourceQuestionId = qid
+                        LastMod = DateTime.UtcNow.Ticks
+                        Content = NA ""
+                    }
+            }  
     
-    let rec extractMedicalConditions (lr: LogicalRules) =
+    let rec partitionBiometricEntities (lr: LogicalRules) (acc: {| MC: BiometricRules list; Rest: BiometricRules list |}) =
         match lr with
-        | Singlet (MedicalCondition mc) -> [mc]
-        | Singlet _ -> []
-        | AND(a,b) -> extractMedicalConditions a @ extractMedicalConditions b
-        | OR(a,b) -> extractMedicalConditions a @ extractMedicalConditions b
-        | Any lrs -> lrs |> List.collect extractMedicalConditions
-        | All lrs -> lrs |> List.collect extractMedicalConditions
-        | Not lr -> extractMedicalConditions lr
+        | Singlet (MedicalCondition mc) -> {| acc with MC = ((MedicalCondition mc))::acc.MC |}
+        | Singlet mc -> {| acc with Rest = mc::acc.Rest |}
+        | AND(a,b) -> (partitionBiometricEntities a acc) |> partitionBiometricEntities b
+        | OR(a,b) -> (partitionBiometricEntities a acc) |> partitionBiometricEntities b
+        | Any lrs -> lrs |> List.fold(fun state lr -> partitionBiometricEntities lr state) acc
+        | All lrs -> lrs |> List.fold(fun state lr -> partitionBiometricEntities lr state) acc
+        | Not lr -> partitionBiometricEntities lr acc
     
-    let logicalRulesToQuestion (lr: LogicalRules) =
-        match lr with
-        | Singlet br -> [(br |> biometricRuleToQuestion |> Simple)]
-        
+    let medConditionsToQuestion (xs: MedicalCondition list) =
+        let extractText (mc: MedicalCondition) =
+            match mc with
+            | MedicalCondition.ICD icd -> icd.Description
+            | MedicalCondition.Other s -> s
+        let options = xs |> List.map extractText
+        let qid = Guid.NewGuid() |> string
+        {
+            Id = qid
+            QuestionType = QuestionType.MultipleSelect
+            Content = "Please indicate which of the following applies to you."
+            AnswerType = AnswerType.MultipleSelect
+            Validation = [ ]
+            SelectOptions = options
+            AnswerRecipient = 
+                { 
+                    Id = Guid.NewGuid() |> string
+                    SourceQuestionId = qid
+                    LastMod = DateTime.UtcNow.Ticks
+                    Content = NA ""
+                }
+            }
+
+
+    let logicalRulesToQuestions (lr: LogicalRules) =
+        printfn "%A" lr
+        let partitions = partitionBiometricEntities lr {| MC = []; Rest = [] |}
+        match partitions.MC with
+        | [] -> partitions.Rest |> List.map biometricRuleToQuestion
+        | [x] -> (x::partitions.Rest) |> List.map biometricRuleToQuestion
+        | xs -> 
+            let bioQuestions = partitions.Rest |> List.map biometricRuleToQuestion
+            let medQuestion = medConditionsToQuestion (partitions.MC |> List.map (fun (MedicalCondition mc) -> mc))
+            medQuestion::bioQuestions        
         
     
     let generateNextQuestion (selectionRules: SelectionRules list) =

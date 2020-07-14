@@ -1,7 +1,9 @@
 #r "netstandard"
 //#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.5\netstandard.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
-
+#r @"C:\Users\mariu\.nuget\packages\newtonsoft.json\12.0.3\lib\netstandard2.0\Newtonsoft.Json.dll"
+#r @"C:\Users\mariu\.nuget\packages\fsharpplus\1.1.1/lib/netstandard2.0/FSharpPlus.dll"
+#r @"C:\Users\mariu\.nuget\packages\fleece.newtonsoftjson\0.8.0\lib\netstandard2.0\Fleece.NewtonsoftJson.dll"
 
 
 #load "FileUtils.fs"
@@ -10,6 +12,9 @@
 #load "ShapeDataHelper.fs"
 #load "Tokenizer.fs"
 #load "Parser.fs"
+#load "GuidelinesGlobal.fs"
+#load "Questions.fs"
+#load "RoadmapGenerator.fs"
 open Guidelines
 open Types
 open Tokenizer
@@ -17,6 +22,13 @@ open Parser
 open System
 open System.IO
 open FSharp.Data
+open RoadmapGenerator
+open Questions
+
+open FSharpPlus
+open Newtonsoft.Json
+open Fleece.Newtonsoft
+open Fleece.Newtonsoft.Operators
 
 let csv = extractRows TemplatePath
 
@@ -61,26 +73,52 @@ let extractTextFromRaw (x: GuidelineRecommendation) =
     | Raw x -> x.Text
     | _ -> "Rejection"
 
-let rec extractRec (sr: SelectionRules) =
-    let rec hfun sr =
-        match sr with
-        | GuidelineRecommendation r -> [r]
-        | Rejection -> []
-        | Delay -> []
-        | RejectionWithGrade _ -> []
-        | Decision (_, yesno) -> (hfun yesno.Yes) @ (hfun yesno.No)
-        | Multiple xs -> xs |> List.collect hfun
+// let rec extractRec (sr: SelectionRules) =
+//     let rec hfun sr =
+//         match sr with
+//         | GuidelineRecommendation r -> [r]
+//         | Rejection -> []
+//         | Delay -> []
+//         | RejectionWithGrade _ -> []
+//         | Decision (_, yesno) -> (hfun yesno.Yes) @ (hfun yesno.No)
+//         | Multiple xs -> xs |> List.collect hfun
 
-    sr |> hfun 
+//     sr |> hfun 
     
 
-let recs = 
-    selections 
-    |> List.collect extractRec
-    |> List.map parseRawRecommendation
+// let recs = 
+//     selections 
+//     |> List.collect extractRec
+//     |> List.map parseRawRecommendation
     
 // questions
 
+let mcds = 
+    decisions 
+    |> List.collect (fun x -> x.Decisions |> List.map logicalRulesToQuestions)
+    |> List.filter (List.isEmpty >> not)
+    |> List.sortByDescending (fun li -> li |> List.length)
+    |> List.concat
+    |> toJson
+    |> string
 
-decisions.[0].Decisions.[7]
-selections.[4]
+File.WriteAllText("questions.json", mcds)
+
+let liparsed : SimpleQuestion list ParseResult =  parseJson mcds
+
+let res =
+    match liparsed with
+    | Result.Ok r -> r |> Some
+    | _ -> None
+
+let r = Result.get liparsed
+
+
+    
+
+mcds.Length
+
+mcds.[0]
+
+let s = "test"
+sprintf "Please indicate your most recent value for %s." s

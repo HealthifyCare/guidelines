@@ -13,6 +13,7 @@ module Questions =
         | SingleSelect
         | MultipleSelect
         | Complex
+        | AutoSolve
     with 
         static member FromString s =
             match s with
@@ -22,6 +23,7 @@ module Questions =
             | "single_select" -> SingleSelect
             | "multiple_select" -> MultipleSelect
             | "complex" -> Complex
+            | "autosolve" -> AutoSolve
             | _ -> failwith ("Question Type Invalid! Value: " + s)
         override this.ToString() = 
             match this with
@@ -31,6 +33,7 @@ module Questions =
             | SingleSelect -> "single_select"
             | MultipleSelect -> "multiple_select"
             | Complex -> "complex"
+            | AutoSolve -> "autosolve"
 
     type AnswerType =
         | Float
@@ -39,6 +42,7 @@ module Questions =
         | Integer
         | SingleSelect
         | MultipleSelect
+        | Score
     with
         static member FromString s =
             match s with
@@ -48,6 +52,7 @@ module Questions =
             | "integer" -> Integer
             | "single_select" -> SingleSelect
             | "multiple_select" -> MultipleSelect
+            | "score" -> Score
             | _ -> "Invalid AnswerType. Value: " + s |> failwith
         override this.ToString() =
             match this with
@@ -57,6 +62,7 @@ module Questions =
             | Integer -> "integer"
             | SingleSelect -> "single_select"
             | MultipleSelect -> "multiple_select"
+            | Score -> "score"
 
     type Interval = {
         UoM: string
@@ -93,7 +99,7 @@ module Questions =
     type Answer = {
         Id: string
         SourceQuestionId: string
-        LastMod: DateTime
+        LastMod: int64
         Content: AnswerContent
     } with
         static member JsonObjCodec =

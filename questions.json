@@ -1,0 +1,3545 @@
+[
+  {
+    "id": "a686bbde-c1b7-4ce7-a710-d8acbce29c38",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: SC",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "61d1fb16-a494-4529-bd7a-7f6120951525",
+      "source_question_id": "a686bbde-c1b7-4ce7-a710-d8acbce29c38",
+      "last_mod": 637303343567463421,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "593684f4-e645-4f6e-bf43-6bbc99906527",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for frax.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "93f4693a-9b68-4246-be69-3c6a26a67ec4",
+      "source_question_id": "593684f4-e645-4f6e-bf43-6bbc99906527",
+      "last_mod": 637303343567463781,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "fa0c14c6-de94-4a4e-b163-48646c33dee3",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for e score.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6eed122b-da6c-430b-89fe-1a2231446f22",
+      "source_question_id": "fa0c14c6-de94-4a4e-b163-48646c33dee3",
+      "last_mod": 637303343567463883,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5768ce4c-19ef-4fbb-9a03-1b672e49ac47",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for osiris score.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "7eed8c68-ac75-45e4-85f7-46b25c272add",
+      "source_question_id": "5768ce4c-19ef-4fbb-9a03-1b672e49ac47",
+      "last_mod": 637303343567463994,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ee01ccb3-5f58-41aa-8580-07c86a008770",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for ai score.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "837cdead-42e3-496d-8497-a0207eb59432",
+      "source_question_id": "ee01ccb3-5f58-41aa-8580-07c86a008770",
+      "last_mod": 637303343567464087,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5d225f8f-cdaa-4a7f-9f28-ffa57076a977",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for ost score.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "021c064a-8f1a-4bf2-b4aa-70aa952cf9a8",
+      "source_question_id": "5d225f8f-cdaa-4a7f-9f28-ffa57076a977",
+      "last_mod": 637303343567464175,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3dc48936-33a2-492b-8390-acd03175a0e6",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Diabetes mellitus",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "4a037349-ecbf-4928-b295-bae78ffb95e3",
+      "source_question_id": "3dc48936-33a2-492b-8390-acd03175a0e6",
+      "last_mod": 637303343565645405,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f54e8d59-c58d-457c-825d-39552e2ab6ca",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "8937e7a4-79cc-40bc-9745-0a7162c7ceb1",
+      "source_question_id": "f54e8d59-c58d-457c-825d-39552e2ab6ca",
+      "last_mod": 637303343565645488,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "af7e8fb3-1f17-47c6-aadb-ef4734a9413a",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9d32e6e7-96a9-4069-9da1-8095c9ef6d51",
+      "source_question_id": "af7e8fb3-1f17-47c6-aadb-ef4734a9413a",
+      "last_mod": 637303343565645521,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0142b1fe-0abb-462a-b6b3-922ed9e5df22",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "c18caffe-3b59-4f7b-b374-36bc86430df7",
+      "source_question_id": "0142b1fe-0abb-462a-b6b3-922ed9e5df22",
+      "last_mod": 637303343565645542,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f1c1da15-a806-4df1-a4e3-e94a89813eed",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for oral glucose tolerance\r\ntest.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "06c56acb-9b17-4e3a-ace6-df10d1720e84",
+      "source_question_id": "f1c1da15-a806-4df1-a4e3-e94a89813eed",
+      "last_mod": 637303343565707424,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d482816a-7caa-4bb4-96f8-c51c7b5ece59",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for fasting plasma glucose.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "d1ee17f3-593a-4768-84bb-6d8bb5414ef9",
+      "source_question_id": "d482816a-7caa-4bb4-96f8-c51c7b5ece59",
+      "last_mod": 637303343565707494,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "733fca9c-661c-45a2-8b68-7aa00ba3c64b",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for hemoglobin a1c.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "122aa8bf-0e7f-4f4e-a6aa-575ca638a9d4",
+      "source_question_id": "733fca9c-661c-45a2-8b68-7aa00ba3c64b",
+      "last_mod": 637303343565707521,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "35f879a2-17da-43cf-9711-7874c20283d9",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "African Americans",
+      "Overweight",
+      "Obesity, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "74df3c94-8dbd-4274-bec7-8aadba29adb7",
+      "source_question_id": "35f879a2-17da-43cf-9711-7874c20283d9",
+      "last_mod": 637303343566258422,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "cc707b20-55a6-4b2b-a701-55e5222e2a6e",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for diastolic blood pressure.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f7f6f450-79a6-43cb-b4fa-7e82b4d503a1",
+      "source_question_id": "cc707b20-55a6-4b2b-a701-55e5222e2a6e",
+      "last_mod": 637303343566258330,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d813a6db-8510-4f8f-af49-ae4a20a5069b",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for systolic blood pressure.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "c6c9f420-7dfd-4c1b-a1da-5bc4229b3974",
+      "source_question_id": "d813a6db-8510-4f8f-af49-ae4a20a5069b",
+      "last_mod": 637303343566258393,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ad35d6f6-796f-4b22-9baa-42b27548a72e",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "history of transactional sex",
+      "Imprisonment and other incarceration",
+      "Human immunodeficiency virus HIV disease",
+      "man who has sex with men"
+    ],
+    "answer_recipient": {
+      "id": "75992fcf-916d-4f9a-ba3b-5a4c7cbd2f59",
+      "source_question_id": "ad35d6f6-796f-4b22-9baa-42b27548a72e",
+      "last_mod": 637303343568765771,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "60eaded3-999d-440e-a124-e671d4acc9f5",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f22b345c-041f-4f58-9112-74d6ed3e4bea",
+      "source_question_id": "60eaded3-999d-440e-a124-e671d4acc9f5",
+      "last_mod": 637303343568765673,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0f8aa007-6532-4d08-a77b-68f0a5d69a3d",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "4d7047f3-b838-4ed1-8dee-cdb8b38f2e18",
+      "source_question_id": "0f8aa007-6532-4d08-a77b-68f0a5d69a3d",
+      "last_mod": 637303343568765737,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "741bbc21-c2b7-4382-a1e8-403d8f90ce28",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6b3e5cc7-54f8-4b48-80c5-6d9416ec6e0c",
+      "source_question_id": "741bbc21-c2b7-4382-a1e8-403d8f90ce28",
+      "last_mod": 637303343564191354,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "6fbef33b-4a9f-40be-8811-bac1c2066a82",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "e0b6d2e3-293a-489b-9ea4-f4dc77a2c47b",
+      "source_question_id": "6fbef33b-4a9f-40be-8811-bac1c2066a82",
+      "last_mod": 637303343564191572,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "4a88ef13-457f-4201-9660-c0340c4fe8cd",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "a645f1d0-f2cd-40a7-b8b4-521894478e0d",
+      "source_question_id": "4a88ef13-457f-4201-9660-c0340c4fe8cd",
+      "last_mod": 637303343564212933,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3ffa87e9-2735-4b4d-b58b-d32b8fd55fa8",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "de34d54c-71aa-4c15-9003-7d07404b7c19",
+      "source_question_id": "3ffa87e9-2735-4b4d-b58b-d32b8fd55fa8",
+      "last_mod": 637303343564212967,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "fcf6b140-08b3-4a0c-90a6-3e14afcfd047",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "489adcaa-6bfb-4fe9-aeee-96a3b84317a6",
+      "source_question_id": "fcf6b140-08b3-4a0c-90a6-3e14afcfd047",
+      "last_mod": 637303343564281276,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "601ef8af-45b2-4c59-b3ff-82a133d67011",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "d4a911dd-0166-4fd9-91ce-fb79bee9c5e2",
+      "source_question_id": "601ef8af-45b2-4c59-b3ff-82a133d67011",
+      "last_mod": 637303343564281332,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "733c7c85-c8e0-48d6-ad3c-74bb4ebe09bc",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Woman after birth",
+      "Pregnant state, incidental"
+    ],
+    "answer_recipient": {
+      "id": "ee0b2854-0d36-4aa3-8f40-b719bb917e83",
+      "source_question_id": "733c7c85-c8e0-48d6-ad3c-74bb4ebe09bc",
+      "last_mod": 637303343564436403,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f90f4506-b60b-4df6-8a88-fe08825aa935",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "89ce0c13-a2fd-457d-88da-79e2a99b34e0",
+      "source_question_id": "f90f4506-b60b-4df6-8a88-fe08825aa935",
+      "last_mod": 637303343564436335,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8aef0faf-2a17-4205-b2c8-df82aa418bc2",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "3d2f3c1f-a4c0-4384-b203-85be5c1b6354",
+      "source_question_id": "8aef0faf-2a17-4205-b2c8-df82aa418bc2",
+      "last_mod": 637303343564663447,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0493bfe0-8f15-4a65-b8e7-74bc5a8e5494",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "612b06e1-af8e-4da8-8071-6667c37eae18",
+      "source_question_id": "0493bfe0-8f15-4a65-b8e7-74bc5a8e5494",
+      "last_mod": 637303343564663505,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "20706991-3aac-4ab1-850c-3d8d011a3a7b",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "dc474846-8eb0-4cf6-8534-60f32efdf766",
+      "source_question_id": "20706991-3aac-4ab1-850c-3d8d011a3a7b",
+      "last_mod": 637303343564718420,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b6f5b3d0-c73d-4842-aacb-f2ee4a68ca7f",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "0c4c46c6-497f-4a0b-8608-ba553a18337c",
+      "source_question_id": "b6f5b3d0-c73d-4842-aacb-f2ee4a68ca7f",
+      "last_mod": 637303343564718498,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e45ab4c3-747a-42cd-8e5c-cb36cab324ec",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f14c479a-8496-4d38-9371-6794aa36065e",
+      "source_question_id": "e45ab4c3-747a-42cd-8e5c-cb36cab324ec",
+      "last_mod": 637303343564823623,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "354cae09-7cd3-4638-8057-a9a64b9f171f",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "d75c4d42-3b3d-43b6-9903-3e29427726fe",
+      "source_question_id": "354cae09-7cd3-4638-8057-a9a64b9f171f",
+      "last_mod": 637303343564823672,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "76976258-7505-4feb-a918-cd97b0d0d906",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "0624e202-19b1-4ab1-9720-6f29de033375",
+      "source_question_id": "76976258-7505-4feb-a918-cd97b0d0d906",
+      "last_mod": 637303343564844599,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7c771038-a3ce-44f8-b91b-6bbceaf3d252",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f1221b0c-0ec8-44ba-8a6e-b8285df893ac",
+      "source_question_id": "7c771038-a3ce-44f8-b91b-6bbceaf3d252",
+      "last_mod": 637303343564844660,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7f59e035-9e82-47da-a48b-bf825688e6f7",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "187e081f-2624-4a4a-a48d-f963cbc63b5b",
+      "source_question_id": "7f59e035-9e82-47da-a48b-bf825688e6f7",
+      "last_mod": 637303343565049889,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c049452e-f726-495b-8779-9accce558053",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "3ad01d02-61f3-4124-86af-3cebc46f200d",
+      "source_question_id": "c049452e-f726-495b-8779-9accce558053",
+      "last_mod": 637303343565049922,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7d8602f8-b51b-4659-87c3-99fd3b6cab39",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "34013810-9385-4b57-a504-e74192e0ad26",
+      "source_question_id": "7d8602f8-b51b-4659-87c3-99fd3b6cab39",
+      "last_mod": 637303343565099386,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "afcabd98-18a5-4502-8ed7-a594522fcddb",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6f491157-d417-4a32-b0c9-2449d2f4ef1a",
+      "source_question_id": "afcabd98-18a5-4502-8ed7-a594522fcddb",
+      "last_mod": 637303343565099437,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "aaec4430-f1ad-47bd-8977-91fbcc203d22",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "d011b907-6446-46ab-9e6a-2501dc7bd93c",
+      "source_question_id": "aaec4430-f1ad-47bd-8977-91fbcc203d22",
+      "last_mod": 637303343565359777,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c7515b85-378e-4db6-bafb-2b8b09c9abad",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "2a9bf263-069a-4e01-ac21-0fffb8da56a6",
+      "source_question_id": "c7515b85-378e-4db6-bafb-2b8b09c9abad",
+      "last_mod": 637303343565359830,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "75f91b97-70c0-42f0-90cc-a9d67c6ba878",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Hepatitis B vaccinated as infant",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "8f7fb3b8-4b4b-4600-b5d1-9dc4ccdc1fac",
+      "source_question_id": "75f91b97-70c0-42f0-90cc-a9d67c6ba878",
+      "last_mod": 637303343566388230,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "83350ddf-605b-498c-bcb1-bcee9133d60c",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for parents born in country with hepatitis b prevalence.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f6241bed-c65f-48cf-a130-02ca11c6f2e0",
+      "source_question_id": "83350ddf-605b-498c-bcb1-bcee9133d60c",
+      "last_mod": 637303343566388507,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "2463dcdb-3491-4ed5-9d12-3f3634228f38",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "adcb6e7b-d2b2-44b8-b535-de80f2d570d9",
+      "source_question_id": "2463dcdb-3491-4ed5-9d12-3f3634228f38",
+      "last_mod": 637303343566486833,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "71870e21-0693-4a4a-9d97-2dcc01a125ba",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9074b8de-2aa2-4961-8298-cd03ac9e8f8d",
+      "source_question_id": "71870e21-0693-4a4a-9d97-2dcc01a125ba",
+      "last_mod": 637303343566486890,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9199ccac-1a53-4c8b-8be9-af2c5c38a5e1",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Limitation of activities due to disability",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "699c50d9-cefd-425c-bdb8-e36d90f343da",
+      "source_question_id": "9199ccac-1a53-4c8b-8be9-af2c5c38a5e1",
+      "last_mod": 637303343566693389,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f632ea6a-d6f0-4af0-bf85-f59a45ac864a",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "466b4f1e-c66b-4310-b4f6-853419d506bf",
+      "source_question_id": "f632ea6a-d6f0-4af0-bf85-f59a45ac864a",
+      "last_mod": 637303343566693434,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "36117e88-4498-4a6e-a6e4-595c1cb64365",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "bc003279-2c8a-44cf-b646-adada61b7261",
+      "source_question_id": "36117e88-4498-4a6e-a6e4-595c1cb64365",
+      "last_mod": 637303343566717431,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "dc7c4cda-dd63-4af8-941a-0a28c8aad168",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "863d4bd3-0bb5-472e-8249-c30ad2e2e46f",
+      "source_question_id": "dc7c4cda-dd63-4af8-941a-0a28c8aad168",
+      "last_mod": 637303343566717500,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ed3f21af-89ce-44d1-9290-df81ebdca376",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: F17.21 Nicotine dependence, cigarettes",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9b7af5de-470d-413a-9b06-d994a16a64fb",
+      "source_question_id": "ed3f21af-89ce-44d1-9290-df81ebdca376",
+      "last_mod": 637303343567193646,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ebab3ed7-0426-499a-9cc4-ded0f851a72c",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for [[f7.211: nicotine dependence, cigarettes, in remission] and duration  of [f7.211: nicotine dependence, cigarettes, in remission].",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f1ad2f38-94d6-4a2d-9605-a69a0bfde641",
+      "source_question_id": "ebab3ed7-0426-499a-9cc4-ded0f851a72c",
+      "last_mod": 637303343567193859,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5508a046-a5d2-41d0-a416-caf4726f875d",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "b7cc92de-39bc-4e59-b38a-215d45c61cb1",
+      "source_question_id": "5508a046-a5d2-41d0-a416-caf4726f875d",
+      "last_mod": 637303343567217963,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8cb3feec-84e7-4b7b-a902-b85a6aa72092",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "deb54834-f980-41c5-b41f-a41c4556e626",
+      "source_question_id": "8cb3feec-84e7-4b7b-a902-b85a6aa72092",
+      "last_mod": 637303343567218018,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5d55a3f0-a452-4b6f-8f2b-e65a809647e2",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1029b987-da2c-41b3-8bb0-e0f9e6363cb4",
+      "source_question_id": "5d55a3f0-a452-4b6f-8f2b-e65a809647e2",
+      "last_mod": 637303343567594324,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "16b9c85f-3740-4abd-8111-f08802a026d8",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for postpartum.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "2fbd35a2-ac8f-4e9c-9b67-b67119acc2ef",
+      "source_question_id": "16b9c85f-3740-4abd-8111-f08802a026d8",
+      "last_mod": 637303343567594651,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "cde6cb85-bcf0-49fa-8822-9e44e2bd5ba9",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Other reduced mobility",
+      "Abnormalities of gait and mobility",
+      "History of falling"
+    ],
+    "answer_recipient": {
+      "id": "37a7d73e-fdb9-4bc5-9511-1395e2788f59",
+      "source_question_id": "cde6cb85-bcf0-49fa-8822-9e44e2bd5ba9",
+      "last_mod": 637303343567953327,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3c8e28d2-b156-455c-83a7-a2fcb61184af",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for tug test.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "4241a9cd-61c4-4f4a-abf9-549630aa93ea",
+      "source_question_id": "3c8e28d2-b156-455c-83a7-a2fcb61184af",
+      "last_mod": 637303343567953144,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "68a3126f-10bc-490d-8486-08f663811025",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "a6cda5ff-e015-46d3-87b4-7f93de6504c7",
+      "source_question_id": "68a3126f-10bc-490d-8486-08f663811025",
+      "last_mod": 637303343568027073,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "db4006e1-d1d9-49ef-946a-3120702c87da",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "ded61383-f3e0-44f4-bdcb-784fa4469c4c",
+      "source_question_id": "db4006e1-d1d9-49ef-946a-3120702c87da",
+      "last_mod": 637303343568027102,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d09b5d82-0923-4bdb-a02e-c2764f44833b",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f432f251-7ff3-45de-b776-1f2b6e2dbbe1",
+      "source_question_id": "d09b5d82-0923-4bdb-a02e-c2764f44833b",
+      "last_mod": 637303343568082751,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d1d3369f-f022-4023-a7d8-3340d8f401bb",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "441f83d1-1fc3-4bd5-9fd6-bf8ca4d3cf73",
+      "source_question_id": "d1d3369f-f022-4023-a7d8-3340d8f401bb",
+      "last_mod": 637303343568082821,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9227898e-8031-4712-b822-ff2f24120054",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f489dc43-355f-4ce6-b75c-dbd549b08834",
+      "source_question_id": "9227898e-8031-4712-b822-ff2f24120054",
+      "last_mod": 637303343568262973,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "803d9bef-03f5-467f-b405-61536556ba2f",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "51c63101-7f53-4218-b1d5-ebcd004cd2d8",
+      "source_question_id": "803d9bef-03f5-467f-b405-61536556ba2f",
+      "last_mod": 637303343568263032,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8f26020e-0b53-4c76-80ea-b1accd6ce371",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "7e2c68b8-901a-4e2e-acd8-4c2935d0662a",
+      "source_question_id": "8f26020e-0b53-4c76-80ea-b1accd6ce371",
+      "last_mod": 637303343568379449,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ecab5778-3331-4450-b412-b574759c48fd",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6e865d78-27d6-42d2-aa66-6e664834e8d0",
+      "source_question_id": "ecab5778-3331-4450-b412-b574759c48fd",
+      "last_mod": 637303343568379479,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0afea62c-7c08-48c6-a995-bd7871032ba7",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Symptoms of tuberculosis",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "cd45cb20-8bdc-4235-8d30-3af3c82d2d47",
+      "source_question_id": "0afea62c-7c08-48c6-a995-bd7871032ba7",
+      "last_mod": 637303343568855117,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8797a9cc-af27-4458-bfbe-e38c3e567c50",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "45701d8a-f8c9-4bd2-9440-7f80e815ec7b",
+      "source_question_id": "8797a9cc-af27-4458-bfbe-e38c3e567c50",
+      "last_mod": 637303343568855148,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8957a929-7fd7-4baf-8b0b-68e6937ae143",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "53dbc4ff-39b6-4a51-9046-002821c271bc",
+      "source_question_id": "8957a929-7fd7-4baf-8b0b-68e6937ae143",
+      "last_mod": 637303343568941302,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "66875132-f17a-43aa-baac-b5f5d9252413",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "361cf950-873a-46ea-b7aa-aae7cff9ae7c",
+      "source_question_id": "66875132-f17a-43aa-baac-b5f5d9252413",
+      "last_mod": 637303343568941358,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e3c96f37-4c2f-4643-8187-9e83939aebe7",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Ever smoker",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "17fedc74-d079-493d-875d-55845c154c26",
+      "source_question_id": "e3c96f37-4c2f-4643-8187-9e83939aebe7",
+      "last_mod": 637303343564154095,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f6474842-f9f2-4093-9dde-d7702e8b6130",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "40d6fa61-5fde-467a-8d1d-83dafda26c90",
+      "source_question_id": "f6474842-f9f2-4093-9dde-d7702e8b6130",
+      "last_mod": 637303343564166728,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9e17c3ea-dedb-43c1-bdbd-9ed7ba76ee4f",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "3eb32253-7f16-4839-abe8-c4fb31e857b0",
+      "source_question_id": "9e17c3ea-dedb-43c1-bdbd-9ed7ba76ee4f",
+      "last_mod": 637303343564223186,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ea3b7bac-9d14-49f3-ada9-b92e5be6c600",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "a327e809-df09-402e-b6d2-43b5eb0ab1c1",
+      "source_question_id": "ea3b7bac-9d14-49f3-ada9-b92e5be6c600",
+      "last_mod": 637303343564255744,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "45e81688-210f-45c6-bbba-914fc4b134e5",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Family history abdominal aortic aneurysm in a first-degree relative",
+      "Essential (primary ) hypertension",
+      "Pure hypercholesterolemia, unspecified",
+      "Atherosclerosis",
+      "Cerebrovascular disease, unspecified",
+      "Atherosclerotic heart disease of native coronary artery without angina pectoris",
+      "History of vascular aneurysms"
+    ],
+    "answer_recipient": {
+      "id": "25b3d283-b272-46e6-99f2-831af840de3f",
+      "source_question_id": "45e81688-210f-45c6-bbba-914fc4b134e5",
+      "last_mod": 637303343564397209,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0b074d53-bdf6-4510-a40d-92103eb4a3f4",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Geriatric patient",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "21ba5221-1517-4208-9d6a-f73c2f47e3b0",
+      "source_question_id": "0b074d53-bdf6-4510-a40d-92103eb4a3f4",
+      "last_mod": 637303343564445295,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e0c3a365-69d0-44c8-ab7f-0276124925a3",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Encounter for screening for depression",
+      "Geriatric Depression Scale"
+    ],
+    "answer_recipient": {
+      "id": "dee572bb-f048-4a7f-b489-08aea89f09d8",
+      "source_question_id": "e0c3a365-69d0-44c8-ab7f-0276124925a3",
+      "last_mod": 637303343564467687,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c508c054-3057-4a07-be0e-54e52c36b59d",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Woman after birth",
+      "Pregnant state, incidental"
+    ],
+    "answer_recipient": {
+      "id": "3e6b9f7c-1361-4b82-a53f-a199dd6be399",
+      "source_question_id": "c508c054-3057-4a07-be0e-54e52c36b59d",
+      "last_mod": 637303343564488258,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "72b61399-805d-461a-b0af-7a8185215f38",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Encounter for screening for depression",
+      "Edinburgh Postnatal Depression Scale"
+    ],
+    "answer_recipient": {
+      "id": "28b35050-8956-4dec-bffc-7418740544f8",
+      "source_question_id": "72b61399-805d-461a-b0af-7a8185215f38",
+      "last_mod": 637303343564512220,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9179d16e-bddd-4fc8-afff-5f2655d812a1",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Encounter for screening for depression",
+      "Hospital Anxiety and Depression Scale",
+      "Patient Health Questionnaire"
+    ],
+    "answer_recipient": {
+      "id": "a11ea394-2b45-465c-b8b3-a6552a00aea8",
+      "source_question_id": "9179d16e-bddd-4fc8-afff-5f2655d812a1",
+      "last_mod": 637303343564547132,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "1417ace7-d134-4eb6-8946-ce45fe41734e",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "2869c785-486f-4f69-8279-53c67df16c86",
+      "source_question_id": "1417ace7-d134-4eb6-8946-ce45fe41734e",
+      "last_mod": 637303343564589515,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3a70d029-7376-455b-8e4d-49bb1279aaf4",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "d60e0deb-0355-4ab8-8b8a-66f8cbe43f27",
+      "source_question_id": "3a70d029-7376-455b-8e4d-49bb1279aaf4",
+      "last_mod": 637303343564605798,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "40d87ac4-6d8f-491a-9376-eecb4cc8ae90",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Hyperlipidemia, unspecified",
+      "Essential (primary ) hypertension"
+    ],
+    "answer_recipient": {
+      "id": "715219f9-bbf5-4876-a659-5d15f64e72b0",
+      "source_question_id": "40d87ac4-6d8f-491a-9376-eecb4cc8ae90",
+      "last_mod": 637303343564639991,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8dd28f08-8e24-41f3-b189-724997294546",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "E08-E13 Diabetes mellitus",
+      "Elevated blood glucose level"
+    ],
+    "answer_recipient": {
+      "id": "59f8e6b2-9df4-4c99-9cc3-bea4bdd506e9",
+      "source_question_id": "8dd28f08-8e24-41f3-b189-724997294546",
+      "last_mod": 637303343564697306,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "be5191c5-09b7-4b87-8c5b-7e7affa16046",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "E08-E13 Diabetes mellitus",
+      "Elevated blood glucose level",
+      "Hyperlipidemia, unspecified",
+      "Essential (primary ) hypertension"
+    ],
+    "answer_recipient": {
+      "id": "c64e5f3d-ca5d-474b-93b5-dd4355df6313",
+      "source_question_id": "be5191c5-09b7-4b87-8c5b-7e7affa16046",
+      "last_mod": 637303343564790746,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "44762586-16f1-4950-8c02-db5136f3bc94",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "b1372a0d-bc09-4f2d-bd43-e6d8f11819c1",
+      "source_question_id": "44762586-16f1-4950-8c02-db5136f3bc94",
+      "last_mod": 637303343564801114,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "1f39e95f-4d6a-4b0f-a84f-b5a6cb3bae6c",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "c65ccd99-9cb4-4c5f-bc76-c16f801994aa",
+      "source_question_id": "1f39e95f-4d6a-4b0f-a84f-b5a6cb3bae6c",
+      "last_mod": 637303343564857608,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d78101ca-c074-4630-a43a-d0a1bc2d258c",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Family history of malignant neoplasm of breast",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "105e2bd7-de3f-42c1-93d7-ffcf424aa4ae",
+      "source_question_id": "d78101ca-c074-4630-a43a-d0a1bc2d258c",
+      "last_mod": 637303343564869749,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7dc7ee72-edac-4739-b742-de9b4e8dea4f",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Woman after birth",
+      "Pregnant state, incidental"
+    ],
+    "answer_recipient": {
+      "id": "bebfe706-8ed3-4ce9-b83f-c534cf4238b6",
+      "source_question_id": "7dc7ee72-edac-4739-b742-de9b4e8dea4f",
+      "last_mod": 637303343564889730,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "bf80b190-12ae-4bbe-8638-1638f37fd329",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Child with P07.30 Preterm newborn, unspecified weeks of gestation",
+      "Galactosemia",
+      "Child with Metabolic condition",
+      "Breastfeeding contraindications"
+    ],
+    "answer_recipient": {
+      "id": "92711823-eb8c-4ba5-825b-57c5bd6621df",
+      "source_question_id": "bf80b190-12ae-4bbe-8638-1638f37fd329",
+      "last_mod": 637303343564941607,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d7474ce4-e0fc-4abc-81a0-387be89696d8",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "family history of  BRCA 1/2 gene mutations",
+      "family history of peritoneal cancer",
+      "Personal history of malignant neoplasm of other female genital organs",
+      "Personal history of malignant neoplasm of ovary",
+      "Family history of malignant neoplasm of brest"
+    ],
+    "answer_recipient": {
+      "id": "ee5aa02c-a363-4417-b3c0-8f1ff83e58f4",
+      "source_question_id": "d7474ce4-e0fc-4abc-81a0-387be89696d8",
+      "last_mod": 637303343565013903,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "1a2c2287-5601-4212-b2f7-83b46350f0c5",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "1ba5d133-fb81-48f4-bd60-8586ca267133",
+      "source_question_id": "1a2c2287-5601-4212-b2f7-83b46350f0c5",
+      "last_mod": 637303343565020274,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "03570fb5-c7c9-412a-95de-b8d66b98d55a",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: ever smoker",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "385e19bd-802a-47f2-8589-4abe4760821d",
+      "source_question_id": "03570fb5-c7c9-412a-95de-b8d66b98d55a",
+      "last_mod": 637303343565026991,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "014fbc57-1075-457a-b0ba-cfdd79f8af49",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9d09e375-2c88-4bdd-83ff-46ad56a29699",
+      "source_question_id": "014fbc57-1075-457a-b0ba-cfdd79f8af49",
+      "last_mod": 637303343565034132,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "064b0dde-1569-43e6-b441-fc0fe09ae096",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Diethylstilbestrol treatment",
+      "Immunodeficiency, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "efad0cc5-fe81-4669-8ad4-0529d53361e8",
+      "source_question_id": "064b0dde-1569-43e6-b441-fc0fe09ae096",
+      "last_mod": 637303343565125497,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7d272674-8fda-46d1-9c5d-b686fc70d340",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Diethylstilbestrol treatment",
+      "Immunodeficiency, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "d443e46f-5463-46d1-9bff-af91e724e7ad",
+      "source_question_id": "7d272674-8fda-46d1-9c5d-b686fc70d340",
+      "last_mod": 637303343565146092,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "a42c067c-e66c-461a-9629-6d62997a4e45",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "d76913cb-5865-4021-8c16-7492b4cfe1e2",
+      "source_question_id": "a42c067c-e66c-461a-9629-6d62997a4e45",
+      "last_mod": 637303343565157211,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b5b55554-6d7c-4e65-8b82-c890491c3f1a",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Acquired absence of both cervix and uterus",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "14720fc7-f7d3-452c-84d2-5499ebbe9b84",
+      "source_question_id": "b5b55554-6d7c-4e65-8b82-c890491c3f1a",
+      "last_mod": 637303343565173261,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "196eed64-6b10-484f-b54e-0c36cf517eb4",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "8072fcbc-5f50-4cb5-931e-f9d7672de588",
+      "source_question_id": "196eed64-6b10-484f-b54e-0c36cf517eb4",
+      "last_mod": 637303343565182761,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d80cf128-86d3-4386-87fc-7b8f8c9b36cf",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Sexually active",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "4b9513f1-37cc-487c-8fbd-71e22dfb599f",
+      "source_question_id": "d80cf128-86d3-4386-87fc-7b8f8c9b36cf",
+      "last_mod": 637303343565190649,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d445e900-5e23-4b5f-936e-bd98c1a418a0",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "64f2d7ab-2a04-4a9c-a283-c60c9d9639cc",
+      "source_question_id": "d445e900-5e23-4b5f-936e-bd98c1a418a0",
+      "last_mod": 637303343565202792,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3775c44d-ffe2-4158-a3cc-f72a842e7661",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "partner with concurrent partners",
+      "more than 1 sex partner",
+      "inconsistent\rcondom use",
+      "Military recruit",
+      "Imprisonment and other incarceration",
+      "history of sexually transmitted infections",
+      "sexually transmitted infections",
+      "transactional sex",
+      "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission",
+      "more than 1 sex partner",
+      "new sex partners",
+      "partner with concurrent partners"
+    ],
+    "answer_recipient": {
+      "id": "f313d61b-538f-4bff-8050-87d50240916c",
+      "source_question_id": "3775c44d-ffe2-4158-a3cc-f72a842e7661",
+      "last_mod": 637303343565340258,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "56940c12-d734-478e-b2dc-045d464bb8de",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "074dbf76-7138-4e88-87c0-eb91b2403291",
+      "source_question_id": "56940c12-d734-478e-b2dc-045d464bb8de",
+      "last_mod": 637303343565369191,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "6f5ac4ec-a748-4d9c-9278-29a8fc4a636c",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Ulcerative colitis",
+      "Crohn's disease",
+      "Malignant neoplasm of anus and anal canal",
+      "Malignant neoplasm of rectum",
+      "Malignant neoplasm of rectosigmoid junction",
+      "Malignant neoplasm of colon",
+      "Z85.04Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus",
+      "Z85.03 Personal history of malignant neoplasm of large intestine",
+      "Family history of colorectal cancer",
+      "Benign neoplasm of colon, rectum, anus and anal canal",
+      "Family history of Lynch Syndrome or Familial adenomatous polyposis",
+      "Lynch Syndrome"
+    ],
+    "answer_recipient": {
+      "id": "424f3af6-a2f5-4633-bf47-8c46dd8f018c",
+      "source_question_id": "6f5ac4ec-a748-4d9c-9278-29a8fc4a636c",
+      "last_mod": 637303343565588568,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e007f12c-bc60-4e09-877f-48dfbdb58092",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Native Hawaiians or Pacific Islanders",
+      "Hispanics or Latinos",
+      "Asian Americans",
+      "Alaskan Natives",
+      "American Indians",
+      "African Americans",
+      "E28.2Polycystic ovarian syndrome",
+      "Personal history of gestational diabetes",
+      "Family history of diabetes mellitus"
+    ],
+    "answer_recipient": {
+      "id": "8e47f7b0-2213-4404-bca8-ae7ad0b71fbf",
+      "source_question_id": "e007f12c-bc60-4e09-877f-48dfbdb58092",
+      "last_mod": 637303343565808170,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "393ac087-cbd9-4e16-808a-70f2ad0d36a4",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "65583377-a861-470d-b1f8-0c23636485af",
+      "source_question_id": "393ac087-cbd9-4e16-808a-70f2ad0d36a4",
+      "last_mod": 637303343565818496,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c67aab29-2367-4fbf-a8e4-16a1bced3627",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "0cdbe372-d636-4030-a8d9-4697fc738de3",
+      "source_question_id": "c67aab29-2367-4fbf-a8e4-16a1bced3627",
+      "last_mod": 637303343565826696,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ef029217-f08e-4661-b766-d72a392dc98c",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Elevated blood glucose level",
+      "Metabolic syndrome",
+      "Hyperlipidemia, unspecified",
+      "Essential (primary ) hypertension"
+    ],
+    "answer_recipient": {
+      "id": "ad38860f-e0b5-4106-aa89-5b0d93922fe1",
+      "source_question_id": "ef029217-f08e-4661-b766-d72a392dc98c",
+      "last_mod": 637303343565871664,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "a54348a7-32ac-4076-8680-741650ba9efc",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Nicotine dependence, unspecified, uncomplicated",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "0c363053-bbe5-45d1-b91c-4a7a182ffa70",
+      "source_question_id": "a54348a7-32ac-4076-8680-741650ba9efc",
+      "last_mod": 637303343565908457,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ab8400c5-6eab-42e7-bccb-11a7bccee4d3",
+    "question_type": "autosolve",
+    "content": "This question is solved by the algorithm!",
+    "answer_type": "score",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "10f35fed-fc8f-4385-b295-7d043033b8fe",
+      "source_question_id": "ab8400c5-6eab-42e7-bccb-11a7bccee4d3",
+      "last_mod": 637303343565922721,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "547b0850-ba9e-43f5-a256-30c199c5b6d7",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "be15a837-aad7-4067-9ee3-f9d673534789",
+      "source_question_id": "547b0850-ba9e-43f5-a256-30c199c5b6d7",
+      "last_mod": 637303343565932476,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8587bccb-d66f-40a3-9e3e-4ca3946dea9e",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Diabetes mellitus",
+      "Other abnormal glucose",
+      "Hyperlipidemia, unspecified",
+      "Essential (primary ) hypertension",
+      "Obesity, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "0a5e5f1f-1d3e-4081-aace-b311d7731de8",
+      "source_question_id": "8587bccb-d66f-40a3-9e3e-4ca3946dea9e",
+      "last_mod": 637303343566003010,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "312e6e4d-ee2b-4046-a53e-3a3672b5a04f",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Interested and ready to make behavioral changes",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "fb511be1-a8d1-41b4-9b49-2c4890d6501a",
+      "source_question_id": "312e6e4d-ee2b-4046-a53e-3a3672b5a04f",
+      "last_mod": 637303343566010963,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "009750a2-bc95-4bc2-86f4-33b22c0609a5",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "f434b9d8-2d18-473f-9e82-d9b950c26507",
+      "source_question_id": "009750a2-bc95-4bc2-86f4-33b22c0609a5",
+      "last_mod": 637303343566019242,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e2116cbf-8db2-4e10-a9a4-75217bf30643",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Type 2 diabetes mellitus",
+      "Type 1 diabetes mellitus"
+    ],
+    "answer_recipient": {
+      "id": "ad083fd7-db68-4896-b2e0-ac22c327bac5",
+      "source_question_id": "e2116cbf-8db2-4e10-a9a4-75217bf30643",
+      "last_mod": 637303343566037244,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "55b3a6f8-bebd-4f1b-84f8-d2d641716251",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "02ea4a65-2f3e-4708-8c45-b2e7b97fbe33",
+      "source_question_id": "55b3a6f8-bebd-4f1b-84f8-d2d641716251",
+      "last_mod": 637303343566090912,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f01aa594-1cfc-4614-b9e1-919b5448a37f",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "c701f7d0-40db-4c49-bc23-0e19ebaaaa3a",
+      "source_question_id": "f01aa594-1cfc-4614-b9e1-919b5448a37f",
+      "last_mod": 637303343566108470,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b031fd82-f7ca-43f5-9d44-82e360c0f5ff",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: oral glucose challenge test",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "56242ff3-a7a2-4074-916d-c7884c116012",
+      "source_question_id": "b031fd82-f7ca-43f5-9d44-82e360c0f5ff",
+      "last_mod": 637303343566119382,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "2ecb0a11-243e-48b4-b909-0b2ee48abdce",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "3b871e34-82c5-448c-a53b-bb21586dbc43",
+      "source_question_id": "2ecb0a11-243e-48b4-b909-0b2ee48abdce",
+      "last_mod": 637303343566129172,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9bde47bb-a621-4a43-9c7f-f75339e23ed8",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "4b3f952a-c75f-4501-9ae2-603a54293052",
+      "source_question_id": "9bde47bb-a621-4a43-9c7f-f75339e23ed8",
+      "last_mod": 637303343566146243,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "4516583c-53a8-4f3e-b653-086ac2fa6819",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "7a03bb19-3dc6-41d5-bdc7-0ea8204923b4",
+      "source_question_id": "4516583c-53a8-4f3e-b653-086ac2fa6819",
+      "last_mod": 637303343566160411,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d16c0b69-b21e-4c00-89a9-315eb970f642",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "910fb421-5dce-4f63-a01c-ef15e1c2cb8f",
+      "source_question_id": "d16c0b69-b21e-4c00-89a9-315eb970f642",
+      "last_mod": 637303343566269732,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b199d693-fc8d-4f4b-b893-dabef4229bf7",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: born in US",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "296735a9-a120-4e3c-81af-36355277c15a",
+      "source_question_id": "b199d693-fc8d-4f4b-b893-dabef4229bf7",
+      "last_mod": 637303343566277684,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5a69d9d6-0e36-41ce-a609-ba19c1b8bc96",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Personal history of immunosupression therapy",
+      "Dependence on renal dialysis",
+      "sexual partener of person with HBV",
+      "household contact of person with HBV",
+      "man who has sex with men",
+      "injection drug users",
+      "Human immunodeficiency virus HIV disease"
+    ],
+    "answer_recipient": {
+      "id": "16ee0663-a7ef-4681-8f44-4b3a1e5596b2",
+      "source_question_id": "5a69d9d6-0e36-41ce-a609-ba19c1b8bc96",
+      "last_mod": 637303343566364458,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9a952019-bcc0-4918-99ce-00f26f9fb4dc",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for born in country with hepatitis b prevalence.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1cde3922-d1ae-4b49-b648-64dff9277b69",
+      "source_question_id": "9a952019-bcc0-4918-99ce-00f26f9fb4dc",
+      "last_mod": 637303343566432246,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "39882338-38cd-4673-b73b-5d1ff3ac8ba3",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "b89b343d-2196-4dec-9f20-62ce44c77fc4",
+      "source_question_id": "39882338-38cd-4673-b73b-5d1ff3ac8ba3",
+      "last_mod": 637303343566445841,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "33c2d0bc-8fbf-49c2-a7cf-dd95cb2a098d",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "a23b864c-eeca-43d0-acd8-30b7b856f5fb",
+      "source_question_id": "33c2d0bc-8fbf-49c2-a7cf-dd95cb2a098d",
+      "last_mod": 637303343566458857,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "541d46db-28cf-4199-a104-beb8cd7d70ab",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Encounter for delivery",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6cf12a12-7878-4d67-a6f4-326e9494aa24",
+      "source_question_id": "541d46db-28cf-4199-a104-beb8cd7d70ab",
+      "last_mod": 637303343566499304,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "00c18946-bf51-4466-8cf0-9377e982c2cd",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Persons who request testing for sexually transmitted infections",
+      "sex partner at high-risk category of sexually transmitted infections",
+      "sex partner who is living with HIV",
+      "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission",
+      "A 64 Unspecified sexually transmitted disease",
+      "transactional sex",
+      "unknown partner HIV status",
+      "more than 1 partner",
+      "inconsistent condom use",
+      "vaginal intercourse",
+      "anal intercourse without a condom",
+      "F19.10 Other psychoactive substance abuse, uncomplicated",
+      "man who has sex with men",
+      "new sex partners"
+    ],
+    "answer_recipient": {
+      "id": "19c42015-7e07-4c3f-ad0c-852707c8e63d",
+      "source_question_id": "00c18946-bf51-4466-8cf0-9377e982c2cd",
+      "last_mod": 637303343566666302,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7f4f72c5-f535-404c-8a1d-c2a6402f9781",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "79326836-00a1-4747-80c8-ed1fe50e2472",
+      "source_question_id": "7f4f72c5-f535-404c-8a1d-c2a6402f9781",
+      "last_mod": 637303343566674169,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "fbb40a5b-9224-4ddb-8842-2f438fd3a96b",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: women of reproductive age",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "5026a6eb-f38f-47eb-b514-c3da74454617",
+      "source_question_id": "fbb40a5b-9224-4ddb-8842-2f438fd3a96b",
+      "last_mod": 637303343566700545,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7dc8425c-55b0-49e5-af67-bd2310a29834",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for pack-year.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "90901abb-d94f-4122-82c0-b1b71962e487",
+      "source_question_id": "7dc8425c-55b0-49e5-af67-bd2310a29834",
+      "last_mod": 637303343566847261,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0a2b4b23-5cf7-4ba0-8d32-e271b5e9db86",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Obesity, unspecified",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "c9725b16-741f-4c41-a407-7519feafe970",
+      "source_question_id": "0a2b4b23-5cf7-4ba0-8d32-e271b5e9db86",
+      "last_mod": 637303343567260225,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "422460e5-3e95-4f91-ab9c-0e89e7c617f1",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "b9e1498d-2ecb-4ab0-93cc-67eaf5c90ba6",
+      "source_question_id": "422460e5-3e95-4f91-ab9c-0e89e7c617f1",
+      "last_mod": 637303343567271000,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "1bf8997d-6d57-409a-a3ad-99758923c41d",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "8e5b404d-9705-4e8b-968c-f32c217eb557",
+      "source_question_id": "1bf8997d-6d57-409a-a3ad-99758923c41d",
+      "last_mod": 637303343567283736,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b5899cb6-f94d-4c6a-8389-27fb02ac6dd9",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Menopausal and female climacteric states",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9c5b4680-bb7b-497f-b298-7d653371b0eb",
+      "source_question_id": "b5899cb6-f94d-4c6a-8389-27fb02ac6dd9",
+      "last_mod": 637303343567304211,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "81896b8b-154f-4f8d-b1e0-5405d3d6e729",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Underweight",
+      "Nicotine dependence, unspecified, uncomplicated",
+      "Alcohol abuse, uncomplicated",
+      "Parental history of hip fracture"
+    ],
+    "answer_recipient": {
+      "id": "543beb29-870f-4866-816a-39f8bde9a0c2",
+      "source_question_id": "81896b8b-154f-4f8d-b1e0-5405d3d6e729",
+      "last_mod": 637303343567359440,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "dbbcebde-f3f1-4a00-8c00-fb6919e54212",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Long term (current) use of other agents affecting estrogen receptors and estrogen levels",
+      "Long term (current) use of aromatase inhibitors",
+      "Long term (current) use of steroids",
+      "untreated hyperthyroidism",
+      "metabolic bone disease"
+    ],
+    "answer_recipient": {
+      "id": "bd83ddd2-498b-4693-b380-8c764e1af9d6",
+      "source_question_id": "dbbcebde-f3f1-4a00-8c00-fb6919e54212",
+      "last_mod": 637303343567531088,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "550a42d4-7f69-4181-99ee-ca96c120b71e",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "51c2d08e-12e9-4b57-8177-14e8cb00b13d",
+      "source_question_id": "550a42d4-7f69-4181-99ee-ca96c120b71e",
+      "last_mod": 637303343567537146,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "02092f6d-85ee-4963-9444-ab90290329b5",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Major depressive disorder, recurrent",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "b5679eb1-a121-4508-8929-629d10fb31da",
+      "source_question_id": "02092f6d-85ee-4963-9444-ab90290329b5",
+      "last_mod": 637303343567609840,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "58638214-211e-4a28-9e28-f3c48763444a",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Other stressful life events affecting family and household",
+      "Anxiety disorder, unspecified",
+      "Adult and child abuse, neglect and other maltreatment, confirmed",
+      "Adult and child abuse, neglect and other maltreatment, suspected",
+      "Other absence of family member",
+      "adolescent parenthood",
+      "current depressive symptoms",
+      "Personal history of other mental and behavioral disorders"
+    ],
+    "answer_recipient": {
+      "id": "a3a019a2-0431-4d4f-a7f5-6ff035998281",
+      "source_question_id": "58638214-211e-4a28-9e28-f3c48763444a",
+      "last_mod": 637303343567758821,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "560cd508-d212-44c7-9c64-69bf288d88c1",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "7f9c00f4-6724-4354-bbe1-e27cb6e844c7",
+      "source_question_id": "560cd508-d212-44c7-9c64-69bf288d88c1",
+      "last_mod": 637303343567781526,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7fdeba85-5029-483c-9c91-51bad85be412",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "ba6d617e-280f-49cc-bffa-9ec9686aee8f",
+      "source_question_id": "7fdeba85-5029-483c-9c91-51bad85be412",
+      "last_mod": 637303343567804999,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "00db0462-6222-46ce-875e-5a3d2bde5416",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "807ea103-5d70-4188-b478-fd4eb3e84b5c",
+      "source_question_id": "00db0462-6222-46ce-875e-5a3d2bde5416",
+      "last_mod": 637303343567819660,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "bde34efb-d150-4396-b611-c01a3c3e7c1d",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: water supply deficient in fluoride",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1594723f-3b3f-428b-9804-e6e0c0506f79",
+      "source_question_id": "bde34efb-d150-4396-b611-c01a3c3e7c1d",
+      "last_mod": 637303343567827772,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c2b55a25-c2bd-44c2-93b2-943a5333187a",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "bf012a5d-cd4a-4518-8d24-6ec7acfad520",
+      "source_question_id": "c2b55a25-c2bd-44c2-93b2-943a5333187a",
+      "last_mod": 637303343567836939,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "c9da950f-c6c6-42a1-83d8-1cd0a9d7e996",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: primary tooth eruption",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "03071e93-b1e4-4a13-ac99-d3c889647915",
+      "source_question_id": "c9da950f-c6c6-42a1-83d8-1cd0a9d7e996",
+      "last_mod": 637303343567844462,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "380e76c3-1cf4-42ad-b0dd-4d7423ef43db",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: primary tooth eruption",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "5b768c70-cecd-4ed2-a301-56baec347132",
+      "source_question_id": "380e76c3-1cf4-42ad-b0dd-4d7423ef43db",
+      "last_mod": 637303343567851355,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "721d524a-7e81-47df-95b9-3ff7940d4f01",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "85839f10-1204-405c-bd25-e778ea581cf7",
+      "source_question_id": "721d524a-7e81-47df-95b9-3ff7940d4f01",
+      "last_mod": 637303343567860143,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3d5467fe-67f2-4ef1-b0ae-9a014e3b2913",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "community-dwelling",
+      "Age-related osteoporosis without current pathological fracture",
+      "Vitamin D deficiency, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "5386e81e-3a1d-4612-a298-ac3d4bc6bb53",
+      "source_question_id": "3d5467fe-67f2-4ef1-b0ae-9a014e3b2913",
+      "last_mod": 637303343568002143,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0f40351a-c52b-4bfc-a0e3-4a49f7e64eb2",
+    "question_type": "single_select",
+    "content": "What is your biological gender?",
+    "answer_type": "single_select",
+    "validation": [],
+    "selections": [
+      "Female",
+      "Male"
+    ],
+    "answer_recipient": {
+      "id": "ecdc0842-3f54-4cbd-8f60-7b72508afb53",
+      "source_question_id": "0f40351a-c52b-4bfc-a0e3-4a49f7e64eb2",
+      "last_mod": 637303343568010302,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "692a3eff-5e4a-484a-a070-eacd9a922e22",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for time passed from last screening.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "fb6ba418-50d3-4a62-8bb7-ba58523010a5",
+      "source_question_id": "692a3eff-5e4a-484a-a070-eacd9a922e22",
+      "last_mod": 637303343568041610,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "90f74ef7-914d-4a43-94a2-1ea86fc09cae",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: first prenatal visit done",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "580cb575-0175-484f-881b-694eb751ac49",
+      "source_question_id": "90f74ef7-914d-4a43-94a2-1ea86fc09cae",
+      "last_mod": 637303343568094180,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "2a542888-a30c-48f3-aa60-ad7ca704df3a",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Maternal care for anti-D Rh antibodies",
+      "Encounter for blood typing"
+    ],
+    "answer_recipient": {
+      "id": "923fe82a-d416-4535-ad92-e1fb7a46011d",
+      "source_question_id": "2a542888-a30c-48f3-aa60-ad7ca704df3a",
+      "last_mod": 637303343568125174,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "4e123e99-537e-473b-bb00-5373d3b25f67",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "unsensitized",
+      "Unspecified blood type, Rh negative"
+    ],
+    "answer_recipient": {
+      "id": "adaf4920-8573-4466-8d2a-9511e452b150",
+      "source_question_id": "4e123e99-537e-473b-bb00-5373d3b25f67",
+      "last_mod": 637303343568147728,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "a680928e-9f64-41fd-bac2-7abef2211022",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Rh(D) negative biological father",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9f521453-a2fb-4835-9f57-75d208ad0225",
+      "source_question_id": "a680928e-9f64-41fd-bac2-7abef2211022",
+      "last_mod": 637303343568157229,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d451c256-89db-48cf-9bc2-7b10ad651253",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Spontaneous abortion",
+      "(Induced) termination of pregnancy with unspecified complications",
+      "amniocentesis done"
+    ],
+    "answer_recipient": {
+      "id": "3c559c3f-e2af-46e5-9c42-f034c4872f3e",
+      "source_question_id": "d451c256-89db-48cf-9bc2-7b10ad651253",
+      "last_mod": 637303343568192432,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "8615065a-5c43-4975-96ae-e46f43522d4c",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "cc8a6724-cfa9-4b30-ab86-31a4c96d0cf6",
+      "source_question_id": "8615065a-5c43-4975-96ae-e46f43522d4c",
+      "last_mod": 637303343568279341,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "e13a6e5b-c1af-4148-b51b-55f5992a9321",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: unsensitized",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "91655f84-9fc3-4d5e-8144-ffb511167fb1",
+      "source_question_id": "e13a6e5b-c1af-4148-b51b-55f5992a9321",
+      "last_mod": 637303343568291219,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "5cf2237b-e646-4444-baa9-9e09618a855f",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for weeks of gestation.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "4703c329-5c77-4a04-a35e-09c128d40245",
+      "source_question_id": "5cf2237b-e646-4444-baa9-9e09618a855f",
+      "last_mod": 637303343568307108,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "a7021b30-543e-4a85-b06b-75359a4c31dd",
+    "question_type": "numerical",
+    "content": "Please indicate your most recent value for hours after delivery.",
+    "answer_type": "float",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "44f53a40-6333-4bd4-a537-458420590d82",
+      "source_question_id": "a7021b30-543e-4a85-b06b-75359a4c31dd",
+      "last_mod": 637303343568322164,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7237b5e2-e53d-4509-9355-295922915073",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Rh(D) positive infant",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1c7198dc-c547-4fa7-b68a-72e0b428a696",
+      "source_question_id": "7237b5e2-e53d-4509-9355-295922915073",
+      "last_mod": 637303343568330316,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "23551326-0761-46ef-adf4-39b90cf29217",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "924d78df-2c17-491b-bd88-2e9b50ab5099",
+      "source_question_id": "23551326-0761-46ef-adf4-39b90cf29217",
+      "last_mod": 637303343568338817,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0bb27053-d4ce-4847-bf98-38f78802eadb",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9393f766-8f3d-43ec-bccc-8d587c23144d",
+      "source_question_id": "0bb27053-d4ce-4847-bf98-38f78802eadb",
+      "last_mod": 637303343568347296,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9d4727cb-421f-47e4-b7c5-3743173ee1f5",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "BDI",
+      "PHQ-A"
+    ],
+    "answer_recipient": {
+      "id": "f44cdee9-6502-44af-abad-88aecf01b253",
+      "source_question_id": "9d4727cb-421f-47e4-b7c5-3743173ee1f5",
+      "last_mod": 637303343568362620,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "409fbf67-5fb7-4811-9039-c220a37e4f7b",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Abnormal results of liver function studies",
+      "Liver disease, unspecified"
+    ],
+    "answer_recipient": {
+      "id": "cb174861-628c-4546-9990-33009f71d6b0",
+      "source_question_id": "409fbf67-5fb7-4811-9039-c220a37e4f7b",
+      "last_mod": 637303343568433949,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "fe6a58e6-53ca-4397-966d-59860c8b13dc",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Other psychoactive substance abuse, uncomplicated",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "15bd16ae-9bc4-474e-9373-c2a2e9950e4f",
+      "source_question_id": "fe6a58e6-53ca-4397-966d-59860c8b13dc",
+      "last_mod": 637303343568448481,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "a6637d2b-1f3b-4833-bc2e-ede84bdfd08b",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1d7fc3c1-8954-4ed0-8897-63f91760e46d",
+      "source_question_id": "a6637d2b-1f3b-4833-bc2e-ede84bdfd08b",
+      "last_mod": 637303343568460915,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "b20c1925-6b08-48b0-b053-91df402ee0f8",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Other psychoactive substance abuse, uncomplicated",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1be36abd-3df9-4489-9682-87414854e3ef",
+      "source_question_id": "b20c1925-6b08-48b0-b053-91df402ee0f8",
+      "last_mod": 637303343568474975,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f64520b5-4a7f-4e08-81ef-c62b2fabc167",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "inconsistent condom use",
+      "more than 1 sex partner",
+      "Z72.5 High risk sexual behavior",
+      "sexually transmitted infections in last 1 years",
+      "sexually transmitted infections"
+    ],
+    "answer_recipient": {
+      "id": "a5aeac7d-e1f5-4d8d-80b8-251e7d352fc9",
+      "source_question_id": "f64520b5-4a7f-4e08-81ef-c62b2fabc167",
+      "last_mod": 637303343568519984,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "d9f65945-e9af-4ae2-8fb5-f855a56b0b8c",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Adolescent",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1c087d08-abdf-407e-bc56-a8f53021d4b0",
+      "source_question_id": "d9f65945-e9af-4ae2-8fb5-f855a56b0b8c",
+      "last_mod": 637303343568529306,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "bdc5a1d3-1571-459e-839c-760e80237864",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Sexually active",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "6bd73e91-3d7e-485e-b8cb-25bcab086d2a",
+      "source_question_id": "bdc5a1d3-1571-459e-839c-760e80237864",
+      "last_mod": 637303343568535850,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "3befe30e-8ef1-4b95-99d0-12fcc09a3064",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "a8c030f3-31b2-41cf-9960-c1dfe0de3239",
+      "source_question_id": "3befe30e-8ef1-4b95-99d0-12fcc09a3064",
+      "last_mod": 637303343568544385,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "f0d25f47-d865-4743-baf5-1a5674bfa3d0",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Melanocytic nevi",
+      "increased number of nevi",
+      "Personal history of other malignant neoplasm of skin",
+      "Exposure to tanning bed",
+      "history of sunburns",
+      "Fair skin type"
+    ],
+    "answer_recipient": {
+      "id": "3ffac54e-749a-4e4d-8a73-69b9cd02bf04",
+      "source_question_id": "f0d25f47-d865-4743-baf5-1a5674bfa3d0",
+      "last_mod": 637303343568629775,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "aaaa819a-4d15-4131-bd7e-dba24b2414cd",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "9cd4d6a9-3252-40e7-8783-1697bb25b934",
+      "source_question_id": "aaaa819a-4d15-4131-bd7e-dba24b2414cd",
+      "last_mod": 637303343568639683,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "0471742c-c3ca-4bd9-87e3-33ab3c753aba",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Adolescent",
+      "Adult"
+    ],
+    "answer_recipient": {
+      "id": "4d0670f9-3972-4787-b0e6-f38f8f4b880d",
+      "source_question_id": "0471742c-c3ca-4bd9-87e3-33ab3c753aba",
+      "last_mod": 637303343568656726,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "753e184c-6387-42e1-8a3e-dd70d4f491b5",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "67e39deb-ed68-44b3-b833-43af9c00a251",
+      "source_question_id": "753e184c-6387-42e1-8a3e-dd70d4f491b5",
+      "last_mod": 637303343568666297,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "938dfaf7-d3f8-4c89-a1fc-cbe2de7785e1",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "RPR test",
+      "VDRL test"
+    ],
+    "answer_recipient": {
+      "id": "9346c1c2-d8ac-40cc-94e5-f0d1bc0e6dd9",
+      "source_question_id": "938dfaf7-d3f8-4c89-a1fc-cbe2de7785e1",
+      "last_mod": 637303343568784745,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "9792f4e7-6803-44c7-a4af-c8a6a0c67e61",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "Human immunodeficiency virus HIV disease",
+      "man who has sex with men"
+    ],
+    "answer_recipient": {
+      "id": "5272f9f1-88f5-43fb-9b7a-70000c6c2455",
+      "source_question_id": "9792f4e7-6803-44c7-a4af-c8a6a0c67e61",
+      "last_mod": 637303343568807639,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "7b2c71a5-cb17-407a-92d5-d31fca75dc1a",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "bb241c74-2937-4134-9118-8d98a942f61c",
+      "source_question_id": "7b2c71a5-cb17-407a-92d5-d31fca75dc1a",
+      "last_mod": 637303343568821032,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "2f64e32d-e99b-409c-b85a-65d3b87c029b",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: F17.21 Nicotine dependence, cigarettes",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "1b836cec-a5e4-479d-97e2-26fe884add73",
+      "source_question_id": "2f64e32d-e99b-409c-b85a-65d3b87c029b",
+      "last_mod": 637303343568828084,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "43022950-694c-486f-bcfc-9f70754cfd68",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: Pregnant state, incidental",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "c45126eb-6e79-4aa8-8998-63a31010b724",
+      "source_question_id": "43022950-694c-486f-bcfc-9f70754cfd68",
+      "last_mod": 637303343568837338,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "082f3290-4365-4c3f-a8a3-66d1a684d3dd",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "has lived in country with increased TB prevalence",
+      "born in country with increased TB prevalence"
+    ],
+    "answer_recipient": {
+      "id": "0795c21c-ce68-41c9-976e-b4184ca7ba11",
+      "source_question_id": "082f3290-4365-4c3f-a8a3-66d1a684d3dd",
+      "last_mod": 637303343568874535,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "fe9acc33-a084-4bc2-8520-447159d48118",
+    "question_type": "yesno",
+    "content": "Is the following condition true in your case? Condition: has lived in high risk TB congregate settings",
+    "answer_type": "bool",
+    "validation": [],
+    "selections": [],
+    "answer_recipient": {
+      "id": "bf44bdf3-deb5-448c-aa04-6d1c8add8013",
+      "source_question_id": "fe9acc33-a084-4bc2-8520-447159d48118",
+      "last_mod": 637303343568884490,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "ce1ec0ab-98e5-478c-bd4f-ae66e8de1cb6",
+    "question_type": "multiple_select",
+    "content": "Please indicate which of the following applies to you.",
+    "answer_type": "multiple_select",
+    "validation": [],
+    "selections": [
+      "SASQ",
+      "AUDIT-C",
+      "Encounter for screening examination for other mental health and behavioral disorders"
+    ],
+    "answer_recipient": {
+      "id": "04827427-12cf-4976-b40b-b3d37b12994a",
+      "source_question_id": "ce1ec0ab-98e5-478c-bd4f-ae66e8de1cb6",
+      "last_mod": 637303343568981674,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "de39fb1d-2ff2-4c99-8b1d-c14b6e357864",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "dffeec82-877f-4cb6-bfdd-aabf610f6062",
+      "source_question_id": "de39fb1d-2ff2-4c99-8b1d-c14b6e357864",
+      "last_mod": 637303343568992020,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  },
+  {
+    "id": "76084d07-0e2c-45f2-9387-82f419c6836a",
+    "question_type": "count",
+    "content": "What is your age?",
+    "answer_type": "count",
+    "validation": [
+      {
+        "uom": "years",
+        "min": 0.0,
+        "max": 130.0
+      }
+    ],
+    "selections": [],
+    "answer_recipient": {
+      "id": "bcd7484d-e944-44fc-a997-71fd8df182fa",
+      "source_question_id": "76084d07-0e2c-45f2-9387-82f419c6836a",
+      "last_mod": 637303343569000587,
+      "content": {
+        "answer": "NA"
+      }
+    }
+  }
+]
