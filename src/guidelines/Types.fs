@@ -121,6 +121,7 @@ module Types =
         Weight: BiometricMeasure
         Height: BiometricMeasure
         MedicalConditions: MedicalCondition list
+        RejectedMedicalConditions: MedicalCondition list
         Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure |} list
         Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure|} list
     }

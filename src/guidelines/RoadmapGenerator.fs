@@ -206,12 +206,94 @@ module RoadmapGenerator =
         | xs -> 
             let bioQuestions = partitions.Rest |> List.map biometricRuleToQuestion
             let medQuestion = medConditionsToQuestion (partitions.MC |> List.map (fun (MedicalCondition mc) -> mc))
-            medQuestion::bioQuestions        
+            medQuestion::bioQuestions 
+
+    let comparatorCheck (comparator: Comparator) x y =
+        match comparator with
+        | GreaterThan -> x > y
+        | LowerThan -> x < y
+        | EqualTo -> x = y
+        | GreaterThanOrEqual -> x >= y
+        | LowerThanOrEqual -> x <= y
+
+    
+    let checkBiometricRule (user: User) (br: BiometricRules) =
+        match br with
+        | Age(comparator, measure) -> Some (comparatorCheck comparator user.Age measure)
+        | Glycemia(comparator, measure) ->
+            let userGlycemia = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = BiometricType.Glycemia)
+            match userGlycemia with
+            | None -> None
+            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // to do - make sure you create convertor for uoms
+        | Sex measure -> Some (user.Sex = measure)
+        | MedicalCondition mc -> 
+            let userHasMc = user.MedicalConditions |> List.exists (fun usermc -> usermc = mc)
+            match userHasMc with
+            | true -> Some true
+            | false -> 
+                match user.RejectedMedicalConditions |> List.exists (fun usermc -> usermc = mc) with
+                | true -> Some false
+                | false -> None
+        | Biometric(bt, comp, measure) -> 
+            let userBiom = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = bt)
+            match userBiom with
+            | None -> None
+            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure)
+        | BiometricRules.Score(st, comp, measure) ->
+            let userScore = user.Scores |> List.tryFind (fun x -> x.ScoreType = st)
+            match userScore with
+            | None -> None
+            | Some score -> Some(comparatorCheck comp score.ScoreMeasure measure)
+    
+    let rec generateNextQuestion (user: User) (lr: LogicalRules) =
+        let questions = lr |> logicalRulesToQuestions   
+        match lr with
+        | Singlet br ->
+            match checkBiometricRule user br with
+            | None -> {| NextQuestionSubject = Some br; Eval = None |}
+            | Some b -> {| NextQuestionSubject = None; Eval = Some b |}
+        | Not lr -> 
+            let eval = generateNextQuestion user lr
+            match eval with
+            | r when r.Eval.IsSome -> {| r with Eval = Some (not r.Eval.Value) |}
+            | _ -> eval
+        | AND(lr1, lr2) -> 
+            let eval1 = generateNextQuestion user lr1
+            match eval1 with
+            | r when r.Eval.IsSome && not r.Eval.Value -> r
+            | r when r.Eval.IsSome -> generateNextQuestion user lr2
+            | r -> r
+        | OR(lr1, lr2) ->   
+            let eval1 = generateNextQuestion user lr1
+            match eval1 with
+            | r when r.Eval.IsNone -> r
+            | r when r.Eval.IsSome && r.Eval.Value -> r
+            | r -> generateNextQuestion user lr2 
+        | Any lrs -> 
+            let evals = lrs |> List.map (generateNextQuestion user)
+            let atLeastOneTrue = evals |> List.tryFind (fun r -> r.Eval.IsSome && r.Eval.Value)
+            match atLeastOneTrue with
+            | Some v -> v
+            | None -> 
+                let atLeastOneQ = evals |> List.tryFind (fun r -> r.NextQuestionSubject.IsSome)
+                match atLeastOneQ with
+                | Some q -> q
+                | None -> evals.[0]
+        | All lrs -> 
+            let evals = lrs |> List.map (generateNextQuestion user)
+            let alltrue = evals |> List.forall (fun r -> r.Eval.IsSome && r.Eval.Value)
+            if alltrue 
+            then evals.[0]
+            else 
+                match evals |> List.tryFind (fun r -> r.NextQuestionSubject.IsSome) with
+                | Some q -> q
+                | None -> {| evals.[0] with Eval = Some false |}
         
     
-    let generateNextQuestion (selectionRules: SelectionRules list) =
-        
-        0
+    // let generateNextQuestion (selectionRules: SelectionRules) (user: User) =
+    //     match selectionRules with
+    //     | Decision decision -> 
+    //     0
     
     
     type RoadmapGenerator () =

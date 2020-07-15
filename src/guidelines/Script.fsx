@@ -113,6 +113,8 @@ let res =
 
 let r = Result.get liparsed
 
+r |> List.groupBy (fun q -> q.QuestionType)
+
 
     
 
@@ -122,3 +124,8 @@ mcds.[0]
 
 let s = "test"
 sprintf "Please indicate your most recent value for %s." s
+
+Years 10m < Years 20m
+Years 10m > Months 20m
+
+{ Value = 10m; UoM = Some "mg/dl"} > { Value = 10m; UoM = Some "zg/dl"}
