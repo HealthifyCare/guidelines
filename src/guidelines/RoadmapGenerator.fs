@@ -290,10 +290,20 @@ module RoadmapGenerator =
                 | None -> {| evals.[0] with Eval = Some false |}
         
     
-    // let generateNextQuestion (selectionRules: SelectionRules) (user: User) =
-    //     match selectionRules with
-    //     | Decision decision -> 
-    //     0
+    let rec generateNextAction (user: User) (selectionRules: SelectionRules) =
+        match selectionRules with
+        | Decision decision -> 
+            match generateNextQuestion user decision.LogicalRules with
+            | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction user decision.Branches.Yes
+            | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction user decision.Branches.No
+            | res -> (res.NextQuestionSubject.Value) |> biometricRuleToQuestion |> Some
+        | Multiple sr -> sr |> List.tryPick (generateNextAction user)
+        | _ -> None
+
+    
+                
+
+        
     
     
     type RoadmapGenerator () =
