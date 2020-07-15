@@ -343,14 +343,9 @@ module RoadmapGenerator =
              | Some false -> { user with RejectedMedicalConditions = mc::user.RejectedMedicalConditions}
              | _ -> user // should throw an error here
         | BiometricRules.Score(st, comp, sm) -> 
-            let score = {|ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get}
+            let score = {|ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get|}
             {user with Scores = score::user.Scores}
-        | _ -> user
-
-    
-                
-
-        
+        | _ -> user        
     
     
     type RoadmapGenerator () =
