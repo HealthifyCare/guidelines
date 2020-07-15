@@ -101,18 +101,21 @@ module Questions =
         SourceQuestionId: string
         LastMod: int64
         Content: AnswerContent
+        UoM: string option
     } with
         static member JsonObjCodec =
-            fun id sqi dm co -> {
+            fun id sqi dm co uom -> {
                 Id = id
                 SourceQuestionId = sqi
                 LastMod = dm
                 Content = co
+                UoM = if uom = "NA" then None else Some uom
             }
             <!> jreq "id" (Some << fun x -> x.Id)
             <*> jreq "source_question_id" (Some << fun x -> x.SourceQuestionId)
             <*> jreq "last_mod" (Some << fun x -> x.LastMod)
             <*> jreq "content" (Some << fun x -> x.Content)
+            <*> jreq "uom" (Some << fun x -> if x.UoM.IsNone then "NA" else x.UoM.Value)
 
     
     type SimpleQuestion = {        
@@ -121,16 +124,18 @@ module Questions =
         Content: string
         AnswerType: AnswerType
         Validation: Interval list
+        UoMs: string list
         SelectOptions: string list
         AnswerRecipient: Answer
     } with
         static member JsonObjCodec =
-            fun id qt co at vi so ans -> { 
+            fun id qt co at vi uom so ans -> { 
                 Id = id                 
                 QuestionType = qt |> QuestionType.FromString
                 Content = co 
                 AnswerType = at |> AnswerType.FromString
                 Validation = vi 
+                UoMs = uom
                 SelectOptions = so
                 AnswerRecipient = ans
             }
@@ -139,6 +144,7 @@ module Questions =
             <*> jreq "content" (Some << fun x -> x.Content)
             <*> jreq "answer_type" (Some << fun x -> string x.AnswerType)
             <*> jreq "validation" (Some << fun x -> x.Validation)
+            <*> jreq "uoms" (Some << fun v -> v.UoMs)
             <*> jreq "selections" (Some << fun x -> x.SelectOptions)
             <*> jreq "answer_recipient" (Some << fun x -> x.AnswerRecipient)
 

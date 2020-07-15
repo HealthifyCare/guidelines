@@ -6,17 +6,17 @@ module RoadmapGenerator =
     open GuidelinesGlobal
     open Questions
 
-    let biometricRuleToQuestion (br: BiometricRules) =
+    let biometricRuleToQuestion qid (br: BiometricRules) =
         let rnd = Random()        
         match br with
-        | Age(_, _) -> 
-            let qid = Guid.NewGuid() |> string
+        | Age(_, _) ->             
             {
                 Id = qid
                 QuestionType = QuestionType.Count
                 Content = "What is your age?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Count
                 Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]
+                UoMs = [ "years" ]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -24,16 +24,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | Glycemia(_, _) ->
-            let qid = Guid.NewGuid() |> string
+        | Glycemia(_, _) ->            
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
                 Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
                 Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
+                UoMs = ["mg/dL"; "mmol/L"]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -41,16 +42,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | Sex _ -> 
-            let qid = Guid.NewGuid() |> string
+        | Sex _ ->             
             {
                 Id = qid
                 QuestionType = QuestionType.SingleSelect
                 Content = "What is your biological gender?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.SingleSelect
                 Validation = [ ]
+                UoMs = []
                 SelectOptions = [ "Female"; "Male" ]
                 AnswerRecipient = 
                     { 
@@ -58,16 +60,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | Biometric(bt, comp, bm) when bt = BiometricType.SBP -> 
-            let qid = Guid.NewGuid() |> string
+        | Biometric(bt, comp, bm) when bt = BiometricType.SBP ->             
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
                 Content = "Please indicate your most recent systolic blood pressure readings."
                 AnswerType = AnswerType.Integer
                 Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
+                UoMs = ["mmHg"]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -75,16 +78,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             } 
-        | Biometric(bt, comp, bm) when bt = BiometricType.DBP -> 
-            let qid = Guid.NewGuid() |> string
+        | Biometric(bt, comp, bm) when bt = BiometricType.DBP ->             
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
                 Content = "Please indicate your most recent diastolic blood pressure readings."
                 AnswerType = AnswerType.Integer
                 Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
+                UoMs = ["mmHg"]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -92,15 +96,16 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | Biometric(Specified s, comp, bm) -> 
-            let qid = Guid.NewGuid() |> string
+        | Biometric(Specified s, comp, bm) ->             
             {
                 Id = qid
                 QuestionType = QuestionType.Numerical
                 Content = sprintf "Please indicate your most recent value for %s." s
                 AnswerType = AnswerType.Float
+                UoMs = if bm.UoM.IsSome then [bm.UoM.Value] else []
                 Validation = [ ]
                 SelectOptions = []
                 AnswerRecipient = 
@@ -109,16 +114,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | MedicalCondition(ICD{Code = code; Description = desc}) ->  
-            let qid = Guid.NewGuid() |> string
+        | MedicalCondition(ICD{Code = code; Description = desc}) ->            
             {
                 Id = qid
                 QuestionType = QuestionType.YesNo
                 Content = "Is the following condition true in your case? Condition: " + desc
                 AnswerType = AnswerType.Bool
                 Validation = []
+                UoMs = []
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -126,16 +132,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | MedicalCondition(MedicalCondition.Other desc) ->  
-            let qid = Guid.NewGuid() |> string
+        | MedicalCondition(MedicalCondition.Other desc) ->             
             {
                 Id = qid
                 QuestionType = QuestionType.YesNo
                 Content = "Is the following condition true in your case? Condition: " + desc
                 AnswerType = AnswerType.Bool
                 Validation = []
+                UoMs = []
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -143,16 +150,17 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }
-        | BiometricRules.Score(stype, comparator, scoreMeasure) ->   
-            let qid = Guid.NewGuid() |> string
+        | BiometricRules.Score(stype, comparator, scoreMeasure) ->            
             {
                 Id = qid
                 QuestionType = QuestionType.AutoSolve
                 Content = "This question is solved by the algorithm!"
                 AnswerType = AnswerType.Score
                 Validation = []
+                UoMs = []
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -160,6 +168,7 @@ module RoadmapGenerator =
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
+                        UoM = None
                     }
             }  
     
@@ -186,6 +195,7 @@ module RoadmapGenerator =
             Content = "Please indicate which of the following applies to you."
             AnswerType = AnswerType.MultipleSelect
             Validation = [ ]
+            UoMs = []
             SelectOptions = options
             AnswerRecipient = 
                 { 
@@ -193,6 +203,7 @@ module RoadmapGenerator =
                     SourceQuestionId = qid
                     LastMod = DateTime.UtcNow.Ticks
                     Content = NA ""
+                    UoM = None
                 }
             }
 
@@ -201,10 +212,10 @@ module RoadmapGenerator =
         printfn "%A" lr
         let partitions = partitionBiometricEntities lr {| MC = []; Rest = [] |}
         match partitions.MC with
-        | [] -> partitions.Rest |> List.map biometricRuleToQuestion
-        | [x] -> (x::partitions.Rest) |> List.map biometricRuleToQuestion
+        | [] -> partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
+        | [x] -> (x::partitions.Rest) |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
         | xs -> 
-            let bioQuestions = partitions.Rest |> List.map biometricRuleToQuestion
+            let bioQuestions = partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
             let medQuestion = medConditionsToQuestion (partitions.MC |> List.map (fun (MedicalCondition mc) -> mc))
             medQuestion::bioQuestions 
 
@@ -296,9 +307,45 @@ module RoadmapGenerator =
             match generateNextQuestion user decision.LogicalRules with
             | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction user decision.Branches.Yes
             | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction user decision.Branches.No
-            | res -> (res.NextQuestionSubject.Value) |> biometricRuleToQuestion |> Some
+            | res ->
+                let qid = Guid.NewGuid() |> string
+                Some 
+                    {| 
+                        QuestionId = qid; 
+                        Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
+                        BiometricRules = res.NextQuestionSubject.Value 
+                    |}                
         | Multiple sr -> sr |> List.tryPick (generateNextAction user)
         | _ -> None
+
+    let retrieveDecimalFromAnswer (answer: Answer) =
+        match answer.Content with
+        | Float r -> Some (decimal r)
+        | _ -> None
+
+    let retrieveBoolFromAnswer (answer: Answer) =
+        match answer.Content with
+        | Bool r -> Some r
+        | _ -> None
+    
+    let updateUserFromAnswer (user: User) (questionStore: {| QuestionId: string; Question: SimpleQuestion; BiometricRules: BiometricRules |} list) (answer: Answer) =
+        let source = questionStore |> List.find (fun q -> q.QuestionId = answer.SourceQuestionId)
+        match source.BiometricRules with
+        | Glycemia(_, _) -> 
+            let biom = {| BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM} |}
+            { user with Biometrics = biom::(user.Biometrics) }
+        | Biometric(bt, comp, bm) -> 
+            let biom = {| BiometricType = bt; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM} |}
+            { user with Biometrics = biom::(user.Biometrics) }
+        | MedicalCondition mc when source.Question.QuestionType = QuestionType.YesNo -> 
+             match retrieveBoolFromAnswer answer with
+             | Some true -> { user with MedicalConditions = mc::user.MedicalConditions}
+             | Some false -> { user with RejectedMedicalConditions = mc::user.RejectedMedicalConditions}
+             | _ -> user // should throw an error here
+        | BiometricRules.Score(st, comp, sm) -> 
+            let score = {|ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get}
+            {user with Scores = score::user.Scores}
+        | _ -> user
 
     
                 
