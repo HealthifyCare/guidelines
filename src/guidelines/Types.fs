@@ -120,10 +120,11 @@ module Types =
         Sex: SexMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
-        MedicalConditions: MedicalCondition list
-        RejectedMedicalConditions: MedicalCondition list
-        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure |} list
-        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure|} list
+        LastSeedMod: int64
+        MedicalConditions: {| MedicalCondition: MedicalCondition; LastMod: int64 |} list
+        RejectedMedicalConditions: {| RejectedMedicalCondition: MedicalCondition; LastMod: int64 |} list
+        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure; LastMod: int64 |} list
+        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: int64 |} list
     }
 
     type UserRecommendation = {
