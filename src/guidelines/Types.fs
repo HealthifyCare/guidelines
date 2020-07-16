@@ -113,9 +113,21 @@ module Types =
         | GuidelineRecommendation of GuidelineRecommendation
         | Multiple of SelectionRules list
 
+    type UserSeed = {
+        Id: string
+        DateBirth: DateTime
+        Country: string
+        Age: AgeMeasure
+        Sex: SexMeasure
+        Weight: BiometricMeasure
+        Height: BiometricMeasure
+        LastSeedMod: int64
+    }
+    
     type User = {
         Id: string
         DateBirth: DateTime
+        Country: string
         Age: AgeMeasure
         Sex: SexMeasure
         Weight: BiometricMeasure

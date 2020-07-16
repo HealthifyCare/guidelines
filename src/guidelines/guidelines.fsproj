@@ -12,6 +12,7 @@
     <Compile Include="GuidelinesGlobal.fs" />    
     <Compile Include="RandomEntityGenerator.fs" />
     <Compile Include="Questions.fs" />
+    <Compile Include="RoadmapGeneratorUtils.fs" />
     <Compile Include="RoadmapGenerator.fs" />
     <None Include="Script.fs" />
   </ItemGroup>

@@ -8,10 +8,11 @@ module GuidelinesGlobal =
     let GUIDELINES = 
         DATADIR
         |> Directory.EnumerateDirectories
-        |> Seq.toList
-        |> List.collect (Directory.EnumerateFiles >> Seq.toList)
-        |> List.filter (fun file -> Path.GetExtension file = ".csv")
-        |> List.map guidelineParser
+        |> Seq.toArray
+        |> Array.collect (Directory.EnumerateFiles >> Seq.toArray)
+        |> Array.filter (fun file -> Path.GetExtension file = ".csv")
+        |> Array.map guidelineParser
+        
 
     let rec extractRec (sr: SelectionRules) =
         let rec hfun sr =
@@ -27,6 +28,7 @@ module GuidelinesGlobal =
 
     let RECOMMENDATIONS = 
         GUIDELINES 
+        |> Array.toList
         |> List.collect extractRec
 
     [<Literal>]
