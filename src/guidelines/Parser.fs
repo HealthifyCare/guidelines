@@ -7,14 +7,7 @@ module Parser =
     open FSharp.Data
     open Tokenizer
 
-    [<Literal>]
-    let TemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
-
-    type ShapeDataProvider = FSharp.Data.CsvProvider<TemplatePath>
-
-    let extractRows (path: string) : (ShapeDataProvider.Row list) =
-        let rows = ShapeDataProvider.Load path |> fun x -> x.Rows
-        rows |> Seq.toList
+    
 
     let parseComparator (s: string) =    
         let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]

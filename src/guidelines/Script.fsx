@@ -1,5 +1,5 @@
-#r "netstandard"
-//#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.5\netstandard.dll"
+//#r "netstandard"
+#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.6\netstandard.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 #r @"C:\Users\mariu\.nuget\packages\newtonsoft.json\12.0.3\lib\netstandard2.0\Newtonsoft.Json.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharpplus\1.1.1/lib/netstandard2.0/FSharpPlus.dll"
@@ -14,6 +14,7 @@
 #load "Parser.fs"
 #load "GuidelinesGlobal.fs"
 #load "Questions.fs"
+#load "RoadmapGeneratorUtils.fs"
 #load "RoadmapGenerator.fs"
 open Guidelines
 open Types
@@ -22,8 +23,10 @@ open Parser
 open System
 open System.IO
 open FSharp.Data
+open HttpResponseHeaders
 open RoadmapGenerator
 open Questions
+open GuidelinesGlobal
 
 open FSharpPlus
 open Newtonsoft.Json
@@ -93,39 +96,43 @@ let extractTextFromRaw (x: GuidelineRecommendation) =
     
 // questions
 
-let mcds = 
-    decisions 
-    |> List.collect (fun x -> x.Decisions |> List.map logicalRulesToQuestions)
-    |> List.filter (List.isEmpty >> not)
-    |> List.sortByDescending (fun li -> li |> List.length)
-    |> List.concat
-    |> toJson
-    |> string
+// let mcds = 
+//     decisions 
+//     |> List.collect (fun x -> x.Decisions |> List.map logicalRulesToQuestions)
+//     |> List.filter (List.isEmpty >> not)
+//     |> List.sortByDescending (fun li -> li |> List.length)
+//     |> List.concat
+//     |> toJson
+//     |> string
 
-File.WriteAllText("questions.json", mcds)
+// File.WriteAllText("questions.json", mcds)
 
-let liparsed : SimpleQuestion list ParseResult =  parseJson mcds
+// let liparsed : SimpleQuestion list ParseResult =  parseJson mcds
 
-let res =
-    match liparsed with
-    | Result.Ok r -> r |> Some
-    | _ -> None
+// let res =
+//     match liparsed with
+//     | Result.Ok r -> r |> Some
+//     | _ -> None
 
-let r = Result.get liparsed
+// let r = Result.get liparsed
 
-r |> List.groupBy (fun q -> q.QuestionType)
+// r |> List.groupBy (fun q -> q.QuestionType)
 
 
     
 
-mcds.Length
+// mcds.Length
 
-mcds.[0]
+// mcds.[0]
 
-let s = "test"
-sprintf "Please indicate your most recent value for %s." s
+// let s = "test"
+// sprintf "Please indicate your most recent value for %s." s
 
-Years 10m < Years 20m
-Years 10m > Months 20m
+// Years 10m < Years 20m
+// Years 10m > Months 20m
 
-{ Value = 10m; UoM = Some "mg/dl"} > { Value = 10m; UoM = Some "zg/dl"}
+// { Value = 10m; UoM = Some "mg/dl"} > { Value = 10m; UoM = Some "zg/dl"}
+
+let paths = loadPaths DATADIR
+
+GUIDELINES_DATA

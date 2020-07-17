@@ -5,14 +5,25 @@ module GuidelinesGlobal =
     open Parser
     open Types
 
+    let filePaths = DATADIR |> loadPaths
+    
+    
     let GUIDELINES = 
-        DATADIR
-        |> Directory.EnumerateDirectories
-        |> Seq.toArray
-        |> Array.collect (Directory.EnumerateFiles >> Seq.toArray)
-        |> Array.filter (fun file -> Path.GetExtension file = ".csv")
-        |> Array.map guidelineParser
-        
+        filePaths
+        |> Array.map (fun x -> guidelineParser x.GuidelinePath)
+
+    let GUIDELINES_INFO =
+        let genInfo path =
+            let json = loadMetaJson path
+            { 
+                Name = json.Guideline; 
+                Link = json.GuidelineUrl; 
+                Description = json.GuidelineInfo; 
+                Multistage = json.Multistage 
+                Stages = json.Stages |> Array.toList
+            }
+
+        filePaths |> Array.map (fun x -> x.MetaInfoPath |> genInfo)        
 
     let rec extractRec (sr: SelectionRules) =
         let rec hfun sr =
@@ -49,6 +60,10 @@ module GuidelinesGlobal =
         |> List.map (fun row -> row.Question)
 
     let GUIDELINES_DATA =
-        let recomms = GUIDELINES |> Array.map extractRec
-        0
+        let makeGuidelineData (sr: SelectionRules) (info: GuidelineInfo) = {
+            Info = info
+            Guideline = sr
+            PotentialRecommendations = sr |> extractRec
+        }
+        Array.map2 makeGuidelineData GUIDELINES GUIDELINES_INFO    
 
