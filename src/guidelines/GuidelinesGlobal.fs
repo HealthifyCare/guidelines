@@ -41,10 +41,14 @@ module GuidelinesGlobal =
         |> Seq.toList
         |> List.map (fun row -> row.Content, row.Question)
         |> Map.ofList
-
+    
     let QUESTIONS = 
         QuestionsData.GetSample()
         |> fun x -> x.Rows
         |> Seq.toList
         |> List.map (fun row -> row.Question)
+
+    let GUIDELINES_DATA =
+        let recomms = GUIDELINES |> Array.map extractRec
+        0
 

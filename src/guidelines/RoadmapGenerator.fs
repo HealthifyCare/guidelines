@@ -4,6 +4,7 @@ module RoadmapGenerator =
     open Types
     open Questions
     open RoadmapGeneratorUtils
+    open GuidelinesGlobal
 
     type RoadmapGeneratorMessages =
         | UpdateSeed of UserSeed
@@ -21,12 +22,11 @@ module RoadmapGenerator =
     type GeneratorState = {
         User: User
         QuestionStore: {| QuestionId: string; Question: SimpleQuestion; BiometricRules: BiometricRules |} list
+        CurrentGuideline: int
     }
     
     
     type RoadmapGenerator(seed: UserSeed) =
-        let x = 0
-
         let agent = MailboxProcessor<RoadmapGeneratorMessages>.Start(fun inbox ->
             let iniUser : User = {
                 Id = seed.Id
@@ -58,12 +58,21 @@ module RoadmapGenerator =
                     return! loop { state with User = updateUserFromAnswer state.User state.QuestionStore question.AnswerRecipient}
 
                     //updateUserFromAnswer
+                | RetrieveNextQuestion channel ->
+                    let nQuestion = generateNextAction state.User (GUIDELINES.[state.CurrentGuideline])
+                    //match nQuestion with
+                    // | None -> 
+                    //     let nxtIndex = state.CurrentGuideline + 1
+
+
+
+                    return! loop state
                 | KillRoadmapGenerator -> return ()
 
                 
             }
 
-            loop iniUser)
+            loop { User = iniUser; QuestionStore = []; CurrentGuideline = 0 })
 
         member this.Push msg = agent.Post msg
         member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion

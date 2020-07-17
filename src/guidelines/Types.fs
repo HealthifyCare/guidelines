@@ -157,3 +157,17 @@ module Types =
         UserRecommendations: UserRecommendation list
     }
 
+    type GuidelineInfo = {
+        Name: string
+        Link: string
+        Description: string
+        Multistage: bool
+        Stages: string list
+    }
+    
+    type GuidelineData = {
+        Info: GuidelineInfo
+        Guideline: SelectionRules
+        PotentialRecommendations: GuidelineRecommendation list
+    }
+
