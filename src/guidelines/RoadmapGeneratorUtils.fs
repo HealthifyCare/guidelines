@@ -6,6 +6,25 @@ module RoadmapGeneratorUtils =
     open GuidelinesGlobal
     open Questions
 
+    let getAge (d : DateTime) =
+        let d' = DateTime.Now
+        match d' > d with
+        | true ->
+            let months = 12 * (d'.Year - d.Year) + (d'.Month - d.Month)
+ 
+            match d'.Day < d.Day with
+            | true -> let days = DateTime.DaysInMonth(d.Year, d.Month) - d.Day + d'.Day
+                      let years = (months - 1) / 12
+                      let months' = (months - 1) - years * 12
+                      Years (decimal years + decimal months / 12m + decimal days / 365m) //(years, months', days)
+            | false -> let days = d'.Day - d.Day
+                       let years = months / 12
+                       let months' = months - years * 12
+                       Years (decimal years + decimal months / 12m + decimal days / 365m) //(years, months', days)
+ 
+        | false -> Years 0m
+    
+    
     let biometricRuleToQuestion qid (br: BiometricRules) =
         let rnd = Random()        
         match br with
@@ -345,7 +364,21 @@ module RoadmapGeneratorUtils =
         | BiometricRules.Score(st, comp, sm) -> 
             let score = {|ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get; LastMod = answer.LastMod|}
             {user with Scores = score::user.Scores}
-        | _ -> user        
+        | _ -> user     
+
+    let updateUserFromSeed (user: User) (seed: UserSeed) =
+        if user.Id = seed.Id
+        then 
+            {
+                user with
+                    LastSeedMod = seed.LastSeedMod
+                    Age = seed.DateBirth |> getAge
+                    Country = seed.Country
+                    DateBirth = seed.DateBirth
+                    Height = seed.Height
+                    Weight = seed.Weight
+            }
+        else failwith "Cannot update user with different ID!"  
     
     
     

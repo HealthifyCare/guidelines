@@ -85,7 +85,7 @@ let handlerNewUser : HttpHandler =
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
             // Binds a JSON payload to a User object
-            let! user = ctx.BindJsonAsync<User>()
+            let! user = ctx.BindJsonAsync<User>()            
             printfn "%A" user 
 
             // Sends the object back to the client

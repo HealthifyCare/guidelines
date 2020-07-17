@@ -117,7 +117,6 @@ module Types =
         Id: string
         DateBirth: DateTime
         Country: string
-        Age: AgeMeasure
         Sex: SexMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
