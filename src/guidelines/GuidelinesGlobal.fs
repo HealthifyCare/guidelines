@@ -65,5 +65,6 @@ module GuidelinesGlobal =
             Guideline = sr
             PotentialRecommendations = sr |> extractRec
         }
+        
         Array.map2 makeGuidelineData GUIDELINES GUIDELINES_INFO    
 
