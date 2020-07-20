@@ -1,11 +1,22 @@
 namespace Guidelines
 module Types =
     open System
+    open FSharpPlus
+    open Newtonsoft.Json
+    open Fleece.Newtonsoft
+    open Fleece.Newtonsoft.Operators
 
     type ICD = {
         Code: string
         Description: string
-    }
+    } with
+        static member JsonObjCodec =
+            fun cd desc -> {
+                Code = cd
+                Description = desc                
+            }
+            <!> jreq "Code" (Some << fun x -> x.Code)
+            <*> jreq "Description" (Some << fun x -> x.Description)
 
     type RecommendationType =
         | Screening
@@ -21,6 +32,15 @@ module Types =
             | Treatment -> "treatment"
             | Test -> "test"
             | Genetic -> "genetic"
+        static member FromString s =
+            match s with
+            | "screening" -> Screening
+            | "behavior" -> Behavior
+            | "treatment" -> Treatment
+            | "test" -> Test
+            | "genetic" -> Genetic
+            | _ -> failwith "Not a valid option!"
+            
     
     type Grade =
         | GradeA
@@ -29,6 +49,24 @@ module Types =
         | GradeD
         | GradeI
         | NoGrade
+    with
+        override this.ToString() =  
+            match this with
+            | GradeA -> "Grade A"
+            | GradeB -> "Grade B"
+            | GradeC -> "Grade C"
+            | GradeD -> "Grade D"
+            | GradeI -> "Grade I"
+            | NoGrade -> "NA"
+        static member FromString (s: string) =
+            match s.ToLower() with
+            | "grade a" -> GradeA
+            | "grade b" -> GradeB
+            | "grade c" -> GradeC
+            | "grade d" -> GradeD
+            | "grade i" -> GradeI
+            | "na" -> NoGrade
+            | _ -> failwith "Invalid grade!"
     
     type Periodicity =
         | Nothing
@@ -36,58 +74,179 @@ module Types =
         | Periodical
         | Repeated
         | EveryXYears of int
-    
+        override this.ToString() =
+            match this with
+            | Nothing -> "NA"
+            | OneTime -> "One Time"
+            | Periodical -> "Periodical"
+            | Repeated -> "Repeated"
+            | EveryXYears x -> "Every " + (string x) + " years"
+        static member FromString (s: string) =
+            match s.ToLower() with
+            | "na" -> Nothing
+            | "one time" -> OneTime
+            | "periodical" -> Periodical
+            | "repeated" -> Repeated
+            | _ when s.StartsWith("every") && s.EndsWith("years") ->
+                match Int32.TryParse(s.Replace("every", "").Replace("years", "")) with
+                | false, _ -> failwith "Invalid Input! - check numbers of years"
+                | true, v -> EveryXYears v 
+            | _ -> failwith "Invalid Input!"
+
     type Recommendation = {
         Type: RecommendationType
         Grade: Grade
         Description: string
         Periodicity: Periodicity
         ICD: ICD option
-    }    
-
+    } with
+        static member JsonObjCodec =
+            fun tp gr desc per icd -> {
+                Type = tp |> RecommendationType.FromString
+                Grade = gr |> Grade.FromString
+                Description = desc
+                Periodicity = per |> Periodicity.FromString
+                ICD = if icd = "NA" then None else Some (match parseJson<ICD> icd with | Result.Ok p -> p | _ -> failwith "Invalid json schema.")
+            }
+            <!> jreq "Type" (Some << fun x -> x.Type |> string)
+            <*> jreq "Grade" (Some << fun x -> x.Grade |> string)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity |> string)
+            <*> jreq "Icd" (Some << fun x -> if x.ICD.IsNone then "NA" else x.ICD.Value |> toJson |> string)    
+    
+    type RawRecommendation = {
+        Grade: Grade; Text: string
+    } with
+        static member JsonObjCodec =
+            fun gr txt -> {
+                Grade = gr |> Grade.FromString
+                Text = txt
+            }
+            <!> jreq "Grade" (Some << fun g -> g.Grade |> string)
+            <*> jreq "Text" (Some << fun g -> g.Text)
+    
     type GuidelineRecommendation =
         | Recommendation of Recommendation
         | Multiple of Recommendation list
         | Single of Recommendation list
-        | Raw of {| Grade: Grade; Text: string |}            
+        | Raw of RawRecommendation  
+    with
+        static member JsonObjCodec =
+            Recommendation <!> jreq "Answer" (function Recommendation(v) -> Some v | _ -> None)            
+            <|> (Multiple <!> jreq "Answer" (function Multiple v -> Some v | _ -> None))            
+            <|> (Single <!> jreq "Answer" (function Single v -> Some v | _ -> None))
+            <|> (Raw <!> jreq "Answer" (function Raw s -> Some s | _ -> None))        
 
     type Comparator =
         | GreaterThan
         | LowerThan
         | LowerThanOrEqual
         | GreaterThanOrEqual
-        | EqualTo    
-
+        | EqualTo
+    with
+        override this.ToString() =
+            match this with
+            | GreaterThan -> ">"
+            | LowerThan -> "<"
+            | LowerThanOrEqual -> "<="
+            | GreaterThanOrEqual -> ">="
+            | EqualTo -> "="   
+        static member FromString s =
+            match s with
+            | ">" -> GreaterThan
+            | "<" -> LowerThan
+            | ">=" -> GreaterThanOrEqual
+            | "<=" -> LowerThanOrEqual
+            | "=" -> EqualTo
+            | _ -> failwith "Not a valid comparator." 
 
     type MedicalCondition =
         | ICD of ICD
         | Other of string
-        
+    with
+        static member JsonObjCodec =
+            ICD <!> jreq "MedicalCondition" (function ICD(v) -> Some v | _ -> None)            
+            <|> (Other <!> jreq "MedicalCondition" (function Other v -> Some v | _ -> None))
+    
     type ScoreType =
         | BMI
         | Other of string
+    with
+        override this.ToString() =
+            match this with
+            | BMI -> "BMI"
+            | Other s -> s
+        static member FromString s =
+            match s with
+            | "BMI" -> BMI
+            | _ -> Other s
+
 
     type BiometricType =
         | SBP
         | DBP
         | Glycemia
         | Specified of string
-        
+    with
+        override this.ToString() =
+            match this with
+            | SBP -> "SBP"
+            | DBP -> "DBP"
+            | Glycemia -> "Glycemia"
+            | Specified s -> s
+        static member FromString s =
+            match s with
+            | "SBP" -> SBP
+            | "DBP" -> DBP
+            | "Glycemia" -> Glycemia
+            | _ -> Specified s            
+
     type ScoreMeasure = decimal
+    
     type BiometricMeasure = {
         Value: decimal
         UoM: string option
-    }
+    } with
+        static member JsonObjCodec =
+            fun va uom -> {
+                Value = va
+                UoM = if uom = "NA" then None else Some uom
+            }
+            <!> jreq "Value" (Some << fun bm -> bm.Value)
+            <*> jreq "UoM" (Some << fun bm -> if bm.UoM |> Option.isNone then "NA" else bm.UoM |> Option.get)
 
     type AgeMeasure =
         | Years of decimal
         | Months of decimal
         | Weeks of decimal
+    with
+        override this.ToString() =
+            match this with
+            | Years y -> string y + " years"
+            | Months m -> string m + " months"
+            | Weeks w -> string w + " weeks"
+        static member FromSTring (s: string) =
+            match s with
+            | _ when s.EndsWith("years") -> Years (Decimal.Parse(s.Replace("years", "")))
+            | _ when s.EndsWith("months") -> Months (Decimal.Parse(s.Replace("months", "")))
+            | _ when s.EndsWith("weeks") -> Weeks (Decimal.Parse(s.Replace("weeks", "")))
+                
         
     type SexMeasure =
         | Female
         | Male
         | Other of string
+    with
+        override this.ToString() =
+            match this with
+            | Female -> "female"
+            | Male -> "male"
+            | Other s -> s
+        static member FromString (s: string) =
+            match s.ToLower() with
+            | "female" -> Female
+            | "male" -> Male
+            | other -> Other other
         
     type BiometricRules =
         | Age of Comparator * AgeMeasure
