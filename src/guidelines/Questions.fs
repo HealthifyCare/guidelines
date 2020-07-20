@@ -75,9 +75,9 @@ module Questions =
                 Min = mi
                 Max = ma
             }
-            <!> jreq "uom" (Some << fun x -> x.UoM)
-            <*> jreq "min" (Some << fun x -> x.Min)
-            <*> jreq "max" (Some << fun x -> x.Max)
+            <!> jreq "UoM" (Some << fun x -> x.UoM)
+            <*> jreq "Min" (Some << fun x -> x.Min)
+            <*> jreq "Max" (Some << fun x -> x.Max)
     
     
     type AnswerContent =
@@ -89,12 +89,12 @@ module Questions =
         | MultipleSelect of string list
     with
         static member JsonObjCodec =
-            Bool <!> jreq "answer" (function Bool(v) -> Some v | _ -> None)            
-            <|> (Count <!> jreq "answer" (function Count v -> Some v | _ -> None))            
-            <|> (Float <!> jreq "answer" (function Float v -> Some v | _ -> None))
-            <|> (SingleSelect <!> jreq "answer" (function SingleSelect s -> Some s | _ -> None))
-            <|> (MultipleSelect <!> jreq "answer" (function MultipleSelect xs -> Some xs | _ -> None))
-            <|> (NA <!> jreq "answer" (function NA _ -> Some "NA" | _ -> None))
+            Bool <!> jreq "Answer" (function Bool(v) -> Some v | _ -> None)            
+            <|> (Count <!> jreq "Answer" (function Count v -> Some v | _ -> None))            
+            <|> (Float <!> jreq "Answer" (function Float v -> Some v | _ -> None))
+            <|> (SingleSelect <!> jreq "Answer" (function SingleSelect s -> Some s | _ -> None))
+            <|> (MultipleSelect <!> jreq "Answer" (function MultipleSelect xs -> Some xs | _ -> None))
+            <|> (NA <!> jreq "Answer" (function NA _ -> Some "NA" | _ -> None))
     
     type Answer = {
         Id: string
@@ -111,11 +111,11 @@ module Questions =
                 Content = co
                 UoM = if uom = "NA" then None else Some uom
             }
-            <!> jreq "id" (Some << fun x -> x.Id)
-            <*> jreq "source_question_id" (Some << fun x -> x.SourceQuestionId)
-            <*> jreq "last_mod" (Some << fun x -> x.LastMod)
-            <*> jreq "content" (Some << fun x -> x.Content)
-            <*> jreq "uom" (Some << fun x -> if x.UoM.IsNone then "NA" else x.UoM.Value)
+            <!> jreq "Id" (Some << fun x -> x.Id)
+            <*> jreq "SourceQuestionId" (Some << fun x -> x.SourceQuestionId)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+            <*> jreq "Content" (Some << fun x -> x.Content)
+            <*> jreq "UoM" (Some << fun x -> if x.UoM.IsNone then "NA" else x.UoM.Value)
 
     
     type SimpleQuestion = {        
@@ -139,14 +139,14 @@ module Questions =
                 SelectOptions = so
                 AnswerRecipient = ans
             }
-            <!> jreq "id" (Some << fun x -> x.Id)          
-            <*> jreq "question_type"  (Some << fun x -> string x.QuestionType)
-            <*> jreq "content" (Some << fun x -> x.Content)
-            <*> jreq "answer_type" (Some << fun x -> string x.AnswerType)
-            <*> jreq "validation" (Some << fun x -> x.Validation)
-            <*> jreq "uoms" (Some << fun v -> v.UoMs)
-            <*> jreq "selections" (Some << fun x -> x.SelectOptions)
-            <*> jreq "answer_recipient" (Some << fun x -> x.AnswerRecipient)
+            <!> jreq "Id" (Some << fun x -> x.Id)          
+            <*> jreq "QuestionType"  (Some << fun x -> string x.QuestionType)
+            <*> jreq "Content" (Some << fun x -> x.Content)
+            <*> jreq "AnswerType" (Some << fun x -> string x.AnswerType)
+            <*> jreq "Validation" (Some << fun x -> x.Validation)
+            <*> jreq "UoMs" (Some << fun v -> v.UoMs)
+            <*> jreq "Selections" (Some << fun x -> x.SelectOptions)
+            <*> jreq "AnswerRecipient" (Some << fun x -> x.AnswerRecipient)
 
     type ComplexQuestion = {
         Id: string
@@ -163,18 +163,18 @@ module Questions =
                 Content = co
                 SubQuestions = sq
             }
-            <!> jreq "id" (Some << fun x -> x.Id)
-            <*> jreq "decision_id" (Some << fun x -> x.DecisionId)
-            <*> jreq "question_type" (Some << fun x -> x.QuestionType |> string)
-            <*> jreq "content" (Some << fun x -> x.Content)
-            <*> jreq "sub_questions" (Some << fun x -> x.SubQuestions)
+            <!> jreq "Id" (Some << fun x -> x.Id)
+            <*> jreq "DecisionId" (Some << fun x -> x.DecisionId)
+            <*> jreq "QuestionType" (Some << fun x -> x.QuestionType |> string)
+            <*> jreq "Content" (Some << fun x -> x.Content)
+            <*> jreq "SubQuestions" (Some << fun x -> x.SubQuestions)
 
     type Question =
         | Simple of SimpleQuestion
         | Complex of ComplexQuestion
     with
         static member JsonObjCodec =
-            Simple <!> jreq "question" (function Simple (v) -> Some v | _ -> None)
-            <|> (Complex <!> jreq "question" (function Complex v -> Some v | _ -> None))
+            Simple <!> jreq "Question" (function Simple (v) -> Some v | _ -> None)
+            <|> (Complex <!> jreq "Question" (function Complex v -> Some v | _ -> None))
     
     

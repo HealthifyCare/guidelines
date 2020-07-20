@@ -1,5 +1,5 @@
-//#r "netstandard"
-#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.6\netstandard.dll"
+#r "netstandard"
+//#r @"C:\Program Files\dotnet\shared\Microsoft.NETCore.App\3.1.6\netstandard.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharp.data\3.3.3/lib/netstandard2.0/FSharp.Data.dll"
 #r @"C:\Users\mariu\.nuget\packages\newtonsoft.json\12.0.3\lib\netstandard2.0\Newtonsoft.Json.dll"
 #r @"C:\Users\mariu\.nuget\packages\fsharpplus\1.1.1/lib/netstandard2.0/FSharpPlus.dll"
