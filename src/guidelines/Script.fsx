@@ -41,7 +41,7 @@ let content =
     |> Seq.toList
     |> List.collect (Directory.EnumerateFiles >> Seq.toList)
     |> List.filter (fun file -> Path.GetExtension file = ".csv")
-    |> List.map (fun file -> {| File = file |> Path.GetFileNameWithoutExtension; Rows = extractRows file |})
+    |> List.map(fun file -> {| File = file |> Path.GetFileNameWithoutExtension; Rows = extractRows file |})
 
 let skeletons =
     content

@@ -83,6 +83,7 @@ module RandomEntityGenerator =
         {
             UserId = Guid.NewGuid() |> string
             UserRecommendations = roadmap
+            Status = Complete
         }
     
     let generateRandomRoadmap () =
@@ -93,4 +94,5 @@ module RandomEntityGenerator =
         {
             UserId = Guid.NewGuid() |> string
             UserRecommendations = roadmap
+            Status = Complete
         }

@@ -106,13 +106,13 @@ module Types =
                 Grade = gr |> Grade.FromString
                 Description = desc
                 Periodicity = per |> Periodicity.FromString
-                ICD = if icd = "NA" then None else Some (match parseJson<ICD> icd with | Result.Ok p -> p | _ -> failwith "Invalid json schema.")
+                ICD = icd
             }
             <!> jreq "Type" (Some << fun x -> x.Type |> string)
             <*> jreq "Grade" (Some << fun x -> x.Grade |> string)
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Periodicity" (Some << fun x -> x.Periodicity |> string)
-            <*> jreq "Icd" (Some << fun x -> if x.ICD.IsNone then "NA" else x.ICD.Value |> toJson |> string)    
+            <*> jopt "Icd" (fun x -> x.ICD)    
     
     type RawRecommendation = {
         Grade: Grade; Text: string
@@ -255,6 +255,14 @@ module Types =
         | Sex of SexMeasure
         | MedicalCondition of MedicalCondition
         | Score of ScoreType * Comparator * ScoreMeasure
+    // with
+    //     static member JsonObjCodec =
+    //         Age <!> jreq "Age" (function Age (comp, ageMeasure) -> Some (comp |> string, ageMeasure |> string) | _ -> None)
+    //         <|> (Glycemia <!> jreq "Glycemia" (function Glycemia (comp, bioMeasure) -> Some (comp |> string, bioMeasure) | _ -> None))
+    //         <|> (Biometric <!> jreq "BiometricRule" (function Biometric (bt, comp, bm) -> Some (bt |> string, comp |> string, bm) | _ -> None))
+    //         <|> (Sex <!> jreq "Sex" (function Sex s -> Some (s |> string) | _ -> None))
+    //         <|> (BiometricRules.MedicalCondition <!> jreq "MedicalCondition" (function BiometricRules.MedicalCondition x -> Some (x) | _ -> None))
+    //         <|> (Score <!> jreq "Score" (function Score (st, comp, scoreMeasure) -> Some (st |> string, comp |> string, scoreMeasure) | _ -> None))
         
     type LogicalRules =
         | AND of LogicalRules * LogicalRules
@@ -297,25 +305,6 @@ module Types =
         Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: int64 |} list
     }
 
-    type UserRecommendation = {
-        ScreeningId: string
-        RecommendationId: string
-        Importance: string
-        Type: string
-        Name: string
-        Why: string
-        What: string
-        When: DateTime
-        Where: {| Longitue: float; Latitude: float |}
-        Description: string
-        Risks: string list
-    }
-
-    type Roadmap = {
-        UserId: string
-        UserRecommendations: UserRecommendation list
-    }
-
     type GuidelineInfo = {
         Name: string
         Link: string
@@ -329,4 +318,31 @@ module Types =
         Guideline: SelectionRules
         PotentialRecommendations: GuidelineRecommendation list
     }
+    
+    type UserRecommendation = {
+        ScreeningId: string
+        GuidelineInfo: GuidelineInfo
+        RecommendationId: string
+        Importance: string
+        Type: string
+        Name: string
+        Why: string
+        What: string
+        When: DateTime
+        Where: {| Longitue: float; Latitude: float |}
+        Description: string
+        Risks: string list
+    }
+
+    type RoadmapStatus =
+        | Complete
+        | Incomplete
+
+    type Roadmap = {
+        UserId: string
+        Status: RoadmapStatus
+        UserRecommendations: UserRecommendation list
+    }
+
+    
 

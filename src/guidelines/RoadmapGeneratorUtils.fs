@@ -275,6 +275,33 @@ module RoadmapGeneratorUtils =
             | None -> None
             | Some score -> Some(comparatorCheck comp score.ScoreMeasure measure)
     
+    let rec checkLogicalRule (user: User) (lr: LogicalRules) =
+        match lr with
+        | Singlet br -> 
+            match checkBiometricRule user br with
+            | None -> false
+            | Some x -> x
+        | Not lr -> not (checkLogicalRule user lr)            
+        | AND(lr1, lr2) -> 
+            let eval1 = checkLogicalRule user lr1
+            match eval1 with
+            | false -> false
+            | true -> checkLogicalRule user lr2
+        | OR(lr1, lr2) ->
+            let eval1 = checkLogicalRule user lr1
+            match eval1 with
+            | true -> true
+            | false -> checkLogicalRule user lr2
+        | Any lrs ->
+            let evals = lrs |> List.map (checkLogicalRule user)
+            let atLeastOneTrue = evals |> List.tryFind id
+            match atLeastOneTrue with
+            | Some _ -> true
+            | None -> false
+        | All lrs ->
+            let evals = lrs |> List.map (checkLogicalRule user)
+            evals |> List.forall id    
+    
     let rec generateNextQuestion (user: User) (lr: LogicalRules) =
         let questions = lr |> logicalRulesToQuestions   
         match lr with
@@ -336,6 +363,30 @@ module RoadmapGeneratorUtils =
                     |}                
         | Multiple sr -> sr |> List.tryPick (generateNextAction user)
         | _ -> None
+
+    let rec retrieveRecommendations (user: User) (selectionRules: SelectionRules) =
+        match selectionRules with
+        | Decision decision -> 
+            match checkLogicalRule user decision.LogicalRules with
+            | true -> retrieveRecommendations user decision.Branches.Yes
+            | false -> retrieveRecommendations user decision.Branches.No
+        | Rejection -> []
+        | Delay -> []
+        | RejectionWithGrade g -> []
+        | GuidelineRecommendation r -> [r]
+        | Multiple srs -> srs |> List.collect (retrieveRecommendations user)       
+
+    let retrieveAllGuidelinesRecommendations (user: User) =
+        GUIDELINES_DATA
+        |> Array.map (fun g -> {| GuidelineData = g; Recommendation = retrieveRecommendations user g.Guideline |}) 
+
+    let rec retrieveNextQuestion (user: User) (guidelineId: int) =
+        match guidelineId with
+        | _ when guidelineId >= GUIDELINES_DATA.Length -> None
+        | _ -> 
+            match generateNextAction user GUIDELINES_DATA.[guidelineId].Guideline with
+            | None -> retrieveNextQuestion user (guidelineId + 1)
+            | Some x -> Some {| QuestionContext = x; CurrentGuidelineId = guidelineId |}
 
     let retrieveDecimalFromAnswer (answer: Answer) =
         match answer.Content with

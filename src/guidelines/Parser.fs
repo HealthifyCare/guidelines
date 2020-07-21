@@ -225,11 +225,11 @@ module Parser =
         | None, s' when s'.ToLower() = "rejection" -> Rejection
         | Some grade, s' when s'.ToLower() = "rejection" -> RejectionWithGrade grade
         | None, text -> 
-            (Raw({| Text = text; Grade = NoGrade |}))
+            (Raw({ Text = text; Grade = NoGrade }))
             |> parseRawRecommendation
             |> GuidelineRecommendation
         | Some grade, text -> 
-            (Raw({| Text = text; Grade = grade |})) 
+            (Raw({ Text = text; Grade = grade })) 
             |> parseRawRecommendation
             |> GuidelineRecommendation
     

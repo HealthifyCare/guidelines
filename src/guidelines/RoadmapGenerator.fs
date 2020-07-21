@@ -11,9 +11,9 @@ module RoadmapGenerator =
         | RetrieveUserState of AsyncReplyChannel<User>
         | RetrieveRoadmap of AsyncReplyChannel<Roadmap>
         | RetrieveAllQuestions of AsyncReplyChannel<Question list>
-        | RetrieveNextQuestion of AsyncReplyChannel<Question>
-        | RetrieveNextSimpleQuestion of AsyncReplyChannel<SimpleQuestion>
-        | RetrieveNextComplexQuestion of AsyncReplyChannel<ComplexQuestion>
+        | RetrieveNextQuestion of AsyncReplyChannel<Question Option>
+        | RetrieveNextSimpleQuestion of AsyncReplyChannel<SimpleQuestion Option>
+        | RetrieveNextComplexQuestion of AsyncReplyChannel<ComplexQuestion Option>
         | PostAnsweredQuestion of Question
         | PostAnsweredSimpleQuestion of SimpleQuestion
         | PostAnsweredComplexQuestion of ComplexQuestion
@@ -23,6 +23,7 @@ module RoadmapGenerator =
         User: User
         QuestionStore: {| QuestionId: string; Question: SimpleQuestion; BiometricRules: BiometricRules |} list
         CurrentGuideline: int
+        RoadmapStatus: RoadmapStatus
     }
     
     
@@ -41,7 +42,6 @@ module RoadmapGenerator =
                 RejectedMedicalConditions = []
                 Scores = []
                 Biometrics = []
-
             }
             let rec loop (state: GeneratorState) = async {
                 let! msg = inbox.Receive()
@@ -51,28 +51,41 @@ module RoadmapGenerator =
                 | RetrieveUserState channel ->
                     channel.Reply state.User
                     return! loop state
-                | RetrieveRoadmap channel -> 
+                | RetrieveRoadmap channel ->
+                    let allRecs = retrieveAllGuidelinesRecommendations state.User 
                     //channel.reply...
                     return! loop state
                 | PostAnsweredSimpleQuestion question -> 
-                    return! loop { state with User = updateUserFromAnswer state.User state.QuestionStore question.AnswerRecipient}
-
-                    //updateUserFromAnswer
+                    return! loop { state with User = updateUserFromAnswer state.User state.QuestionStore question.AnswerRecipient}                    
+                | RetrieveNextSimpleQuestion channel ->
+                    let nQuestion = retrieveNextQuestion state.User state.CurrentGuideline
+                    match nQuestion with
+                    | None -> 
+                        channel.Reply None
+                        return! loop { state with RoadmapStatus = Complete }
+                    | Some r -> 
+                        channel.Reply (Some (r.QuestionContext.Question))
+                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
                 | RetrieveNextQuestion channel ->
-                    let nQuestion = generateNextAction state.User (GUIDELINES.[state.CurrentGuideline])
-                    //match nQuestion with
-                    // | None -> 
-                    //     let nxtIndex = state.CurrentGuideline + 1
+                    let nQuestion = retrieveNextQuestion state.User state.CurrentGuideline
+                    match nQuestion with
+                    | None -> 
+                        channel.Reply None
+                        return! loop { state with RoadmapStatus = Complete }
+                    | Some r -> 
+                        channel.Reply (Some (Simple r.QuestionContext.Question))
+                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
+
+                    
 
 
 
                     return! loop state
                 | KillRoadmapGenerator -> return ()
-
                 
             }
 
-            loop { User = iniUser; QuestionStore = []; CurrentGuideline = 0 })
+            loop { User = iniUser; QuestionStore = []; CurrentGuideline = 0; RoadmapStatus = Incomplete })
 
         member this.Push msg = agent.Post msg
         member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion
