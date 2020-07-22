@@ -74,9 +74,7 @@ module RoadmapGenerator =
                         return! loop { state with RoadmapStatus = Complete }
                     | Some r -> 
                         channel.Reply (Some (Simple r.QuestionContext.Question))
-                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
-
-                    
+                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }                    
 
 
 

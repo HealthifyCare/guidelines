@@ -376,6 +376,10 @@ module RoadmapGeneratorUtils =
         | GuidelineRecommendation r -> [r]
         | Multiple srs -> srs |> List.collect (retrieveRecommendations user)       
 
+    let makeUserRecommendation (user: User) (gd: GuidelineData) (reccom: GuidelineRecommendation) =
+        
+        0
+    
     let retrieveAllGuidelinesRecommendations (user: User) =
         GUIDELINES_DATA
         |> Array.map (fun g -> {| GuidelineData = g; Recommendation = retrieveRecommendations user g.Guideline |}) 

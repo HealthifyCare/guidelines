@@ -311,7 +311,7 @@ module Types =
         Description: string
         Multistage: bool
         Stages: string list
-    }
+    } 
     
     type GuidelineData = {
         Info: GuidelineInfo
@@ -320,8 +320,7 @@ module Types =
     }
     
     type UserRecommendation = {
-        ScreeningId: string
-        GuidelineInfo: GuidelineInfo
+        ScreeningId: string        
         RecommendationId: string
         Importance: string
         Type: string
