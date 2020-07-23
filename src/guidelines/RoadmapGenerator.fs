@@ -1,10 +1,12 @@
 namespace Guidelines
 module RoadmapGenerator =
     open System
+    open System.Collections.Generic
     open Types
     open Questions
     open RoadmapGeneratorUtils
     open GuidelinesGlobal
+
 
     type RoadmapGeneratorMessages =
         | UpdateSeed of UserSeed
@@ -24,8 +26,7 @@ module RoadmapGenerator =
         QuestionStore: {| QuestionId: string; Question: SimpleQuestion; BiometricRules: BiometricRules |} list
         CurrentGuideline: int
         RoadmapStatus: RoadmapStatus
-    }
-    
+    }    
     
     type RoadmapGenerator(seed: UserSeed) =
         let agent = MailboxProcessor<RoadmapGeneratorMessages>.Start(fun inbox ->
@@ -53,7 +54,7 @@ module RoadmapGenerator =
                     return! loop state
                 | RetrieveRoadmap channel ->
                     let allRecs = retrieveAllGuidelinesRecommendations state.User 
-                    //channel.reply...
+                    channel.Reply (retrieveRoadmap state.User state.RoadmapStatus)
                     return! loop state
                 | PostAnsweredSimpleQuestion question -> 
                     return! loop { state with User = updateUserFromAnswer state.User state.QuestionStore question.AnswerRecipient}                    
@@ -74,10 +75,7 @@ module RoadmapGenerator =
                         return! loop { state with RoadmapStatus = Complete }
                     | Some r -> 
                         channel.Reply (Some (Simple r.QuestionContext.Question))
-                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }                    
-
-
-
+                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
                     return! loop state
                 | KillRoadmapGenerator -> return ()
                 
@@ -85,6 +83,38 @@ module RoadmapGenerator =
 
             loop { User = iniUser; QuestionStore = []; CurrentGuideline = 0; RoadmapStatus = Incomplete })
 
+        member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
+        member this.RetrieveUserState() = agent.PostAndReply RetrieveUserState
         member this.Push msg = agent.Post msg
         member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion
-        //member this.NextQuestion = 
+        member this.NextSimpleQuestion() = agent.PostAndReply RetrieveNextSimpleQuestion
+        member this.RetrieveRoadmap() = agent.PostAndReply RetrieveRoadmap
+        member this.Kill() = agent.Post KillRoadmapGenerator
+
+    type UserFactoryMessage = 
+        | NewUser of UserSeed
+        | APIMessage of string * RoadmapGeneratorMessages 
+    
+    type UserFactory() =
+        let userDict = Dictionary<string, RoadmapGenerator>()
+        let factoryAgent = MailboxProcessor<UserFactoryMessage>.Start(fun inbox -> 
+            let rec loop () = async {
+                let! msg = inbox.Receive()
+
+
+
+                return! loop ()
+            }
+
+            loop ()
+        )
+        
+        member this.NewUser (seed: UserSeed) = ()
+        member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
+        member this.RetrieveUserState() = agent.PostAndReply RetrieveUserState
+        member this.Push msg = agent.Post msg
+        member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion
+        member this.NextSimpleQuestion() = agent.PostAndReply RetrieveNextSimpleQuestion
+        member this.RetrieveRoadmap() = agent.PostAndReply RetrieveRoadmap
+        member this.Kill() = agent.Post KillRoadmapGenerator
+

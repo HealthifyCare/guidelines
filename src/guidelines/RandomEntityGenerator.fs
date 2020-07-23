@@ -54,45 +54,45 @@ module RandomEntityGenerator =
         }
     
     
-    let generateRealisticRecommendation offset =
-        let rnd = Random()
-        let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
-        let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
-        let testType = [| "screening"; "test"; "genetic"; "behavior" |]
-        let screeningDate = DateTime.Now.AddMonths(offset)
-        let recomm = RECOMMENDATIONS.[rnd.Next(0, RECOMMENDATIONS.Length)]
-        let screeningId = Guid.NewGuid() |> string
-        match recomm with
-        | Recommendation r -> 
-            let rsks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
-            [ recommendationToUserRecommendation screeningId screeningDate rsks r ]
-        | GuidelineRecommendation.Multiple rs ->
-            let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
-            [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
-        | GuidelineRecommendation.Single rs ->
-            let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
-            [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
-        | _ -> []
-    let generateRealisticRoadmap () =
-        let rnd = Random()
-        let offsets = 
-            [ for _ in 2 .. 12 -> rnd.Next(1, 13) ] 
-            |> List.distinct
-            |> List.sort
-        let roadmap = [ for offset in offsets -> generateRealisticRecommendation offset] |> List.concat
-        {
-            UserId = Guid.NewGuid() |> string
-            UserRecommendations = roadmap
-            Status = Complete
-        }
+    // let generateRealisticRecommendation offset =
+    //     let rnd = Random()
+    //     let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
+    //     let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
+    //     let testType = [| "screening"; "test"; "genetic"; "behavior" |]
+    //     let screeningDate = DateTime.Now.AddMonths(offset)
+    //     let recomm = GUIDELINES_DATA.[rnd.Next(0, GUIDELINES_DATA.Length)]
+    //     let screeningId = Guid.NewGuid() |> string
+    //     match recomm with
+    //     | r when r. Recommendation r -> 
+    //         let rsks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+    //         [ recommendationToUserRecommendation screeningId screeningDate rsks r ]
+    //     | GuidelineRecommendation.Multiple rs ->
+    //         let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+    //         [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
+    //     | GuidelineRecommendation.Single rs ->
+    //         let getrsks () = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+    //         [ for r in rs -> recommendationToUserRecommendation screeningId screeningDate (getrsks()) r]
+    //     | _ -> []
+    // let generateRealisticRoadmap () =
+    //     let rnd = Random()
+    //     let offsets = 
+    //         [ for _ in 2 .. 12 -> rnd.Next(1, 13) ] 
+    //         |> List.distinct
+    //         |> List.sort
+    //     let roadmap = [ for offset in offsets -> generateRealisticRecommendation offset] |> List.concat
+    //     {
+    //         UserId = Guid.NewGuid() |> string
+    //         UserRecommendations = roadmap
+    //         Status = Complete
+    //     }
     
-    let generateRandomRoadmap () =
-        let rnd = Random()
-        let roadmap = 
-            [ for i in 0 .. rnd.Next(5, 12) -> generateRandomRecommendation() ]
-            |> List.sortBy (fun x -> x.When)
-        {
-            UserId = Guid.NewGuid() |> string
-            UserRecommendations = roadmap
-            Status = Complete
-        }
+    // let generateRandomRoadmap () =
+    //     let rnd = Random()
+    //     let roadmap = 
+    //         [ for i in 0 .. rnd.Next(5, 12) -> generateRandomRecommendation() ]
+    //         |> List.sortBy (fun x -> x.When)
+    //     {
+    //         UserId = Guid.NewGuid() |> string
+    //         UserRecommendations = roadmap
+    //         Status = Complete
+    //     }

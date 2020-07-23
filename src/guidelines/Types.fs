@@ -333,6 +333,11 @@ module Types =
         Risks: string list
     }
 
+    type GuidelineLevelRecommendation = {
+        GuidelineInfo: GuidelineInfo
+        UserRecommendations: UserRecommendation list
+    }
+
     type RoadmapStatus =
         | Complete
         | Incomplete
@@ -340,7 +345,7 @@ module Types =
     type Roadmap = {
         UserId: string
         Status: RoadmapStatus
-        UserRecommendations: UserRecommendation list
+        Recommendations: GuidelineLevelRecommendation list
     }
 
     
