@@ -88,33 +88,69 @@ module RoadmapGenerator =
         member this.Push msg = agent.Post msg
         member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion
         member this.NextSimpleQuestion() = agent.PostAndReply RetrieveNextSimpleQuestion
+        member this.PostAnsweredSimpleQuestion question = agent.Post (PostAnsweredSimpleQuestion question)
+        member this.PostAnsweredQuestion question = agent.Post (PostAnsweredQuestion question)
+        member this.PostAnsweredComplexQuestion question = agent.Post (PostAnsweredComplexQuestion question)
         member this.RetrieveRoadmap() = agent.PostAndReply RetrieveRoadmap
         member this.Kill() = agent.Post KillRoadmapGenerator
 
     type UserFactoryMessage = 
+        | Die
         | NewUser of UserSeed
-        | APIMessage of string * RoadmapGeneratorMessages 
+        | RetrieveRoadmapGenerator of string * (AsyncReplyChannel<RoadmapGenerator Option>)
     
     type UserFactory() =
         let userDict = Dictionary<string, RoadmapGenerator>()
         let factoryAgent = MailboxProcessor<UserFactoryMessage>.Start(fun inbox -> 
             let rec loop () = async {
                 let! msg = inbox.Receive()
-
-
-
+                match msg with
+                | NewUser seed -> 
+                    let rg = RoadmapGenerator(seed)
+                    if userDict.ContainsKey seed.Id
+                    then userDict.[seed.Id] <- rg
+                    else userDict.Add(seed.Id, rg)
+                    return! loop ()
+                |RetrieveRoadmapGenerator (id, channel) ->
+                    if userDict.ContainsKey id
+                    then channel.Reply(Some userDict.[id])
+                    else channel.Reply(None)
+                    return! loop ()
+                | Die -> return ()
                 return! loop ()
             }
 
             loop ()
         )
         
-        member this.NewUser (seed: UserSeed) = ()
-        member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
-        member this.RetrieveUserState() = agent.PostAndReply RetrieveUserState
-        member this.Push msg = agent.Post msg
-        member this.NextQuestion() = agent.PostAndReply RetrieveNextQuestion
-        member this.NextSimpleQuestion() = agent.PostAndReply RetrieveNextSimpleQuestion
-        member this.RetrieveRoadmap() = agent.PostAndReply RetrieveRoadmap
-        member this.Kill() = agent.Post KillRoadmapGenerator
+        member this.NewUser (seed: UserSeed) = factoryAgent.Post (NewUser seed)
+        // member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
+        member this.RetrieveRoadmapGenerator id =
+            factoryAgent.PostAndReply (fun channel -> RetrieveRoadmapGenerator(id, channel))
+        member this.RetrieveUserState id = 
+            let agent = this.RetrieveRoadmapGenerator id
+            match agent with
+            | Some agent -> agent.RetrieveUserState() |> Some
+            | None -> None            
+        member this.Push id msg =
+            let agent = this.RetrieveRoadmapGenerator id
+            match agent with
+            | None -> ()
+            | Some agent -> agent.Push msg
+        member this.NextSimpleQuestion id = 
+            let agent = this.RetrieveRoadmapGenerator id
+            match agent with
+            | None -> None
+            | Some agent -> agent.NextSimpleQuestion()
+        member this.NextQuestion id = 
+            let agent = this.RetrieveRoadmapGenerator id
+            match agent with
+            | None -> None
+            | Some agent -> agent.NextQuestion()
+        member this.RetrieveRoadmap id = 
+            let agent = this.RetrieveRoadmapGenerator id
+            match agent with
+            | None -> None
+            | Some agent -> Some (agent.RetrieveRoadmap())
+        member this.Kill() = factoryAgent.Post Die
 
