@@ -14,8 +14,10 @@ open Newtonsoft.Json
 
 open Guidelines
 open Model
+open Types
 open RandomEntityGenerator
 open GuidelinesGlobal
+open RoadmapGenerator
 open Microsoft.AspNetCore.Http
 open FSharp.Control.Tasks
 
@@ -59,6 +61,8 @@ module Views =
 // Web app
 // ---------------------------------
 
+let UserFactory = UserFactory()
+
 let indexHandler =
     let greetings = sprintf "Welcome to Roadmap Generation API"
     let model     = {| Root = greetings |}
@@ -73,6 +77,22 @@ let handleGuidelines =
     fun next ctx ->
         json (GUIDELINES) next ctx
 
+let handleUserState (guid: Guid) =
+    let userState = UserFactory.RetrieveUserState (guid.ToString())
+    fun next ctx -> json userState next ctx
+
+let handleNextQuestion (guid: Guid) =
+    let nextQuestion = UserFactory.NextSimpleQuestion (guid.ToString())
+    match nextQuestion with
+    | Some q -> fun next ctx -> json q next ctx
+    | None -> fun next ctx -> json {| RoadmapStatus = "complete" |} next ctx
+
+let handleRoadmap (guid: Guid) =
+    let roadmap = UserFactory.RetrieveRoadmap (guid.ToString())
+    match roadmap with
+    | Some r -> fun next ctx -> json r next ctx
+    | None -> fun next ctx -> json {| RoadmapStatus = "unavailable" |} next ctx
+
 // let handleRandomRoadmap =
 //     fun next ctx ->
 //         json (generateRandomRoadmap()) next ctx
@@ -81,28 +101,45 @@ let handleGuidelines =
 //     fun next ctx ->
 //         json (generateRealisticRoadmap()) next ctx
 
+
 let handlerNewUser : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
             // Binds a JSON payload to a User object
-            let! user = ctx.BindJsonAsync<User>()            
+            let! user = ctx.BindJsonAsync<UserSeed>()            
             printfn "%A" user 
 
-            // Sends the object back to the client
-            return! Successful.OK user next ctx
+            UserFactory.NewUser user
+            let userState = UserFactory.RetrieveUserState user.Id
+
+            return! Successful.OK (userState.Value) next ctx
         }
+let apiKey = "some-secret-key-1234"
+
+let validateApiKey (ctx : HttpContext) =
+    match ctx.TryGetRequestHeader "X-API-Key" with
+    | Some key -> apiKey.Equals key
+    | None     -> false
+
+let accessDenied   = setStatusCode 401 >=> text "Access Denied"
+let requiresApiKey = authorizeRequest validateApiKey accessDenied
+
 
 let webApp =
     choose [
-        GET >=>
+        GET >=> requiresApiKey >=>
             choose [
                 route "/" >=> indexHandler                
                 route "/randomuser" >=> handleRandomUser
+                routef "/userstate/%O" handleUserState
+                routef "/nextquestion/%O" handleNextQuestion
+                routef "/roadmap/%O" handleRoadmap
                 //route "/randomroadmap" >=> handleRandomRoadmap
                 //route "/realisticroadmap" >=> handleRealisticRoadmap
-                route "/guidelines" >=> handleGuidelines                
+                route "/guidelines" >=> handleGuidelines                 
+                             
             ]
-        POST >=>
+        POST >=> requiresApiKey >=>
             choose [
                 route "/newuser" >=> handlerNewUser
             ]

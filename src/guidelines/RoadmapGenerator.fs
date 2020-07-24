@@ -97,9 +97,11 @@ module RoadmapGenerator =
     type UserFactoryMessage = 
         | Die
         | NewUser of UserSeed
+        | DeleteUser of string
         | RetrieveRoadmapGenerator of string * (AsyncReplyChannel<RoadmapGenerator Option>)
     
     type UserFactory() =
+        // to do - async stuff
         let userDict = Dictionary<string, RoadmapGenerator>()
         let factoryAgent = MailboxProcessor<UserFactoryMessage>.Start(fun inbox -> 
             let rec loop () = async {
@@ -111,6 +113,10 @@ module RoadmapGenerator =
                     then userDict.[seed.Id] <- rg
                     else userDict.Add(seed.Id, rg)
                     return! loop ()
+                | DeleteUser id ->
+                    if userDict.ContainsKey id 
+                    then userDict.Remove id |> ignore
+                    return! loop ()
                 |RetrieveRoadmapGenerator (id, channel) ->
                     if userDict.ContainsKey id
                     then channel.Reply(Some userDict.[id])
@@ -119,12 +125,12 @@ module RoadmapGenerator =
                 | Die -> return ()
                 return! loop ()
             }
-
             loop ()
         )
         
         member this.NewUser (seed: UserSeed) = factoryAgent.Post (NewUser seed)
         // member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
+        member this.DeleteUser id = factoryAgent.Post (DeleteUser id)
         member this.RetrieveRoadmapGenerator id =
             factoryAgent.PostAndReply (fun channel -> RetrieveRoadmapGenerator(id, channel))
         member this.RetrieveUserState id = 
