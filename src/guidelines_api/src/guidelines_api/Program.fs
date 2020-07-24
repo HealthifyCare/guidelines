@@ -69,6 +69,12 @@ let indexHandler =
     fun next ctx ->
         json model next ctx
 
+let isUpHandler =
+    let greetings = sprintf "Welcome to Roadmap Generation API"
+    let model     = {| Status = "Healthify API is up and running!" |}
+    fun next ctx ->
+        json model next ctx
+
 let handleRandomUser =
     fun next ctx ->
         json (User.RandomUser()) next ctx
@@ -130,6 +136,7 @@ let webApp =
         GET >=> requiresApiKey >=>
             choose [
                 route "/" >=> indexHandler                
+                route "/isup" >=> isUpHandler
                 route "/randomuser" >=> handleRandomUser
                 routef "/userstate/%O" handleUserState
                 routef "/nextquestion/%O" handleNextQuestion
