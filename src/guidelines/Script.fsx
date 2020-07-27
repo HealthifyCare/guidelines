@@ -136,3 +136,18 @@ let extractTextFromRaw (x: GuidelineRecommendation) =
 let paths = loadPaths DATADIR
 
 GUIDELINES_DATA
+
+
+open System
+
+let rnd = Random()
+
+let makeAorB () = if rnd.NextDouble() > 0.5 then "A" else "B"
+
+let makeRndPredPair () =
+    let nextRandom = makeAorB ()
+    Console.WriteLine("Enter your guess:")
+    let userGuess = Console.ReadLine()
+    (nextRandom, userGuess)
+
+let sample = [for i in 1 .. 10 -> makeRndPredPair() ]
