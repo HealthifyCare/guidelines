@@ -1,9 +1,14 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30204.135
 MinimumVisualStudioVersion = 15.0.26124.0
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{27101B08-E06F-4697-B8B5-836E778ED94F}"
+EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "guidelines", "src\guidelines\guidelines.fsproj", "{C506C740-46B8-4A84-8D78-05F57CA81D07}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "guidelines_api", "guidelines_api", "{F7CB608D-D854-4D6A-BC22-47053AC51C4B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DC4ABDB8-484B-4018-973C-F7526A120911}"
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "guidelines_api", "src\guidelines_api\guidelines_api.fsproj", "{C777C5CE-6B8D-46AA-B938-30CF7E9823C3}"
 EndProject

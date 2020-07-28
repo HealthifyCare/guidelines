@@ -199,7 +199,7 @@ let main _ =
         .UseContentRoot(contentRoot)
         .UseIISIntegration()
         .UseWebRoot(webRoot)        
-        .UseUrls("http://0.0.0.0:80")
+        .UseUrls("http://0.0.0.0:8080")
         .Configure(Action<IApplicationBuilder> configureApp)
         .ConfigureServices(configureServices)
         .ConfigureLogging(configureLogging)
