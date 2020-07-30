@@ -19,4 +19,5 @@ WORKDIR /api
 COPY --from=build-env /api/src/guidelines_api/out .
 EXPOSE 8080
 ENV ASPNETCORE_URLS=http://*:8080
+ENV GOOGLE_APPLICATION_CREDENTIALS="./firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json"
 ENTRYPOINT ["dotnet", "guidelines_api.dll"]

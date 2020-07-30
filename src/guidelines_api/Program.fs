@@ -79,6 +79,10 @@ let handleRandomUser =
     fun next ctx ->
         json (User.RandomUser()) next ctx
 
+let handleGenerateUserSeed =
+    fun next ctx ->
+        json (generateUserSeed()) next ctx
+
 let handleGuidelines =
     fun next ctx ->
         json (GUIDELINES) next ctx
@@ -143,7 +147,8 @@ let webApp =
                 routef "/roadmap/%O" handleRoadmap
                 //route "/randomroadmap" >=> handleRandomRoadmap
                 //route "/realisticroadmap" >=> handleRealisticRoadmap
-                route "/guidelines" >=> handleGuidelines                 
+                route "/guidelines" >=> handleGuidelines  
+                route "/samples/userseed" >=> handleGenerateUserSeed               
                              
             ]
         POST >=> requiresApiKey >=>

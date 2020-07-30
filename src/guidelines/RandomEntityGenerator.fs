@@ -37,8 +37,7 @@ module RandomEntityGenerator =
             Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
     }
 
-    let recommendationToUserRecommendation screeningId screeningDate risks (recomm: Recommendation) = 
-        
+    let recommendationToUserRecommendation screeningId screeningDate risks (recomm: Recommendation) =        
         {
             ScreeningId = screeningId
             RecommendationId = Guid.NewGuid() |> string
@@ -51,6 +50,17 @@ module RandomEntityGenerator =
             Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
             Description = "Long Description - the text user will see" 
             Risks = risks
+        }
+
+    let generateUserSeed () : UserSeed =
+        {
+            Id = Guid.NewGuid() |> string
+            DateBirth = generateRandomValidBirthDate()
+            Country = "US"
+            Sex = Male
+            Weight = { UoM = Some "kg"; Value = 70M }
+            Height = { UoM = Some "cm"; Value = 180M}
+            LastSeedMod = DateTime.Now.Ticks
         }
     
     
