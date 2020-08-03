@@ -11,6 +11,8 @@ open Microsoft.AspNetCore.Cors
 open Giraffe
 open Giraffe.Serialization
 open Newtonsoft.Json
+open FirebaseAdmin
+open FirebaseAdmin.Auth
 
 open Guidelines
 open Model
@@ -20,6 +22,11 @@ open GuidelinesGlobal
 open RoadmapGenerator
 open Microsoft.AspNetCore.Http
 open FSharp.Control.Tasks
+open Google.Apis.Auth.OAuth2
+
+// firbase auth
+
+let app = FirebaseApp.Create(AppOptions(Credential=GoogleCredential.GetApplicationDefault()))
 
 // ---------------------------------
 // Models
@@ -130,6 +137,13 @@ let validateApiKey (ctx : HttpContext) =
     match ctx.TryGetRequestHeader "X-API-Key" with
     | Some key -> apiKey.Equals key
     | None     -> false
+
+let validateToken (ctx: HttpContext) =
+    match ctx.TryGetRequestHeader "Authorization" with
+    | Some token -> 
+        let decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(token) |> task.Run
+        
+        let id = decodedToken.
 
 let accessDenied   = setStatusCode 401 >=> text "Access Denied"
 let requiresApiKey = authorizeRequest validateApiKey accessDenied
