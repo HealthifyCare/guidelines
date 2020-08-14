@@ -141,26 +141,32 @@ let validateApiKey (ctx : HttpContext) =
 let validateToken (ctx: HttpContext) =
     match ctx.TryGetRequestHeader "Authorization" with
     | Some token -> 
-        let decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(token) |> task.Run
-        
-        let id = decodedToken.
+        try 
+            async { 
+                let! token = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(token, true) |> Async.AwaitTask 
+                return true
+            } 
+            |> Async.RunSynchronously           
+        with 
+            | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> false
+            | _ -> false
+       
+        //let id = decodedToken.
 
 let accessDenied   = setStatusCode 401 >=> text "Access Denied"
 let requiresApiKey = authorizeRequest validateApiKey accessDenied
-
+let requiresValidToken = authorizeRequest validateToken accessDenied
 
 let webApp =
     choose [
-        GET >=> requiresApiKey >=>
+        GET >=> requiresApiKey >=> requiresValidToken >=>
             choose [
                 route "/" >=> indexHandler                
                 route "/isup" >=> isUpHandler
                 route "/randomuser" >=> handleRandomUser
                 routef "/userstate/%O" handleUserState
                 routef "/nextquestion/%O" handleNextQuestion
-                routef "/roadmap/%O" handleRoadmap
-                //route "/randomroadmap" >=> handleRandomRoadmap
-                //route "/realisticroadmap" >=> handleRealisticRoadmap
+                routef "/roadmap/%O" handleRoadmap                
                 route "/guidelines" >=> handleGuidelines  
                 route "/samples/userseed" >=> handleGenerateUserSeed               
                              
