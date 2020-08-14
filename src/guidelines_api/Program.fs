@@ -153,9 +153,10 @@ let validateToken (ctx: HttpContext) =
        
         //let id = decodedToken.
 
-let accessDenied   = setStatusCode 401 >=> text "Access Denied"
-let requiresApiKey = authorizeRequest validateApiKey accessDenied
-let requiresValidToken = authorizeRequest validateToken accessDenied
+let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - invalid key"
+let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - invalid token"
+let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
+let requiresValidToken = authorizeRequest validateToken accessDeniedToken
 
 let webApp =
     choose [
