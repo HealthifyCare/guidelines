@@ -2,7 +2,6 @@ namespace Guidelines
 [<AutoOpen>]
 module Utils =
     open System
-
     let splitListAtElement splitElement xs =
         let rec hfun xs acc =
             match xs with

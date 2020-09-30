@@ -5,9 +5,7 @@ module Parser =
     open System.Text
     open ShapeDataHelper
     open FSharp.Data
-    open Tokenizer
-
-    
+    open Tokenizer    
 
     let parseComparator (s: string) =    
         let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]

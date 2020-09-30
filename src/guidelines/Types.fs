@@ -289,7 +289,7 @@ module Types =
         Height: BiometricMeasure
         LastSeedMod: int64
     }
-    
+    type UTCTick = int64
     type User = {
         Id: string
         DateBirth: DateTime
@@ -299,10 +299,10 @@ module Types =
         Weight: BiometricMeasure
         Height: BiometricMeasure
         LastSeedMod: int64
-        MedicalConditions: {| MedicalCondition: MedicalCondition; LastMod: int64 |} list
+        MedicalConditions: {| MedicalCondition: MedicalCondition; LastMod: UTCTick |} list
         RejectedMedicalConditions: {| RejectedMedicalCondition: MedicalCondition; LastMod: int64 |} list
-        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure; LastMod: int64 |} list
-        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: int64 |} list
+        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure; LastMod: UTCTick |} list
+        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: UTCTick |} list
     }
 
     type GuidelineInfo = {
@@ -328,7 +328,7 @@ module Types =
         Why: string
         What: string
         When: DateTime
-        Where: {| Longitue: float; Latitude: float |}
+        Where: {| Longitude: float; Latitude: float |}
         Description: string
         Risks: string list
     }

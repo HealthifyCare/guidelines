@@ -386,7 +386,7 @@ module RoadmapGeneratorUtils =
             Why = "Retrieve from JSON - content related"
             What = "Retrieve from JSON - content related"
             When = DateTime.Now
-            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
             Description = raw.Text + " " + "(Enrich from JSON - content related)"
             Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
         }
@@ -401,7 +401,7 @@ module RoadmapGeneratorUtils =
             Why = "Retrieve from JSON - content related"
             What = "Retrieve from JSON - content related"
             When = DateTime.Now
-            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
             Description = reccom.Description + " " + "(Enrich from JSON - content related)"
             Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
         }
