@@ -3,6 +3,13 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# JetBrain Rider specific files
+.DS_Store
+.idea/*
+src/.DS_Store
+src/*/.DS_Store
+src/*/*/.DS_Store
+
 # User-specific files
 *.rsuser
 *.suo

@@ -32,7 +32,7 @@ module RandomEntityGenerator =
             Why = "TBD"
             What = "TBD"
             When = screeningDate
-            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
             Description = "Long Description - the text user will see" 
             Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
     }
@@ -47,7 +47,7 @@ module RandomEntityGenerator =
             Why = "TBD"
             What = "TBD"
             When = screeningDate
-            Where = {| Longitue = -74.006058; Latitude = 40.712772 |}
+            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
             Description = "Long Description - the text user will see" 
             Risks = risks
         }

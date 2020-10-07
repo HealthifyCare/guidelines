@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
+    <!-- Below line to be commented when using as library ? -->
+    <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="FileUtils.fs" />
@@ -14,7 +16,9 @@
     <Compile Include="Questions.fs" />
     <Compile Include="RoadmapGeneratorUtils.fs" />
     <Compile Include="RoadmapGenerator.fs" />
-    <None Include="Script.fs" />
+    <None Include="Script.fsx" />
+    <!-- Program.fs is a place to test code parts. -->
+    <Compile Include="Program.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="FSharp.Core" Version="4.7" />
