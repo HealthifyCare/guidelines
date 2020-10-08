@@ -25,7 +25,7 @@ open FSharp.Control.Tasks
 open Google.Apis.Auth.OAuth2
 
 // firbase auth
-
+// Solution Hint: https://googleapis.dev/dotnet/Google.Apis.Auth/1.44.1/api/Google.Apis.Auth.OAuth2.GoogleCredential.html#Google_Apis_Auth_OAuth2_GoogleCredential_GetApplicationDefaultAsync_System_Threading_CancellationToken_
 let app = FirebaseApp.Create(AppOptions(Credential=GoogleCredential.GetApplicationDefault()))
 
 // ---------------------------------
@@ -150,17 +150,26 @@ let validateToken (ctx: HttpContext) =
         with 
             | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> false
             | _ -> false
-       
+    //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
         //let id = decodedToken.
 
 let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - invalid key"
-let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - invalid token"
+
+(** Commented for testing locally without requiring Custom Token or User Login **)
+//let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - invalid token"
+//let requiresValidToken = authorizeRequest validateToken accessDeniedToken
+(** Commented for testing locally without requiring Custom Token or User Login **)
+
 let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
-let requiresValidToken = authorizeRequest validateToken accessDeniedToken
 
 let webApp =
     choose [
-        GET >=> requiresApiKey >=> requiresValidToken >=>
+        
+       (** Commented for testing locally without requiring Custom Token or User Login **)
+        // GET >=> requiresApiKey >=> requiresValidToken >=>
+       (** Commented for testing locally without requiring Custom Token or User Login **)
+       
+        GET >=> requiresApiKey >=>
             choose [
                 route "/" >=> indexHandler                
                 route "/isup" >=> isUpHandler
@@ -199,6 +208,11 @@ let configureCors (builder : CorsPolicyBuilder) =
 
 let configureApp (app : IApplicationBuilder) =
     let env = app.ApplicationServices.GetService<IHostingEnvironment>()
+    
+    // Development State can be set via ASPNETCORE_ENVIRONMENT Environment Variable. Checking it here.
+    let env_state = env.IsDevelopment()
+    printfn "Environment State = Development: %b" env_state
+    
     (match env.IsDevelopment() with
     | true  -> app.UseDeveloperExceptionPage()
     | false -> app.UseGiraffeErrorHandler errorHandler)
