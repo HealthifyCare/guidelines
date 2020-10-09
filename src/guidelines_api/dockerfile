@@ -1,17 +1,39 @@
+#Using multi-stage build for an efficient image assembly
+ 
+# STAGE 1: Specifying base/parent .NET SDK docker image
 FROM mcr.microsoft.com/dotnet/core/sdk:3.1 AS build-env
 
+# Setting working directory for the instructions that follow
 WORKDIR /src/guidelines_api
+
+# Copy F# project file from host to the container
 COPY guidelines_api.fsproj ./
 
-
+# Run a dotnet restore shell command into container
 RUN dotnet restore
-# Copy everything else and build
+
+# Copy everything else from host
 COPY . ./
+
+# Run a dotnet publish shell command into container
+# using configuration: Release, and output director: out
 RUN dotnet publish -c Release -o out
-# Build runtime image
+
+# STAGE 2: Specifying base/parent .net runtime docker image
 FROM mcr.microsoft.com/dotnet/core/aspnet:3.1
+
+# Setting working directory for the instructions that follow
 WORKDIR /src/guidelines_api
+
+# Copying from STAGE 1 (build-env) the build output (compiled application) 
+# to current directory in container
 COPY --from=build-env /src/guidelines_api/out .
+
+# Expose port
 EXPOSE 8080
+
+# Setting ASPNETCORE_URLS environment variable
 ENV ASPNETCORE_URLS=http://*:8080
+
+# Start application by providing "dotnet guidelines_api.dll" as an entrypoint command and argument.
 ENTRYPOINT ["dotnet", "guidelines_api.dll"]
