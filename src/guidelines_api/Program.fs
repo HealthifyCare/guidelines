@@ -89,6 +89,10 @@ let handleRandomUser =
 let handleGenerateUserSeed =
     fun next ctx ->
         json (generateUserSeed()) next ctx
+        
+let handleRetrieveAllUsers =
+    fun next ctx ->
+        json (UserFactory.RetrieveAllUsers) next ctx    
 
 let handleGuidelines =
     fun next ctx ->
@@ -131,6 +135,19 @@ let handlerNewUser : HttpHandler =
 
             return! Successful.OK (userState.Value) next ctx
         }
+    
+let handleDeleteUser : HttpHandler = 
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {
+            // Binds a JSON payload to a User object
+            let! userId = ctx.BindJsonAsync<UserID>() 
+            
+            printfn "Requested to delete user with userId = %A" userId  
+
+            UserFactory.DeleteUser userId
+            return! Successful.OK ("User Successfully Deleted!") next ctx
+        }
+        
 let apiKey = "some-secret-key-1234"
 
 let validateApiKey (ctx : HttpContext) =
@@ -179,11 +196,12 @@ let webApp =
                 routef "/roadmap/%O" handleRoadmap                
                 route "/guidelines" >=> handleGuidelines  
                 route "/samples/userseed" >=> handleGenerateUserSeed               
-                             
+                route "/getallusers" >=> handleRetrieveAllUsers           
             ]
         POST >=> requiresApiKey >=>
             choose [
                 route "/newuser" >=> handlerNewUser
+                route "/deleteuser" >=> handleDeleteUser 
             ]
         setStatusCode 404 >=> text "Not Found" ]
 

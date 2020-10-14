@@ -214,7 +214,11 @@ module Types =
             }
             <!> jreq "Value" (Some << fun bm -> bm.Value)
             <*> jreq "UoM" (Some << fun bm -> if bm.UoM |> Option.isNone then "NA" else bm.UoM |> Option.get)
-
+    
+    type UserID = {
+        Id: string
+    }
+    
     type AgeMeasure =
         | Years of decimal
         | Months of decimal
