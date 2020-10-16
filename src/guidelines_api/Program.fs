@@ -122,13 +122,12 @@ let handleRoadmap (guid: Guid) =
 //     fun next ctx ->
 //         json (generateRealisticRoadmap()) next ctx
 
-
-let handlerNewUser : HttpHandler = 
+let handleNewUser : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
             // Binds a JSON payload to a User object
             let! user = ctx.BindJsonAsync<UserSeed>()            
-            printfn "%A" user 
+            printfn "Creating user %A" user 
 
             UserFactory.NewUser user
             let userState = UserFactory.RetrieveUserState user.Id
@@ -146,6 +145,19 @@ let handleDeleteUser : HttpHandler =
 
             UserFactory.DeleteUser userId
             return! Successful.OK ("User Successfully Deleted!") next ctx
+        }
+        
+let handleUpdateUser : HttpHandler = 
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {
+            // Binds a JSON payload to a User object
+            let! user = ctx.BindJsonAsync<UserSeed>()            
+            printfn "Updating user with /n %A" user 
+
+            UserFactory.UpdateUser user
+            let userState = UserFactory.RetrieveUserState user.Id
+
+            return! Successful.OK (userState.Value) next ctx
         }
         
 let apiKey = "some-secret-key-1234"
@@ -190,18 +202,19 @@ let webApp =
             choose [
                 route "/" >=> indexHandler                
                 route "/isup" >=> isUpHandler
-                route "/randomuser" >=> handleRandomUser
-                routef "/userstate/%O" handleUserState
+                route "/sample/randomuser" >=> handleRandomUser
+                route "/sample/userseed" >=> handleGenerateUserSeed   
+                routef "/user/state/%O" handleUserState
                 routef "/nextquestion/%O" handleNextQuestion
                 routef "/roadmap/%O" handleRoadmap                
-                route "/guidelines" >=> handleGuidelines  
-                route "/samples/userseed" >=> handleGenerateUserSeed               
-                route "/getallusers" >=> handleRetrieveAllUsers           
+                route "/guidelines" >=> handleGuidelines              
+                route "/users" >=> handleRetrieveAllUsers
             ]
         POST >=> requiresApiKey >=>
             choose [
-                route "/newuser" >=> handlerNewUser
-                route "/deleteuser" >=> handleDeleteUser 
+                route "/user/create" >=> handleNewUser
+                route "/user/delete" >=> handleDeleteUser
+                route "/user/update" >=> handleUpdateUser
             ]
         setStatusCode 404 >=> text "Not Found" ]
 
