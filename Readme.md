@@ -154,3 +154,8 @@ dotnet watch run
 1. Go over remaining application files.
 2. How did you want to run the app in production in the VM (docker, tmux, etc.)
 3. Any security concerns for production?
+
+
+## ICD10
+* [ICD10_PCS Format](https://www.cms.gov/Medicare/Coding/ICD10/Downloads/2014-pcs-procedure-coding-system.pdf)
+* [ICD10_CM Format](https://www.medicalbillingandcoding.org/icd-10-cm/)

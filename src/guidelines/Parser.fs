@@ -33,30 +33,47 @@ module Parser =
 
     let parseSex (s: string) =
         match s |> trimlow |> fun x -> x.StartsWith "sex" with
-        | true when s.Contains("=") ->
-            let sex = s.Split("=").[1] |> trimlow
+        | true when s.Contains(EQUAL_SIGN) ->
+            let sex = s.Split(EQUAL_SIGN).[1] |> trimlow
             match sex with
             | "m" -> Sex Male |> Some
             | "f" -> Sex Female |> Some
             | x -> Sex (Other x) |> Some
         | _ -> None
 
-    
+    let isICD10_CM input =
+        RegularExpressions.Regex.Match(trim input, ICD10_CM_PATTERN).Success
+        
+    let isICD10_PCS input =
+        RegularExpressions.Regex.Match(trim input, ICD10_PCS_PATTERN).Success 
+        
     let parseICD (s: string) =
-        match s with
-        | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
-            let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
-            {Code = code; Description = description |> trim} |> Some
-        | _ -> None
+        try
+            match s with
+            | t when t.Contains(LEFT_BRACKET) && t.Contains(RIGHT_BRACKET) ->
+                match t with
+                | c ->
+                    if c.Contains(ICD_DELIMITER) then
+                        let [|code; description|] = c.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
+                        if isICD10_CM code then
+                            {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
+                        elif isICD10_PCS code then
+                            {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
+                        else
+                            raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
+                    else raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
+            | _ -> None
+        with
+        | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None 
     
     let parseMedicalCondition (s: string) =
-        printfn "%A" s
+        // printfn "%A" s
         match s with
-        | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
-            let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
+        | x when x.Contains(LEFT_BRACKET) && x.Contains(RIGHT_BRACKET) && x.Contains(ICD_DELIMITER) ->
+            let [|code; description|] = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
             MedicalCondition (ICD {Code = code; Description = description |> trim}) |> Some
         | x ->
-            let description = x.Replace("[", "").Replace("]", "") |> trim
+            let description = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "") |> trim
             MedicalCondition (MedicalCondition.Other description) |> Some
 
     let parseBiometricRule (s: string) =
@@ -64,7 +81,7 @@ module Parser =
         parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
         
     let skeletonParser (xs: ShapeDataProvider.Row list) =
-        let nodesNames = ["Terminator"; "Decision"; "Process"; "Delay" ]
+        let nodesNames = NODE_NAMES
         let nodesMap =
             xs
             |> List.filter (fun x -> nodesNames |> List.exists (fun node -> node = (x.Name.Trim())))
@@ -72,7 +89,7 @@ module Parser =
             |> Map.ofList
         let lines =
             xs
-            |> List.filter (fun x -> x.Name.Trim() = "Line")
+            |> List.filter (fun x -> x.Name.Trim() = LINE)
             |> List.map (fun x -> x.``Line Source`` |> int, x.``Line Destination`` |> int, x.``Text Area 1``)    
         let linesMap =
             lines
@@ -146,8 +163,10 @@ module Parser =
             
         hfun tokens
 
+    let toTitleCase = Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase
+    
     let parseGrade (s: string) =
-        match s with
+        match toTitleCase s with
         | "Grade A Recommendation" -> GradeA |> Some
         | "Grade B Recommendation" -> GradeB |> Some
         | "Grade C Recommendation" -> GradeC |> Some
@@ -232,6 +251,7 @@ module Parser =
             |> GuidelineRecommendation
     
     let guidelineParser (path: string) =
+        // printf "%A" path
         let rows = extractRows path
         let dictMap = rows |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList
         let skeleton = skeletonParser rows
