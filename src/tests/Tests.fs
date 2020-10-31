@@ -170,4 +170,119 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedICD = actualICD))
         Assert.True((beforeICD = actualICD))
         
+type GuidelinesEncodingTests(output: ITestOutputHelper) =
+    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Encoding: \n %A \n" path guideline)
+    
+    let guidelinesLoader index =
+        (DATADIR |> loadPaths).[index].GuidelinePath
         
+    [<Fact>]
+    let ``Testing - Lung Cancer Screening.csv`` () =
+        // TODO: Warnings
+        let logicalRules3 = OR(
+                                Singlet(MedicalCondition(MedicalCondition.Other("F17.21 Nicotine dependence, cigarettes"))),
+                                Singlet(Biometric(
+                                                  Specified ("[[f7.211: nicotine dependence, cigarettes, in remission] and duration  of [f7.211: nicotine dependence, cigarettes, in remission]"),
+                                                  LowerThanOrEqual,
+                                                  { Value = 15M; UoM = Some "years]" }
+                                                  )
+                                )
+                            )
+        let logicalRules2 = Singlet(Biometric(Specified("pack-year"), GreaterThanOrEqual, { Value = 30M; UoM = None }))
+        
+        let logicalRules1 = AND(Singlet (Age (GreaterThanOrEqual, Years 55M)), Singlet (Age (LowerThanOrEqual, Years 80M)))
+        let guidelineRecommendation = GuidelineRecommendation(
+                                        Recommendation { Type = Screening
+                                                         Grade = NoGrade
+                                                         Description = "LDCT"
+                                                         Periodicity = Nothing
+                                                         ICD = None }
+                                        )
+        
+        // TODO: "years]"
+        let expectedGuideline = Decision ({|
+            Branches = {| No = RejectionWithGrade(NoGrade);
+                          Yes = Decision ({|
+                                Branches = {| No = RejectionWithGrade(NoGrade);
+                                            Yes = Decision ({|
+                                                Branches = {| No = RejectionWithGrade(NoGrade);
+                                                              Yes = guidelineRecommendation
+                                                              |};
+                                                LogicalRules = logicalRules3|}
+                                                )
+                                            |};
+                                LogicalRules = logicalRules2 |})
+                          |};
+            LogicalRules = logicalRules1 |})
+        
+        let guidelinePath = guidelinesLoader 0
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+    
+    [<Fact>]
+    let ``Testing - Prevention of Dental Caries.csv`` () =
+        
+        let recommendation1 = { Type = Treatment
+                                Grade = GradeB
+                                Description = "Encounter for prophylactic fluoride administration"
+                                Periodicity = Nothing
+                                ICD = Some({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
+                                }
+        let recommendation2 = { Type = Treatment
+                                Grade = GradeB
+                                Description = "topical fluoride varnish"
+                                Periodicity = Nothing
+                                ICD = None }
+        
+        let guidelineRecommendation3 = GuidelineRecommendation(GuidelineRecommendation.Multiple([recommendation1; recommendation2]))
+        let guidelineRecommendation2 = GuidelineRecommendation(Recommendation ({
+                                                                 Type = Treatment
+                                                                 Grade = GradeB
+                                                                 Description = "Encounter for prophylactic fluoride administration"
+                                                                 Periodicity = Nothing
+                                                                 ICD = Some ({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
+                                                                 }))
+       
+        let guidelineRecommendation1 = GuidelineRecommendation(Recommendation ({
+                                                               Type = Treatment
+                                                               Grade = NoGrade
+                                                               Description = "topical fluoride varnish"
+                                                               Periodicity = Nothing
+                                                               ICD = None
+                                                               }))
+        
+        let expectedGuideline =
+            Decision ({|
+                Branches = {| No = RejectionWithGrade(NoGrade);
+                              Yes = Decision({|
+                                Branches = {| No = Decision ({|
+                                                        Branches = {| No = Delay
+                                                                      Yes= guidelineRecommendation1 |};
+                                                        LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("primary tooth eruption"))) |});
+                                            Yes = Decision({|
+                                                    Branches = {|
+                                                            No = RejectionWithGrade(NoGrade);
+                                                            Yes = Decision ({|
+                                                                   Branches = {| No = guidelineRecommendation2
+                                                                                 Yes = guidelineRecommendation3 |};
+                                                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("primary tooth eruption")))
+                                                                |})
+                                                        |};
+                                                    LogicalRules = Singlet(Age(GreaterThan, Months 6M))
+                                                |})
+                                            |};
+                                            LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("water supply deficient in fluoride")))
+                                        |})
+                        |};
+            LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M))
+            |})
+            
+        let guidelinePath = guidelinesLoader 1
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
