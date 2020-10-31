@@ -53,7 +53,6 @@ module RoadmapGenerator =
                     channel.Reply state.User
                     return! loop state
                 | RetrieveRoadmap channel ->
-                    let allRecs = retrieveAllGuidelinesRecommendations state.User 
                     channel.Reply (retrieveRoadmap state.User state.RoadmapStatus)
                     return! loop state
                 | PostAnsweredSimpleQuestion question -> 
