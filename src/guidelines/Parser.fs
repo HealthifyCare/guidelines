@@ -114,7 +114,7 @@ module Parser =
                 let currentNode =
                     linesMap.[node]
                     |> List.sortByDescending (fun (_,_,z) -> z)
-                printfn "%A -- %A" nodesMap.[node] currentNode
+                // printfn "%A -- %A" nodesMap.[node] currentNode
                 match currentNode with
                 | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
                 | xs when nodesMap.[node] = NodeType.Decision -> 
