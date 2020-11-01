@@ -281,8 +281,8 @@ module Types =
         | Rejection
         | Delay
         | RejectionWithGrade of Grade
-        | GuidelineRecommendation of GuidelineRecommendation
-        | Multiple of SelectionRules list
+        | GuidelineProposal of GuidelineRecommendation
+        | Manifold of SelectionRules list
 
     type UserSeed = {
         Id: string

@@ -191,7 +191,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let logicalRules2 = Singlet(Biometric(Specified("pack-year"), GreaterThanOrEqual, { Value = 30M; UoM = None }))
         
         let logicalRules1 = AND(Singlet (Age (GreaterThanOrEqual, Years 55M)), Singlet (Age (LowerThanOrEqual, Years 80M)))
-        let guidelineRecommendation = GuidelineRecommendation(
+        let guidelineRecommendation = GuidelineProposal(
                                         Recommendation { Type = Screening
                                                          Grade = NoGrade
                                                          Description = "LDCT"
@@ -237,8 +237,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                 Periodicity = Nothing
                                 ICD = None }
         
-        let guidelineRecommendation3 = GuidelineRecommendation(GuidelineRecommendation.Multiple([recommendation1; recommendation2]))
-        let guidelineRecommendation2 = GuidelineRecommendation(Recommendation ({
+        let guidelineRecommendation3 = GuidelineProposal(GuidelineRecommendation.Multiple([recommendation1; recommendation2]))
+        let guidelineRecommendation2 = GuidelineProposal(Recommendation ({
                                                                  Type = Treatment
                                                                  Grade = GradeB
                                                                  Description = "Encounter for prophylactic fluoride administration"
@@ -246,7 +246,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  ICD = Some ({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
                                                                  }))
        
-        let guidelineRecommendation1 = GuidelineRecommendation(Recommendation ({
+        let guidelineRecommendation1 = GuidelineProposal(Recommendation ({
                                                                Type = Treatment
                                                                Grade = NoGrade
                                                                Description = "topical fluoride varnish"
@@ -281,6 +281,140 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
             |})
             
         let guidelinePath = guidelinesLoader 1
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+    
+    
+        
+    [<Fact>]
+    let ``Testing - Chlamydia and Gonorheea Screening.csv`` () =
+        
+        let multiple1 = { Type = Screening;
+                         Grade = NoGrade;
+                         Description = "NAAT for Chlamydia";
+                         Periodicity = Nothing;
+                         ICD = None };
+
+        let multiple2 = { Type = Screening;
+                             Grade = NoGrade;
+                             Description = "NAAT for Gonorheea";
+                             Periodicity = Nothing;
+                             ICD = None };
+        
+        let guidelineRecommendation1 = Manifold([GuidelineProposal(Multiple([multiple1; multiple2])); Delay])
+        //TODO: Why the \r in "inconsistent/rcondom use"
+        let logicalRules1 =
+          OR(
+              Singlet(MedicalCondition(MedicalCondition.Other "partner with concurrent partners")),
+              OR(Singlet(MedicalCondition(MedicalCondition.Other "new sex partners")),
+                 OR(Singlet(MedicalCondition(MedicalCondition.Other "more than 1 sex partner")),
+                    OR(Singlet(MedicalCondition(ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
+                       OR(Singlet(MedicalCondition(MedicalCondition.Other "transactional sex")),
+                          OR(Singlet(MedicalCondition(MedicalCondition.Other "sexually transmitted infections")),
+                             OR(Singlet(MedicalCondition(MedicalCondition.Other "history of sexually transmitted infections")),
+                                OR(Singlet(MedicalCondition(ICD { Code = "Z65.1"; Description = "Imprisonment and other incarceration" })),
+                                   OR(Singlet(MedicalCondition(MedicalCondition.Other "Military recruit")),
+                                      AND(Singlet(MedicalCondition(MedicalCondition.Other "inconsistent\rcondom use")),
+                                         AND(Singlet(MedicalCondition(MedicalCondition.Other "more than 1 sex partner")),
+                                            Singlet(MedicalCondition(MedicalCondition.Other "partner with concurrent partners")
+                                            )
+                                         )
+                                      )
+                                   )
+                                )
+                             )
+                          )
+                       )
+                    )
+                 )
+              )
+          )
+                
+        let multiple3 = { Type = Screening;
+                          Grade = NoGrade
+                          Description = "NAAT for Chlamydia"
+                          Periodicity = Nothing
+                          ICD = None };
+
+        let multiple4 = { Type = Screening;
+                         Grade = NoGrade;
+                         Description = "NAAT for Gonorheea";
+                         Periodicity = Nothing;
+                         ICD = None }
+
+        let guidelineRecommendation2 = Manifold([GuidelineProposal(Multiple([multiple3; multiple4])); Delay])
+        
+        let expectedGuideline =
+          Decision({| Branches = {| No = RejectionWithGrade(GradeI);
+                                  Yes = Decision({| Branches = {| No = RejectionWithGrade(NoGrade);
+                                                                Yes = Decision({| Branches = {| No = Decision({| Branches = {| No = RejectionWithGrade(NoGrade);
+                                                                                                                               Yes = guidelineRecommendation1
+                                                                                                                            |};
+                                                                                                                LogicalRules = logicalRules1
+                                                                                                                |});
+                                                                                                Yes = guidelineRecommendation2
+                                                                                            |};
+                                                                                LogicalRules = Singlet(Age(LowerThanOrEqual,Years 24M))
+                                                                                |})
+                                                                |};
+                                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Sexually active"))
+                                                |})
+                                  |};
+                    LogicalRules = Singlet (Sex Female) |})
+          
+        let guidelinePath = guidelinesLoader 2
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath expectedGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+    [<Fact>]
+    let ``Testing - Diet and Physical Activity for Adults Without Known Risk Factors.csv`` () =
+
+        let multiple1 = { Type = Behavior;
+                      Grade = GradeC;
+                      Description = "Dietary counseling and surveillance";
+                      Periodicity = Nothing;
+                      ICD = Some({ Code = "Z71.3"; Description = "Dietary counseling and surveillance" }) }
+        let multiple2 = { Type = Behavior;
+                          Grade = GradeC;
+                          Description = "Exercise counseling";
+                          Periodicity = Nothing;
+                          ICD = Some({ Code = "Z71.82"; Description = "Exercise counseling" }) }
+        
+        let logicalRules1 = OR(Singlet(MedicalCondition (ICD ({ Code = "E66.9"; Description = "Obesity, unspecified" }))),
+                                 OR(Singlet(MedicalCondition(ICD({ Code = "I10"; Description = "Essential (primary ) hypertension" }))),
+                                    OR(Singlet(MedicalCondition(ICD({ Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }))),
+                                       OR(Singlet(MedicalCondition(ICD({ Code = "R73.09"; Description ="Other abnormal glucose" }))),
+                                          Singlet(MedicalCondition(ICD({ Code = "E08-E13"; Description ="Diabetes mellitus" })))
+                                       )
+                                    )
+                                 )
+                            )
+        let expectedGuideline =
+            Decision({| Branches = {| No = RejectionWithGrade NoGrade;
+                                      Yes = Decision({| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                      Yes = Decision({| Branches = {| No = RejectionWithGrade(NoGrade);
+                                                                                                      Yes = GuidelineProposal(Multiple ([multiple1; multiple2]))
+                                                                                                    |};
+                                                                                        LogicalRules = Singlet(
+                                                                                                MedicalCondition(
+                                                                                                    MedicalCondition.Other "Interested and ready to make behavioral changes"
+                                                                                                )
+                                                                                                     )
+                                                                                     |}) 
+                                                                    |};
+                                                        LogicalRules = logicalRules1
+                                                    |}) 
+                                   |};
+                       LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M))
+                    |})
+            
+        let guidelinePath = guidelinesLoader 3
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline

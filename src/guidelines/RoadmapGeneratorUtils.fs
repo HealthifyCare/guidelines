@@ -361,7 +361,7 @@ module RoadmapGeneratorUtils =
                         Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
                         BiometricRules = res.NextQuestionSubject.Value 
                     |}                
-        | Multiple sr -> sr |> List.tryPick (generateNextAction user)
+        | Manifold sr -> sr |> List.tryPick (generateNextAction user)
         | _ -> None
 
     let rec retrieveRecommendations (user: User) (selectionRules: SelectionRules) =
@@ -373,8 +373,8 @@ module RoadmapGeneratorUtils =
         | Rejection -> []
         | Delay -> []
         | RejectionWithGrade g -> []
-        | GuidelineRecommendation r -> [r]
-        | Multiple srs -> srs |> List.collect (retrieveRecommendations user)       
+        | GuidelineProposal r -> [r]
+        | Manifold srs -> srs |> List.collect (retrieveRecommendations user)       
 
     let rawRecommendationToUserRecommendation (gi: GuidelineInfo) (raw: RawRecommendation) =
         {

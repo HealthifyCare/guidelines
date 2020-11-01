@@ -244,11 +244,11 @@ module Parser =
         | None, text -> 
             (Raw({ Text = text; Grade = NoGrade }))
             |> parseRawRecommendation
-            |> GuidelineRecommendation
+            |> GuidelineProposal
         | Some grade, text -> 
             (Raw({ Text = text; Grade = grade })) 
             |> parseRawRecommendation
-            |> GuidelineRecommendation
+            |> GuidelineProposal
     
     let guidelineParser (path: string) =
         // printf "%A" path
@@ -265,7 +265,7 @@ module Parser =
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
                 SelectionRules.Decision( {| LogicalRules = decision; Branches = {| Yes = internalParser yes; No = internalParser no |} |})
             | Process(_, rest) -> internalParser rest
-            | Multiple(xs) -> SelectionRules.Multiple(xs |> List.map internalParser)
+            | Multiple(xs) -> SelectionRules.Manifold(xs |> List.map internalParser)
             | Delay(_) -> SelectionRules.Delay
             | _ -> failwith ("Failed Shape: " + (shape |> string))
         internalParser skeleton

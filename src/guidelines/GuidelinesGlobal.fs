@@ -31,12 +31,12 @@ module GuidelinesGlobal =
     let rec extractRec (sr: SelectionRules) =
         let rec hfun sr =
             match sr with
-            | GuidelineRecommendation r -> [r]
+            | GuidelineProposal r -> [r]
             | Rejection -> []
             | Delay -> []
             | RejectionWithGrade _ -> []
             | Decision decision -> (hfun decision.Branches.Yes) @ (hfun decision.Branches.No)
-            | Multiple xs -> xs |> List.collect hfun
+            | Manifold xs -> xs |> List.collect hfun
 
         sr |> hfun     
 
