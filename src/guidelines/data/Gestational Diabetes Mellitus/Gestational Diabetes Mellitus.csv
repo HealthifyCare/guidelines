@@ -16,8 +16,7 @@ Gestational diabetes mellitus is glucose intolerance discovered during pregnancy
 10,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > 24 weeks
 11,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation
 12,Process,Flowchart Shapes,1,,,,,,,[Z13.1 Encounter for screening for diabetes mellitus]
-13,Terminator,Flowchart Shapes,1,,,,,,,"[Oral glucose tolerance
-test] "
+13,Terminator,Flowchart Shapes,1,,,,,,,"[Oral glucose tolerance test] "
 14,Sticky Note,Standard,1,,,,,,,"The oral glucose tolerance test is done in the morning in a fasting state; blood glucose concentration is measured 2 hours after ingestion of a 75-g oral glucose load.
 "
 15,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 28 weeks
