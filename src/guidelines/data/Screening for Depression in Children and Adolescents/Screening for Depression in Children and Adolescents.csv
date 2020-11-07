@@ -45,8 +45,7 @@ BDI - primary care version of the Beck Depression Inventory
 
 Collaborative care is a multicomponent, health care system–level intervention that uses care managers to link primary care providers, patients, and mental health specialists."
 9,Decision,Flowchart Shapes,1,,,,,,,PHQ-A OR BDI
-10,Terminator,Flowchart Shapes,1,,,,,,,"pharmacotherapy AND [GZ53ZZZ: Individual Psychotherapy, Interpersonal] AND collaborative
-care AND [GZ53ZZZ: Individual Psychotherapy, Interpersonal]"
+10,Terminator,Flowchart Shapes,1,,,,,,,"pharmacotherapy AND [GZ53ZZZ: Individual Psychotherapy, Interpersonal] AND collaborative care AND [GZ53ZZZ: Individual Psychotherapy, Interpersonal]"
 11,Terminator,Flowchart Shapes,1,,,,,,,Rejection
 12,Line,,1,,,2,3,None,Arrow,Yes
 13,Line,,1,,,3,6,None,Arrow,Yes
