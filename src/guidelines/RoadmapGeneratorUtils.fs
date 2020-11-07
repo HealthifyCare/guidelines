@@ -303,7 +303,8 @@ module RoadmapGeneratorUtils =
             evals |> List.forall id    
     
     let rec generateNextQuestion (user: User) (lr: LogicalRules) =
-        let questions = lr |> logicalRulesToQuestions   
+        // TODO: Check why is this line here?
+        // let questions = lr |> logicalRulesToQuestions   
         match lr with
         | Singlet br ->
             match checkBiometricRule user br with
@@ -360,8 +361,9 @@ module RoadmapGeneratorUtils =
                         QuestionId = qid; 
                         Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
                         BiometricRules = res.NextQuestionSubject.Value 
-                    |}                
-        | Manifold sr -> sr |> List.tryPick (generateNextAction user)
+                    |}
+        // TODO: Are all of the Decisions picked up here or is it always just the first one ??
+        | Manifold sr -> sr |> List.tryPick (generateNextAction user) 
         | _ -> None
 
     let rec retrieveRecommendations (user: User) (selectionRules: SelectionRules) =
