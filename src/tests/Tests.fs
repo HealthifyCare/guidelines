@@ -1030,3 +1030,542 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         write guidelinePath actualGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
+        
+    [<Fact>]   
+    let ``Testing - Colorectal Cancer Screening.csv`` () =
+        
+        let guidelineProposal1 = GuidelineProposal(Single [{ Type = Screening;
+                                                           Grade = NoGrade;
+                                                           Description = "Fecal occult blood test";
+                                                           Periodicity = Nothing;
+                                                           ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "Fecal immunochemical test";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "Fecal DNA test";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "Flexible sigmoidoscopy";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "Colonoscopy";
+                                                             Periodicity = Nothing;
+                                                             ICD = None }
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "CT Colonography";
+                                                             Periodicity = Nothing;
+                                                             ICD = None }])
+        
+        let logicalRules1 = OR(Singlet (MedicalCondition(MedicalCondition.Other "Lynch Syndrome")),
+                                   OR(Singlet(MedicalCondition(MedicalCondition.Other "Family history of Lynch Syndrome or Familial adenomatous polyposis")),
+                                      OR(Singlet(MedicalCondition(ICD { Code = "D12"; Description = "Benign neoplasm of colon, rectum, anus and anal canal" })),
+                                         OR(Singlet(MedicalCondition(MedicalCondition.Other "Family history of colorectal cancer")),
+                                            OR(Singlet(MedicalCondition(MedicalCondition.Other "Z85.03 Personal history of malignant neoplasm of large intestine")),
+                                               OR(Singlet(MedicalCondition(MedicalCondition.Other "Z85.04Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus")),
+                                                  OR(Singlet(MedicalCondition(ICD { Code = "C18 "; Description = "Malignant neoplasm of colon" })),
+                                                     OR(Singlet(MedicalCondition(ICD { Code = "C19"; Description = "Malignant neoplasm of rectosigmoid junction" })),
+                                                        OR(Singlet(MedicalCondition(ICD { Code = "C20 "; Description = "Malignant neoplasm of rectum" })),
+                                                           OR(Singlet(MedicalCondition(ICD { Code = "C21"; Description = "Malignant neoplasm of anus and anal canal" })),
+                                                              OR(Singlet(MedicalCondition(ICD { Code = "K50"; Description = "Crohn's disease" })),
+                                                                 Singlet(MedicalCondition(ICD { Code = "K51"; Description = "Ulcerative colitis" })))))))))))))
+        
+        let guidelineProposal2 = GuidelineProposal(Recommendation { Type = Screening;
+                                                                   Grade = GradeC;
+                                                                   Description = "Individualized follow-up";
+                                                                   Periodicity = Nothing;
+                                                                   ICD = None })
+        
+        let guidelineProposal3 = GuidelineProposal(Recommendation { Type = Screening;
+                                                                    Grade = NoGrade;
+                                                                    Description = "Other guideline";
+                                                                    Periodicity = Nothing;
+                                                                    ICD = None })
+        
+        let expectedGuideline =
+             Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                      Yes = Decision {| Branches = {| No = guidelineProposal1;
+                                                                                                      Yes = guidelineProposal2;
+                                                                                                   |};
+                                                                                        LogicalRules = Singlet(Age (GreaterThan, Years 75M))
+                                                                                      |}
+                                                                    |};
+                                                        LogicalRules = AND(Singlet(Age(GreaterThanOrEqual, Years 50M)), Singlet (Age(LowerThanOrEqual, Years 85M)))
+                                                     |};
+                                       Yes = guidelineProposal3
+                                    |};
+                  LogicalRules = logicalRules1
+                  |} 
+
+
+        let guidelinePath = guidelinesLoader 15
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+        
+    [<Fact>]   
+    let ``Testing - Tobacco Smoking Cessation (Unique).csv`` () =
+        
+        let expectedGuideline =
+            Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                      Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                      Yes = Manifold [GuidelineProposal(Recommendation { Type = Behavior;
+                                                                                                                         Grade = NoGrade;
+                                                                                                                         Description = "Tobacco abuse counseling";
+                                                                                                                         Periodicity = Nothing;
+                                                                                                                         ICD = Some { Code = "Z71.6"; Description = "Tobacco abuse counseling" } });
+                                                                                     GuidelineProposal(Recommendation { Type = Behavior;
+                                                                                                                        Grade = NoGrade;
+                                                                                                                        Description = "Electronic Nicotine Delivery Systems";
+                                                                                                                        Periodicity = Nothing;
+                                                                                                                        ICD = None });
+                                                                                     Decision {| Branches = {| No = GuidelineProposal(Single [{ Type = Behavior;
+                                                                                                                                                Grade = NoGrade;
+                                                                                                                                                Description = "Nicotine Replacement";
+                                                                                                                                                Periodicity = Nothing;
+                                                                                                                                                ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }};
+                                                                                                                                             { Type = Treatment;
+                                                                                                                                               Grade = NoGrade;
+                                                                                                                                               Description = "Bupropion";
+                                                                                                                                               Periodicity = Nothing;
+                                                                                                                                               ICD = Some { Code = "HZ87"; Description = "Bupropion" } };
+                                                                                                                                             { Type = Treatment;
+                                                                                                                                               Grade = NoGrade;
+                                                                                                                                               Description = "Varenicline treatment";
+                                                                                                                                               Periodicity = Nothing;
+                                                                                                                                               ICD = None }]);
+                                                                                                                Yes = RejectionWithGrade NoGrade |};
+                                                                                                 LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+                                                                                               |}]
+                                                                      |};
+                                                          LogicalRules = Singlet(MedicalCondition(ICD { Code = "F17.21"; Description = "Nicotine dependence, cigarettes" }))
+                                                        |}
+                                  |};
+                        LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M))
+            |} 
+
+
+        let guidelinePath = guidelinesLoader 16
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+        
+    [<Fact>]   
+    let ``Testing - Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults.csv`` () =
+        
+        let guidelineProposal1 = GuidelineProposal(Multiple [{ Type = Behavior;
+                                                            Grade = GradeB;
+                                                            Description = "Dietary counseling and surveillance";
+                                                            Periodicity = Nothing;
+                                                            ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" } };
+                                                            { Type = Behavior;
+                                                              Grade = GradeB;
+                                                              Description = "Exercise counseling";
+                                                              Periodicity = Nothing;
+                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" } }])
+        let guidelineProposal2 = GuidelineProposal(Recommendation { Type = Screening;
+                                                                   Grade = NoGrade;
+                                                                   Description = "individualized decision";
+                                                                   Periodicity = Nothing;
+                                                                   ICD = None })
+        
+        let guidelineProposal3 = GuidelineProposal(Multiple [{ Type = Behavior;
+                                                             Grade = NoGrade;
+                                                             Description = "Dietary counseling and surveillance";
+                                                             Periodicity = Nothing;
+                                                             ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" } };
+                                                            { Type = Behavior;
+                                                              Grade = NoGrade;
+                                                              Description = "Exercise counseling";
+                                                              Periodicity = Nothing;
+                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" } }])
+        
+        let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary ) hypertension" })),
+                              OR(Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })),
+                                 OR(Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
+                                    Singlet(MedicalCondition(MedicalCondition.Other "E08-E13 Diabetes mellitus")))))
+        
+        let guidelineProposal4 = GuidelineProposal(Recommendation { Type = Screening;
+                                                                 Grade = NoGrade;
+                                                                 Description = "individualized decision";
+                                                                 Periodicity = Nothing;
+                                                                 ICD = None })
+        
+        let guidelineProposal5 =  GuidelineProposal(Multiple [ { Type = Behavior
+                                                                 Grade = NoGrade
+                                                                 Description = "Dietary counseling and surveillance"
+                                                                 Periodicity = Nothing
+                                                                 ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" } }
+                                                               { Type = Behavior
+                                                                 Grade = NoGrade
+                                                                 Description = "Exercise counseling"
+                                                                 Periodicity = Nothing
+                                                                 ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" } }]) 
+
+        let expectedGuideline =
+            Decision {| Branches = {| No = RejectionWithGrade NoGrade
+                                      Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = Rejection;
+                                                                                                                                    Yes = guidelineProposal1 |};
+                                                                                                                       LogicalRules = Singlet(Score(BMI, GreaterThanOrEqual, 30M)) |};
+                                                                                                     Yes = Decision {| Branches = {| No = guidelineProposal2;
+                                                                                                                                     Yes = guidelineProposal3
+                                                                                                                                  |};
+                                                                                                                       LogicalRules = logicalRules1
+                                                                                                                     |}
+                                                                                                  |};
+                                                                                       LogicalRules = AND(Singlet(Score(BMI, GreaterThanOrEqual, 25M)), Singlet(Score(BMI, LowerThan, 30M)))
+                                                                                     |};
+                                                                      Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = guidelineProposal4;
+                                                                                                                                     Yes = guidelineProposal5 |};
+                                                                                                                         LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
+                                                                                                                                          Singlet(MedicalCondition(MedicalCondition.Other "E08-E13 Diabetes mellitus"))) |};
+                                                                                                        Yes = GuidelineProposal(Recommendation { Type = Screening;
+                                                                                                                                                 Grade = NoGrade;
+                                                                                                                                                 Description = "individualized decision";
+                                                                                                                                                 Periodicity = Nothing;
+                                                                                                                                                 ICD = None }) |};
+                                                                                       LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary ) hypertension" })),
+                                                                                                        Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }))) |} |};
+                                                          LogicalRules = AND(Singlet(Score(BMI, GreaterThanOrEqual, 18.5M)), Singlet(Score (BMI, LowerThan, 25M))) |} |};
+                 LogicalRules = Singlet (Age (GreaterThan, Years 18M)) |} 
+ 
+        let guidelinePath = guidelinesLoader 17
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+    [<Fact>]   
+    let ``Testing - Intimate Partner Violence Elder Abuse and Abuse of Vulnerable Adults.csv`` () =
+        
+        let guidelineProposal1 = GuidelineProposal(Single [{ Type = Screening;
+                                                              Grade = NoGrade;
+                                                             Description = "HARK";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "HITS";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "E-HITS";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "PVS";
+                                                             Periodicity = Nothing;
+                                                             ICD = None };
+                                                           { Type = Screening;
+                                                             Grade = NoGrade;
+                                                             Description = "WAST";
+                                                             Periodicity = Nothing;
+                                                             ICD = None }])
+        
+        let logicalRules1 = OR(Singlet(Age(GreaterThanOrEqual, Years 60M)), Singlet(MedicalCondition(ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" })))
+        let logicalRules2 = OR(Singlet(Age(GreaterThanOrEqual, Years 60M)), Singlet(MedicalCondition(ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" })))
+        let expectedGuideline =
+            Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                     Yes = RejectionWithGrade GradeI |};
+                                                       LogicalRules = logicalRules1
+                                                     |};
+                                      Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                     Yes = RejectionWithGrade GradeI |};
+                                                                                       LogicalRules = logicalRules2
+                                                                                    |};
+                                                                        Yes = guidelineProposal1 |};
+                                                        LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "women of reproductive age"))
+                                                        |}
+                                |};
+                    LogicalRules = Singlet (Sex Female) |} 
+
+        let guidelinePath = guidelinesLoader 18
+        let actualGuideline = guidelineParser guidelinePath
+        
+        printf "%A" guidelinePath
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+        
+    [<Fact>]   
+    let ``Testing - Prevention of Falls in Community-dwelling Older Adults.csv`` () =
+        
+        let manifold1 = Manifold [GuidelineProposal(Recommendation { Type = Behavior;
+                                                                     Grade = GradeB;
+                                                                     Description = "Exercise interventions";
+                                                                     Periodicity = Nothing;
+                                                                     ICD = None });
+                                  GuidelineProposal(Recommendation { Type = Behavior;
+                                                                     Grade = GradeC;
+                                                                     Description = "multifactiorial interventions";
+                                                                     Periodicity = Nothing;
+                                                                     ICD = None });
+                                  GuidelineProposal(Recommendation { Type = Screening;
+                                                                     Grade = GradeD;
+                                                                     Description = "NOT";
+                                                                     Periodicity = Nothing;
+                                                                     ICD = None })]
+        let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z91.81"; Description = "History of falling" })),
+                                OR(Singlet(MedicalCondition(ICD { Code = "R26"; Description = "Abnormalities of gait and mobility" })),
+                                   OR(Singlet(MedicalCondition(ICD { Code = "Z74.09"; Description = "Other reduced mobility" })),
+                                      Singlet(Biometric(Specified "tug test", GreaterThanOrEqual, { Value = 13.5M; UoM = None })))))
+        
+        let logicalRules2 = AND(Not(Singlet(MedicalCondition(ICD { Code = "E55.9"; Description = "Vitamin D deficiency, unspecified" }))),
+                             AND(Not(Singlet(MedicalCondition(ICD { Code = "M81.0"; Description = "Age-related osteoporosis without current pathological fracture" }))),
+                                Singlet(MedicalCondition(MedicalCondition.Other "community-dwelling"))))
+        let expectedGuideline =
+            Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                      Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                      Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                      Yes = manifold1
+                                                                                                      |};
+                                                                                       LogicalRules = logicalRules1
+                                                                                       |}
+                                                                    |};
+                                                        LogicalRules = logicalRules2
+                                                        |}
+                                    |};
+            LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 65M)) |} 
+
+        let guidelinePath = guidelinesLoader 19
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+    [<Fact>]   
+    let ``Testing - Rh(D) incompatibility (v2).csv`` () =
+        
+        let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                  Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                           Grade = NoGrade;
+                                                                                           Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                           Periodicity = Nothing;
+                                                                                           ICD = None }) |};
+                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
+                                 |}
+                                 
+        let decision2 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                Yes = GuidelineProposal(Recommendation{ Type = Treatment;
+                                                                                        Grade = NoGrade;
+                                                                                        Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                        Periodicity = Nothing;
+                                                                                        ICD = None }) |};
+                                  LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
+                                |}
+        let logicalRules1 = AND(Singlet(Biometric(Specified "weeks of gestation", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
+                                Singlet(Biometric(Specified "weeks of gestation", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" })))
+        
+        let decision3 = Decision {| Branches = {| No = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                            Grade = NoGrade;
+                                                                                            Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                            Periodicity = Nothing;
+                                                                                            ICD = None })
+                                                  Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                           Grade = NoGrade;
+                                                                                           Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin";
+                                                                                           Periodicity = Nothing;
+                                                                                           ICD = None })
+                                        |};
+                                      LogicalRules = Singlet(Biometric(Specified "weeks of gestation", LowerThan, { Value = 13M; UoM = Some "weeks" }))
+                                    |}
+        
+        let logicalRules2 = OR(Singlet(MedicalCondition(MedicalCondition.Other "amniocentesis done")),
+                             OR(Singlet(MedicalCondition(ICD { Code = "O04.80"; Description = "(Induced) termination of pregnancy with unspecified complications" })),
+                                Singlet(MedicalCondition(ICD { Code = "O03"; Description = "Spontaneous abortion" }))))
+        
+        let decision5 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                  Yes = decision1
+                                                |};
+                                    LogicalRules = Singlet(Biometric(Specified "hours after delivery", LowerThan, { Value = 72M; UoM = None }))
+                                 |}
+                                 
+        let logicalRules3 = Singlet(Biometric(Specified "weeks of gestation", GreaterThan, { Value = 28M; UoM = Some "weeks" }))
+        
+        let decision4 = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = Delay;
+                                                                                                                                              Yes = decision5
+                                                                                                                                            |};
+                                                                                                                                 LogicalRules = logicalRules3
+                                                                                                                                |};
+                                                                                                                    Yes = decision2
+                                                                                                                |};
+                                                                                                    LogicalRules = logicalRules1
+                                                                                                    |};
+                                                                                    Yes = decision3
+                                                                            |};
+                                                                        LogicalRules = logicalRules2
+                                                                  |};
+                                                      Yes = RejectionWithGrade NoGrade
+                                                    |};
+                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) negative biological father")) |}
+                                    
+        let decision6 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                  Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                           Grade = NoGrade;
+                                                                                           Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                           Periodicity = Nothing;
+                                                                                           ICD = None }) |};
+                                                  LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
+                                  |}
+                                    
+        let decision5 = Decision {| Branches = {| No = Delay;
+                                                  Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                  Yes = decision6
+                                                                                |};
+                                                                    LogicalRules = Singlet(Biometric(Specified "hours after delivery", LowerThan, { Value = 72M; UoM = None }))
+                                                                |}
+                                                |};
+                                    LogicalRules = Singlet(Biometric(Specified "weeks of gestation", GreaterThan, { Value = 28M; UoM = Some "weeks" }))
+                                 |}
+                                 
+        let decision7 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                    Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                             Grade = NoGrade;
+                                                                                             Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                             Periodicity = Nothing;
+                                                                                             ICD = None }) |};
+                                       LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
+                                    |}
+        let decision8 = Decision {| Branches = {| No = decision5;
+                                                Yes = decision7
+                                            |};
+                                 LogicalRules = AND(Singlet(Biometric(Specified "weeks of gestation", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
+                                                 Singlet(Biometric(Specified "weeks of gestation", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" })))
+                               |}
+        let decision9 = Decision {| Branches = {| No = decision8;
+                                                    Yes = Decision {| Branches = {| No = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                                                            Grade = NoGrade
+                                                                                                                            Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin"
+                                                                                                                            Periodicity = Nothing
+                                                                                                                            ICD = None });
+                                                                                   Yes = GuidelineProposal(Recommendation { Type = Treatment
+                                                                                                                            Grade = NoGrade
+                                                                                                                            Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin"
+                                                                                                                            Periodicity = Nothing
+                                                                                                                            ICD = None })
+                                                                                 |};
+                                                              
+                                                                      LogicalRules = Singlet(Biometric(Specified "weeks of gestation", LowerThan, { Value = 13M; UoM = Some "weeks" }))
+                                                                   |}
+                                                 |};
+                                      LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "amniocentesis done")),
+                                                         OR(Singlet(MedicalCondition(ICD { Code = "O04.80"; Description = "(Induced) termination of pregnancy with unspecified complications" })),
+                                                            Singlet(MedicalCondition(ICD { Code = "O03"; Description = "Spontaneous abortion" }))))
+                                    |}
+                                    
+        let decision10 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                     Yes = Decision {| Branches = {| No = decision9;
+                                                                                     Yes = RejectionWithGrade NoGrade |}
+                                                                       LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) negative biological father"))
+                                                                    |}
+                                                   |};
+                                       LogicalRules = AND(Singlet(MedicalCondition(ICD { Code = "Z67.91"; Description = "Unspecified blood type, Rh negative" })),
+                                                        Singlet(MedicalCondition(MedicalCondition.Other "unsensitized")))
+                                    |}
+        
+        let decision11 = Decision {| Branches = {| No = Delay;
+                                                   Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                   Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                                   Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                                                                                            Grade = NoGrade;
+                                                                                                                                                            Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                                                                                            Periodicity = Nothing;
+                                                                                                                                                            ICD = None })
+                                                                                                                |};
+                                                                                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
+                                                                                                  |}
+                                                                                 |};
+                                                                        LogicalRules = Singlet(Biometric(Specified "hours after delivery", LowerThan, { Value = 72M; UoM = None }))
+                                                                  |}
+                                                |};
+                                      LogicalRules = Singlet(Biometric(Specified "weeks of gestation", GreaterThan, { Value = 28M; UoM = Some "weeks" }))
+                                  |}
+        
+        let decision12 = Decision {| Branches = {| No = decision11;
+                                                   Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                 Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                                                          Grade = NoGrade;
+                                                                                                                          Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                                                          Periodicity = Nothing;
+                                                                                                                          ICD = None })
+                                                                              |};
+                                                                  LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
+                                                                 |}
+                                                |};
+                                     LogicalRules = AND(Singlet(Biometric(Specified "weeks of gestation", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
+                                                      Singlet(Biometric(Specified "weeks of gestation", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" })))
+                                   |}
+                                   
+        let decision13 = Decision {| Branches = {| No = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                         Grade = NoGrade;
+                                                                                         Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
+                                                                                         Periodicity = Nothing;
+                                                                                         ICD = None });
+                                                  Yes = GuidelineProposal(Recommendation { Type = Treatment;
+                                                                                          Grade = NoGrade;
+                                                                                          Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin";
+                                                                                          Periodicity = Nothing;
+                                                                                          ICD = None })
+                                                |};
+                                      LogicalRules = Singlet(Biometric(Specified "weeks of gestation", LowerThan, { Value = 13M; UoM = Some "weeks" }))
+                                |}
+                                
+        let decision14 = Decision {| Branches = {| No = Decision {| Branches = {| No = decision12;
+                                                                                 Yes = decision13 |};
+                                                                     LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "amniocentesis done")),
+                                                                                      OR(Singlet(MedicalCondition(ICD { Code = "O04.80"; Description = "(Induced) termination of pregnancy with unspecified complications" })),
+                                                                                         Singlet(MedicalCondition(ICD { Code = "O03"; Description = "Spontaneous abortion" })))) |};
+                                                    Yes = RejectionWithGrade NoGrade;
+                                                 |};
+                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) negative biological father"))
+                                  |}
+        let expectedGuideline = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                          Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                                         Yes = decision4 |};
+                                                                                                           LogicalRules = AND(Singlet(MedicalCondition(ICD { Code = "Z67.91"; Description = "Unspecified blood type, Rh negative" })),
+                                                                                                                           Singlet(MedicalCondition(MedicalCondition.Other "unsensitized")))
+                                                                                                        |};
+                                                                                          Yes = Decision {| Branches = {| No = decision10;
+                                                                                                                          Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                                                                          Yes = decision14
+                                                                                                                                                        |};
+                                                                                                                                            LogicalRules = AND(Singlet(MedicalCondition(ICD { Code = "Z67.91"; Description = "Unspecified blood type, Rh negative" })),
+                                                                                                                                                             Singlet(MedicalCondition(MedicalCondition.Other "unsensitized")))
+                                                                                                                                          |}
+                                                                                                                        |};
+                                                                                                             LogicalRules = AND(Singlet(MedicalCondition(ICD { Code = "Z01.83"; Description = "Encounter for blood typing" })),
+                                                                                                                            Singlet(MedicalCondition(ICD { Code = "O36.01"; Description = "Maternal care for anti-D Rh antibodies" })))
+                                                                                                          |}
+                                                                                         |};
+                                                                            LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "first prenatal visit done"))
+                                                                          |}
+                                                       |};
+                                            LogicalRules = AND(Singlet (Sex Female), Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
+                                         |} 
+
+
+        let guidelinePath = guidelinesLoader 20
+        let actualGuideline = guidelineParser guidelinePath
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
