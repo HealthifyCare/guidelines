@@ -24,8 +24,7 @@ Screening"
 9,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
 10,Sticky Note,Standard,1,,,,,,,No recommnedation for already diabetes for complication
 11,Process,Flowchart Shapes,1,,,,,,,[Z13.1 Encounter for screening for diabetes mellitus] every 3 years
-12,Decision,Flowchart Shapes,1,,,,,,,"Hemoglobin A1c >= 5.7 % OR Fasting plasma glucose >= 100mg/dl OR Oral glucose tolerance
-test >140mg/dl"
+12,Decision,Flowchart Shapes,1,,,,,,,"Hemoglobin A1c >= 5.7 % OR Fasting plasma glucose >= 100mg/dl OR Oral glucose tolerance test >140mg/dl"
 13,Decision,Flowchart Shapes,1,,,,,,,"[Z83.3:Family history of diabetes mellitus] OR [Z86.32:Personal history of gestational diabetes] OR [E28.2Polycystic ovarian syndrome] OR African Americans OR
 American Indians OR Alaskan Natives OR Asian Americans OR [Hispanics or Latinos] OR [Native Hawaiians or Pacific Islanders]"
 14,MinimalTextBlock,Standard,1,,34,,,,,"According to national data estimates from 2012, approximately 86 million Americans aged 20 years or older have IFG or IGT . Approximately 15% to 30% of these persons will develop type 2 diabetes within 5 years if they do not implement lifestyle changes to im- prove their health "

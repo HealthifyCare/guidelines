@@ -1569,3 +1569,154 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         write guidelinePath actualGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
+    
+    [<Fact>]   
+    let ``Testing - Adult Depression Screening.csv`` () =
+        let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                 Yes = GuidelineProposal(Recommendation { Type = Screening;
+                                                                                          Grade = NoGrade;
+                                                                                          Description = "Additional assessment";
+                                                                                          Periodicity = Nothing;
+                                                                                          ICD = None })
+                                             |};
+                                LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Patient Health Questionnaire")),
+                                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "Hospital Anxiety and Depression Scale")),
+                                                    Singlet(MedicalCondition(ICD { Code = "Z13.31"; Description = "Encounter for screening for depression" }))))
+                              |}
+                              
+        let decision2 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                    Yes = GuidelineProposal(Recommendation { Type = Screening;
+                                                                                             Grade = NoGrade;
+                                                                                             Description = "Additional assessment";
+                                                                                             Periodicity = Nothing;
+                                                                                             ICD = None }) |};
+                                      LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Edinburgh Postnatal Depression Scale")),
+                                                        Singlet(MedicalCondition(ICD { Code = "Z13.31"; Description = "Encounter for screening for depression" })))
+                                   |}
+                                   
+        let decision3 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                    Yes = GuidelineProposal(Recommendation { Type = Screening;
+                                                                                             Grade = NoGrade;
+                                                                                             Description = "Additional assessment";
+                                                                                             Periodicity = Nothing;
+                                                                                             ICD = None })
+                                                 |};
+                                      LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Geriatric Depression Scale")),
+                                                       Singlet(MedicalCondition(ICD { Code = "Z13.31"; Description = "Encounter for screening for depression" })))
+                                    |}
+                                    
+        let logicalRules1 = OR(Singlet (Age (GreaterThanOrEqual, Years 18M)),
+                             OR(Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
+                                Singlet (MedicalCondition (MedicalCondition.Other "Woman after birth"))))
+        let expectedGuideline =
+            Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = decision1;
+                                                                                                    Yes = decision2;
+                                                                                                  |};
+                                                                                        LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
+                                                                                                         Singlet(MedicalCondition(MedicalCondition.Other "Woman after birth")))
+                                                                                     |};
+                                                                     Yes = decision3
+                                                                    |};
+                                                          LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Geriatric patient"))
+                                                        |};
+                                        Yes = RejectionWithGrade NoGrade |};
+                        LogicalRules = logicalRules1
+                    |}
+
+        let guidelinePath = guidelinesLoader 21
+        let actualGuideline = guidelineParser guidelinePath
+        
+        printf "%A" guidelinePath
+        printf "%A" actualGuideline
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+        
+    [<Fact>]   
+    let ``Testing - Cancer (Tobacco use prevention).csv`` () =
+
+        let expectedGuideline =
+              Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                        Yes = Decision {| Branches = {| No = GuidelineProposal(Recommendation { Type = Behavior;
+                                                                                                                Grade = GradeB;
+                                                                                                                Description = "Encounter for behavioral counseling interventions to prevent tobacco use";
+                                                                                                                Periodicity = Nothing;
+                                                                                                                ICD = None });
+                                                                        Yes = RejectionWithGrade GradeI |};
+                                                         LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "ever smoker"))
+                                                        |}
+                                      |};
+                         LogicalRules = Singlet(Age(LowerThan, Years 18M));
+              |} 
+
+        let guidelinePath = guidelinesLoader 22
+        let actualGuideline = guidelineParser guidelinePath
+        
+        printf "%A" guidelinePath
+        printf "%A" actualGuideline
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
+        
+        
+    [<Fact>]   
+    let ``Testing - Diabetes.csv`` () =
+        
+        let guidelineProposal1 = GuidelineProposal(Recommendation { Type = Screening;
+                                                                      Grade = NoGrade;
+                                                                      Description = "Other guideline";
+                                                                      Periodicity = Nothing;
+                                                                      ICD = None })
+        
+        let guidelineProposal2 = GuidelineProposal(Multiple [{ Type = Behavior;
+                                                              Grade = GradeB;
+                                                              Description = "Exercise counseling";
+                                                              Periodicity = Nothing;
+                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" } };
+                                                              { Type = Behavior;
+                                                                Grade = GradeB;
+                                                                Description = "Dietary counseling and surveillance";
+                                                                Periodicity = Nothing;
+                                                                ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" } }])
+        
+        let logicalRules1 = OR(Singlet(Biometric(Specified "hemoglobin a1c", GreaterThanOrEqual, { Value = 5.7M; UoM = Some "%" })),
+                              OR(Singlet(Biometric(Specified "fasting plasma glucose", GreaterThanOrEqual, { Value = 100M; UoM = Some "mg/dl" })),
+                                 Singlet(Biometric(Specified "oral glucose tolerance test", GreaterThan, { Value = 140M; UoM = Some "mg/dl" }))))
+
+        let logicalRules2 = AND(Singlet(Age (GreaterThanOrEqual, Years 40M)),
+                              AND(Singlet(Age(LowerThanOrEqual, Years 70M)),
+                               AND(Singlet(Score(BMI, GreaterThanOrEqual,25M)),
+                                  Not(Singlet(MedicalCondition(ICD { Code = "E08-E13"; Description = "Diabetes mellitus" }))))))
+        
+        let logicalRules3 = OR(Singlet(MedicalCondition(ICD { Code = "Z83.3"; Description = "Family history of diabetes mellitus" })),
+                              OR(Singlet(MedicalCondition(ICD { Code = "Z86.32"; Description = "Personal history of gestational diabetes" })),
+                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "E28.2Polycystic ovarian syndrome")),
+                                    OR(Singlet(MedicalCondition (MedicalCondition.Other "African Americans")),
+                                       OR(Singlet(MedicalCondition (MedicalCondition.Other "American Indians")),
+                                          OR(Singlet(MedicalCondition(MedicalCondition.Other "Alaskan Natives")),
+                                             OR(Singlet(MedicalCondition(MedicalCondition.Other "Asian Americans")),
+                                                OR(Singlet(MedicalCondition(MedicalCondition.Other "Hispanics or Latinos")),
+                                                   Singlet(MedicalCondition(MedicalCondition.Other"Native Hawaiians or Pacific Islanders"))))))))))
+        let expectedGuideline =
+                Decision {| Branches = {| No = guidelineProposal1;
+                                          Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                          Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                                                          Yes = guidelineProposal2  |};
+                                                                                            LogicalRules = logicalRules1
+                                                                                        |}
+                                                                       |};
+                                                            LogicalRules = logicalRules2 |} |};
+                            LogicalRules = logicalRules3 |} 
+
+        let guidelinePath = guidelinesLoader 23
+        let actualGuideline = guidelineParser guidelinePath
+        
+        printf "%A" guidelinePath
+        printf "%A" actualGuideline
+        
+        write guidelinePath actualGuideline
+        
+        Assert.True((expectedGuideline = actualGuideline))
