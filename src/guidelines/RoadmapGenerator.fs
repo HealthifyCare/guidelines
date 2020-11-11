@@ -28,6 +28,7 @@ module RoadmapGenerator =
     
     type RoadmapGenerator(seed: UserSeed) =
         let agent = MailboxProcessor<RoadmapGeneratorMessages>.Start(fun inbox ->
+            
             let iniUser : User = {
                 Id = seed.Id
                 DateBirth = seed.DateBirth
@@ -42,7 +43,9 @@ module RoadmapGenerator =
                 Scores = []
                 Biometrics = []
             }
+            
             let rec loop (state: GeneratorState) = async {
+                
                 let! msg = inbox.Receive()
 
                 match msg with
@@ -61,17 +64,9 @@ module RoadmapGenerator =
                     | None -> 
                         channel.Reply None
                         return! loop { state with RoadmapStatus = Complete }
-                    | Some r -> 
+                    | Some r ->
+                        // channel.Reply (Some (Simple r.QuestionContext.Question))
                         channel.Reply (Some (r.QuestionContext.Question))
-                        return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
-                | RetrieveNextQuestion channel ->
-                    let nQuestion = retrieveNextQuestion state.User state.CurrentGuideline
-                    match nQuestion with
-                    | None -> 
-                        channel.Reply None
-                        return! loop { state with RoadmapStatus = Complete }
-                    | Some r -> 
-                        channel.Reply (Some (Simple r.QuestionContext.Question))
                         return! loop { state with CurrentGuideline = r.CurrentGuidelineId }
                     return! loop state
                 | KillRoadmapGenerator -> return ()

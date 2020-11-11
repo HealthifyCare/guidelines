@@ -49,36 +49,45 @@ module UserFactory =
         )
         
         member this.NewUser (seed: UserSeed) = factoryAgent.Post (NewUser seed)
+        
         member this.UpdateUser (seed: UserSeed) = factoryAgent.Post (UpdateUser seed)
         // member this.UpdateSeed (seed: UserSeed) = agent.Post (UpdateSeed seed)
+        
         member this.DeleteUser (id: UserID) = factoryAgent.Post (DeleteUser id)
+        
         member this.RetrieveRoadmapGenerator id =
             factoryAgent.PostAndReply (fun channel -> RetrieveRoadmapGenerator(id, channel))
+            
         member this.RetrieveUserState id = 
             let agent = this.RetrieveRoadmapGenerator id
             match agent with
             | Some agent -> agent.RetrieveUserState() |> Some
-            | None -> None            
+            | None -> None
+            
         member this.Push id msg =
             let agent = this.RetrieveRoadmapGenerator id
             match agent with
             | None -> ()
             | Some agent -> agent.Push msg
+            
         member this.NextSimpleQuestion id = 
             let agent = this.RetrieveRoadmapGenerator id
             match agent with
             | None -> None
             | Some agent -> agent.NextSimpleQuestion()
+            
         member this.NextQuestion id = 
             let agent = this.RetrieveRoadmapGenerator id
             match agent with
             | None -> None
             | Some agent -> agent.NextQuestion()
+            
         member this.RetrieveRoadmap id = 
             let agent = this.RetrieveRoadmapGenerator id
             match agent with
             | None -> None
             | Some agent -> Some (agent.RetrieveRoadmap())
+            
         member this.Kill() = factoryAgent.Post Die
         
         member this.RetrieveAllUsers =
