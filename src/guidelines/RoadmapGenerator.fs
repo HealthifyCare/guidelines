@@ -5,6 +5,9 @@ module RoadmapGenerator =
     open Types
     open Questions
     open RoadmapGeneratorUtils
+    open UserUpdater
+    open RecommendationGenerator
+    open QuestionGenerator
 
     type RoadmapGeneratorMessages =
         | UpdateSeed of UserSeed
