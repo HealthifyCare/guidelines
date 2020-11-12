@@ -21,6 +21,10 @@ I decided to comment out the `validateToken` function in `Program.fs` for faster
 * I am using POSTMAN to test requests, and for GET requests, I am setting `X-API-KEY` to `some-secret-key-1234` for now.
 * Important NextStep is how do we deploy the application in GCC, using docker :).
 
+UPDATE 1: 
+We have enabled Firebase token validation (POSTMAN was configured to support this). Also, we have moved the X-API-KEY as an environment variable for security reasons.
+In Rider this is set from the running configuration, on the server we will need to set it from docker (currently hardcoded in dockerfile, but that is not secure - most probably we need to use docker Secret), or via a script if we do not use docker.
+
 ## Others
 * At one moment while debugging I have also defined a second environment variable to evaluate 
 to **true** the `env.IsDevelopment()` in the `configureApp` function. After I found the solutions above,

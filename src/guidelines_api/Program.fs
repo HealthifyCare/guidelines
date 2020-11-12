@@ -63,8 +63,7 @@ module Views =
 // Web app
 // ---------------------------------
 
-// TODO configure when you build as environment variable.
-let apiKey = "some-secret-key-1234"
+let apiKey = Environment.GetEnvironmentVariable("X_API_KEY");
 
 let validateApiKey (ctx : HttpContext) =
     match ctx.TryGetRequestHeader "X-API-Key" with

@@ -47,6 +47,8 @@ ENV ASPNETCORE_URLS=http://*:8080
 # Setting GOOGLE_APPLICATION_CREDENTIALS environment variable
 # required for storing the path to credentials for Firebase Application Authentication
 ENV GOOGLE_APPLICATION_CREDENTIALS=./firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
+# Needs to be transfered to Secret
+ENV X_API_KEY = "some-secret-key-1234"
 
 # Start application by providing "dotnet guidelines_api.dll" as an entrypoint command and argument.
 ENTRYPOINT ["dotnet", "guidelines_api.dll"]
