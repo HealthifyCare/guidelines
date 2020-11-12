@@ -19,7 +19,7 @@ type User = {
         let rndWeight = rnd.Next(45, 120) |> float
         let rndHeight = rnd.Next(130, 210) |> float
         {
-            Id = Guid.NewGuid() |> string
+            Id = generateRandomUserID()
             DateBirth = rndDate
             Sex = rndSex
             Weight = {| Value = rndWeight; UoM = "kg"|}

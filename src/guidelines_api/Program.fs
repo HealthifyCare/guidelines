@@ -107,9 +107,9 @@ let webApp =
                 route "/isup" >=> isUpHandler
                 route "/sample/randomuser" >=> handleRandomUser
                 route "/sample/userseed" >=> handleGenerateUserSeed   
-                routef "/user/state/%O" handleUserState
-                routef "/nextquestion/%O" handleNextQuestion
-                routef "/roadmap/%O" handleRoadmap                
+                routef "/user/state/%s" handleUserState
+                routef "/nextquestion/%s" handleNextQuestion
+                routef "/roadmap/%s" handleRoadmap                
                 route "/guidelines" >=> handleGuidelines              
                 route "/users" >=> handleRetrieveAllUsers
             ]

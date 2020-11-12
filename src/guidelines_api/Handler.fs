@@ -55,18 +55,18 @@ let handleGuidelines =
     fun next ctx ->
         json (GUIDELINES) next ctx
 
-let handleUserState (guid: Guid) =
-    let userState = UserFactory.RetrieveUserState (guid.ToString())
+let handleUserState (guid: string) =
+    let userState = UserFactory.RetrieveUserState (guid)
     fun next ctx -> json userState next ctx
 
-let handleNextQuestion (guid: Guid) =
-    let nextQuestion = UserFactory.NextSimpleQuestion (guid.ToString())
+let handleNextQuestion (guid: string) =
+    let nextQuestion = UserFactory.NextSimpleQuestion (guid)
     match nextQuestion with
     | Some q -> fun next ctx -> json q next ctx
     | None -> fun next ctx -> json {| RoadmapStatus = "complete" |} next ctx
 
-let handleRoadmap (guid: Guid) =
-    let roadmap = UserFactory.RetrieveRoadmap (guid.ToString())
+let handleRoadmap (guid: string) =
+    let roadmap = UserFactory.RetrieveRoadmap (guid)
     match roadmap with
     | Some r -> fun next ctx -> json r next ctx
     | None -> fun next ctx -> json {| RoadmapStatus = "unavailable" |} next ctx
