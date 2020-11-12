@@ -63,6 +63,7 @@ module Views =
 // Web app
 // ---------------------------------
 
+// TODO configure when you build as environment variable.
 let apiKey = "some-secret-key-1234"
 
 let validateApiKey (ctx : HttpContext) =
@@ -73,9 +74,10 @@ let validateApiKey (ctx : HttpContext) =
 let validateToken (ctx: HttpContext) =
     match ctx.TryGetRequestHeader "Authorization" with
     | Some token -> 
-        try 
-            async { 
-                let! token = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(token, true) |> Async.AwaitTask 
+        try
+            let tokenCode = (token.Split ' ').[1]
+            async {
+                let! token = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask 
                 return true
             } 
             |> Async.RunSynchronously           
@@ -85,23 +87,17 @@ let validateToken (ctx: HttpContext) =
     //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
         //let id = decodedToken.
 
-let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - invalid key"
+let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - Invalid Key."
+let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - Invalid Firebase Token."
 
-(** Commented for testing locally without requiring Custom Token or User Login **)
-//let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - invalid token"
-//let requiresValidToken = authorizeRequest validateToken accessDeniedToken
-(** Commented for testing locally without requiring Custom Token or User Login **)
-
+let requiresValidToken = authorizeRequest validateToken accessDeniedToken
 let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
 
+// TODO: Firebase storing and getting user state
+// TODO: token only per request. 
 let webApp =
-    choose [
-        
-       (** Commented for testing locally without requiring Custom Token or User Login **)
-        // GET >=> requiresApiKey >=> requiresValidToken >=>
-       (** Commented for testing locally without requiring Custom Token or User Login **)
-       
-        GET >=> requiresApiKey >=>
+    choose [       
+        GET >=> requiresApiKey >=> requiresValidToken >=>
             choose [
                 route "/" >=> indexHandler                
                 route "/isup" >=> isUpHandler
@@ -113,7 +109,7 @@ let webApp =
                 route "/guidelines" >=> handleGuidelines              
                 route "/users" >=> handleRetrieveAllUsers
             ]
-        POST >=> requiresApiKey >=>
+        POST >=> requiresApiKey >=> requiresValidToken >=>
             choose [
                 route "/user/create" >=> handleNewUser
                 route "/user/delete" >=> handleDeleteUser
