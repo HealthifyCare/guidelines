@@ -69,6 +69,10 @@ let validateApiKey (ctx : HttpContext) =
     match ctx.TryGetRequestHeader "X-API-Key" with
     | Some key -> apiKey.Equals key
     | None     -> false
+    
+// TODO: Firebase storing and getting user state
+// TODO: token only per request. 
+let mutable USER_ID = ""
 
 let validateToken (ctx: HttpContext) =
     match ctx.TryGetRequestHeader "Authorization" with
@@ -76,7 +80,9 @@ let validateToken (ctx: HttpContext) =
         try
             let tokenCode = (token.Split ' ').[1]
             async {
-                let! token = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask 
+                let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
+                USER_ID <- decodedToken.Uid
+                printf "%s" USER_ID
                 return true
             } 
             |> Async.RunSynchronously           
@@ -84,7 +90,6 @@ let validateToken (ctx: HttpContext) =
             | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> false
             | _ -> false
     //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
-        //let id = decodedToken.
 
 let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - Invalid Key."
 let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - Invalid Firebase Token."
@@ -92,8 +97,6 @@ let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - Invalid Fi
 let requiresValidToken = authorizeRequest validateToken accessDeniedToken
 let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
 
-// TODO: Firebase storing and getting user state
-// TODO: token only per request. 
 let webApp =
     choose [       
         GET >=> requiresApiKey >=> requiresValidToken >=>
