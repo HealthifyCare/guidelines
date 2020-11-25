@@ -171,7 +171,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((beforeICD = actualICD))
         
 type GuidelinesEncodingTests(output: ITestOutputHelper) =
-    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %A \n Encoding: \n %A \n" path guideline)
+    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Encoding: \n %A \n" path guideline)
     
     let guidelinesLoader index =
         (DATADIR |> loadPaths).[index].GuidelinePath
@@ -2461,6 +2461,5 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A" actualGuideline
         
         write guidelinePath actualGuideline
-        write (DATADIR |> loadPaths) expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
