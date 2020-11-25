@@ -20,7 +20,6 @@
     <Compile Include="QuestionGenerator.fs" />
     <Compile Include="RoadmapGenerator.fs" />
     <Compile Include="UserFactory.fs" />
-    <None Include="Script.fsx" />
     <!-- Program.fs is a place to test code parts. -->
     <Compile Include="Program.fs" />
   </ItemGroup>

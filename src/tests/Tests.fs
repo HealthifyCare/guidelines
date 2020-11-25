@@ -171,7 +171,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((beforeICD = actualICD))
         
 type GuidelinesEncodingTests(output: ITestOutputHelper) =
-    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Encoding: \n %A \n" path guideline)
+    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %A \n Encoding: \n %A \n" path guideline)
     
     let guidelinesLoader index =
         (DATADIR |> loadPaths).[index].GuidelinePath
@@ -215,7 +215,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                           |};
             LogicalRules = logicalRules1 |})
         
-        let guidelinePath = guidelinesLoader 0
+        let guidelinePath = guidelinesLoader 19
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -280,7 +280,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
             LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M))
             |})
             
-        let guidelinePath = guidelinesLoader 1
+        let guidelinePath = guidelinesLoader 24
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -363,7 +363,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                   |};
                     LogicalRules = Singlet (Sex Female) |})
           
-        let guidelinePath = guidelinesLoader 2
+        let guidelinePath = guidelinesLoader 9
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath expectedGuideline
@@ -412,7 +412,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                        LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M))
                     |})
             
-        let guidelinePath = guidelinesLoader 3
+        let guidelinePath = guidelinesLoader 12
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -447,7 +447,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                            |}
                                         |};
                              LogicalRules = Singlet(Age(LowerThanOrEqual, Years 5M)) |}
-        let guidelinePath = guidelinesLoader 4
+        let guidelinePath = guidelinesLoader 36
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -497,7 +497,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                Not(Singlet(MedicalCondition (MedicalCondition.Other "Symptoms of tuberculosis")))
                                                )
                             |}
-        let guidelinePath = guidelinesLoader 5
+        let guidelinePath = guidelinesLoader 34
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -525,7 +525,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                 |};
                                       LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                                     |}
-        let guidelinePath = guidelinesLoader 6
+        let guidelinePath = guidelinesLoader 23
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -652,7 +652,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                       |};
                             LogicalRules = Singlet(Age(GreaterThanOrEqual, Years 18M))
             |} 
-        let guidelinePath = guidelinesLoader 7
+        let guidelinePath = guidelinesLoader 13
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -703,7 +703,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     |};
                         LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
             |}
-        let guidelinePath = guidelinesLoader 8
+        let guidelinePath = guidelinesLoader 14
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -799,7 +799,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     |};
                           LogicalRules = Singlet (Sex Female)
             |} 
-        let guidelinePath = guidelinesLoader 9
+        let guidelinePath = guidelinesLoader 21
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -830,7 +830,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                   |};
                          LogicalRules = AND(Singlet (Age (GreaterThanOrEqual, Years 6M)), Singlet (Age (LowerThan, Years 18M)))
                        |}
-        let guidelinePath = guidelinesLoader 10
+        let guidelinePath = guidelinesLoader 20
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -859,7 +859,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          LogicalRules = Singlet (Sex Female)
                       |}
 
-        let guidelinePath = guidelinesLoader 11
+        let guidelinePath = guidelinesLoader 6
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -905,7 +905,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     |};
                  LogicalRules = Singlet (Age (LowerThan, Years 18M)) |}
 
-        let guidelinePath = guidelinesLoader 12
+        let guidelinePath = guidelinesLoader 28
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -936,7 +936,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                               Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
                         |}
 
-        let guidelinePath = guidelinesLoader 13
+        let guidelinePath = guidelinesLoader 35
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1016,7 +1016,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                 LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M))
                 |}
 
-        let guidelinePath = guidelinesLoader 14
+        let guidelinePath = guidelinesLoader 15
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1098,7 +1098,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                   |} 
 
 
-        let guidelinePath = guidelinesLoader 15
+        let guidelinePath = guidelinesLoader 10
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1147,7 +1147,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
             |} 
 
 
-        let guidelinePath = guidelinesLoader 16
+        let guidelinePath = guidelinesLoader 33
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1233,7 +1233,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                           LogicalRules = AND(Singlet(Score(BMI, GreaterThanOrEqual, 18.5M)), Singlet(Score (BMI, LowerThan, 25M))) |} |};
                  LogicalRules = Singlet (Age (GreaterThan, Years 18M)) |} 
  
-        let guidelinePath = guidelinesLoader 17
+        let guidelinePath = guidelinesLoader 3
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1334,7 +1334,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     |};
             LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 65M)) |} 
 
-        let guidelinePath = guidelinesLoader 19
+        let guidelinePath = guidelinesLoader 25
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1552,7 +1552,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                          |} 
 
 
-        let guidelinePath = guidelinesLoader 20
+        let guidelinePath = guidelinesLoader 27
         let actualGuideline = guidelineParser guidelinePath
         
         write guidelinePath actualGuideline
@@ -1612,7 +1612,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                         LogicalRules = logicalRules1
                     |}
 
-        let guidelinePath = guidelinesLoader 21
+        let guidelinePath = guidelinesLoader 1
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A" guidelinePath
@@ -1639,7 +1639,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          LogicalRules = Singlet(Age(LowerThan, Years 18M));
               |} 
 
-        let guidelinePath = guidelinesLoader 22
+        let guidelinePath = guidelinesLoader 7
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A" guidelinePath
@@ -1698,7 +1698,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             LogicalRules = logicalRules2 |} |};
                             LogicalRules = logicalRules3 |} 
 
-        let guidelinePath = guidelinesLoader 23
+        let guidelinePath = guidelinesLoader 11
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A" guidelinePath
@@ -1801,7 +1801,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                      |} 
 
 
-        let guidelinePath = guidelinesLoader 24
+        let guidelinePath = guidelinesLoader 17
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A" guidelinePath
@@ -1869,7 +1869,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                         LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                      |}
 
-        let guidelinePath = guidelinesLoader 25
+        let guidelinePath = guidelinesLoader 16
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -1940,7 +1940,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                         LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Ever smoker"))
                     |}
 
-        let guidelinePath = guidelinesLoader 26
+        let guidelinePath = guidelinesLoader 0
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2002,7 +2002,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                 |} 
 
 
-        let guidelinePath = guidelinesLoader 27
+        let guidelinePath = guidelinesLoader 29
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2076,7 +2076,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                        |};
                                             LogicalRules = logicalRules3 |} 
 
-        let guidelinePath = guidelinesLoader 28
+        let guidelinePath = guidelinesLoader 32
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2154,7 +2154,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                             LogicalRules = Singlet (Sex Female)
                          |}
 
-        let guidelinePath = guidelinesLoader 29
+        let guidelinePath = guidelinesLoader 8
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2180,7 +2180,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
 
 
 
-        let guidelinePath = guidelinesLoader 30
+        let guidelinePath = guidelinesLoader 2
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2219,7 +2219,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                             LogicalRules = Singlet (Sex Male)
                                          |}
                                          
-        let guidelinePath = guidelinesLoader 31
+        let guidelinePath = guidelinesLoader 26
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2264,7 +2264,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                         LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Adolescent"))
                      |} 
          
-        let guidelinePath = guidelinesLoader 32
+        let guidelinePath = guidelinesLoader 30
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2310,7 +2310,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                             LogicalRules = Singlet (Age (GreaterThan, Years 24M))
                                           |} 
          
-        let guidelinePath = guidelinesLoader 33
+        let guidelinePath = guidelinesLoader 31
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2360,7 +2360,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                       |} 
 
          
-        let guidelinePath = guidelinesLoader 34
+        let guidelinePath = guidelinesLoader 4
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2393,7 +2393,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                      |}
 
          
-        let guidelinePath = guidelinesLoader 35
+        let guidelinePath = guidelinesLoader 5
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
@@ -2405,7 +2405,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
     [<Fact>]  
     let ``Testing - Perinatal Depression.csv`` () =
-
+        
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "current depressive symptoms")),
                                    OR(Singlet(MedicalCondition(MedicalCondition.Other "adolescent parenthood")),
@@ -2454,12 +2454,13 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
 
 
          
-        let guidelinePath = guidelinesLoader 36
+        let guidelinePath = guidelinesLoader 22
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
         write guidelinePath actualGuideline
+        write (DATADIR |> loadPaths) expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))

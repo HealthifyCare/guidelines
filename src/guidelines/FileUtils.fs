@@ -42,4 +42,5 @@ module FileUtils =
         dir
         |> Directory.EnumerateDirectories
         |> Seq.toArray
+        |> Array.sort
         |> Array.map (Directory.GetFiles >> extractPaths)
