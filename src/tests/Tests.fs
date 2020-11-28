@@ -8,6 +8,7 @@ open Xunit.Abstractions
 open Guidelines
 open Types
 open Parser
+open RoadmapGeneratorUtils
 open Xunit.Sdk
 
 type ParserTests(output: ITestOutputHelper) =
@@ -2463,3 +2464,47 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         write guidelinePath actualGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
+        
+type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
+    let write_obj obj = output.WriteLine (sprintf "Return: %A" obj)
+    
+    [<Fact>]
+    let ``Testing - getAge' - pure function`` () =
+        //TODO - clarify how datetime will come from front-end
+        //http://www.fssnip.net/1G/title/Calculating-Age - source of Marius' function
+        
+        let referenceDateString : string = "11/27/2020"            
+        let InputBirthDatesString : string list = ["4/26/1987"; "5/5/1993"; "5/10/2020"; "12/26/1987"; "12/26/2025"]
+        
+        let referenceDate = DateTime.Parse(referenceDateString, System.Globalization.CultureInfo.InvariantCulture)
+        let InputBirthDates = [for date in InputBirthDatesString do yield DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture)]
+                
+        let expectedAge = [Years 33.586073059360730593607305936M
+                           Years 27.560273972602739726027397260M
+                           Years 0.5465753424657534246575342466M
+                           Years 32.919406392694063926940639270M
+                           Years 0M]
+        
+        let actualAge = InputBirthDates |> List.map(fun g -> getAge' referenceDate g)
+        
+        Assert.True((expectedAge = actualAge))
+        
+//    [<Fact>]
+//    let ``Testing - getAge - impure function`` () =
+//        let InputBirthDatesString : string list = ["4/26/1987"; "5/5/1993"; "5/10/2020"; "4/2/1987"; "12/2/1987"]
+//        let InputBirthDates = [for date in InputBirthDatesString do yield DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture)]
+//        
+//        let calculateExpected (inputDates: DateTime list) =
+//            let dateNow = DateTime.Now
+//            [for date in inputDates -> Years (decimal dateNow.Year - decimal date.Year)]
+//        
+//        let expectedAge = [33, 27, 0, 33, 32]
+//        let expected = calculateExpected InputBirthDates
+//      
+//        let actualAge = InputBirthDates |> List.map(fun g -> getAge g)
+//        
+//        write_obj expected
+//        write_obj actualAge
+//        
+//        Assert.True(5 = 5)
+        
