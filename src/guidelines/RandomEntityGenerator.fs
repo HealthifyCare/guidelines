@@ -10,7 +10,7 @@ module RandomEntityGenerator =
         let rnd = Random()
         (rnd.NextDouble() * (nowTick - iniTick)) + iniTick |> int64 |> DateTime
         
-    let generateRandomUserID () =
+    let generateRandomID () =
         let size = 28
         let rnd = Random()
         let chars = Array.concat([[|'a' .. 'z'|];[|'A' .. 'Z'|];[|'0' .. '9'|]])
@@ -60,7 +60,7 @@ module RandomEntityGenerator =
 
     let generateUserSeed () : UserSeed =
         {
-            Id = generateRandomUserID()
+            Id = generateRandomID()
             DateBirth = generateRandomValidBirthDate()
             Country = "US"
             Sex = Male

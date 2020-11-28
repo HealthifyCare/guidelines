@@ -7,6 +7,7 @@ module QuestionGenerator =
     open GuidelinesGlobal
     open Questions
     open RoadmapGeneratorUtils
+    open RandomEntityGenerator
 
     let biometricRuleToQuestion qid (br: BiometricRules) =
         let rnd = Random()        
@@ -22,7 +23,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -40,7 +41,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -58,7 +59,7 @@ module QuestionGenerator =
                 SelectOptions = [ "Female"; "Male" ]
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -76,7 +77,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -94,7 +95,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -112,7 +113,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -130,7 +131,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -148,7 +149,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -166,7 +167,7 @@ module QuestionGenerator =
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
-                        Id = Guid.NewGuid() |> string
+                        Id = generateRandomID() |> string
                         SourceQuestionId = qid
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
@@ -190,7 +191,7 @@ module QuestionGenerator =
             | MedicalCondition.ICD icd -> icd.Description
             | MedicalCondition.Other s -> s
         let options = xs |> List.map extractText
-        let qid = Guid.NewGuid() |> string
+        let qid = generateRandomID() |> string
         {
             Id = qid
             QuestionType = QuestionType.MultipleSelect
@@ -201,7 +202,7 @@ module QuestionGenerator =
             SelectOptions = options
             AnswerRecipient = 
                 { 
-                    Id = Guid.NewGuid() |> string
+                    Id = generateRandomID() |> string
                     SourceQuestionId = qid
                     LastMod = DateTime.UtcNow.Ticks
                     Content = NA ""
@@ -213,10 +214,10 @@ module QuestionGenerator =
         printfn "%A" lr
         let partitions = partitionBiometricEntities lr {| MC = []; Rest = [] |}
         match partitions.MC with
-        | [] -> partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
-        | [x] -> (x::partitions.Rest) |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
+        | [] -> partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
+        | [x] -> (x::partitions.Rest) |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
         | xs -> 
-            let bioQuestions = partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (Guid.NewGuid() |> string) br)
+            let bioQuestions = partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
             let medQuestion = medConditionsToQuestion (partitions.MC |> List.map (fun (MedicalCondition mc) -> mc))
             medQuestion::bioQuestions 
 
@@ -272,7 +273,7 @@ module QuestionGenerator =
             | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction user decision.Branches.Yes
             | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction user decision.Branches.No
             | res ->
-                let qid = Guid.NewGuid() |> string
+                let qid = generateRandomID() |> string
                 Some 
                     {| 
                         QuestionId = qid; 
