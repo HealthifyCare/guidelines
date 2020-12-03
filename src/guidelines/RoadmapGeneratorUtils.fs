@@ -42,7 +42,7 @@ module RoadmapGeneratorUtils =
             let userGlycemia = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = BiometricType.Glycemia)
             match userGlycemia with
             | None -> None
-            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // to do - make sure you create convertor for uoms
+            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // TODO - make sure you create convertor for uoms
         | Sex measure -> Some (user.Sex = measure)
         | MedicalCondition mc -> 
             let userHasMc = user.MedicalConditions |> List.exists (fun usermc -> usermc.MedicalCondition = mc)
@@ -56,7 +56,7 @@ module RoadmapGeneratorUtils =
             let userBiom = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = bt)
             match userBiom with
             | None -> None
-            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure)
+            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure) //TODO: also check UOM
         | BiometricRules.Score(st, comp, measure) ->
             let userScore = user.Scores |> List.tryFind (fun x -> x.ScoreType = st)
             match userScore with

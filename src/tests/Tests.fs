@@ -2507,4 +2507,355 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
 //        write_obj actualAge
 //        
 //        Assert.True(5 = 5)
+    [<Fact>]
+    let ``Testing comparatorCheck`` () =
+        let comparators: Comparator list = [GreaterThan; LowerThan; LowerThanOrEqual;
+                                            LowerThanOrEqual; GreaterThanOrEqual
+                                            GreaterThanOrEqual; EqualTo; GreaterThan;
+                                            LowerThan; LowerThanOrEqual; GreaterThanOrEqual;
+                                            EqualTo]
+        let xs =  [5; 5; 5; 5; 5; 5; 5; 5; 5; 5; 5; 5]
+        let ys = [4; 6; 5; 6; 4; 5; 5; 7; 4; 4; 6; 8]
+        let expected = [true; true; true; true; true; true; true
+                        false; false; false; false; false]
+
+        let actual = List.map3 comparatorCheck comparators xs ys
         
+        Assert.True((expected = actual))
+        
+    [<Fact>]
+    let ``Testing checkBiometricRule`` () =
+        
+        let users: User list = [
+            {
+            Id = "ageRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "ageRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "glyRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = [{| BiometricType = BiometricType.FromString "Glycemia";
+                             BiometricMeasure = { Value = Decimal 100; UoM = Some "mg/dl" };
+                             LastMod = 637424640000000000L |}]
+        };
+            {
+            Id = "glyRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = [{| BiometricType = BiometricType.FromString "Glycemia";
+                             BiometricMeasure = { Value = Decimal 100; UoM = Some "mg/dl" };
+                             LastMod = 637424640000000000L |}]
+        };
+            {
+            Id = "glyRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4";
+                                                       Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                   LastMod = 637424640000000000L|}]
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = [{|RejectedMedicalCondition = ICD({Code = "Z12.4";
+                                                       Description = "Encounter for screening for malignant neoplasm of cervix"});
+                                   LastMod = 637424640000000000L|}]
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = [{|BiometricType = DBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "Hg"}; LastMod = 600851475143L|}]
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Biometrics = []
+        };
+            {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        }
+            ]
+        
+        let rules: BiometricRules list = [Age (LowerThan, Years 50M)
+                                          Age (GreaterThan, Years 50M)
+                                          Glycemia(GreaterThan, { Value = Decimal 50; UoM = Some "mg/dl" })
+                                          Glycemia(LowerThanOrEqual, { Value = Decimal 90; UoM = Some "mg/dl" })
+                                          Glycemia(LowerThanOrEqual, { Value = Decimal 90; UoM = Some "mg/dl" })
+                                          Sex (Other("Intersex"))
+                                          Sex (Male)
+                                          MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}))
+                                          MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}))
+                                          MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}))
+                                          Biometric(DBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})
+                                          Biometric(DBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})
+                                          BiometricRules.Score(BMI, GreaterThanOrEqual, Decimal 18)
+                                          BiometricRules.Score(BMI, LowerThan, Decimal 18)
+                                          BiometricRules.Score(BMI, LowerThan, Decimal 18)]
+        
+        let expected = [Some true; Some false; Some true; Some false; None; Some false; Some true; Some true
+                        Some false; None; None; Some true; Some true; Some false; None]
+        
+        let actual = List.map2 checkBiometricRule users rules
+     
+        Assert.True((expected = actual))
