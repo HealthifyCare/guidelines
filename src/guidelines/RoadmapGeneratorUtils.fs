@@ -88,9 +88,5 @@ module RoadmapGeneratorUtils =
             | None -> false
         | All lrs ->
             let evals = lrs |> List.map (checkLogicalRule user)
-            evals |> List.forall id    
-    
-    
-    
-
-    
+            evals |> List.forall id
+            

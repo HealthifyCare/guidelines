@@ -2859,3 +2859,70 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
         let actual = List.map2 checkBiometricRule users rules
      
         Assert.True((expected = actual))
+        
+    [<Fact>]
+    let ``Testing checkLogicalRule`` () =
+        
+        
+        let user1 = {
+            Id = "ageRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = []
+            Biometrics = []
+        }
+        let user2 = {
+            Id = "SexRuleUser"
+            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+            Country = "Romania"
+            Sex = Male
+            Weight = {
+                Value = Decimal 100
+                UoM = Some "kg"
+            }
+            Height = {
+                Value = Decimal 1.93
+                UoM = Some "m"
+            }
+            LastSeedMod = 600851475143L
+            Age = Years 34M
+            MedicalConditions = []
+            RejectedMedicalConditions = []
+            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Biometrics = []
+        }
+        
+        let users: User list = [user1; user1; user1; user1; user1; user1; user1; user1; user1; user1; user1; user1; user2]
+        
+        let rules: LogicalRules list = [Singlet(Age (GreaterThanOrEqual, Years 50M))
+                                        Not(Singlet(Age (GreaterThanOrEqual, Years 50M)))
+                                        Not(Singlet(MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}))))
+                                        AND(Singlet(Age (LowerThanOrEqual, Years 50M)), Singlet(Sex (Male)))
+                                        AND(Singlet(Age (LowerThanOrEqual, Years 50M)), Singlet(Sex (Female)))
+                                        OR(Singlet(Age (LowerThanOrEqual, Years 50M)), Singlet(Sex (Female)))
+                                        OR(Singlet(Age (GreaterThanOrEqual, Years 50M)), Singlet(Sex (Female)))
+                                        Any[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Female))]
+                                        Any[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Female)); Singlet(BiometricRules.Score(BMI, LowerThan, Decimal 18))]
+                                        Any[Singlet(Age (GreaterThanOrEqual, Years 50M)); Singlet(Sex (Female)); Singlet(BiometricRules.Score(BMI, LowerThan, Decimal 18))]
+                                        Any[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Male)); Singlet(BiometricRules.Score(BMI, LowerThan, Decimal 18))]
+                                        All[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Male)); Singlet(BiometricRules.Score(BMI, LowerThan, Decimal 18))]
+                                        All[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Male)); Singlet(BiometricRules.Score(BMI, GreaterThan, Decimal 18))]]
+        
+        let expected = [false; true; true; true; false; true; false; true; true; false; true; false; true]
+        
+        let actual = List.map2 checkLogicalRule users rules
+        
+        Assert.True((expected = actual))
