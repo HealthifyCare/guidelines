@@ -11,7 +11,7 @@ type ParserTests(output: ITestOutputHelper) =
     let write result = output.WriteLine (sprintf "Result was %A" result)
     
     [<Fact>]
-    let ``Testing parseGrade`` () =
+    let ``Testing - parseGrade`` () =
                 
         let inputGrades = ["Grade A Recommendation";
         "Grade B recommendation";
@@ -36,7 +36,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedGrades = actualGrades));
 
     [<Fact>]
-    let ``Testing parseSex`` () =
+    let ``Testing - parseSex`` () =
        
         let inputGenders = ["Sex = M";
         "Sex=M";
@@ -67,7 +67,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedGenders = actualGenders))
         
     [<Fact>]
-    let ``Testing isICD10_CM`` () =
+    let ``Testing - isICD10_CM`` () =
         let inputCodes = [
             "Z17";
             "C19.2";
@@ -92,7 +92,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedValidCodes = actualValidCodes))
         
     [<Fact>]
-    let ``Testing isICD10_PCS`` () =
+    let ``Testing - isICD10_PCS`` () =
         let inputCodes = [
             "A23FK89";
             "Z19";
@@ -114,7 +114,7 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedValidCodes = actualValidCodes))
         
     [<Fact>]
-    let ``Testing parseICD`` () =
+    let ``Testing - parseICD`` () =
         
         (* This was Marius' implementation - for now we maintain it here *)
         

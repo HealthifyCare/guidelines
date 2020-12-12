@@ -30,7 +30,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
     let questionConverter = SimpleQuestionConverter()
     
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertToValidation: None`` () =
+    let ``Testing - SimpleQuestionConverter.convertToValidation: None`` () =
         let inputValidation: Interval list = []
         let expectedOutput: Dictionary<string,Object> list = []
         let actualOutput = questionConverter.convertToValidation inputValidation
@@ -41,7 +41,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.True((expectedOutput = actualOutput))
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertToValidation: One`` () =
+    let ``Testing - SimpleQuestionConverter.convertToValidation: One`` () =
         
         let inputValidation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]
        
@@ -62,7 +62,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.Equal(firstExpectedMap, firstActualMap, MapComparator())
     
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertToValidation: Multiple`` () =
+    let ``Testing - SimpleQuestionConverter.convertToValidation: Multiple`` () =
         
         let inputValidation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
                
@@ -94,7 +94,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.Equal(secondExpectedMap, secondActualMap, MapComparator())
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertFromValidation: None`` () =
+    let ``Testing - SimpleQuestionConverter.convertFromValidation: None`` () =
         
         let inputValidation: Object list = []
         let expectedOutput: Interval list = []
@@ -106,7 +106,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.True((expectedOutput = actualOutput))
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertFromValidation: One`` () =
+    let ``Testing - SimpleQuestionConverter.convertFromValidation: One`` () =
         
         let firstInputValidation = Dictionary<string, Object>( )
         firstInputValidation.Add("UoM", "mmHg")
@@ -125,7 +125,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.True((expectedValidation = actualOutput))
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertFromValidation: Multiple`` () =
+    let ``Testing - SimpleQuestionConverter.convertFromValidation: Multiple`` () =
 
         let firstInputValidation = Dictionary<string, Object>( )
         firstInputValidation.Add("UoM", "mg/dL")
@@ -152,7 +152,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.True((expectedValidation = actualOutput))
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.addConvertedAnswerContent`` () =
+    let ``Testing - SimpleQuestionConverter.addConvertedAnswerContent`` () =
         let inputNA = NA ""
         let inputBool = Bool true
         let inputFloat = Float 2.3 
@@ -214,7 +214,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.Equal(expectedMultipleSelect_Map, actualMultipleSelect, MapComparator()) 
     
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertFromAnswerContent`` () =
+    let ``Testing - SimpleQuestionConverter.convertFromAnswerContent`` () =
         let inputNA = "" :> Object
         let inputBool = true :> Object
         let inputFloat = 2.3 :> Object 
@@ -257,7 +257,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.True((expectedNA = actualError))
 
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.convertAnswerRecipient`` () =
+    let ``Testing - SimpleQuestionConverter.convertAnswerRecipient`` () =
         
         let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
                                QuestionType = YesNo;
@@ -291,7 +291,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.Equal(expectedMap, actualMap, MapComparator())        
             
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.toFirestore`` () =
+    let ``Testing - SimpleQuestionConverter.toFirestore`` () =
                 
         // 1. BUILD INPUT QUESTION
         let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
@@ -367,7 +367,7 @@ type FirestoreConvertersTests(output: ITestOutputHelper) =
         Assert.Equal(expectedAnsweredRecipientMap, actualAnsweredRecipientMap, MapComparator())
         
     [<Fact>]
-    let ``Testing SimpleQuestionConverter.fromFirestore`` () =
+    let ``Testing - SimpleQuestionConverter.fromFirestore`` () =
         
         let answerRecipientNA = ""
         let answerRecipientUoM = ""
