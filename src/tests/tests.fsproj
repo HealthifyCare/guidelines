@@ -9,6 +9,10 @@
     <ItemGroup>
         <Compile Include="Tests.fs" />
         <Compile Include="FirestoreConverterTests.fs" />
+        <Compile Include="RoadmapGeneratorUtilTests.fs" />
+        <Compile Include="QuestionGeneratorTests.fs" />
+        <Compile Include="ParserTests.fs" />
+        <Compile Include="GuidelinesEncodingTests.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>
     <ItemGroup>
