@@ -10,7 +10,7 @@ module QuestionGenerator =
     open RandomEntityGenerator
 
     let biometricRuleToQuestion qid (br: BiometricRules) =
-        let rnd = Random()        
+        //TODO: Edit the formulation of the questions
         match br with
         | Age(_, _) ->             
             {
@@ -37,7 +37,7 @@ module QuestionGenerator =
                 Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
                 Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
-                UoMs = ["mg/dL"; "mmol/L"]
+                UoMs = ["mg/dL"; "mmol/L"] //TODO: check if these are all possible UoMs
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -53,10 +53,11 @@ module QuestionGenerator =
                 Id = qid
                 QuestionType = QuestionType.SingleSelect
                 Content = "What is your biological gender?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                //Cred ca asta se cheama 'sex at birth' ce vrem noi aici
                 AnswerType = AnswerType.SingleSelect
                 Validation = [ ]
                 UoMs = []
-                SelectOptions = [ "Female"; "Male" ]
+                SelectOptions = [ "Female"; "Male" ] //TODO: consideram Intersex prea putini sa dam si optiunea aia?
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string

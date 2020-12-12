@@ -170,7 +170,7 @@ module Types =
     
     type ScoreType =
         | BMI
-        | Other of string
+        | Other of string //TODO: look what other types of scores we need
     with
         override this.ToString() =
             match this with
@@ -229,7 +229,7 @@ module Types =
             | Years y -> string y + " years"
             | Months m -> string m + " months"
             | Weeks w -> string w + " weeks"
-        static member FromSTring (s: string) =
+        static member FromString (s: string) =
             match s with
             | _ when s.EndsWith("years") -> Years (Decimal.Parse(s.Replace("years", "")))
             | _ when s.EndsWith("months") -> Months (Decimal.Parse(s.Replace("months", "")))
@@ -304,7 +304,7 @@ module Types =
         Height: BiometricMeasure
         LastSeedMod: int64
         MedicalConditions: {| MedicalCondition: MedicalCondition; LastMod: UTCTick |} list
-        RejectedMedicalConditions: {| RejectedMedicalCondition: MedicalCondition; LastMod: int64 |} list
+        RejectedMedicalConditions: {| RejectedMedicalCondition: MedicalCondition; LastMod: UTCTick |} list
         Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure; LastMod: UTCTick |} list
         Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: UTCTick |} list
     }

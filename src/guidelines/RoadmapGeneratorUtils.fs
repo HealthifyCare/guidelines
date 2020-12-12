@@ -4,24 +4,28 @@ module RoadmapGeneratorUtils =
     
     open System
     open Types
-            
-    let getAge (d : DateTime) =
-        let d' = DateTime.Now
-        match d' > d with
+    
+    let getDateTimeNow =
+        DateTime.Now    
+    
+    let getAge' (d_now : DateTime) (d_input : DateTime) =
+        match d_now > d_input with
         | true ->
-            let months = 12 * (d'.Year - d.Year) + (d'.Month - d.Month)
+            let months = 12 * (d_now.Year - d_input.Year) + (d_now.Month - d_input.Month)
 
-            match d'.Day < d.Day with
-            | true -> let days = DateTime.DaysInMonth(d.Year, d.Month) - d.Day + d'.Day
+            match d_now.Day < d_input.Day with
+            | true -> let days = DateTime.DaysInMonth(d_input.Year, d_input.Month) - d_input.Day + d_now.Day
                       let years = (months - 1) / 12
                       let months' = (months - 1) - years * 12
-                      Years (decimal years + decimal months / 12m + decimal days / 365m) //(years, months', days)
-            | false -> let days = d'.Day - d.Day
+                      Years (decimal years + decimal months' / 12m + decimal days / 365m) //(years, months', days)
+            | false -> let days = d_now.Day - d_input.Day
                        let years = months / 12
                        let months' = months - years * 12
-                       Years (decimal years + decimal months / 12m + decimal days / 365m) //(years, months', days)
+                       Years (decimal years + decimal months' / 12m + decimal days / 365m) //(years, months', days)
 
         | false -> Years 0m
+        
+    let getAge = getAge' getDateTimeNow
     
     let comparatorCheck (comparator: Comparator) x y =
         match comparator with
@@ -38,7 +42,7 @@ module RoadmapGeneratorUtils =
             let userGlycemia = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = BiometricType.Glycemia)
             match userGlycemia with
             | None -> None
-            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // to do - make sure you create convertor for uoms
+            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // TODO - make sure you create convertor for uoms
         | Sex measure -> Some (user.Sex = measure)
         | MedicalCondition mc -> 
             let userHasMc = user.MedicalConditions |> List.exists (fun usermc -> usermc.MedicalCondition = mc)
@@ -52,7 +56,7 @@ module RoadmapGeneratorUtils =
             let userBiom = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = bt)
             match userBiom with
             | None -> None
-            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure)
+            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure) //TODO: also check UOM
         | BiometricRules.Score(st, comp, measure) ->
             let userScore = user.Scores |> List.tryFind (fun x -> x.ScoreType = st)
             match userScore with
@@ -84,9 +88,5 @@ module RoadmapGeneratorUtils =
             | None -> false
         | All lrs ->
             let evals = lrs |> List.map (checkLogicalRule user)
-            evals |> List.forall id    
-    
-    
-    
-
-    
+            evals |> List.forall id
+            
