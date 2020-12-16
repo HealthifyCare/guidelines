@@ -6,14 +6,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="FileUtils.fs" />
+    <Compile Include="FlowTypes.fs" />
     <Compile Include="Types.fs" />
+    <Compile Include="Questions.fs" />
+    <Compile Include="FirestoreConverters.fs" />
+    <Compile Include="Firestore.fs" />
     <Compile Include="Utils.fs" />
     <Compile Include="Tokenizer.fs" />
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="Parser.fs" />
     <Compile Include="GuidelinesGlobal.fs" />    
     <Compile Include="RandomEntityGenerator.fs" />
-    <Compile Include="Questions.fs" />
     <Compile Include="RoadmapGeneratorUtils.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RecommendationGenerator.fs" />
@@ -28,6 +31,7 @@
     <PackageReference Include="FSharpPlus" Version="1.1.1" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
     <PackageReference Include="Fleece.NewtonsoftJson" Version="0.8.0" />
-    <PackageReference Include="FSharp.Data" Version="3.3.3" />    
+    <PackageReference Include="FSharp.Data" Version="3.3.3" />
+    <PackageReference Include="Google.Cloud.Firestore" Version="2.3.0" />
   </ItemGroup>
 </Project>
