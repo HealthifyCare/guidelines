@@ -257,7 +257,11 @@ module QuestionGenerator =
                 match atLeastOneQ with
                 | Some q -> q
                 | None -> evals.[0]
-        | All lrs -> 
+        | All lrs ->
+            //Aici, daca stii ca unele reguli nu corespund (gen sexul), totusi pui intrebare daca una dintre reguli se
+            //refera la ceva ce nu stii despre user (gen intrebi despre o biometrica pentru care nu are valoare).
+            //Dar la AND case mai sus, daca stii ca e fals pe o regula, nu mai pui intrebare, chiar daca pentru cealalta
+            //regula nu ai valoare la user. Nu stiu daca vrem sa fie consistent. Las asa deocamdata.
             let evals = lrs |> List.map (generateNextQuestion user)
             let alltrue = evals |> List.forall (fun r -> r.Eval.IsSome && r.Eval.Value)
             if alltrue 
@@ -282,7 +286,8 @@ module QuestionGenerator =
                         BiometricRules = res.NextQuestionSubject.Value 
                     |}
         // TODO: Are all of the Decisions picked up here or is it always just the first one ??
-        | Manifold sr -> sr |> List.tryPick (generateNextAction user) 
+        //Only first one - I think the plan is for the other decisions to be picket up in the next Qs
+        | Manifold sr -> sr |> List.tryPick (generateNextAction user)
         | _ -> None
 
     let rec retrieveNextQuestion (user: User) (guidelineId: int) =
