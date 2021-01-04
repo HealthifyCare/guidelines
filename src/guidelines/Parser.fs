@@ -61,7 +61,8 @@ module Parser =
                             {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
                         else
                             raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
-                    else raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
+                    else
+                        raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
             | _ -> None
         with
         | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None 
