@@ -175,13 +175,49 @@ module Parser =
         | "Grade D Recommendation" -> GradeD |> Some
         | _ -> None
 
+    let parseRecommendationDetails (path: String) (id: String) =
+        let rows = extractRows path
+        let noDetails = {
+                        Importance = ""
+                        Category = ""
+                        Why = ""
+                        What = ""
+                        Explanation = ""
+                        Risks = ""
+                        }
+        match id with
+        | "" -> noDetails
+        | code -> let detailsTable =
+                      rows |> List.filter (fun x -> x.Name.Trim() = TABLE && x.``Text Area 1``.Trim() = code)
+                  match detailsTable with
+                  | [] -> noDetails
+                  | table -> {
+                             Importance = table.Head.``Text Area 2``.Replace("Importance:", "").Trim()
+                             Category = table.Head.``Text Area 3``.Replace("Category:", "").Trim()
+                             Why = table.Head.``Text Area 4``.Replace("Why:", "").Trim()
+                             What = table.Head.``Text Area 5``.Replace("What:", "").Trim()
+                             Explanation = table.Head.``Text Area 6``.Replace("Explanation:", "").Trim()
+                             Risks = table.Head.``Text Area 7``.Replace("Risks:", "").Trim()
+                             }
     
-    let parseRecommendation (grade: Grade) (text: String) (periodicity: String) =
+    let parseRecommendation (grade: Grade) (text: String) (periodicity: String) (path: String) =
         let icd = parseICD text
         let description =
             match icd with
             | Some x -> x.Description
-            | _ -> text.WithoutSquareBrackets
+            | _ -> if text.Contains(RECOMMENDATION_DELIMITER) then
+                       text.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(RECOMMENDATION_DELIMITER).[1].Trim()
+                   else
+                       text.WithoutSquareBrackets
+            
+        let id =
+            match icd with
+            | Some x -> x.Code
+            | _ -> if text.Contains(RECOMMENDATION_DELIMITER) then
+                       let extracted = extractSegment text LEFT_BRACKET RIGHT_BRACKET
+                       extracted.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(RECOMMENDATION_DELIMITER).[0].Trim()
+                   else
+                       ""
         
         let period =
             match periodicity |> trimlow with
@@ -209,23 +245,26 @@ module Parser =
             | x when x.Contains("nicotine replacement") -> Behavior
             | _ -> Screening
 
+        let details = parseRecommendationDetails path id
         {
+            ID = id
             Type = recommendationType
             Grade = grade
             Description = description
             Periodicity = period
             ICD = icd
+            Details = details
         }
 
-    let parseRawRecommendation (r: GuidelineRecommendation) =
+    let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
         let rec hfun (grade: Grade) (tkns: Token list)  =
             match tkns with
-            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" |> Recommendation
-            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" |> Recommendation
-            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated" |> Recommendation
-            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" |> Recommendation
-            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period |> Recommendation
-            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period |> Recommendation
+            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" path |> Recommendation
+            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" path |> Recommendation
+            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated"  path|> Recommendation
+            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" path |> Recommendation
+            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period path |> Recommendation
+            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period path |> Recommendation
             | tkns' when tkns' |> List.contains (SimpleToken "AND") -> 
                 let splitted = tkns' |> splitListAtElement (SimpleToken "AND")
                 let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
@@ -238,20 +277,20 @@ module Parser =
         | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
         | _ -> r    
     
-    let parseTerminator (grade: Grade option) (s: string) = 
+    let parseTerminator (grade: Grade option) (s: String) (path: String) = 
         match grade, s.Trim() with
         | None, s' when s'.ToLower() = "rejection" -> Rejection
         | Some grade, s' when s'.ToLower() = "rejection" -> RejectionWithGrade grade
         | None, text -> 
-            (Raw({ Text = text; Grade = NoGrade }))
+            ((Raw({ Text = text; Grade = NoGrade }), path))
             |> parseRawRecommendation
             |> GuidelineProposal
         | Some grade, text -> 
-            (Raw({ Text = text; Grade = grade })) 
+            ((Raw({ Text = text; Grade = grade }), path)) 
             |> parseRawRecommendation
             |> GuidelineProposal
     
-    let guidelineParser (path: string) =
+    let guidelineParser (path: String) =
         // printf "%A" path
         let rows = extractRows path
         let dictMap = rows |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList
@@ -260,8 +299,8 @@ module Parser =
             match shape with
             | Process(ni, Terminator(ni')) -> 
                 let grade = parseGrade dictMap.[ni].``Text Area 1``
-                parseTerminator grade dictMap.[ni'].``Text Area 1``                
-            | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1``
+                parseTerminator grade dictMap.[ni'].``Text Area 1`` path           //TODO de vazut daca am stricat asta
+            | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1`` path
             | Decision(ni, yes, no) -> 
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
                 SelectionRules.Decision( {| LogicalRules = decision; Branches = {| Yes = internalParser yes; No = internalParser no |} |})

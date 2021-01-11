@@ -1,47 +1,47 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Decision,Flowchart Shapes,1,,,,,,,Ever smoker
-3,Decision,Flowchart Shapes,1,,,,,,,sex = M
-4,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75
-5,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation
-6,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-7,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75
-8,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-9,Process,Flowchart Shapes,1,,,,,,, 1-time screening
-10,Terminator,Flowchart Shapes,1,,,,,,,[BW40ZZZ: Ultrasonography of Abdomen]
-11,Decision,Flowchart Shapes,1,,,,,,,sex = M
-12,Decision,Flowchart Shapes,1,,,,,,,sex = M
-13,Process,Flowchart Shapes,1,,,,,,,Grade D Recommendation
-14,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-15,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75
-16,Decision,Flowchart Shapes,1,,,,,,,"History of vascular aneurysms OR [I25.10: Atherosclerotic heart disease of native coronary artery without angina pectoris] OR [I67.9: Cerebrovascular disease, unspecified] OR [I70: Atherosclerosis] OR [E78.00: Pure hypercholesterolemia, unspecified] OR [I10: Essential (primary ) hypertension] OR Family history abdominal aortic aneurysm in a first-degree relative"
-17,Process,Flowchart Shapes,1,,,,,,, 1-time screening
-18,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation
-19,Sticky Note,Standard,1,,,,,,,Ever smoker= someone who has smoked 100 or more cigarettes.
-20,Text,Standard,1,,,,,,,Abdominal Aortic Aneurysm
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Ever smoker,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,sex = M,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75,,,,,,
+5,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation,,,,,,
+6,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+7,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75,,,,,,
+8,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
+9,Process,Flowchart Shapes,1,,,,,,, 1-time screening,,,,,,
+10,Terminator,Flowchart Shapes,1,,,,,,,[BW40ZZZ: Ultrasonography of Abdomen],,,,,,
+11,Decision,Flowchart Shapes,1,,,,,,,sex = M,,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,sex = M,,,,,,
+13,Process,Flowchart Shapes,1,,,,,,,Grade D Recommendation,,,,,,
+14,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+15,Decision,Flowchart Shapes,1,,,,,,,age >=  65 AND age <= 75,,,,,,
+16,Decision,Flowchart Shapes,1,,,,,,,"History of vascular aneurysms OR [I25.10: Atherosclerotic heart disease of native coronary artery without angina pectoris] OR [I67.9: Cerebrovascular disease, unspecified] OR [I70: Atherosclerosis] OR [E78.00: Pure hypercholesterolemia, unspecified] OR [I10: Essential (primary ) hypertension] OR Family history abdominal aortic aneurysm in a first-degree relative",,,,,,
+17,Process,Flowchart Shapes,1,,,,,,, 1-time screening,,,,,,
+18,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation,,,,,,
+19,Sticky Note,Standard,1,,,,,,,Ever smoker= someone who has smoked 100 or more cigarettes.,,,,,,
+20,Text,Standard,1,,,,,,,Abdominal Aortic Aneurysm,,,,,,
 21,Sticky Note,Standard,1,,,,,,,"Benefits of Screening and Treatment.
-Screening with ultrasonography is noninvasive. An individual’s risk for death related to elective surgery for abdominal aortic aneurysm is lower than that related to emergency surgery for aneurysm rupture."
+Screening with ultrasonography is noninvasive. An individual’s risk for death related to elective surgery for abdominal aortic aneurysm is lower than that related to emergency surgery for aneurysm rupture.",,,,,,
 22,Sticky Note,Standard,1,,,,,,,"Importance
-Most abdominal aortic aneurysms are asymptomatic until they rupture. Although the risk for rupture varies greatly by aneurysm size, the associated risk for death with rupture is as high as 81%."
+Most abdominal aortic aneurysms are asymptomatic until they rupture. Although the risk for rupture varies greatly by aneurysm size, the associated risk for death with rupture is as high as 81%.",,,,,,
 23,Sticky Note,Standard,1,,,,,,,"Risk Factors
-Important risk factors for abdominal aortic aneurysm include older age, male sex, smoking, and having a first-degree relative with an abdominal aortic aneurysm. Other risk factors include a history of other vascular aneurysms, coronary artery disease, cerebrovascular disease, atherosclerosis, hypercholesterolemia, and hypertension. Factors associated with a reduced risk include African American race, Hispanic ethnicity, Asian ethnicity, and diabetes. Risk factors for abdominal aortic aneurysm rupture include older age, female sex, smoking, and elevated blood pressure"
-24,Line,,1,,,2,3,None,Arrow,Yes
-25,Line,,1,,,2,12,None,Arrow,No
-26,Line,,1,,,3,4,None,Arrow,No
-27,Line,,1,,,3,7,None,Arrow,Yes
-28,Line,,1,,,4,5,None,Arrow,Yes
-29,Line,,1,,,4,6,None,Arrow,No
-30,Line,,1,,,5,6,None,Arrow,
-31,Line,,1,,,7,6,None,Arrow,No
-32,Line,,1,,,7,8,None,Arrow,Yes
-33,Line,,1,,,8,9,None,Arrow,
-34,Line,,1,,,9,10,None,Arrow,
-35,Line,,1,,,12,15,None,Arrow,Yes
-36,Line,,1,,,12,13,None,Arrow,No
-37,Line,,1,,,13,14,None,Arrow,
-38,Line,,1,,,15,14,None,Arrow,No
-39,Line,,1,,,15,16,None,Arrow,Yes
-40,Line,,1,,,16,18,None,Arrow,Yes
-41,Line,,1,,,16,14,None,Arrow,No
-42,Line,,1,,,17,10,None,Arrow,
-43,Line,,1,,,18,17,None,Arrow,
+Important risk factors for abdominal aortic aneurysm include older age, male sex, smoking, and having a first-degree relative with an abdominal aortic aneurysm. Other risk factors include a history of other vascular aneurysms, coronary artery disease, cerebrovascular disease, atherosclerosis, hypercholesterolemia, and hypertension. Factors associated with a reduced risk include African American race, Hispanic ethnicity, Asian ethnicity, and diabetes. Risk factors for abdominal aortic aneurysm rupture include older age, female sex, smoking, and elevated blood pressure",,,,,,
+24,Line,,1,,,2,3,None,Arrow,Yes,,,,,,
+25,Line,,1,,,2,12,None,Arrow,No,,,,,,
+26,Line,,1,,,3,4,None,Arrow,No,,,,,,
+27,Line,,1,,,3,7,None,Arrow,Yes,,,,,,
+28,Line,,1,,,4,5,None,Arrow,Yes,,,,,,
+29,Line,,1,,,4,6,None,Arrow,No,,,,,,
+30,Line,,1,,,5,6,None,Arrow,,,,,,,
+31,Line,,1,,,7,6,None,Arrow,No,,,,,,
+32,Line,,1,,,7,8,None,Arrow,Yes,,,,,,
+33,Line,,1,,,8,9,None,Arrow,,,,,,,
+34,Line,,1,,,9,10,None,Arrow,,,,,,,
+35,Line,,1,,,12,15,None,Arrow,Yes,,,,,,
+36,Line,,1,,,12,13,None,Arrow,No,,,,,,
+37,Line,,1,,,13,14,None,Arrow,,,,,,,
+38,Line,,1,,,15,14,None,Arrow,No,,,,,,
+39,Line,,1,,,15,16,None,Arrow,Yes,,,,,,
+40,Line,,1,,,16,18,None,Arrow,Yes,,,,,,
+41,Line,,1,,,16,14,None,Arrow,No,,,,,,
+42,Line,,1,,,17,10,None,Arrow,,,,,,,
+43,Line,,1,,,18,17,None,Arrow,,,,,,,

@@ -93,27 +93,54 @@ module Types =
                 | true, v -> EveryXYears v 
             | _ -> failwith "Invalid Input!"
 
+    type RecommendationDetails = {
+        Importance: string
+        Category: string
+        Why: string
+        What: string
+        Explanation: string
+        Risks: string
+    }
+    
     type Recommendation = {
+        ID: string
         Type: RecommendationType
         Grade: Grade
         Description: string
         Periodicity: Periodicity
         ICD: ICD option
+        Details: RecommendationDetails
     } with
         static member JsonObjCodec =
-            fun tp gr desc per icd -> {
+            fun id tp gr desc per icd imp cat why what exp rsk -> {
+                ID = id
                 Type = tp |> RecommendationType.FromString
                 Grade = gr |> Grade.FromString
                 Description = desc
                 Periodicity = per |> Periodicity.FromString
                 ICD = icd
+                Details = {
+                    Importance = imp
+                    Category = cat
+                    Why = why
+                    What = what
+                    Explanation = exp
+                    Risks = rsk
+                }
             }
-            <!> jreq "Type" (Some << fun x -> x.Type |> string)
+            <!> jreq "ID" (Some << fun x -> x.ID)
+            <*> jreq "Type" (Some << fun x -> x.Type |> string)
             <*> jreq "Grade" (Some << fun x -> x.Grade |> string)
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Periodicity" (Some << fun x -> x.Periodicity |> string)
-            <*> jopt "Icd" (fun x -> x.ICD)    
-    
+            <*> jopt "Icd" (fun x -> x.ICD)
+            <*> jreq "Importance" (Some << fun x -> x.Details.Importance)
+            <*> jreq "Category" (Some << fun x -> x.Details.Category)
+            <*> jreq "Why" (Some << fun x -> x.Details.Why)
+            <*> jreq "What" (Some << fun x -> x.Details.What)
+            <*> jreq "Explanation" (Some << fun x -> x.Details.Explanation)
+            <*> jreq "Risks" (Some << fun x -> x.Details.Risks)
+            
     type RawRecommendation = {
         Grade: Grade; Text: string
     } with

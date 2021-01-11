@@ -1,58 +1,57 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
 2,MinimalTextBlock,Standard,1,,,,,,,"Screening Methods
 Hemoglobin A1c is a measure of long-term blood glucose concentration and is not affected by acute changes in glucose levels due to stress or illness. It does not require fasting.
 The oral glucose tolerance test is done in the morning in a fasting state; blood glucose concentration is measured 2 hours after ingestion of a 75-g oral glucose load.
-Fasting plasma glucose"
+Fasting plasma glucose",,,,,,
 3,MinimalTextBlock,Standard,1,,,,,,,"Screening harms
 Harms are small to none . Measuring blood glucose is
-associated with short-term anxiety but not long-term psychological harms."
+associated with short-term anxiety but not long-term psychological harms.",,,,,,
 4,MinimalTextBlock,Standard,1,,,,,,,"Other societies recommendations:
 ADA age >=45 , if multiple risk factors regardless of age
-Others : Scrren only for persons with risk factors"
+Others : Scrren only for persons with risk factors",,,,,,
 5,MinimalTextBlock,Standard,1,,,,,,,"Intervention benefits
 Effective behavioral interventions combine counseling on a healthful diet and physical activity and involve multiple contacts over extended periods. Benefits of behavioral interventions include reductions in blood pressure, glucose and lipid levels, and obesity and an increase in physical activity. 
 Persons who have IFG or IGT and receive intensive life- style interventions to prevent the development of diabetes consistently show a moderate benefit in reducing progression to diabetes. Lifestyle interventions have greater effects on reducing progression to diabetes than metformin or other medications.Metformin, thiazolidinediones, and ␣-glucosidase inhibitors were all found to be effec- tive in preventing or delaying progression
 Perssons with higher glucose levels may be more likely to benefit and avoid a diabetes diagnosis than those whose glucose levels are closer to normal.
 
 Effective programs commonly include setting a weight loss goal, individual or group sessions about diet and exercise, meetings with a trained diet or exercise counselor, or individually tailored diet or exercise plans. More information is available at www.thecommunityguide.org/diabetes /combineddietandpa.html.
-"
+",,,,,,
 6,MinimalTextBlock,Standard,1,,,,,,,"Clinicians should consider screening earlier in persons with 1 or more of these characteristics.
-Screening"
-7,Decision,Flowchart Shapes,1,,,,,,,Age>=40 AND Age <=70 AND BMI >= 25 AND NOT [E08-E13: Diabetes mellitus]
-8,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-9,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-10,Sticky Note,Standard,1,,,,,,,No recommnedation for already diabetes for complication
-11,Process,Flowchart Shapes,1,,,,,,,[Z13.1 Encounter for screening for diabetes mellitus] every 3 years
-12,Decision,Flowchart Shapes,1,,,,,,,"Hemoglobin A1c >= 5.7 % OR Fasting plasma glucose >= 100mg/dl OR Oral glucose tolerance test >140mg/dl"
-13,Decision,Flowchart Shapes,1,,,,,,,"[Z83.3:Family history of diabetes mellitus] OR [Z86.32:Personal history of gestational diabetes] OR [E28.2Polycystic ovarian syndrome] OR African Americans OR
-American Indians OR Alaskan Natives OR Asian Americans OR [Hispanics or Latinos] OR [Native Hawaiians or Pacific Islanders]"
-14,MinimalTextBlock,Standard,1,,34,,,,,"According to national data estimates from 2012, approximately 86 million Americans aged 20 years or older have IFG or IGT . Approximately 15% to 30% of these persons will develop type 2 diabetes within 5 years if they do not implement lifestyle changes to im- prove their health "
-15,MinimalTextBlock,Standard,1,,34,,,,,"Risk factors for abnormal glucose metabolism include overweight and obesity or a high percentage of abdominal fat, physical inactivity, and smoking. Abnormal glucose metabolism is also frequently associated with other cardiovascular risk factors, such as hyperlipidemia and hypertension. 
+Screening",,,,,,
+7,Decision,Flowchart Shapes,1,,,,,,,Age>=40 AND Age <=70 AND BMI >= 25 AND NOT [E08-E13: Diabetes mellitus],,,,,,
+8,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+9,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
+10,Sticky Note,Standard,1,,,,,,,No recommnedation for already diabetes for complication,,,,,,
+11,Process,Flowchart Shapes,1,,,,,,,[Z13.1 Encounter for screening for diabetes mellitus] every 3 years,,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,Hemoglobin A1c >= 5.7 % OR Fasting plasma glucose >= 100mg/dl OR Oral glucose tolerance test >140mg/dl,,,,,,
+13,Decision,Flowchart Shapes,1,,,,,,,[Z83.3:Family history of diabetes mellitus] OR [Z86.32:Personal history of gestational diabetes] OR [E28.2Polycystic ovarian syndrome] OR African Americans OR American Indians OR Alaskan Natives OR Asian Americans OR [Hispanics or Latinos] OR [Native Hawaiians or Pacific Islanders],,,,,,
+14,MinimalTextBlock,Standard,1,,35,,,,,"According to national data estimates from 2012, approximately 86 million Americans aged 20 years or older have IFG or IGT . Approximately 15% to 30% of these persons will develop type 2 diabetes within 5 years if they do not implement lifestyle changes to im- prove their health ",,,,,,
+15,MinimalTextBlock,Standard,1,,35,,,,,"Risk factors for abnormal glucose metabolism include overweight and obesity or a high percentage of abdominal fat, physical inactivity, and smoking. Abnormal glucose metabolism is also frequently associated with other cardiovascular risk factors, such as hyperlipidemia and hypertension. 
 There is a Higher risk for African Americans ,American Indians, Alaskan Natives ,Asian Americans , [Hispanics or Latinos] , [Native Hawaiians or Pacific Islanders]
 Uncontrolled diabetes is a leading cause of cardio- vascular mortality and morbidity and may also result in other complications, such as vision loss, renal failure (>44% new cases in 2011), and amputation(60 % of nontraumatic amputations) Among adults of a similar age, the risk for death is 1.5 times higher in those with diabetes than in those without it (1).
-"
-16,MinimalTextBlock,Standard,1,,34,,,,,"DIsease awarenessModifiable cardiovascular risk factors include abnormal blood glucose, hypertension, hyperlipidemia or dyslipidemia, smoking, overweight and obesity, physical inactivity, and an unhealthy diet
+",,,,,,
+16,MinimalTextBlock,Standard,1,,35,,,,,"DIsease awarenessModifiable cardiovascular risk factors include abnormal blood glucose, hypertension, hyperlipidemia or dyslipidemia, smoking, overweight and obesity, physical inactivity, and an unhealthy diet
 
-"
-17,Text,Standard,1,,34,,,,,"Type 2 diabetes mellitus is a metabolic disorder characterized by insulin resistance and relative insulin deficiency, resulting in hyperglycemia. Type 2 diabetes typically develops slowly, and progression may take a decade or longer.
+",,,,,,
+17,Text,Standard,1,,35,,,,,"Type 2 diabetes mellitus is a metabolic disorder characterized by insulin resistance and relative insulin deficiency, resulting in hyperglycemia. Type 2 diabetes typically develops slowly, and progression may take a decade or longer.
 
-Blood sugar abnormalities which may progress to diabetes :impaired fasting glucose (IFG),  impaired response to oral glucose intake (impaired glucose tolerance [IGT]), or increased average blood glucose level as evidenced by increased levels of hemoglobin A1c (HbA1c)."
-18,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-19,Terminator,Flowchart Shapes,1,,,,,,,Other guideline
-20,MinimalTextBlock,Standard,1,,,,,,,"Diagnosis of IFG, IGT, or type 2 diabetes should be confirmed with repeated testing (the same test on a different day is the preferred method of confirmation)"
-21,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-22,Terminator,Flowchart Shapes,1,,,,,,,"[Z71.82: Exercise counseling] AND
-[Z71.3:Dietary counseling and surveillance]"
-23,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
-24,Line,,1,,,7,8,None,Arrow,No
-25,Line,,1,,,11,12,None,Arrow,
-26,Line,,1,,,7,9,None,Arrow,Yes
-27,Line,,1,,,9,11,None,Arrow,
-28,Line,,1,,,23,13,None,Arrow,
-29,Line,,1,,,13,7,None,Arrow,No
-30,Line,,1,,,13,19,None,Arrow,No
-31,Line,,1,,,12,18,None,Arrow,Yes
-32,Line,,1,,,18,22,None,Arrow,
-33,Line,,1,,,12,21,None,Arrow,No
-34,Group 1,,1,,,,,,,
+Blood sugar abnormalities which may progress to diabetes :impaired fasting glucose (IFG),  impaired response to oral glucose intake (impaired glucose tolerance [IGT]), or increased average blood glucose level as evidenced by increased levels of hemoglobin A1c (HbA1c).",,,,,,
+18,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
+19,Terminator,Flowchart Shapes,1,,,,,,,Other guideline,,,,,,
+20,MinimalTextBlock,Standard,1,,,,,,,"Diagnosis of IFG, IGT, or type 2 diabetes should be confirmed with repeated testing (the same test on a different day is the preferred method of confirmation)",,,,,,
+21,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+22,Terminator,Flowchart Shapes,1,,,,,,,[Z71.82: Exercise counseling] AND [Z71.3:Dietary counseling and surveillance],,,,,,
+23,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
+24,Table,Tables,1,,,,,,,GR.00026,Importance: something something GR.00026,Type: something else GR.00026,Why: some text GR.00026,What: some short description GR.00026,Explanation: I don't know how this is different from What GR.00026,Risks: some text diging a list of risks GR.00026
+25,Line,,1,,,7,8,None,Arrow,No,,,,,,
+26,Line,,1,,,11,12,None,Arrow,,,,,,,
+27,Line,,1,,,7,9,None,Arrow,Yes,,,,,,
+28,Line,,1,,,9,11,None,Arrow,,,,,,,
+29,Line,,1,,,23,13,None,Arrow,,,,,,,
+30,Line,,1,,,13,7,None,Arrow,No,,,,,,
+31,Line,,1,,,13,19,None,Arrow,No,,,,,,
+32,Line,,1,,,12,18,None,Arrow,Yes,,,,,,
+33,Line,,1,,,18,22,None,Arrow,,,,,,,
+34,Line,,1,,,12,21,None,Arrow,No,,,,,,
+35,Group 1,,1,,,,,,,,,,,,,

@@ -1,26 +1,26 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Decision,Flowchart Shapes,1,,,,,,,Age >= 18
-3,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-4,Decision,Flowchart Shapes,1,,,,,,,"[E66.9: Obesity, unspecified] OR [I10: Essential (primary ) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR  [R73.09: Other abnormal glucose] OR [E08-E13: Diabetes mellitus]"
-5,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation
-6,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-7,Decision,Flowchart Shapes,1,,,,,,,Interested and ready to make behavioral changes
-8,Terminator,Flowchart Shapes,1,,,,,,,[Z71.3: Dietary counseling and surveillance] AND [Z71.82: Exercise counseling]
-9,Text,Standard,1,,,,,,,Diet and Physical Activity for Adults Without Known Risk Factors
-10,Sticky Note,Standard,1,,,,,,,If some wants to improve his/her lifestyle.
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Age >= 18,,,,,,
+3,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,"[E66.9: Obesity, unspecified] OR [I10: Essential (primary ) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR  [R73.09: Other abnormal glucose] OR [E08-E13: Diabetes mellitus]",,,,,,
+5,Process,Flowchart Shapes,1,,,,,,,Grade C Recommendation,,,,,,
+6,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+7,Decision,Flowchart Shapes,1,,,,,,,Interested and ready to make behavioral changes,,,,,,
+8,Terminator,Flowchart Shapes,1,,,,,,,[Z71.3: Dietary counseling and surveillance] AND [Z71.82: Exercise counseling],,,,,,
+9,Text,Standard,1,,,,,,,Diet and Physical Activity for Adults Without Known Risk Factors,,,,,,
+10,Sticky Note,Standard,1,,,,,,,If some wants to improve his/her lifestyle.,,,,,,
 11,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
-Cardiovascular disease, which includes myocardial infarction and stroke, is the leading cause of death in the United States.1Adults who adhere to national guidelines for a healthful diet and physical activity have lower rates of cardiovascular morbidity and mortality than those who do not. All persons, regardless of their CVD risk status, can gain health benefits from healthy eating behaviors and appropriate physical activity."
+Cardiovascular disease, which includes myocardial infarction and stroke, is the leading cause of death in the United States.1Adults who adhere to national guidelines for a healthful diet and physical activity have lower rates of cardiovascular morbidity and mortality than those who do not. All persons, regardless of their CVD risk status, can gain health benefits from healthy eating behaviors and appropriate physical activity.",,,,,,
 12,Sticky Note,Standard,1,,,,,,,"Benefits of Screening
-Adults who adhere to national guidelines for a healthful diet and physical activity have lower rates of cardiovascular morbidity and mortality than those who do not. All persons, regardless of their CVD risk status, can gain health benefits from healthy eating behaviors and appropriate physical activity."
+Adults who adhere to national guidelines for a healthful diet and physical activity have lower rates of cardiovascular morbidity and mortality than those who do not. All persons, regardless of their CVD risk status, can gain health benefits from healthy eating behaviors and appropriate physical activity.",,,,,,
 13,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
-Most important risk factors: hypertension, dyslipidemia, abnormal blood glucose levels, or diabetes and obesity or overweight."
+Most important risk factors: hypertension, dyslipidemia, abnormal blood glucose levels, or diabetes and obesity or overweight.",,,,,,
 14,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
-Behavioral counseling interventions to promote a healthful diet and physical activity."
-15,Line,,1,,,2,3,None,Arrow,No
-16,Line,,1,,,2,4,None,Arrow,Yes
-17,Line,,1,,,4,6,None,Arrow,No
-18,Line,,1,,,4,7,None,Arrow,Yes
-19,Line,,1,,,7,5,None,Arrow,Yes
-20,Line,,1,,,7,6,None,Arrow,No
-21,Line,,1,,,5,8,None,Arrow,
+Behavioral counseling interventions to promote a healthful diet and physical activity.",,,,,,
+15,Line,,1,,,2,3,None,Arrow,No,,,,,,
+16,Line,,1,,,2,4,None,Arrow,Yes,,,,,,
+17,Line,,1,,,4,6,None,Arrow,No,,,,,,
+18,Line,,1,,,4,7,None,Arrow,Yes,,,,,,
+19,Line,,1,,,7,5,None,Arrow,Yes,,,,,,
+20,Line,,1,,,7,6,None,Arrow,No,,,,,,
+21,Line,,1,,,5,8,None,Arrow,,,,,,,
