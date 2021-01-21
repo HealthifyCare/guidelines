@@ -2801,4 +2801,4 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         write guidelinePath actualGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
-        
+    

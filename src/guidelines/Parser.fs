@@ -299,7 +299,7 @@ module Parser =
             match shape with
             | Process(ni, Terminator(ni')) -> 
                 let grade = parseGrade dictMap.[ni].``Text Area 1``
-                parseTerminator grade dictMap.[ni'].``Text Area 1`` path           //TODO de vazut daca am stricat asta
+                parseTerminator grade dictMap.[ni'].``Text Area 1`` path
             | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1`` path
             | Decision(ni, yes, no) -> 
                 let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser

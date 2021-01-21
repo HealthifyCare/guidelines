@@ -12,18 +12,18 @@ module GuidelinesGlobal =
         filePaths
         |> Array.map (fun x -> guidelineParser x.GuidelinePath)
 
-    // TODO: translate each guideline in a UnitTest
     // printf "%A" GUIDELINES
     
     let GUIDELINES_INFO =
         let genInfo path =
             let json = loadMetaJson path
             { 
-                Name = json.Guideline; 
-                Link = json.GuidelineUrl; 
-                Description = json.GuidelineInfo; 
-                Multistage = json.Multistage 
-                Stages = json.Stages |> Array.toList
+                ID = json.Id;
+                Name = json.Guideline;
+                Link = json.GuidelineUrl;
+                Description = json.GuidelineInfo;
+                Multistage = json.Multistage;
+                Stages = json.Stages |> Array.toList;
             }
 
         filePaths |> Array.map (fun x -> x.MetaInfoPath |> genInfo)        

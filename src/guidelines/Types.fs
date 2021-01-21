@@ -95,7 +95,7 @@ module Types =
 
     type RecommendationDetails = {
         Importance: string
-        Category: string
+        Category: string //Life saving / Personal choice / etc.
         Why: string
         What: string
         Explanation: string
@@ -337,6 +337,7 @@ module Types =
     }
 
     type GuidelineInfo = {
+        ID: string
         Name: string
         Link: string
         Description: string

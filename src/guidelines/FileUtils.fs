@@ -18,8 +18,6 @@ module FileUtils =
 
     type MetaDataProvider = FSharp.Data.JsonProvider<MetaPath>
 
-    
-
     type ShapeDataProvider = FSharp.Data.CsvProvider<TemplatePath>
 
     let extractRows (path: string) : (ShapeDataProvider.Row list) =

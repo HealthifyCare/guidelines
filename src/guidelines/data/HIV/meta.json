@@ -1,4 +1,5 @@
 {
+    "ID": "GL.00018",
     "Guideline": "Human Immunodeficiency Virus (HIV) Infection: Screening",
     "Multistage": true,
     "Stages": [ "antigen/antibody immunoassay that detects HIV-1 and HIV-2 antibodies and the HIV-1 p24 antigen", "supplemental testing after a reactive assay to differentiate between HIV-1 and HIV-2 antibodies", "HIV-1 nucleic acid test is recommended to differentiate acute HIV-1 infection from a false-positive test result" ],
