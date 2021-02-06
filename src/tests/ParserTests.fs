@@ -223,7 +223,12 @@ type ParserTests(output: ITestOutputHelper) =
         let inputGrade = GradeB
         let inputText = "[GR.00050: Urine culture]"
         let inputPeriodicity = "every 2 years"
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"        
         
         let actualParsedRecommendation = parseRecommendation inputGrade inputText inputPeriodicity inputPath 
         
@@ -245,7 +250,13 @@ type ParserTests(output: ITestOutputHelper) =
     let ``Testing - parseTerminator`` () =
         let inputGrades = [Some GradeA; None; Some GradeB; None]
         let inputString = ["[GR.00050: Urine culture]"; "Rejection"; "Rejection"; "Urine culture"]
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            
         let inputPaths = [inputPath; inputPath; inputPath; inputPath]
         
         let expectedParsedTerminator = [GuidelineProposal (Recommendation { ID = "GR.00050"; Type = Screening; Grade = GradeA
@@ -280,7 +291,12 @@ type ParserTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - parseRawRecommendation`` () =
         let inputRecommendations: GuidelineRecommendation = Raw({ Text = "[GR.00050: Urine culture]"; Grade = NoGrade })
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
         
         let actualParsedRecommendation = parseRawRecommendation (inputRecommendations, inputPath)
         
