@@ -7,11 +7,15 @@
         <GenerateProgramFile>false</GenerateProgramFile>
     </PropertyGroup>
     <ItemGroup>
-        <Compile Include="Tests.fs" />
-        <Compile Include="FirestoreConverterTests.fs" />
-        <Compile Include="RoadmapGeneratorUtilTests.fs" />
-        <Compile Include="QuestionGeneratorTests.fs" />
+        <Compile Include="BaseConvertersTests.fs" />
+        <Compile Include="QuestionConvertersTests.fs" />
+        <Compile Include="UserConvertersTests.fs" />
+        <Compile Include="FirestoreTests.fs" />
+        <Compile Include="TypesUtilsTests.fs" />
+        <Compile Include="TypesTests.fs" />
         <Compile Include="ParserTests.fs" />
+        <Compile Include="GeneratorsUtilsTests.fs" />
+        <Compile Include="QuestionGeneratorTests.fs" />
         <Compile Include="GuidelinesEncodingTests.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>
@@ -20,6 +24,7 @@
         <PackageReference Include="xunit" Version="2.4.0" />
         <PackageReference Include="xunit.runner.visualstudio" Version="2.4.0" />
         <PackageReference Include="coverlet.collector" Version="1.2.0" />
+        <PackageReference Include="Google.Cloud.Firestore" Version="2.3.0" />
     </ItemGroup>
     <ItemGroup>
       <ProjectReference Include="..\guidelines\guidelines.fsproj" />

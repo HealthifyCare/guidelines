@@ -4,7 +4,7 @@ module UserUpdater =
     
     open Types
     open Questions
-    open RoadmapGeneratorUtils
+    open TypesUtils
     
     let retrieveDecimalFromAnswer (answer: Answer) =
         match answer.Content with
@@ -16,22 +16,22 @@ module UserUpdater =
         | Bool r -> Some r
         | _ -> None
     
-    let updateUserFromAnswer (user: User) (questionStore: {| QuestionId: string; Question: SimpleQuestion; BiometricRules: BiometricRules |} list) (answer: Answer) =
+    let updateUserFromAnswer (user: User) (questionStore: QuestionStore list) (answer: Answer) =
         let source = questionStore |> List.find (fun q -> q.QuestionId = answer.SourceQuestionId)
         match source.BiometricRules with
         | Glycemia(_, _) -> 
-            let biom = {| BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod |}
+            let biom = { BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod }
             { user with Biometrics = biom::(user.Biometrics) }
         | Biometric(bt, comp, bm) -> 
-            let biom = {| BiometricType = bt; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod |}
+            let biom = { BiometricType = bt; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod }
             { user with Biometrics = biom::(user.Biometrics) }
         | MedicalCondition mc when source.Question.QuestionType = QuestionType.YesNo -> 
              match retrieveBoolFromAnswer answer with
-             | Some true -> { user with MedicalConditions = {| MedicalCondition = mc; LastMod = answer.LastMod |}::user.MedicalConditions }
-             | Some false -> { user with RejectedMedicalConditions = {| RejectedMedicalCondition = mc; LastMod = answer.LastMod |}::user.RejectedMedicalConditions }
+             | Some true -> { user with MedicalConditions = { MedicalCondition = mc; LastMod = answer.LastMod }::user.MedicalConditions }
+             | Some false -> { user with RejectedMedicalConditions = { RejectedMedicalCondition = mc; LastMod = answer.LastMod }::user.RejectedMedicalConditions }
              | _ -> user // should throw an error here
         | BiometricRules.Score(st, comp, sm) -> 
-            let score = {|ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get; LastMod = answer.LastMod|}
+            let score = {ScoreType = st; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get; LastMod = answer.LastMod}
             {user with Scores = score::user.Scores}
         | _ -> user     
 

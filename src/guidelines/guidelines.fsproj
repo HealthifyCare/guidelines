@@ -5,24 +5,26 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="FileUtils.fs" />
-    <Compile Include="FlowTypes.fs" />
-    <Compile Include="Types.fs" />
-    <Compile Include="Questions.fs" />
-    <Compile Include="FirestoreConverters.fs" />
-    <Compile Include="Firestore.fs" />
-    <Compile Include="Utils.fs" />
-    <Compile Include="Tokenizer.fs" />
     <Compile Include="ShapeDataHelper.fs" />
+    <Compile Include="FileUtils.fs" />
+    <Compile Include="ProcessUtils.fs" />
+    <Compile Include="FlowTypes.fs" />
+    <Compile Include="Questions.fs" />
+    <Compile Include="Types.fs" />
+    <Compile Include="TypesUtils.fs" />
+    <Compile Include="BaseConverters.fs" />
+    <Compile Include="QuestionConverters.fs" />
+    <Compile Include="UserConverters.fs" />
+    <Compile Include="Firestore.fs" />
+    <Compile Include="Tokenizer.fs" />
     <Compile Include="Parser.fs" />
     <Compile Include="GuidelinesGlobal.fs" />    
     <Compile Include="RandomEntityGenerator.fs" />
-    <Compile Include="RoadmapGeneratorUtils.fs" />
+    <Compile Include="GeneratorsUtils.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RecommendationGenerator.fs" />
     <Compile Include="QuestionGenerator.fs" />
-    <Compile Include="RoadmapGenerator.fs" />
-    <Compile Include="UserFactory.fs" />
+    <Compile Include="RequestProcessor.fs" />
     <!-- Program.fs is a place to test code parts. -->
     <Compile Include="Program.fs" />
   </ItemGroup>

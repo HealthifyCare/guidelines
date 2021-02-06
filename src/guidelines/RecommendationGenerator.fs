@@ -5,7 +5,7 @@ module RecommendationGenerator =
     open System
     open Types
     open GuidelinesGlobal
-    open RoadmapGeneratorUtils
+    open GeneratorsUtils
 
     let rec retrieveRecommendations (user: User) (selectionRules: SelectionRules) =
         match selectionRules with

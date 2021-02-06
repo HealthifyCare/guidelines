@@ -2,7 +2,6 @@ namespace Guidelines
 
 [<AutoOpen>]
 module FileUtils =
-    open System
     open System.IO
 
     [<Literal>]
@@ -14,11 +13,7 @@ module FileUtils =
     [<Literal>]
     let MetaPath = DATADIR + "meta.json"
 
-    
-
     type MetaDataProvider = FSharp.Data.JsonProvider<MetaPath>
-
-    
 
     type ShapeDataProvider = FSharp.Data.CsvProvider<TemplatePath>
 
@@ -36,7 +31,6 @@ module FileUtils =
             GuidelinePath = csv
             MetaInfoPath = json
         |}
-    
     
     let loadPaths dir =
         dir

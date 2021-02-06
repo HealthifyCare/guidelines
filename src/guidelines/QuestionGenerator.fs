@@ -6,7 +6,7 @@ module QuestionGenerator =
     open Types
     open GuidelinesGlobal
     open Questions
-    open RoadmapGeneratorUtils
+    open GeneratorsUtils
     open RandomEntityGenerator
 
     let biometricRuleToQuestion qid (br: BiometricRules) =

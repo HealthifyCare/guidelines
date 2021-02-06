@@ -1,15 +1,24 @@
 namespace Guidelines
+
 module Types =
     open System
     open FSharpPlus
-    open Newtonsoft.Json
     open Fleece.Newtonsoft
     open Fleece.Newtonsoft.Operators
+    open Questions
 
     type ICD = {
         Code: string
         Description: string
     } with
+    
+        override this.ToString() =  
+            this.Code + " " + this.Description
+            
+        static member FromString (s: string) =
+            let tokens = (s |> trim).Split(" ")
+            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> trim}
+            
         static member JsonObjCodec =
             fun cd desc -> {
                 Code = cd
@@ -27,19 +36,20 @@ module Types =
     with
         override this.ToString() =  
             match this with
-            | Screening -> "screening"
-            | Behavior -> "behavior"
-            | Treatment -> "treatment"
-            | Test -> "test"
-            | Genetic -> "genetic"
+            | Screening -> "Screening"
+            | Behavior -> "Behavior"
+            | Treatment -> "Treatment"
+            | Test -> "Test"
+            | Genetic -> "Genetic"
+            
         static member FromString s =
-            match s with
-            | "screening" -> Screening
-            | "behavior" -> Behavior
-            | "treatment" -> Treatment
-            | "test" -> Test
-            | "genetic" -> Genetic
-            | _ -> failwith "Not a valid option!"
+            match toTitleCase s with
+            | "Screening" -> Screening
+            | "Behavior" -> Behavior
+            | "Treatment" -> Treatment
+            | "Test" -> Test
+            | "Genetic" -> Genetic
+            | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
             
     
     type Grade =
@@ -52,21 +62,22 @@ module Types =
     with
         override this.ToString() =  
             match this with
-            | GradeA -> "Grade A"
-            | GradeB -> "Grade B"
-            | GradeC -> "Grade C"
-            | GradeD -> "Grade D"
-            | GradeI -> "Grade I"
+            | GradeA -> "GradeA"
+            | GradeB -> "GradeB"
+            | GradeC -> "GradeC"
+            | GradeD -> "GradeD"
+            | GradeI -> "GradeI"
             | NoGrade -> "NA"
+            
         static member FromString (s: string) =
-            match s.ToLower() with
-            | "grade a" -> GradeA
-            | "grade b" -> GradeB
-            | "grade c" -> GradeC
-            | "grade d" -> GradeD
-            | "grade i" -> GradeI
-            | "na" -> NoGrade
-            | _ -> failwith "Invalid grade!"
+            match s with
+            | "GradeA" -> GradeA
+            | "GradeB" -> GradeB
+            | "GradeC" -> GradeC
+            | "GradeD" -> GradeD
+            | "GradeI" -> GradeI
+            | "NA" -> NoGrade
+            | _ -> failwith (sprintf "Invalid Grade: %s" s)
     
     type Periodicity =
         | Nothing
@@ -74,24 +85,26 @@ module Types =
         | Periodical
         | Repeated
         | EveryXYears of int
+    with
         override this.ToString() =
             match this with
             | Nothing -> "NA"
-            | OneTime -> "One Time"
+            | OneTime -> "OneTime"
             | Periodical -> "Periodical"
             | Repeated -> "Repeated"
-            | EveryXYears x -> "Every " + (string x) + " years"
+            | EveryXYears x -> "Every " + (string x) + " Years"
+            
         static member FromString (s: string) =
-            match s.ToLower() with
-            | "na" -> Nothing
-            | "one time" -> OneTime
-            | "periodical" -> Periodical
-            | "repeated" -> Repeated
-            | _ when s.StartsWith("every") && s.EndsWith("years") ->
-                match Int32.TryParse(s.Replace("every", "").Replace("years", "")) with
-                | false, _ -> failwith "Invalid Input! - check numbers of years"
+            match s with
+            | "NA" -> Nothing
+            | "OneTime" -> OneTime
+            | "Periodical" -> Periodical
+            | "Repeated" -> Repeated
+            | _ when s.StartsWith("Every") && s.EndsWith("Years") ->
+                match Int32.TryParse(s.Replace("Every", "").Replace("Years", "")) with
+                | false, _ -> failwith (sprintf "Invalid Periodicity[Years]: %s" s)
                 | true, v -> EveryXYears v 
-            | _ -> failwith "Invalid Input!"
+            | _ -> failwith (sprintf "Invalid Periodicity: %s" s) 
 
     type Recommendation = {
         Type: RecommendationType
@@ -150,7 +163,8 @@ module Types =
             | LowerThan -> "<"
             | LowerThanOrEqual -> "<="
             | GreaterThanOrEqual -> ">="
-            | EqualTo -> "="   
+            | EqualTo -> "="
+            
         static member FromString s =
             match s with
             | ">" -> GreaterThan
@@ -158,16 +172,40 @@ module Types =
             | ">=" -> GreaterThanOrEqual
             | "<=" -> LowerThanOrEqual
             | "=" -> EqualTo
-            | _ -> failwith "Not a valid comparator." 
+            | _ -> failwith (sprintf "Invalid Comparator: %s" s) 
+            
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (Comparator.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
 
     type MedicalCondition =
         | ICD of ICD
         | Other of string
     with
+        override this.ToString() =
+            match this with
+            | ICD icd -> icd.ToString()
+            | Other s -> s
+        
+        static member FromString (s: string) =
+            
+            let trimmedString = s |> trim
+            
+            let tokens = trimmedString.Split(" ")
+
+            if ((isICD10_CM tokens.[0]) || (isICD10_PCS tokens.[0]))
+                then MedicalCondition.ICD(ICD.FromString trimmedString)
+            else
+                Other trimmedString
+            
         static member JsonObjCodec =
-            ICD <!> jreq "MedicalCondition" (function ICD(v) -> Some v | _ -> None)            
+            ICD <!> jreq "MedicalCondition" (function ICD v -> Some v | _ -> None)            
             <|> (Other <!> jreq "MedicalCondition" (function Other v -> Some v | _ -> None))
-    
+ 
     type ScoreType =
         | BMI
         | Other of string //TODO: look what other types of scores we need
@@ -176,11 +214,19 @@ module Types =
             match this with
             | BMI -> "BMI"
             | Other s -> s
+            
         static member FromString s =
             match s with
             | "BMI" -> BMI
             | _ -> Other s
 
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (ScoreType.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
 
     type BiometricType =
         | SBP
@@ -194,12 +240,21 @@ module Types =
             | DBP -> "DBP"
             | Glycemia -> "Glycemia"
             | Specified s -> s
+            
         static member FromString s =
             match s with
             | "SBP" -> SBP
             | "DBP" -> DBP
             | "Glycemia" -> Glycemia
-            | _ -> Specified s            
+            | _ -> Specified s
+                    
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (BiometricType.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
 
     type ScoreMeasure = decimal
     
@@ -207,6 +262,20 @@ module Types =
         Value: decimal
         UoM: string option
     } with
+    
+        override this.ToString() =
+            match this.UoM with
+            | Some uom -> this.Value.ToString() + " " + this.UoM.Value
+            | None -> this.Value.ToString()
+        
+        static member FromString (s:string) =
+            let tokens = s.Split(" ")
+            
+            match tokens.Length with
+            | 2 -> {Value = Decimal.Parse(tokens.[0]); UoM = Some tokens.[1]}
+            | 1 -> {Value = Decimal.Parse(tokens.[0]); UoM = None}
+            | _ -> failwith (sprintf "Invalid BiometricMeasure: %s" s)
+            
         static member JsonObjCodec =
             fun va uom -> {
                 Value = va
@@ -215,10 +284,6 @@ module Types =
             <!> jreq "Value" (Some << fun bm -> bm.Value)
             <*> jreq "UoM" (Some << fun bm -> if bm.UoM |> Option.isNone then "NA" else bm.UoM |> Option.get)
     
-    type UserID = {
-        Id: string
-    }
-    
     type AgeMeasure =
         | Years of decimal
         | Months of decimal
@@ -226,15 +291,24 @@ module Types =
     with
         override this.ToString() =
             match this with
-            | Years y -> string y + " years"
-            | Months m -> string m + " months"
-            | Weeks w -> string w + " weeks"
+            | Years y -> string y + " Years"
+            | Months m -> string m + " Months"
+            | Weeks w -> string w + " Weeks"
+            
         static member FromString (s: string) =
-            match s with
-            | _ when s.EndsWith("years") -> Years (Decimal.Parse(s.Replace("years", "")))
-            | _ when s.EndsWith("months") -> Months (Decimal.Parse(s.Replace("months", "")))
-            | _ when s.EndsWith("weeks") -> Weeks (Decimal.Parse(s.Replace("weeks", "")))
-                
+            match toTitleCase s with
+            | _ when s.EndsWith("Years") -> Years (Decimal.Parse(s.Replace("Years", "")))
+            | _ when s.EndsWith("Months") -> Months (Decimal.Parse(s.Replace("Months", "")))
+            | _ when s.EndsWith("Weeks") -> Weeks (Decimal.Parse(s.Replace("Weeks", "")))
+            | _ -> failwith (sprintf "Invalid AgeMeasure: %s" s)
+        
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (AgeMeasure.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type SexMeasure =
         | Female
@@ -243,14 +317,23 @@ module Types =
     with
         override this.ToString() =
             match this with
-            | Female -> "female"
-            | Male -> "male"
+            | Female -> "Female"
+            | Male -> "Male"
             | Other s -> s
+            
         static member FromString (s: string) =
-            match s.ToLower() with
-            | "female" -> Female
-            | "male" -> Male
+            match toTitleCase s with
+            | "Female" -> Female
+            | "Male" -> Male
             | other -> Other other
+        
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (SexMeasure.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type BiometricRules =
         | Age of Comparator * AgeMeasure
@@ -259,15 +342,43 @@ module Types =
         | Sex of SexMeasure
         | MedicalCondition of MedicalCondition
         | Score of ScoreType * Comparator * ScoreMeasure
-    // with
-    //     static member JsonObjCodec =
-    //         Age <!> jreq "Age" (function Age (comp, ageMeasure) -> Some (comp |> string, ageMeasure |> string) | _ -> None)
-    //         <|> (Glycemia <!> jreq "Glycemia" (function Glycemia (comp, bioMeasure) -> Some (comp |> string, bioMeasure) | _ -> None))
-    //         <|> (Biometric <!> jreq "BiometricRule" (function Biometric (bt, comp, bm) -> Some (bt |> string, comp |> string, bm) | _ -> None))
-    //         <|> (Sex <!> jreq "Sex" (function Sex s -> Some (s |> string) | _ -> None))
-    //         <|> (BiometricRules.MedicalCondition <!> jreq "MedicalCondition" (function BiometricRules.MedicalCondition x -> Some (x) | _ -> None))
-    //         <|> (Score <!> jreq "Score" (function Score (st, comp, scoreMeasure) -> Some (st |> string, comp |> string, scoreMeasure) | _ -> None))
-        
+    with
+   
+        override this.ToString() =
+            match this with
+            | Age (comparator, ageMeasure) -> "Age " + comparator.ToString() + " " + ageMeasure.ToString()
+            | Glycemia (comparator, biometricMeasure) -> "Glycemia " + comparator.ToString() + " " + biometricMeasure.ToString()
+            | Biometric (biometricType, comparator, biometricMeasure) -> "Biometric " + biometricType.ToString() + " " + comparator.ToString() + " " + biometricMeasure.ToString()
+            | Sex (sexMeasure) -> "Sex " + sexMeasure.ToString()
+            | MedicalCondition (medicalCondition) -> "MedicalCondition " + medicalCondition.ToString()
+            | Score (scoreType, comparator, scoreMeasure) -> "Score " + scoreType.ToString() + " " + comparator.ToString() + " " + scoreMeasure.ToString()
+            
+        static member FromString (s: string) =
+            let tokens = s.Split(" ")
+            match s with
+            | _ when s.StartsWith("Age ") ->
+                Age(Comparator.FromString tokens.[1], AgeMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "") |> trim))
+            | _ when s.StartsWith("Glycemia ") ->
+                Glycemia(Comparator.FromString tokens.[1], BiometricMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "") |> trim))
+            | _ when s.StartsWith("Biometric ") ->
+                Biometric(BiometricType.FromString tokens.[1], Comparator.FromString tokens.[2], BiometricMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "").Replace(tokens.[2], "") |> trim))
+            | _ when s.StartsWith("Sex ") ->
+                Sex(SexMeasure.FromString tokens.[1])
+            | _ when s.StartsWith("MedicalCondition ") ->
+                MedicalCondition(MedicalCondition.FromString (s.Replace(tokens.[0], "")))
+            | _ when s.StartsWith("Score ") ->
+                Score(ScoreType.FromString tokens.[1], Comparator.FromString tokens.[2], Decimal.Parse tokens.[3])
+            | _ -> failwith (sprintf "Invalid BiometricRules: %s" s)
+            
+        static member JsonObjCodec =
+            [Age <!> jreq "Age" (function Age (comp, ageMeasure) -> Some (comp, ageMeasure) | _ -> None)
+             Glycemia <!> jreq "Glycemia" (function Glycemia (comp, bioMeasure) -> Some (comp, bioMeasure) | _ -> None)
+             Biometric <!> jreq "BiometricRule" (function Biometric (bt, comp, bm) -> Some (bt, comp, bm) | _ -> None)
+             Sex <!> jreq "Sex" (function Sex s -> Some (s) | _ -> None)
+             MedicalCondition <!> jreq "MedicalCondition" (function MedicalCondition x -> Some x | _ -> None)
+             Score <!> jreq "Score" (function Score (st, comp, scoreMeasure) -> Some (st, comp, scoreMeasure) | _ -> None)
+            ] |> jchoice
+            
     type LogicalRules =
         | AND of LogicalRules * LogicalRules
         | OR of LogicalRules * LogicalRules
@@ -294,19 +405,67 @@ module Types =
         LastSeedMod: int64
     }
     type UTCTick = int64
+    
+    type RoadmapStatus =
+        | Complete
+        | Incomplete
+        with
+            override this.ToString() =
+                match this with
+                | Complete -> "Complete"
+                | Incomplete -> "Incomplete"
+                
+            static member FromString (s: string) =
+                match toTitleCase s with
+                | "Complete" -> Complete
+                | "Incomplete" -> Incomplete
+                | _ -> failwith (sprintf "Invalid RoadmapStatus: %s" s)
+                
+        
+    type QuestionStore = {
+        QuestionId: string
+        Question: SimpleQuestion
+        BiometricRules: BiometricRules
+    }
+    
+    type MedicalConditionStore = {
+        MedicalCondition: MedicalCondition
+        LastMod: UTCTick
+    }
+    
+    type RejectedMedicalConditionStore = {
+        RejectedMedicalCondition: MedicalCondition
+        LastMod: UTCTick
+    }
+    
+    type ScoreStore = {
+        ScoreType: ScoreType
+        ScoreMeasure: ScoreMeasure
+        LastMod: UTCTick
+    }
+    
+    type BiometricStore = {
+        BiometricType: BiometricType
+        BiometricMeasure: BiometricMeasure
+        LastMod: UTCTick
+    }
+    
     type User = {
         Id: string
         DateBirth: DateTime
         Country: string
         Age: AgeMeasure
-        Sex: SexMeasure
+        Sex: SexMeasure 
         Weight: BiometricMeasure
         Height: BiometricMeasure
         LastSeedMod: int64
-        MedicalConditions: {| MedicalCondition: MedicalCondition; LastMod: UTCTick |} list
-        RejectedMedicalConditions: {| RejectedMedicalCondition: MedicalCondition; LastMod: UTCTick |} list
-        Scores: {| ScoreType: ScoreType; ScoreMeasure: ScoreMeasure; LastMod: UTCTick |} list
-        Biometrics: {| BiometricType: BiometricType; BiometricMeasure: BiometricMeasure; LastMod: UTCTick |} list
+        RoadmapStatus: RoadmapStatus
+        LastProcessedGuidelineId: int
+        QuestionsStore: QuestionStore list 
+        MedicalConditions: MedicalConditionStore list
+        RejectedMedicalConditions: RejectedMedicalConditionStore list
+        Scores: ScoreStore list
+        Biometrics: BiometricStore list
     }
 
     type GuidelineInfo = {
@@ -341,10 +500,6 @@ module Types =
         GuidelineInfo: GuidelineInfo
         UserRecommendations: UserRecommendation list
     }
-
-    type RoadmapStatus =
-        | Complete
-        | Incomplete
 
     type Roadmap = {
         UserId: string
