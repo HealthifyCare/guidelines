@@ -1,10 +1,10 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Decision,Flowchart Shapes,1,,,,,,,Adult OR Adolescent
-3,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-4,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental]"
-5,Decision,Flowchart Shapes,1,,,,,,,man who has sex with men OR [B20: Human immunodeficiency virus [HIV] disease] OR history of [Z65.1: Imprisonment and other incarceration] OR history of transactional sex OR (sex=M AND Age<=29)
-6,Process,Flowchart Shapes,1,,,,,,,Grade A recommedation
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Adult OR Adolescent,,,,,,
+3,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental]",,,,,,
+5,Decision,Flowchart Shapes,1,,,,,,,man who has sex with men OR [B20: Human immunodeficiency virus [HIV] disease] OR history of [Z65.1: Imprisonment and other incarceration] OR history of transactional sex OR (sex=M AND Age<=29),,,,,,
+6,Process,Flowchart Shapes,1,,,,,,,Grade A recommedation,,,,,,
 7,Text,Standard,1,,,,,,,"Syphilis is a sexually transmited infection which is treatable and may have serious complications. Left untreated, syphilis can progress to late-stage disease in approximately 15% of persons who are infected. 
 Consequences of late-stage syphilis include development of inflammatory lesions throughout the body (eg, aortitis, gummatous lesions, and osteitis), which can lead to cardiovascular or organ dysfunction. Syphilis infection of the central nervous system (neurosyphilis) can occur at any stage of disease and can result in blindness, paresis, tabes dorsalis, and dementia. Syphilis infection also increases the risk for acquiring or transmitting HIV infection.
 
@@ -20,23 +20,23 @@ Notes:
  Males under 29 years old have a higher incidence of syphilis and are considered therefore to have additional risk for syphilis and taken into consideration for screening.
 There are different incidences of syphilis  in different ethnic/racial groups which should be taken into consideration. Incidence is as follows black individuals > hispanic individuals > indian/Alaska natives > white individuals > asian individuals.
 
-Screening is recommended to be done at least every 1 year, however, however, detection and benefit is higher if screening is done every 3 months. Men who have sex with men or individuals with HIV benefit from more frequent screening than at yearly intervals. "
-8,Decision,Flowchart Shapes,1,,,,,,,VDRL test OR RPR test
-9,Process,Flowchart Shapes,1,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 1 years
-10,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-11,Terminator,Flowchart Shapes,1,,,,,,,FTA-ABS test OR TP-PA test
-12,Decision,Flowchart Shapes,1,,,,,,,man who has sex with men OR [B20: Human immunodeficiency virus [HIV] disease] 
-13,Process,Flowchart Shapes,1,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 3 months
-14,Line,,1,,,2,4,None,Arrow,Yes
-15,Line,,1,,,2,3,None,Arrow,No
-16,Line,,1,,,4,3,None,Arrow,Yes
-17,Line,,1,,,4,5,None,Arrow,No
-18,Line,,1,,,5,6,None,Arrow,Yes
-19,Line,,1,,,5,3,None,Arrow,No
-20,Line,,1,,,9,8,None,Arrow,
-21,Line,,1,,,8,11,None,Arrow,Positive
-22,Line,,1,,,8,10,None,Arrow,Negative
-23,Line,,1,,,6,12,None,Arrow,
-24,Line,,1,,,12,13,None,Arrow,Yes
-25,Line,,1,,,12,9,None,Arrow,No
-26,Line,,1,,,13,8,None,Arrow,
+Screening is recommended to be done at least every 1 year, however, detection and benefit is higher if screening is done every 3 months. Men who have sex with men or individuals with HIV benefit from more frequent screening than at yearly intervals. ",,,,,,
+8,Decision,Flowchart Shapes,1,,,,,,,VDRL test OR RPR test,,,,,,
+9,Process,Flowchart Shapes,1,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 1 years,,,,,,
+10,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+11,Terminator,Flowchart Shapes,1,,,,,,,[GR.00017: FTA-ABS test] OR [GR.00018: TP-PA test],,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,man who has sex with men OR [B20: Human immunodeficiency virus [HIV] disease] ,,,,,,
+13,Process,Flowchart Shapes,1,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 3 months,,,,,,
+14,Line,,1,,,2,4,None,Arrow,Yes,,,,,,
+15,Line,,1,,,2,3,None,Arrow,No,,,,,,
+16,Line,,1,,,4,3,None,Arrow,Yes,,,,,,
+17,Line,,1,,,4,5,None,Arrow,No,,,,,,
+18,Line,,1,,,5,6,None,Arrow,Yes,,,,,,
+19,Line,,1,,,5,3,None,Arrow,No,,,,,,
+20,Line,,1,,,9,8,None,Arrow,,,,,,,
+21,Line,,1,,,8,11,None,Arrow,Yes,,,,,,
+22,Line,,1,,,8,10,None,Arrow,No,,,,,,
+23,Line,,1,,,6,12,None,Arrow,,,,,,,
+24,Line,,1,,,12,13,None,Arrow,Yes,,,,,,
+25,Line,,1,,,12,9,None,Arrow,No,,,,,,
+26,Line,,1,,,13,8,None,Arrow,,,,,,,

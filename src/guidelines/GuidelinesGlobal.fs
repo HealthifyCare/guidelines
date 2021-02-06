@@ -12,18 +12,18 @@ module GuidelinesGlobal =
         filePaths
         |> Array.map (fun x -> guidelineParser x.GuidelinePath)
 
-    // TODO: translate each guideline in a UnitTest
     // printf "%A" GUIDELINES
     
     let GUIDELINES_INFO =
         let genInfo path =
             let json = loadMetaJson path
             { 
-                Name = json.Guideline; 
-                Link = json.GuidelineUrl; 
-                Description = json.GuidelineInfo; 
-                Multistage = json.Multistage 
-                Stages = json.Stages |> Array.toList
+                ID = json.Id;
+                Name = json.Guideline;
+                Link = json.GuidelineUrl;
+                Description = json.GuidelineInfo;
+                Multistage = json.Multistage;
+                Stages = json.Stages |> Array.toList;
             }
 
         filePaths |> Array.map (fun x -> x.MetaInfoPath |> genInfo)        
@@ -45,6 +45,45 @@ module GuidelinesGlobal =
         |> Array.toList
         |> List.collect extractRec
 
+    let rec extractLogicalRules (sr: SelectionRules) =
+        let rec hfun sr =
+            match sr with
+            | GuidelineProposal r -> []
+            | Rejection -> []
+            | Delay -> []
+            | RejectionWithGrade _ -> []
+            | Decision decision -> [decision.LogicalRules] @ (hfun decision.Branches.Yes) @ (hfun decision.Branches.No)
+            | Manifold xs -> xs |> List.collect hfun
+        
+        sr |> hfun
+    
+    let rec extractMedicalConditions (lr: LogicalRules) =
+        let rec hfun lr =
+            match lr with
+            | AND (a, b) -> (hfun a) @ (hfun b) 
+            | OR (a, b) -> (hfun a) @ (hfun b)
+            | Any rules -> rules |> List.collect hfun
+            | All rules -> rules |> List.collect hfun
+            | Not rule -> hfun rule
+            | Singlet rule -> match rule with
+                                | MedicalCondition mc -> [mc]
+                                | Age (c, am) -> []
+                                | Glycemia (c, bm) -> []
+                                | Biometric (b, c, bm) -> []
+                                | Sex s -> []
+                                | Score (st, c, sm) -> []
+        
+        lr |> hfun
+    
+    let LOGICAL_RULES =
+        GUIDELINES
+        |> Array.toList
+        |> List.collect extractLogicalRules
+    
+    let MEDICAL_CONDITIONS =
+        LOGICAL_RULES
+        |> List.collect extractMedicalConditions
+    
     [<Literal>]
     let QuestionsTemplate = DATADIR + "Questions Formulation - qs.tsv"
 

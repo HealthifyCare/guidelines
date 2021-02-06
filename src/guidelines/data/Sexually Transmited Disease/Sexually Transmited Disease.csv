@@ -1,8 +1,8 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-3,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-4,Terminator,Flowchart Shapes,1,,,,,,,"Z70 Counseling related to sexual attitude, behavior and orientation"
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
+3,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+4,Terminator,Flowchart Shapes,1,,,,,,,"[Z70: Counseling related to sexual attitude, behavior and orientation]",,,,,,
 5,Text,Standard,1,,,,,,,"General information about the disease
 
 Approximately 20 million new cases of STIs occur each year in the United States half of which occur in persons aged 15 to 24 years. 
@@ -10,7 +10,7 @@ Sexually transmitted infections are frequently asymptomatic, which leads persons
 Untreated STIs present during pregnancy or birth may cause harms to the infant, including perinatal infection, death, and serious physical and mental disabilities.
 African Americans have the highest STI prevalence of any racial/ethnic group, and prevalence is higher in American Indians, Alaska Natives, and Latinos than in white persons. 
 
-Increased STI prevalence rates are  found in men who have sex with men, persons with low incomes living in urban settings, current or former inmates, military recruits, persons who exchange sex for money or drugs, persons with mental illness or a disability, current or former intravenous drug users, persons with a history of sexual abuse, and patients at public STI clinics. "
+Increased STI prevalence rates are  found in men who have sex with men, persons with low incomes living in urban settings, current or former inmates, military recruits, persons who exchange sex for money or drugs, persons with mental illness or a disability, current or former intravenous drug users, persons with a history of sexual abuse, and patients at public STI clinics. ",,,,,,
 6,Text,Standard,1,,,,,,,"
 Details about intervention
 
@@ -23,20 +23,20 @@ www .thecommunityguide.org/hiv/index.html
 www.cdc.gov/hiv/prevention /research/compendium
 www.cdc.gov/vaccines /hcp/acip-recs/index.html
 www.ncsddc .org/publications/optimal-care-checklists-providers-msm -patients)
-"
+",,,,,,
 7,Text,Standard,1,,,,,,,"Benefits and Harms sexual counseling intervention
 Intensive behavioral counseling interventions reduce the likelihood of STIs in sexually active adolescents and in adults who are at increased risk, resulting in a moderate net beneﬁt.
-The harms of behavioral interventions to reduce the likelihood of STIs are small at most. The primary harm is the opportunity cost associated with intensive behavioral counseling interventions."
-8,Decision,Flowchart Shapes,1,,,,,,, sexually transmitted infections OR sexually transmitted infections in last 1 years OR [Z72.5 High risk sexual behavior] OR more than 1 sex partner OR  inconsistent condom use
-9,Decision,Flowchart Shapes,1,,,,,,,Adolescent
-10,Decision,Flowchart Shapes,1,,,,,,,Sexually active
-11,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
-12,Line,,1,,,2,4,None,Arrow,
-13,Line,,1,,,6,6,None,Arrow,
-14,Line,,1,,,9,10,None,Arrow,Yes
-15,Line,,1,,,9,8,None,Arrow,No
-16,Line,,1,,,8,2,None,Arrow,Yes
-17,Line,,1,,,8,3,None,Arrow,No
-18,Line,,1,,,10,3,None,Arrow,No
-19,Line,,1,,,11,9,None,Arrow,
-20,Line,,1,,,10,2,None,Arrow,Yes
+The harms of behavioral interventions to reduce the likelihood of STIs are small at most. The primary harm is the opportunity cost associated with intensive behavioral counseling interventions.",,,,,,
+8,Decision,Flowchart Shapes,1,,,,,,, sexually transmitted infections OR sexually transmitted infections in last 1 years OR [Z72.5: High risk sexual behavior] OR more than 1 sex partner OR  inconsistent condom use,,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,Adolescent,,,,,,
+10,Decision,Flowchart Shapes,1,,,,,,,Sexually active,,,,,,
+11,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
+12,Line,,1,,,2,4,None,Arrow,,,,,,,
+13,Line,,1,,,6,6,None,Arrow,,,,,,,
+14,Line,,1,,,9,10,None,Arrow,Yes,,,,,,
+15,Line,,1,,,9,8,None,Arrow,No,,,,,,
+16,Line,,1,,,8,2,None,Arrow,Yes,,,,,,
+17,Line,,1,,,8,3,None,Arrow,No,,,,,,
+18,Line,,1,,,10,3,None,Arrow,No,,,,,,
+19,Line,,1,,,11,9,None,Arrow,,,,,,,
+20,Line,,1,,,10,2,None,Arrow,Yes,,,,,,

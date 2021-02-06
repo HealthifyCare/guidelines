@@ -340,11 +340,12 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Biometrics = []
                           }
             
-            let recommendation1 = Recommendation ({ Type = Treatment
-                                                    Grade = NoGrade
-                                                    Description = "topical fluoride varnish"
-                                                    Periodicity = Nothing
-                                                    ICD = None})
+            let recommendation1 = Recommendation ({ ID = ""; Type = Treatment
+                                                    Grade = NoGrade; Description = "topical fluoride varnish"
+                                                    Periodicity = Nothing; ICD = None
+                                                    Details = {
+                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                    }})
             let selectionRule1 = Decision ({| LogicalRules = Singlet(Age (GreaterThanOrEqual, Years 5M));
                                               Branches = {| No = RejectionWithGrade(NoGrade);
                                                             Yes = GuidelineProposal(recommendation1)|}|})
@@ -355,19 +356,25 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                               Branches = {| No = RejectionWithGrade(NoGrade);
                                                             Yes = GuidelineProposal(recommendation1)|}|})
             let selectionRule4 = Manifold [
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ Type = Behavior;
+                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
                                                                                                     Grade = NoGrade;
                                                                                                     Description = "Nicotine Replacement";
                                                                                                     Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }}]);
+                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+                                                                                                    Details = {
+                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                    }}]);
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                                                    |}
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ Type = Behavior;
+                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
                                                                                                     Grade = NoGrade;
                                                                                                     Description = "Nicotine Replacement";
                                                                                                     Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }}]);
+                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+                                                                                                    Details = {
+                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                    }}]);
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
                                                    |}]

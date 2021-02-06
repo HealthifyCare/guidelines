@@ -19,34 +19,35 @@ module RecommendationGenerator =
         | GuidelineProposal r -> [r]
         | Manifold srs -> srs |> List.collect (retrieveRecommendations user)       
 
-    let rawRecommendationToUserRecommendation (gi: GuidelineInfo) (raw: RawRecommendation) =
-        {
-            ScreeningId = gi.Name 
-            RecommendationId = Guid.NewGuid() |> string
-            Importance = "Retrieve from JSON - content related"
-            Type = "From Raw - JSON content"
-            Name = raw.Text
-            Why = "Retrieve from JSON - content related"
-            What = "Retrieve from JSON - content related"
-            When = DateTime.Now
-            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
-            Description = raw.Text + " " + "(Enrich from JSON - content related)"
-            Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
-        }
+//    TODO: At the moment not used - see whether it has any use in the future
+//    let rawRecommendationToUserRecommendation (gi: GuidelineInfo) (raw: RawRecommendation) =
+//        {
+//            ScreeningId = gi.Name 
+//            RecommendationId = Guid.NewGuid() |> string
+//            Importance = "Retrieve from JSON - content related"
+//            Type = "From Raw - JSON content"
+//            Name = raw.Text
+//            Why = "Retrieve from JSON - content related"
+//            What = "Retrieve from JSON - content related"
+//            When = DateTime.Now
+//            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
+//            Description = raw.Text + " " + "(Enrich from JSON - content related)"
+//            Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
+//        }
     
     let recommendationToUserRecommendation (gi: GuidelineInfo) (reccom: Recommendation) =
          {
-            ScreeningId = gi.Name 
-            RecommendationId = Guid.NewGuid() |> string
-            Importance = "Retrieve from JSON - content related"
+            ScreeningId = gi.ID
+            RecommendationId = reccom.ID
+            Importance = reccom.Details.Importance
             Type = reccom.Type |> string
             Name = reccom.Description
-            Why = "Retrieve from JSON - content related"
-            What = "Retrieve from JSON - content related"
+            Why = reccom.Details.Why
+            What = reccom.Details.What
             When = DateTime.Now
             Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
-            Description = reccom.Description + " " + "(Enrich from JSON - content related)"
-            Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
+            Description = reccom.Details.Explanation
+            Risks = [reccom.Details.Risks]
         }
     
     let makeUserRecommendation (user: User) (gd: GuidelineData) (recom: GuidelineRecommendation) =
@@ -69,12 +70,12 @@ module RecommendationGenerator =
                 GuidelineInfo = gd.Info
                 UserRecommendations = crecs
             }
-        | GuidelineRecommendation.Raw r -> 
-            let crec = rawRecommendationToUserRecommendation gd.Info r
-            {
-                GuidelineInfo = gd.Info
-                UserRecommendations = [crec]
-            }
+//        | GuidelineRecommendation.Raw r -> 
+//            let crec = rawRecommendationToUserRecommendation gd.Info r
+//            {
+//                GuidelineInfo = gd.Info
+//                UserRecommendations = [crec]
+//            }
     
     let retrieveAllGuidelinesRecommendations (user: User) =
         let rliColapse (user: User) (gd: GuidelineData) (rcs: GuidelineRecommendation list) =
@@ -93,4 +94,4 @@ module RecommendationGenerator =
             Status = status
             Recommendations = retrieveAllGuidelinesRecommendations user
         }
-
+        

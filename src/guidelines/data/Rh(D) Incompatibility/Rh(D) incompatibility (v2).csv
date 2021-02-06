@@ -1,58 +1,59 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
-3,Decision,Flowchart Shapes,1,,,,,,,"Sex=F AND [Z33.1:Pregnant state, incidental]"
-4,Decision,Flowchart Shapes,1,,,,,,,first prenatal visit done
-5,Terminator,Flowchart Shapes,1,,,,,,,rejection
-6,Process,Flowchart Shapes,1,,,,,,,Grade A recommendation
-7,Process,Flowchart Shapes,1,,,,,,,[Z34: Encounter for supervision of normal pregnancy]
-8,Decision,Flowchart Shapes,1,,,,,,,[Z01.83: Encounter for blood typing] AND  [O36.01: Maternal care for anti-D [Rh] antibodies]
-9,Decision,Flowchart Shapes,1,,,,,,,"[Z67.91: Unspecified blood type, Rh negative] AND [unsensitized]"
-10,Decision,Flowchart Shapes,1,,,,,,,Rh(D) negative biological father
-11,Terminator,Flowchart Shapes,1,,,,,,,rejection
-12,Decision,Flowchart Shapes,1,,,,,,,[amniocentesis done] OR [O04.80: (Induced) termination of pregnancy with unspecified complications] OR [O03: Spontaneous abortion]
-13,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation >= 24 weeks AND  weeks of gestation <= 28 weeks
-14,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 13 weeks
-15,Terminator,Flowchart Shapes,1,,,,,,,Administration of a 50 mcg dose of Rh(D) Immunoglobulin
-16,Decision,Flowchart Shapes,1,,,,,,,[unsensitized]
-17,Terminator,Flowchart Shapes,1,,,,,,,Administration of a  300 mcg dose of Rh(D) Immunoglobulin
-18,Delay,Flowchart Shapes,1,,,,,,,Delay
-19,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > 28 weeks
-20,Decision,Flowchart Shapes,1,,,,,,,hours after delivery < 72
-21,Decision,Flowchart Shapes,1,,,,,,,Rh(D) positive infant
-22,Terminator,Flowchart Shapes,1,,,,,,,rejection
-23,Process,Flowchart Shapes,1,,,,,,,[O36.01: Maternal care for anti-D [Rh] antibodies]
-24,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation
-25,Text,Standard,1,,,,,,,Rh incompatibility
-26,Process,Flowchart Shapes,1,,,,,,,[Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies]
-27,Line,,1,,,2,3,None,Arrow,
-28,Line,,1,,,3,5,None,Arrow,No
-29,Line,,1,,,4,8,None,Arrow,Yes
-30,Line,,1,,,4,6,None,Arrow,No
-31,Line,,1,,,6,7,None,Arrow,
-32,Line,,1,,,7,26,None,Arrow,
-33,Line,,1,,,8,9,None,Arrow,Yes
-34,Line,,1,,,9,10,None,Arrow,Yes
-35,Line,,1,,,10,11,None,Arrow,Yes
-36,Line,,1,,,10,12,None,Arrow,No
-37,Line,,1,,,12,14,None,Arrow,Yes
-38,Line,,1,,,12,13,None,Arrow,No
-39,Line,,1,,,13,24,None,Arrow,Yes
-40,Line,,1,,,14,15,None,Arrow,Yes
-41,Line,,1,,,14,17,None,Arrow,No
-42,Line,,1,,,23,16,None,Arrow,
-43,Line,,1,,,16,17,None,Arrow,Yes
-44,Line,,1,,,18,13,None,Arrow,
-45,Line,,1,,,13,19,None,Arrow,No
-46,Line,,1,,,19,20,None,Arrow,Yes
-47,Line,,1,,,20,21,None,Arrow,Yes
-48,Line,,1,,,21,17,None,Arrow,Yes
-49,Line,,1,,,21,22,None,Arrow,No
-50,Line,,1,,,20,22,None,Arrow,No
-51,Line,,1,,,16,22,None,Arrow,No
-52,Line,,1,,,8,26,None,Arrow,No
-53,Line,,1,,,26,9,None,Arrow,
-54,Line,,1,,,9,11,None,Arrow,No
-55,Line,,1,,,24,23,None,Arrow,
-56,Line,,1,,,19,18,None,Arrow,No
-57,Line,,1,,,3,4,None,Arrow,Yes
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,"Sex=F AND [Z33.1:Pregnant state, incidental]",,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,first prenatal visit done,,,,,,
+5,Terminator,Flowchart Shapes,1,,,,,,,rejection,,,,,,
+6,Process,Flowchart Shapes,1,,,,,,,Grade A recommendation,,,,,,
+7,Process,Flowchart Shapes,1,,,,,,,[Z34: Encounter for supervision of normal pregnancy],,,,,,
+8,Decision,Flowchart Shapes,1,,,,,,,[Z01.83: Encounter for blood typing] AND  [O36.01: Maternal care for anti-D [Rh] antibodies],,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,"[Z67.91: Unspecified blood type, Rh negative] AND [unsensitized]",,,,,,
+10,Decision,Flowchart Shapes,1,,,,,,,Rh(D) negative biological father,,,,,,
+11,Terminator,Flowchart Shapes,1,,,,,,,rejection,,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,[amniocentesis done] OR [O04.80: (Induced) termination of pregnancy with unspecified complications] OR [O03: Spontaneous abortion],,,,,,
+13,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation >= 24 weeks AND  weeks of gestation <= 28 weeks,,,,,,
+14,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 13 weeks,,,,,,
+15,Terminator,Flowchart Shapes,1,,,,,,,Administration of a 50 mcg dose of Rh(D) Immunoglobulin,,,,,,
+16,Decision,Flowchart Shapes,1,,,,,,,[unsensitized],,,,,,
+17,Terminator,Flowchart Shapes,1,,,,,,,Administration of a  300 mcg dose of Rh(D) Immunoglobulin,,,,,,
+18,Delay,Flowchart Shapes,1,,,,,,,Delay,,,,,,
+19,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation > 28 weeks,,,,,,
+20,Decision,Flowchart Shapes,1,,,,,,,hours after delivery < 72,,,,,,
+21,Decision,Flowchart Shapes,1,,,,,,,Rh(D) positive infant,,,,,,
+22,Terminator,Flowchart Shapes,1,,,,,,,rejection,,,,,,
+23,Process,Flowchart Shapes,1,,,,,,,[O36.01: Maternal care for anti-D [Rh] antibodies],,,,,,
+24,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation,,,,,,
+25,Text,Standard,1,,,,,,,Rh incompatibility,,,,,,
+26,Process,Flowchart Shapes,1,,,,,,,[Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies],,,,,,
+27,Table,Tables,1,,,,,,,GR.00026,Importance: something something GR.00026,Type: something else GR.00026,Why: some text GR.00026,What: some short description GR.00026,Explanation: I don't know how this is different from What GR.00026,Risks: some text diging a list of risks GR.00026
+28,Line,,1,,,2,3,None,Arrow,,,,,,,
+29,Line,,1,,,3,5,None,Arrow,No,,,,,,
+30,Line,,1,,,4,8,None,Arrow,Yes,,,,,,
+31,Line,,1,,,4,6,None,Arrow,No,,,,,,
+32,Line,,1,,,6,7,None,Arrow,,,,,,,
+33,Line,,1,,,7,26,None,Arrow,,,,,,,
+34,Line,,1,,,8,9,None,Arrow,Yes,,,,,,
+35,Line,,1,,,9,10,None,Arrow,Yes,,,,,,
+36,Line,,1,,,10,11,None,Arrow,Yes,,,,,,
+37,Line,,1,,,10,12,None,Arrow,No,,,,,,
+38,Line,,1,,,12,14,None,Arrow,Yes,,,,,,
+39,Line,,1,,,12,13,None,Arrow,No,,,,,,
+40,Line,,1,,,13,24,None,Arrow,Yes,,,,,,
+41,Line,,1,,,14,15,None,Arrow,Yes,,,,,,
+42,Line,,1,,,14,17,None,Arrow,No,,,,,,
+43,Line,,1,,,23,16,None,Arrow,,,,,,,
+44,Line,,1,,,16,17,None,Arrow,Yes,,,,,,
+45,Line,,1,,,18,13,None,Arrow,,,,,,,
+46,Line,,1,,,13,19,None,Arrow,No,,,,,,
+47,Line,,1,,,19,20,None,Arrow,Yes,,,,,,
+48,Line,,1,,,20,21,None,Arrow,Yes,,,,,,
+49,Line,,1,,,21,17,None,Arrow,Yes,,,,,,
+50,Line,,1,,,21,22,None,Arrow,No,,,,,,
+51,Line,,1,,,20,22,None,Arrow,No,,,,,,
+52,Line,,1,,,16,22,None,Arrow,No,,,,,,
+53,Line,,1,,,8,26,None,Arrow,No,,,,,,
+54,Line,,1,,,26,9,None,Arrow,,,,,,,
+55,Line,,1,,,9,11,None,Arrow,No,,,,,,
+56,Line,,1,,,24,23,None,Arrow,,,,,,,
+57,Line,,1,,,19,18,None,Arrow,No,,,,,,
+58,Line,,1,,,3,4,None,Arrow,Yes,,,,,,

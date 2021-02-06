@@ -80,12 +80,12 @@ type ParserTests(output: ITestOutputHelper) =
             "FC9.3412";
             "GZ58ZZZ";
             "A32."; "AA2."; "AAA."
-            "G43.F"; "G83.F2"; "L14.2F"; "999"; "D333"; "11"; "D"; "3"; "23A.2F";  
+            "G43.F"; "G83.F2"; "L14.2F"; "999"; "D333"; "11"; "D"; "3"; "23A.2F"; "GR.00001";  
         ]
         
         let expectedValidCodes = [
             true; true; true; true; true; false; false; false; false; false
-            true; true; true; false; false; false; false; false; false;
+            true; true; true; false; false; false; false; false; false; false;
         ]
         
         let actualValidCodes = inputCodes |> List.map(fun code -> isICD10_CM code)
@@ -102,12 +102,12 @@ type ParserTests(output: ITestOutputHelper) =
             "Z2034";
             "F49341";
             "GZ58ZZZ";
-            "G43"; "G4"; "G"; "9"; "333"; "11"; "A23FI89"; "A23FKO";  
+            "G43"; "G4"; "G"; "9"; "333"; "11"; "A23FI89"; "A23FKO"; "GR.00051";  
         ]
         
         let expectedValidCodes = [
             true; true; true; true; true; true; true;
-            true; true; true; true; false; false;
+            true; true; true; true; false; false; false;
         ]
         
         let actualValidCodes = inputCodes |> List.map(fun code -> isICD10_PCS code)
@@ -157,111 +157,144 @@ type ParserTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - skeletonParser`` () =
        //guideline from path = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
-       let inputRows = [ShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1");
-                        ShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]");
-                        ShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation");
-                        ShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening");
-                        ShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation");
-                        ShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture");
-                        ShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection");
-                        ShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria");
-                        ShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.");
-                        ShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.");
-                        ShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.");
-                        ShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.");
-                        ShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved");
-                        ShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes");
-                        ShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No");
-                        ShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "");
-                        ShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "");
-                        ShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "")]
+       let inputRows = [ShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "", "", "", "", "", "", "");
+                        ShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "", "", "", "", "", "", "")]
 
        let expectedSkeleton = Decision(NodeIndex 2, Process (NodeIndex 5, Process (NodeIndex 4, Terminator (NodeIndex 6))), Process (NodeIndex 3, Terminator (NodeIndex 7)))
        
        let actualSkeleton = skeletonParser inputRows
        
        writeActual actualSkeleton
+       writeExpected expectedSkeleton
        
        Assert.True((actualSkeleton = expectedSkeleton))
        
     [<Fact>]
     let ``Testing - decisionParser`` () =
-        let rows = [ShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1");
-                    ShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]");
-                    ShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation");
-                    ShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening");
-                    ShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation");
-                    ShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture");
-                    ShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection");
-                    ShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria");
-                    ShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.");
-                    ShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.");
-                    ShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.");
-                    ShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.");
-                    ShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved");
-                    ShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes");
-                    ShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No");
-                    ShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "");
-                    ShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "");
-                    ShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "")]
+        let rows = [ShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "", "", "", "", "", "", "");
+                    ShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "", "", "", "", "", "", "")]
         
         let dictMap = rows |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList
         
         let (Decision(ni, yes, no)) = Decision(NodeIndex 2, Process(NodeIndex 5, Process(NodeIndex 4, Terminator(NodeIndex 6))), Process(NodeIndex 3, Terminator(NodeIndex 7)))
         
-        let actualParsedDecision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
+        let actualParsedDecision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser        
+        let expectedParsedDecision = Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
         
         writeActual actualParsedDecision
-        
-        let expectedParsedDecision = Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+        writeExpected expectedParsedDecision
         
         Assert.True((actualParsedDecision = expectedParsedDecision))
         
     [<Fact>]
     let ``Testing - parseRecommendation`` () =
-        let inputGrade = [GradeB]
-        let inputText = ["Urine Culture"]
-        let inputPeriodicity = ["every 2 years"]
+        let inputGrade = GradeB
+        let inputText = "[GR.00050: Urine culture]"
+        let inputPeriodicity = "every 2 years"
+        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
         
-        let actualParsedRecommendation = List.map3 parseRecommendation inputGrade inputText inputPeriodicity
+        let actualParsedRecommendation = parseRecommendation inputGrade inputText inputPeriodicity inputPath 
         
-        let expectedParsedRecommendation = [{ Type = Screening; Grade = GradeB; Description = "Urine Culture"; Periodicity = EveryXYears 2; ICD = None }]
+        let expectedParsedRecommendation =  { ID = "GR.00050"; Type = Screening; Grade = GradeB
+                                              Description = "Urine culture"; Periodicity = EveryXYears 2; ICD = None
+                                              Details = { Importance = ""
+                                                          Category = ""
+                                                          Why = ""
+                                                          What = ""
+                                                          Explanation = ""
+                                                          Risks = "" } }
         
         writeActual actualParsedRecommendation
+        writeExpected expectedParsedRecommendation
         
         Assert.True((actualParsedRecommendation = expectedParsedRecommendation))
 
     [<Fact>]
     let ``Testing - parseTerminator`` () =
         let inputGrades = [Some GradeA; None; Some GradeB; None]
-        let inputString = ["Urine culture"; "Rejection"; "Rejection"; "Urine culture"]
+        let inputString = ["[GR.00050: Urine culture]"; "Rejection"; "Rejection"; "Urine culture"]
+        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        let inputPaths = [inputPath; inputPath; inputPath; inputPath]
         
-        let expectedParsedTerminator = [GuidelineProposal (Recommendation { Type = Screening; Grade = GradeA
+        let expectedParsedTerminator = [GuidelineProposal (Recommendation { ID = "GR.00050"; Type = Screening; Grade = GradeA
                                                                             Description = "Urine culture"
-                                                                            Periodicity = Nothing; ICD = None })
+                                                                            Periodicity = Nothing; ICD = None
+                                                                            Details = { Importance = ""
+                                                                                        Category = ""
+                                                                                        Why = ""
+                                                                                        What = ""
+                                                                                        Explanation = ""
+                                                                                        Risks = "" } })
                                         Rejection
                                         RejectionWithGrade GradeB
-                                        GuidelineProposal (Recommendation { Type = Screening; Grade = NoGrade
+                                        GuidelineProposal (Recommendation { ID = ""; Type = Screening; Grade = NoGrade
                                                                             Description = "Urine culture"
-                                                                            Periodicity = Nothing; ICD = None })
+                                                                            Periodicity = Nothing; ICD = None
+                                                                            Details = { Importance = ""
+                                                                                        Category = ""
+                                                                                        Why = ""
+                                                                                        What = ""
+                                                                                        Explanation = ""
+                                                                                        Risks = "" } })
                                         ]
         
-        let actualParsedTerminator = List.map2 parseTerminator inputGrades inputString
+        let actualParsedTerminator = List.map3 parseTerminator inputGrades inputString inputPaths
         
         writeActual actualParsedTerminator
+        writeExpected expectedParsedTerminator
         
         Assert.True((actualParsedTerminator = expectedParsedTerminator))
-        
+
     [<Fact>]
     let ``Testing - parseRawRecommendation`` () =
-        let inputRecommendations = [Raw({ Text = "Urine culture"; Grade = NoGrade })]
+        let inputRecommendations: GuidelineRecommendation = Raw({ Text = "[GR.00050: Urine culture]"; Grade = NoGrade })
+        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
         
-        let actualParsedRecommendation = List.map parseRawRecommendation inputRecommendations
+        let actualParsedRecommendation = parseRawRecommendation (inputRecommendations, inputPath)
         
+        let expectedParsedRecommendation = Recommendation  { ID = "GR.00050"; Type = Screening; Grade = NoGrade
+                                                             Description = "Urine culture"
+                                                             Periodicity = Nothing; ICD = None
+                                                             Details = { Importance = ""
+                                                                         Category = ""
+                                                                         Why = ""
+                                                                         What = ""
+                                                                         Explanation = ""
+                                                                         Risks = "" } }
         writeActual actualParsedRecommendation
-        
-        let expectedParsedRecommendation = [Recommendation { Type = Screening; Grade = NoGrade; Description = "Urine culture"
-                                                             Periodicity = Nothing; ICD = None }]
+        writeExpected expectedParsedRecommendation
         
         Assert.True((actualParsedRecommendation = expectedParsedRecommendation))
         
@@ -279,13 +312,22 @@ type ParserTests(output: ITestOutputHelper) =
         let actualParsedGuideline = guidelineParser inputPath
         
         let expectedParsedGuideline = SelectionRules.Decision {| Branches = {| No = RejectionWithGrade GradeD;
-                                                                Yes = GuidelineProposal(Recommendation { Type = Screening
+                                                                Yes = GuidelineProposal(Recommendation { ID = "GR.00050"
+                                                                                                         Type = Screening
                                                                                                          Grade = NoGrade
                                                                                                          Description = "Urine culture"
                                                                                                          Periodicity = Nothing
-                                                                                                         ICD = None }) |};
+                                                                                                         ICD = None
+                                                                                                         Details = { Importance = ""
+                                                                                                                     Category = ""
+                                                                                                                     Why = ""
+                                                                                                                     What = ""
+                                                                                                                     Explanation = ""
+                                                                                                                     Risks = "" } }) |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                                                    |}
         writeActual actualParsedGuideline
+        writeExpected expectedParsedGuideline
         
         Assert.True((expectedParsedGuideline = actualParsedGuideline))
+        

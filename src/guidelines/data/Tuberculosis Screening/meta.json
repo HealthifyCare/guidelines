@@ -1,4 +1,5 @@
 {
+    "ID": "GL.00035",
     "Guideline": "Latent Tuberculosis Infection: Screening",
     "Multistage": true,
     "Stages": [ "TST", "IGRA" ],

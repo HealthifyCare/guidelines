@@ -1,14 +1,14 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
-2,Decision,Flowchart Shapes,1,,,,,,,"Age> 18  OR [Z33.1:Pregnant state, incidental]"
-3,Process,Flowchart Shapes,1,,,,,,,Grade  B Recommendation
-4,Process,Flowchart Shapes,1,,,,,,,Grade  I Recommendation
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,"Age> 18  OR [Z33.1:Pregnant state, incidental]",,,,,,
+3,Process,Flowchart Shapes,1,,,,,,,Grade  B Recommendation,,,,,,
+4,Process,Flowchart Shapes,1,,,,,,,Grade  I Recommendation,,,,,,
 5,Text,Standard,1,,,,,,,"Benefit of interventions
 
 Brief behavioral counseling interventions in adults , including pregnant women, who screen positive are associated with reduced unhealthy alcohol use
 These can be done online
 
-Interventions can consist in personalized normative feedback sessions,drinking diaries, action plans, alcohol use ""prescriptions"", stress management or problem solving"
+Interventions can consist in personalized normative feedback sessions,drinking diaries, action plans, alcohol use ""prescriptions"", stress management or problem solving",,,,,,
 6,Text,Standard,1,,,,,,,"Benefits of alcohol reduction and screening for unhealthy alocohol consumption
 Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck)
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions
@@ -23,7 +23,7 @@ PREGNANT
 
 Alcohol use during pregnancy can result in preterm birth and low birthweight. 
 It is amajor preventable cause of birth defects and developmental disabilities (fetal alcohol spectrum disorders https://www.cdc.gov/ncbddd/fasd/facts.html, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver.
-"
+",,,,,,
 7,Text,Standard,1,,,,,,,"Harm of screening or interventions
 The harms of screening and brief behavioral counseling interventions for unhealthy alcohol use in adults, including pregnantwomen, as small to none, as they are nonivasive, and there are not other reported harms.
 
@@ -31,21 +31,21 @@ Possible harm mai include stigma, anxiety, labeling, discrimination, privacy con
 But you are not alone in this:  An estimated 1 in 4 college stu- dents report negative academic consequences from drinking .One survey shows that 1 in10 pregnantwomen aged 18 to 44 years reported consuming alcohol in thepreviousmonth,and 3.1%participated in bingedrinking.
 
 
-"
-8,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-9,Decision,Flowchart Shapes,1,,,,,,,[Z13.39: Encounter for screening examination for other mental health and behavioral disorders] OR [AUDIT-C] OR [SASQ] 
-10,Terminator,Flowchart Shapes,1,,,,,,,[Z71.4: Alcohol abuse counseling and surveillance]
+",,,,,,
+8,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,[Z13.39: Encounter for screening examination for other mental health and behavioral disorders] OR [AUDIT-C] OR [SASQ] ,,,,,,
+10,Terminator,Flowchart Shapes,1,,,,,,,[Z71.4: Alcohol abuse counseling and surveillance],,,,,,
 11,Text,Standard,1,,,,,,,"Additional information: 
 -EXTRA Screening tests for Pregnant Women :TWEAK, T-ACE, 4P`S Plus, NET
 -Other guidelines recommend repeating every one year
- -n addition, there may be legal concerns for pregnant womeninsomestates regarding alcohol use screening results"
-12,Process,Flowchart Shapes,1,,,,,,,Grade  B Recommendation
-13,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
-14,Line,,1,,,13,2,None,Arrow,
-15,Line,,1,,,2,3,None,Arrow,Yes
-16,Line,,1,,,3,9,None,Arrow,
-17,Line,,1,,,2,4,None,Arrow,No
-18,Line,,1,,,4,8,None,Arrow,
-19,Line,,1,,,9,12,None,Arrow,Positive
-20,Line,,1,,,12,10,None,Arrow,
-21,Line,,1,,,9,8,None,Arrow,Negative
+ -n addition, there may be legal concerns for pregnant womeninsomestates regarding alcohol use screening results",,,,,,
+12,Process,Flowchart Shapes,1,,,,,,,Grade  B Recommendation,,,,,,
+13,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
+14,Line,,1,,,13,2,None,Arrow,,,,,,,
+15,Line,,1,,,2,3,None,Arrow,Yes,,,,,,
+16,Line,,1,,,3,9,None,Arrow,,,,,,,
+17,Line,,1,,,2,4,None,Arrow,No,,,,,,
+18,Line,,1,,,4,8,None,Arrow,,,,,,,
+19,Line,,1,,,9,12,None,Arrow,Yes,,,,,,
+20,Line,,1,,,12,10,None,Arrow,,,,,,,
+21,Line,,1,,,9,8,None,Arrow,No,,,,,,

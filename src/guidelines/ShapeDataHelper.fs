@@ -5,7 +5,9 @@ module ShapeDataHelper =
     
     let NODE_NAMES = ["Terminator"; "Decision"; "Process"; "Delay" ]
     let LINE = "Line"
+    let TABLE = "Table"
     let ICD_DELIMITER = ":"
+    let RECOMMENDATION_DELIMITER = ":"
     let LEFT_BRACKET = "["
     let RIGHT_BRACKET = "]"
     let EQUAL_SIGN = "="

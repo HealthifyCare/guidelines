@@ -1,5 +1,5 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1
-1,Page,,,,,,,,,Page 1
+,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+1,Page,,,,,,,,,Page 1,,,,,,
 2,Text,Standard,1,,,,,,,"General information about the disease
 
 Depression is among the leading causes of disability in persons 15 years and older. It affects individuals, families, businesses, and society and is common in patients seeking care in the primary care setting. 
@@ -11,7 +11,7 @@ Women, young and middle-aged adults, and nonwhite persons have higher rates of d
 Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.     
 Risk factors in older adults include disability and poor health status related to medical illness, complicated grief, chronic sleep disturbance, loneliness, and history of depression. Risk factors during pregnancy and postpartum include poor self-esteem, child-care stress, prenatal anxiety, life stress, decreased social support, single/unpartnered relationship status, history of depression, difficult infant temperament, previous postpartum depression, lower socioeconomic status, and unintended pregnancy
 
-Risk factors for depression during pregnancy and postpartum include poor self-esteem, child-care stress, prenatal anxiety, life stress, decreased social support, single/unpartnered relationship status, history of depression, difficult infant temperament, previous postpartum depression, lower socioeconomic status, and unintended pregnancy. "
+Risk factors for depression during pregnancy and postpartum include poor self-esteem, child-care stress, prenatal anxiety, life stress, decreased social support, single/unpartnered relationship status, history of depression, difficult infant temperament, previous postpartum depression, lower socioeconomic status, and unintended pregnancy. ",,,,,,
 3,Text,Standard,1,,,,,,,"
 Details about screening device
 
@@ -21,11 +21,11 @@ Hospital Anxiety and Depression Scales in adults
 Edinburgh Postnatal Depression Scale in postpartum and pregnant women. 
 Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.
 
-"
+",,,,,,
 4,Text,Standard,1,,,,,,,"Benefits and Harms 
 Programs combining depression screening with adequate support systems in place improve clinical outcomes(ie,reduction or remission of depression symptoms) in adults, including pregnant and postpartum women. 
 The magnitude of harms of screening for depression in adults is small to none. 
-"
+",,,,,,
 5,Text,Standard,1,,,,,,,"
 Treatment
 Treatment of adults and older adults with depression identified through screening in primary care settings with antidepressants, psychotherapy,or both decreases clinical morbidity. 
@@ -41,39 +41,39 @@ Treatment with cognitive behavioral therapy(CBT) improves clinical outcomes in p
    The potential serious fetal harms from pharmacologic treatment of depression in pregnant women,but the likelihood of these serious harms is low.Second-generation antidepressant use during pregnancy may be associated with a small increase in risk of preeclampsia, postpartum hemorrhage, miscarriage, perinatal death, preterm birth, serotonin withdrawal syndrome, respiratory distress, pulmonary hypertension, major malformations,cardiac malformations,and beingsmall for gestational age
 Therefore, the USPSTF concludes that the overall magnitude of harms is small to moderate
 
- Costs on an individual may include emotional suffering, reduced quality of personal relationships, possible adverse effects from treatment,cost of  mental health and medical visits and medications,time away from work and lost wages, and cost oft ransportation"
-6,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation
-7,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-8,Decision,Flowchart Shapes,1,,,,,,,"age >= 18 years OR [Z33.1:Pregnant state, incidental] OR [Woman after birth]"
-9,Decision,Flowchart Shapes,1,,,,,,,Geriatric patient
-10,Decision,Flowchart Shapes,1,,,,,,,Geriatric Depression Scale OR  [Z13.31: Encounter for screening for depression]
-11,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]"
-12,Decision,Flowchart Shapes,1,,,,,,,Edinburgh Postnatal Depression Scale OR  [Z13.31: Encounter for screening for depression]
+ Costs on an individual may include emotional suffering, reduced quality of personal relationships, possible adverse effects from treatment,cost of  mental health and medical visits and medications,time away from work and lost wages, and cost oft ransportation",,,,,,
+6,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
+7,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+8,Decision,Flowchart Shapes,1,,,,,,,"age >= 18 years OR [Z33.1:Pregnant state, incidental] OR [Woman after birth]",,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,Geriatric patient,,,,,,
+10,Decision,Flowchart Shapes,1,,,,,,,Geriatric Depression Scale OR  [Z13.31: Encounter for screening for depression],,,,,,
+11,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]",,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,Edinburgh Postnatal Depression Scale OR  [Z13.31: Encounter for screening for depression],,,,,,
 13,Decision,Flowchart Shapes,1,,,,,,,"Patient Health Questionnaire 
- OR Hospital Anxiety and Depression Scale OR  [Z13.31: Encounter for screening for depression]"
-14,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
+ OR Hospital Anxiety and Depression Scale OR  [Z13.31: Encounter for screening for depression]",,,,,,
+14,Terminator,Flowchart Shapes,1,,,,,,,[GR.00039: Additional assessment],,,,,,
 15,Text,Standard,1,,,,,,,"Recommendations from other 
 
 
 
-TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers for postpartum depression at the infant’s 1-, 2-, and 4-monthvisits"
-16,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
-17,Terminator,Flowchart Shapes,1,,,,,,,Additional assessment
-18,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-19,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-20,Terminator,Flowchart Shapes,1,,,,,,,Rejection
-21,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate
-22,Line,,1,,,6,9,None,Arrow,
-23,Line,,1,,,8,7,None,Arrow,No
-24,Line,,1,,,21,8,None,Arrow,
-25,Line,,1,,,8,6,None,Arrow,No
-26,Line,,1,,,9,10,None,Arrow,Yes
-27,Line,,1,,,9,11,None,Arrow,No
-28,Line,,1,,,10,18,None,Arrow,Negative
-29,Line,,1,,,10,17,None,Arrow,Posititve
-30,Line,,1,,,11,12,None,Arrow,Yes
-31,Line,,1,,,12,16,None,Arrow,Positive
-32,Line,,1,,,12,19,None,Arrow,Negative
-33,Line,,1,,,11,13,None,Arrow,No
-34,Line,,1,,,13,14,None,Arrow,Positive
-35,Line,,1,,,13,20,None,Arrow,Negative
+TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers for postpartum depression at the infant’s 1-, 2-, and 4-monthvisits",,,,,,
+16,Terminator,Flowchart Shapes,1,,,,,,,[GR.00039: Additional assessment],,,,,,
+17,Terminator,Flowchart Shapes,1,,,,,,,[GR.00039: Additional assessment],,,,,,
+18,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+19,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+20,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+21,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
+22,Line,,1,,,6,9,None,Arrow,,,,,,,
+23,Line,,1,,,8,7,None,Arrow,No,,,,,,
+24,Line,,1,,,21,8,None,Arrow,,,,,,,
+25,Line,,1,,,8,6,None,Arrow,No,,,,,,
+26,Line,,1,,,9,10,None,Arrow,Yes,,,,,,
+27,Line,,1,,,9,11,None,Arrow,No,,,,,,
+28,Line,,1,,,10,18,None,Arrow,No,,,,,,
+29,Line,,1,,,10,17,None,Arrow,Yes,,,,,,
+30,Line,,1,,,11,12,None,Arrow,Yes,,,,,,
+31,Line,,1,,,12,16,None,Arrow,Yes,,,,,,
+32,Line,,1,,,12,19,None,Arrow,No,,,,,,
+33,Line,,1,,,11,13,None,Arrow,No,,,,,,
+34,Line,,1,,,13,14,None,Arrow,Yes,,,,,,
+35,Line,,1,,,13,20,None,Arrow,No,,,,,,
