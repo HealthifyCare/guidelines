@@ -1,7 +1,7 @@
 module FirestoreTests
 
 open System
-open System.Net.Http
+open System.Collections.Generic
 open Xunit
 open Xunit.Abstractions
 
@@ -19,8 +19,9 @@ type FirestoreTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
     let userConnector = UserConnector().useEmulator()
+    let questionConnector = QuestionsConnector()
 
-    let createTestUser() =
+    let createTestUser numberOfQuestions =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
         // TODO Check why does it need UTC transform
         let dateOfBirth = DateTime.Parse("04/22/1990").ToUniversalTime()
@@ -76,29 +77,141 @@ type FirestoreTests(output: ITestOutputHelper) =
             Biometrics = biometrics;
         }
         
-        let nextQuestion = 
-            match retrieveNextQuestion user 0 with
-            | Some question -> question.QuestionContext
-            | None -> failwith "No Question Retrieved!"
-
-        let questionStore = [nextQuestion]    
+        let questionStore = List<QuestionStore>()
         
-        {user with QuestionsStore = questionStore}
+        for i = 0 to numberOfQuestions - 1 do
+            let nextQuestion = 
+                match retrieveNextQuestion user i with
+                | Some question -> question.QuestionContext
+                | None -> failwith "No Question Retrieved!"
+            questionStore.Add(nextQuestion)
+        
+        {user with QuestionsStore = List.sortBy (fun q -> q.QuestionId) (List.ofSeq questionStore) }
 
+    let compareUsers (actualUserRaw:Result<User,string>) expectedUser =
+        match actualUserRaw with
+        | Success actualUser ->
+            Assert.Equal(expectedUser, actualUser)
+        | Failure f ->
+            Assert.Equal(false, true)
+            
+    let clearDB (userId: string option) =
+        
+        userConnector.clearEmulator() |> ignore        
+        
+        match userId with
+        | Some userId -> 
+            userConnector.deleteUser userId |> ignore
+            
     [<Fact>]
     let ``Testing - Firestore.UserConnector: saveUser & readUser `` () =
         
-        let inputUser = createTestUser()
-        userConnector.clearEmulator() |> ignore
-        userConnector.deleteUser inputUser.Id |> ignore
+        // Pre-Setup
+        let expectedUser = createTestUser(1)
+        clearDB(Some(expectedUser.Id))
         
+        // Save & Read User
+        userConnector.saveUser expectedUser |> ignore
+        let actualUserRaw = userConnector.readUser expectedUser.Id
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(expectedUser.Id))
+    
+    [<Fact>]        
+    let ``Testing - Firestore.QuestionConnector.saveUserQuestion - NEW `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Generate New Question, Save New Question, Updated inputUser with New Question
         userConnector.saveUser inputUser |> ignore
-        let reading = userConnector.readUser inputUser.Id
-        match reading with
-        | Success readUser ->
-            Assert.Equal(inputUser, readUser)
-        | Failure f ->
-            Assert.Equal(false, true)
         
-        userConnector.deleteUser inputUser.Id |> ignore
-        userConnector.clearEmulator() |> ignore
+        let nextQuestion = 
+            match retrieveNextQuestion inputUser 1 with
+            | Some question -> question.QuestionContext
+            | None -> failwith "No Question Retrieved!"
+            
+        questionConnector.saveUserQuestion inputUser.Id nextQuestion |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))
+        
+        
+    [<Fact>]        
+    let ``Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(2)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Delete Question 2, Read New User, Updated inputUser QuestionStore
+        userConnector.saveUser inputUser |> ignore
+        
+        questionConnector.deleteUserQuestion inputUser.Id inputUser.QuestionsStore.[1].QuestionId |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [inputUser.QuestionsStore.[0]]}
+        
+        // Compare Users            
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))             
+        
+    [<Fact>]        
+    let ``Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Updated Question, Save Updated Question, Read User, Updated inputUser QuestionStore
+        userConnector.saveUser inputUser |> ignore
+        
+        let currentQuestionStore = inputUser.QuestionsStore.[0]
+        let currentQuestion = currentQuestionStore.Question
+        let updatedQuestion = {currentQuestion with Content = "Updated Content"}
+        let updatedQuestionStore = {currentQuestionStore with Question = updatedQuestion; BiometricRules = Age(GreaterThanOrEqual, Years(Decimal 30))}
+        
+        questionConnector.saveUserQuestion inputUser.Id updatedQuestionStore |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [updatedQuestionStore;]}
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))
+        
+    [<Fact>]        
+    let ``Testing - Firestore.QuestionConnector.readUserQuestion`` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Read Question
+        userConnector.saveUser inputUser |> ignore
+        
+        let actualQuestionRaw = questionConnector.readUserQuestion inputUser.Id inputUser.QuestionsStore.[0].QuestionId
+        
+        // Compare Questions
+        match actualQuestionRaw with
+        | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id)) 

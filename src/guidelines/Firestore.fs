@@ -135,7 +135,7 @@ module Firestore =
         (* Saving ONE to /root/users/userId/answeredQuestions *)        
         member this.saveUserQuestion (userId:string) (q: QuestionStore ) =
             
-            let question = [q.QuestionId, q |> this.questionConverter.questionStoreToFirestore] |> Map.ofSeq
+            let question = q |> this.questionConverter.questionStoreToFirestore
             
             let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let questionDocumentReference = collectionReference.Document(q.QuestionId)
