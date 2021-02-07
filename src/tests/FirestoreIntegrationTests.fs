@@ -1,4 +1,4 @@
-module FirestoreTests
+module FirestoreIntegrationTests
 
 open System
 open System.Collections.Generic
@@ -13,7 +13,7 @@ open Firestore
 open Types
 open FlowTypes
 
-type FirestoreTests(output: ITestOutputHelper) =
+type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
@@ -104,7 +104,7 @@ type FirestoreTests(output: ITestOutputHelper) =
             userConnector.deleteUser userId |> ignore
             
     [<Fact>]
-    let ``Testing - Firestore.UserConnector: saveUser & readUser `` () =
+    let ``Integration Testing - Firestore.UserConnector: saveUser & readUser `` () =
         
         // Pre-Setup
         let expectedUser = createTestUser(1)
@@ -121,7 +121,7 @@ type FirestoreTests(output: ITestOutputHelper) =
         clearDB(Some(expectedUser.Id))
     
     [<Fact>]        
-    let ``Testing - Firestore.QuestionConnector.saveUserQuestion - NEW `` () =
+    let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - NEW `` () =
         
         // Pre-Setup
         let inputUser = createTestUser(1)
@@ -149,7 +149,7 @@ type FirestoreTests(output: ITestOutputHelper) =
         
         
     [<Fact>]        
-    let ``Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
+    let ``Integration Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
         
         // Pre-Setup
         let inputUser = createTestUser(2)
@@ -171,7 +171,7 @@ type FirestoreTests(output: ITestOutputHelper) =
         clearDB(Some(inputUser.Id))             
         
     [<Fact>]        
-    let ``Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
+    let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
         
         // Pre-Setup
         let inputUser = createTestUser(1)
@@ -198,7 +198,7 @@ type FirestoreTests(output: ITestOutputHelper) =
         clearDB(Some(inputUser.Id))
         
     [<Fact>]        
-    let ``Testing - Firestore.QuestionConnector.readUserQuestion`` () =
+    let ``Integration Testing - Firestore.QuestionConnector.readUserQuestion`` () =
         
         // Pre-Setup
         let inputUser = createTestUser(1)

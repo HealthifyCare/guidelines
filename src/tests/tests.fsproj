@@ -10,7 +10,7 @@
         <Compile Include="BaseConvertersTests.fs" />
         <Compile Include="QuestionConvertersTests.fs" />
         <Compile Include="UserConvertersTests.fs" />
-        <Compile Include="FirestoreTests.fs" />
+        <Compile Include="FirestoreIntegrationTests.fs" />
         <Compile Include="TypesUtilsTests.fs" />
         <Compile Include="TypesTests.fs" />
         <Compile Include="ParserTests.fs" />
