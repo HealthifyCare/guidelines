@@ -1,6 +1,7 @@
 module FirestoreTests
 
 open System
+open System.Net.Http
 open Xunit
 open Xunit.Abstractions
 
@@ -17,11 +18,12 @@ type FirestoreTests(output: ITestOutputHelper) =
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
-    let userConnector = UserConnector()
+    let userConnector = UserConnector().useEmulator()
 
     let createTestUser() =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
-        let dateOfBirth = DateTime.Parse("04/22/1990")
+        // TODO Check why does it need UTC transform
+        let dateOfBirth = DateTime.Parse("04/22/1990").ToUniversalTime()
         let country = "Romania"
         let age = getAge dateOfBirth
         let sex = Male
@@ -79,22 +81,24 @@ type FirestoreTests(output: ITestOutputHelper) =
             | Some question -> question.QuestionContext
             | None -> failwith "No Question Retrieved!"
 
-        let firstQuestion = {BiometricRules = nextQuestion.BiometricRules; Question = {nextQuestion.Question with Id = "Question 1"}; QuestionId = "Question 1" }
-        let secondQuestion = {BiometricRules = nextQuestion.BiometricRules; Question = {nextQuestion.Question with Id = "Question 2"}; QuestionId = "Question 2" }
-        let questionStore = [firstQuestion; secondQuestion]    
+        let questionStore = [nextQuestion]    
         
-        {user with QuestionsStore = questionStore} 
-        
-//    [<Fact>]
-//    let ``Testing - Firestore.UserConnector: saveUser & readUser `` () =
-//        
-//        let inputUser = createTestUser()
-//        userConnector.saveUser inputUser |> ignore
-//        let reading = userConnector.readUser inputUser.Id
-//        
-//        match reading with
-//        | Success readUser ->
-//            Assert.Equal(inputUser, readUser)
-//        | Failure f ->
-//            failwith (sprintf "Test Failed %A" f)
+        {user with QuestionsStore = questionStore}
 
+    [<Fact>]
+    let ``Testing - Firestore.UserConnector: saveUser & readUser `` () =
+        
+        let inputUser = createTestUser()
+        userConnector.clearEmulator() |> ignore
+        userConnector.deleteUser inputUser.Id |> ignore
+        
+        userConnector.saveUser inputUser |> ignore
+        let reading = userConnector.readUser inputUser.Id
+        match reading with
+        | Success readUser ->
+            Assert.Equal(inputUser, readUser)
+        | Failure f ->
+            Assert.Equal(false, true)
+        
+        userConnector.deleteUser inputUser.Id |> ignore
+        userConnector.clearEmulator() |> ignore

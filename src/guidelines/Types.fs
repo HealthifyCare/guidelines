@@ -215,19 +215,17 @@ module Types =
     with
         override this.ToString() =
             match this with
-            | ICD icd -> icd.ToString()
-            | Other s -> s
+            | ICD icd -> "ICD " + icd.ToString()
+            | Other s -> "Other " + s
         
         static member FromString (s: string) =
-            
-            let trimmedString = s |> trim
-            
-            let tokens = trimmedString.Split(" ")
-
-            if ((isICD10_CM tokens.[0]) || (isICD10_PCS tokens.[0]))
-                then MedicalCondition.ICD(ICD.FromString trimmedString)
-            else
-                Other trimmedString
+            let ts = s |> trim
+            match ts with
+            | _ when ts.StartsWith("ICD") ->
+                MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "")))
+            | _ when ts.StartsWith("Other") ->
+                MedicalCondition.Other (ts.Replace("Other ", ""))
+            | _ -> failwith (sprintf "Invalid MedicalCondition: %s" ts)
             
         static member JsonObjCodec =
             ICD <!> jreq "MedicalCondition" (function ICD v -> Some v | _ -> None)            

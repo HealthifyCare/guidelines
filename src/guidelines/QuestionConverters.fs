@@ -98,6 +98,11 @@ module QuestionConverters =
             | _ ->
                 printf "Error converting %A to AnswerContent" content
                 NA ""
+                
+        member this.convertFromAnswerUoM(uomRaw: Object) =   
+            match uomRaw with
+            | null -> None
+            | _ -> Some (uomRaw :?> string)  
 
     type SimpleQuestionConverter() =
         
@@ -136,7 +141,6 @@ module QuestionConverters =
                 convertedQuestion.Add("UoMs", simpleQuestion.UoMs)
                 convertedQuestion.Add("SelectOptions", simpleQuestion.SelectOptions)
                 convertedQuestion.Add("Validation", (this.tc.convertToValidation simpleQuestion.Validation))
-
                 convertedQuestion.Add("AnswerRecipient", (this.tc.convertToAnswerRecipient simpleQuestion))
             
                 convertedQuestion
@@ -157,8 +161,8 @@ module QuestionConverters =
                 let validation = this.fc.convertFromValidation validations
                 let answerId = answerRecipient.["Id"] :?> string
                 let answerLastMod = this.fc.convertFromTimestamp answerRecipient.["LastMod"]
-                let answerContent = this.fc.convertFromAnswerContent answerRecipient.["Content"]
-                let answerUoM = Some (answerRecipient.["UoM"] :?> string) 
+                let answerContent = this.fc.convertFromAnswerContent answerRecipient.["Content"]                  
+                let answerUoM = this.fc.convertFromAnswerUoM answerRecipient.["UoM"]
                         
                 let question = {
                     Id = id

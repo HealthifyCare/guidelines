@@ -14,13 +14,13 @@ module Program =
 
     [<EntryPoint>]
     let main argv =
-        
     
-        let userConnector = UserConnector()
+    
+        let userConnector = UserConnector().useEmulator()
 
         let createTestUser() =
             let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
-            let dateOfBirth = DateTime.Parse("04/22/1990")
+            let dateOfBirth = DateTime.Parse("04/22/1990").ToUniversalTime()
             let country = "Romania"
             let age = getAge dateOfBirth
             let sex = Male
@@ -78,20 +78,23 @@ module Program =
                 | Some question -> question.QuestionContext
                 | None -> failwith "No Question Retrieved!"
 
-            let firstQuestion = {BiometricRules = nextQuestion.BiometricRules; Question = {nextQuestion.Question with Id = "Question 1"}; QuestionId = "Question 1" }
-            let secondQuestion = {BiometricRules = nextQuestion.BiometricRules; Question = {nextQuestion.Question with Id = "Question 2"}; QuestionId = "Question 2" }
-            let questionStore = [firstQuestion; secondQuestion]    
+            let questionStore = [nextQuestion]    
             
-            {user with QuestionsStore = questionStore} 
-        
+            {user with QuestionsStore = questionStore}
+                
         let inputUser = createTestUser()
+        userConnector.clearEmulator() |> ignore
+        userConnector.deleteUser inputUser.Id |> ignore
+        
         userConnector.saveUser inputUser |> ignore
         let reading = userConnector.readUser inputUser.Id
-        
         match reading with
         | Success readUser ->
             Assert.Equal(inputUser, readUser)
         | Failure f ->
-            failwith (sprintf "Test Failed %A" f)
+            Assert.Equal(false, true)
+        
+        userConnector.deleteUser inputUser.Id |> ignore
+        userConnector.clearEmulator() |> ignore
             
         0

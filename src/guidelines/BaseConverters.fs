@@ -60,13 +60,12 @@ module BaseConverters =
                 
         member  this.convertFromBiometricMeasure (dict: Dictionary<string,Object>) =
             let value = this.convertFromNumber dict.["Value"] 
-            let pual = 
+            let uoM = 
                 match dict.["UoM"] with
                 | null -> None
                 | _ -> Some (dict.["UoM"] :?> string)
-
                 
-            {Value = value; UoM = pual}
+            {Value = value; UoM = uoM}
             
         member  this.convertFromTimestamp (rawDate:Object) =
             try   

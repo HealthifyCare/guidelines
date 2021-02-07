@@ -280,11 +280,11 @@ module QuestionGenerator =
             | res ->
                 let qid = generateRandomID() |> string
                 Some 
-                    {| 
+                    { 
                         QuestionId = qid; 
                         Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
                         BiometricRules = res.NextQuestionSubject.Value 
-                    |}
+                    }
         // TODO: Are all of the Decisions picked up here or is it always just the first one ??
         //Only first one - I think the plan is for the other decisions to be picket up in the next Qs
         | Manifold sr -> sr |> List.tryPick (generateNextAction user)
