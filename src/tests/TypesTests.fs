@@ -174,9 +174,9 @@ type TypesTests(output: ITestOutputHelper) =
         let secondInput = ICD({Code = "Z12.2"; Description = "Existing Medical Condition 2"})
         let thirdInput = MedicalCondition.Other("African")
         
-        let firstExpected = "Z83.3 Family history of diabetes mellitus"
-        let secondExpected = "Z12.2 Existing Medical Condition 2"
-        let thirdExpected = "African"
+        let firstExpected = "ICD Z83.3 Family history of diabetes mellitus"
+        let secondExpected = "ICD Z12.2 Existing Medical Condition 2"
+        let thirdExpected = "Other African"
         
         let firstActual = firstInput.ToString()
         let secondActual = secondInput.ToString()
@@ -198,9 +198,9 @@ type TypesTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - MedicalCondition.FromString`` () =
         
-        let firstInput = "Z83.3 Family history of diabetes mellitus"
-        let secondInput = "Z12.2 Existing Medical Condition 2"
-        let thirdInput = "African"
+        let firstInput = "ICD Z83.3 Family history of diabetes mellitus"
+        let secondInput = "ICD Z12.2 Existing Medical Condition 2"
+        let thirdInput= "Other African"
         
         let firstExpected = ICD({Code = "Z83.3"; Description = "Family history of diabetes mellitus"})
         let secondExpected = ICD({Code = "Z12.2"; Description = "Existing Medical Condition 2"})
@@ -403,7 +403,7 @@ type TypesTests(output: ITestOutputHelper) =
         let biometricFourthInput = Biometric(BiometricType.Specified("Specified"), LowerThan, {Value = Decimal(127); UoM = None})
         let sexInput = BiometricRules.Sex(Female)
         let medicalConditionFirstInput = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
-        let medicalConditionSecondInput = MedicalCondition(MedicalCondition.Other "Other Medical Condition")
+        let medicalConditionSecondInput = MedicalCondition(MedicalCondition.Other "Medical Condition")
         let scoreRuleFirstInput = BiometricRules.Score(BMI, GreaterThanOrEqual, Decimal 2.3)
         let scoreRuleSecondInput = BiometricRules.Score(ScoreType.Other("OtherScoreType"), EqualTo, Decimal 2.3)
         
@@ -415,7 +415,7 @@ type TypesTests(output: ITestOutputHelper) =
         let expectedBiometricThird = "Biometric Glycemia < 127 mmHg"
         let expectedBiometricFourth = "Biometric Specified < 127"
         let expectedSex = "Sex Female"
-        let expectedMedicalConditionFirst = "MedicalCondition Z10 description"
+        let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let expectedMedicalConditionSecond = "MedicalCondition Other Medical Condition"
         let expectedScoreRuleFirst = "Score BMI >= 2.3"
         let expectedScoreRuleSecond = "Score OtherScoreType = 2.3"
@@ -457,7 +457,7 @@ type TypesTests(output: ITestOutputHelper) =
         let expectedBiometricFourth = Biometric(BiometricType.Specified("Specified"), LowerThan, {Value = Decimal(127); UoM = None})
         let expectedSex = BiometricRules.Sex(Female)
         let expectedMedicalConditionFirst = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
-        let expectedMedicalConditionSecond = MedicalCondition(MedicalCondition.Other "Other Medical Condition")
+        let expectedMedicalConditionSecond = MedicalCondition(MedicalCondition.Other "Medical Condition")
         let expectedScoreRuleFirst = BiometricRules.Score(BMI, GreaterThanOrEqual, Decimal 2.3)
         let expectedScoreRuleSecond = BiometricRules.Score(ScoreType.Other("OtherScoreType"), EqualTo, Decimal 2.3)
         
@@ -469,7 +469,7 @@ type TypesTests(output: ITestOutputHelper) =
         let inputBiometricThird = "Biometric Glycemia < 127 mmHg"
         let inputBiometricFourth = "Biometric Specified < 127"
         let inputSex = "Sex Female"
-        let inputMedicalConditionFirst = "MedicalCondition Z10 description"
+        let inputMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let inputMedicalConditionSecond = "MedicalCondition Other Medical Condition"
         let inputScoreRuleFirst = "Score BMI >= 2.3"
         let inputScoreRuleSecond = "Score OtherScoreType = 2.3"

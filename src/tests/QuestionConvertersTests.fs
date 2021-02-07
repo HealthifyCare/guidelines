@@ -477,7 +477,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         
         // "MedicalCondition Ever smoker" -> Ever is treated as ICD10_PCS. We need to solve this!!!
         // inputQuestionDict.["BiometricRules"] <- "MedicalCondition Ever smoker"
-        inputQuestionDict.["BiometricRules"] <- "MedicalCondition Z83.3 Family history of diabetes mellitus"
+        inputQuestionDict.["BiometricRules"] <- "MedicalCondition ICD Z83.3 Family history of diabetes mellitus"
         
         // 2. BUILD ACTUAL
         let actualQuestionStore = simpleQuestionConverter.questionStoreFromFirestore inputQuestionDict
