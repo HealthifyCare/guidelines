@@ -2,7 +2,7 @@ module ProcessorHandler
 
 open Giraffe
 open Guidelines
-open Questions
+open Guidelines.Types
 open GuidelinesGlobal
 open RequestProcessor
 open FSharp.Control.Tasks.V2.ContextInsensitive
@@ -20,38 +20,66 @@ let isUpHandler =
 let handleGuidelines =
     fun next ctx ->
         Giraffe.ResponseWriters.json (GUIDELINES) next ctx
-
-let handleNextQuestion (guid: string) : HttpHandler = 
+        
+let handleNextQuestion (guid: UserId) : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
-        task {
-            // Retrieving User from Firestore
-            let userResult = Processor.getWorker.ReadUser guid
-            
-            // Continue only if user exists
-            match userResult with
-            | Success userState ->
-                // Check if Question Answer was sent
-                if ctx.Request.Body.Length > int64 10 then
-                    // Bind question
-                    let! simpleQuestion = ctx.BindJsonAsync<SimpleQuestion>()
-                    // Updated user based on answer
-                    let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion userState simpleQuestion
-                    match updatedUserResult with
-                    | Some updatedUser ->
-                        // Generate Next Question
-                        let nextQuestion = Processor.getWorker.NextSimpleQuestion (updatedUser)
-                        match nextQuestion with
-                        | Some q -> return! json q next ctx
-                        | None -> return! json {| RoadmapStatus = "Complete" |} next ctx
-                    | _ ->
-                        return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to update user with GUID: %A" guid) next ctx
-                else
-                    // Generate Next Question
-                    let nextQuestion = Processor.getWorker.NextSimpleQuestion (userState)
-                    match nextQuestion with
-                    | Some q -> return! json q next ctx
-                    | None -> return! json {| RoadmapStatus = "Complete" |} next ctx
-            | Failure (f) ->
-                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to retrieve user with GUID: %A" guid) next ctx
-            
+        task {    
+        // Check if Question Answer was sent
+        // TODO implement entire algorithm for questions generation if previous question answered.
+        if ctx.Request.Body.Length > int64 10 then
+            // Bind question
+            let! questionStore = ctx.BindJsonAsync<QuestionStore>()
+            // Update user based on answer
+            let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion guid questionStore
+            match updatedUserResult with
+            | Success updatedUser ->
+                // Generate Next Question
+                let nextQuestionAndUserResult = Processor.getWorker.NextSimpleQuestion updatedUser
+                match nextQuestionAndUserResult with
+                | Success nextQuestionResponse ->
+                    match nextQuestionResponse.NextQuestionStore with
+                    // Send Next Question and Updated User
+                    | Some _ ->
+                        match nextQuestionResponse.UpdatedUser with
+                            | Some _ ->                     
+                                return! json nextQuestionResponse next ctx
+                            | None ->
+                                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
+                    // Send User with Roadmap Complete
+                    | None ->
+                        match nextQuestionResponse.UpdatedUser with
+                            | Some _ ->                     
+                                return! json nextQuestionResponse next ctx
+                            | None ->
+                                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User after Roadmap Completed: %s" guid) next ctx
+                | Failure f ->
+                    return! ServerErrors.INTERNAL_ERROR (f) next ctx
+            | Failure f ->
+                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User from Question Answer: %s \n \n %s" guid f) next ctx
+        else
+            // Generate Next Question and Updated User
+            let nextQuestionResponseResult = Processor.getWorker.NextSimpleQuestion guid
+            match nextQuestionResponseResult with
+            | Success nextQuestionResponse ->
+                match nextQuestionResponse.NextQuestionStore with
+                // Send Next Question and Updated User
+                | Some _ ->
+                    match nextQuestionResponse.UpdatedUser with
+                        | Some _ ->                     
+                            return! json nextQuestionResponse next ctx
+                        | None ->
+                            return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
+                // Send User with Roadmap Complete
+                | None ->
+                    match nextQuestionResponse.UpdatedUser with
+                        | Some _ ->                     
+                            return! json nextQuestionResponse next ctx
+                        | None ->
+                            return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User with Roadmap Complete: %s" guid) next ctx
+            | Failure f ->
+                return! ServerErrors.INTERNAL_ERROR (f) next ctx
         }
+        
+let getRoadmapForUser (guid: UserId) : HttpHandler =
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        next ctx

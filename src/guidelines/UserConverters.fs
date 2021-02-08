@@ -133,7 +133,7 @@ module UserConverters =
                 
                 let convertedUser = Dictionary<string, Object>( )
                 convertedUser.Add("diLastProcessedGuidelineId", int64(user.LastProcessedGuidelineId))
-                convertedUser.Add("diLastSeedMod", this.tc.convertToTimestamp user.LastSeedMod)
+                convertedUser.Add("diLastMod", this.tc.convertToTimestamp user.LastMod)
                 convertedUser.Add("diRoadmapStatus", user.RoadmapStatus.ToString())
                 convertedUser.Add("hiBiometrics", this.tc.convertToBiometrics user.Biometrics)
                 convertedUser.Add("hiHeight", this.tc.convertToBiometricMeasure user.Height)
@@ -167,7 +167,7 @@ module UserConverters =
                 let height = this.fc.convertFromBiometricMeasure height
                 let roadmapStatus = RoadmapStatus.FromString(dict.["diRoadmapStatus"] :?> string);
                 let lastProcessedGuidelineId = int (dict.["diLastProcessedGuidelineId"] :?> int64);
-                let lastSeedMod = this.fc.convertFromTimestamp dict.["diLastSeedMod"]
+                let lastMod = this.fc.convertFromTimestamp dict.["diLastMod"]
                 let age = getAge dateBirth;
                 let medicalConditions = this.fc.convertFromMedicalConditions medicalConditions;
                 let rejectedMedicalConditions = this.fc.convertFromRejectedMedicalConditions rejectedMedicalConditions;
@@ -184,7 +184,7 @@ module UserConverters =
                     RoadmapStatus = roadmapStatus
                     LastProcessedGuidelineId = lastProcessedGuidelineId
                     QuestionsStore = []
-                    LastSeedMod = lastSeedMod
+                    LastMod = lastMod
                     Age = age
                     MedicalConditions = medicalConditions
                     RejectedMedicalConditions = rejectedMedicalConditions

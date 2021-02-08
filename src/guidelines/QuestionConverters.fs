@@ -116,6 +116,8 @@ module QuestionConverters =
             
             let convertedQuestion = (this :> IFirestoreConverter<SimpleQuestion>).ToFirestore simpleStoreQuestion.Question
             convertedQuestion.Add("BiometricRules", simpleStoreQuestion.BiometricRules.ToString())
+            convertedQuestion.Add("SourceGuidelineId", simpleStoreQuestion.SourceGuidelineId)
+            convertedQuestion.Add("LastMod", simpleStoreQuestion.LastMod)
             
             convertedQuestion
           
@@ -128,7 +130,10 @@ module QuestionConverters =
             
             // Don't have this saved - I need to save one first
             let rawBiometricRules = dict.["BiometricRules"] :?> string
-            { QuestionId = simpleQuestion.Id; Question = simpleQuestion; BiometricRules = BiometricRules.FromString rawBiometricRules }
+            let sourceGuidelineId = int(dict.["SourceGuidelineId"] :?> int64)
+            let lastMod = this.fc.convertFromTimestamp dict.["LastMod"]
+            
+            { QuestionId = simpleQuestion.Id; SourceGuidelineId = sourceGuidelineId; Question = simpleQuestion; BiometricRules = BiometricRules.FromString rawBiometricRules; LastMod = lastMod }
             
         interface IFirestoreConverter<SimpleQuestion> with
             member this.ToFirestore simpleQuestion =

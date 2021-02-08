@@ -218,7 +218,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
+                            LastMod = 600851475143L
                             RoadmapStatus = Complete
                             LastProcessedGuidelineId = 0
                             QuestionsStore = []
@@ -242,7 +242,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
+                            LastMod = 600851475143L
                             RoadmapStatus = Complete
                             LastProcessedGuidelineId = 0
                             QuestionsStore = []
@@ -329,7 +329,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
+                            LastMod = 600851475143L
                             RoadmapStatus = Complete
                             LastProcessedGuidelineId = 0
                             QuestionsStore = []
@@ -379,10 +379,11 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
                                                    |}]
             
+            let sourceGuidelineIds = [0; 0; 0; 0]
             let inputUsers = [user1; user1; user1; user1]
             let inputSelectionRules = [selectionRule1; selectionRule2; selectionRule3; selectionRule4]
             
-            let actualAction = List.map2 generateNextAction inputUsers inputSelectionRules
+            let actualAction = List.map3 generateNextAction sourceGuidelineIds inputUsers inputSelectionRules
             
             Assert.True((actualAction.[0] = None))
             Assert.True((actualAction.[1] = None))
@@ -421,7 +422,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Value = Decimal 1.93
                             UoM = Some "m"
                         }
-                        LastSeedMod = 600851475143L
+                        LastMod = 600851475143L
                         RoadmapStatus = Complete
                         LastProcessedGuidelineId = 0
                         QuestionsStore = []
@@ -445,7 +446,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Value = Decimal 1.93
                             UoM = Some "m"
                         }
-                        LastSeedMod = 600851475143L
+                        LastMod = 600851475143L
                         RoadmapStatus = Complete
                         LastProcessedGuidelineId = 0
                         QuestionsStore = []

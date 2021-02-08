@@ -334,7 +334,7 @@ type UserConverterTests(output: ITestOutputHelper) =
             Sex = sex;
             Weight = weight;
             Height = height;
-            LastSeedMod = lastSeedMod;
+            LastMod = lastSeedMod;
             RoadmapStatus = roadmapStatus;
             LastProcessedGuidelineId = lastProcessedGuidelineId;
             QuestionsStore = [];
@@ -347,7 +347,7 @@ type UserConverterTests(output: ITestOutputHelper) =
     let buildTestUserDict() =
         let userDict = Dictionary<string, Object>( )
         userDict.Add("diLastProcessedGuidelineId",  int64(testUser.LastProcessedGuidelineId))
-        userDict.Add("diLastSeedMod", tc.convertToTimestamp testUser.LastSeedMod)
+        userDict.Add("diLastMod", tc.convertToTimestamp testUser.LastMod)
         userDict.Add("diRoadmapStatus", testUser.RoadmapStatus.ToString())
         userDict.Add("hiBiometrics", tc.convertToBiometrics testUser.Biometrics)
         userDict.Add("hiHeight", tc.convertToBiometricMeasure testUser.Height)
@@ -432,7 +432,7 @@ type UserConverterTests(output: ITestOutputHelper) =
         Assert.Equal(actualUser.["piSex"], expectedUser.["piSex"])
         Assert.Equal(actualUser.["diRoadmapStatus"], expectedUser.["diRoadmapStatus"])
         Assert.Equal(actualUser.["piDateOfBirth"], expectedUser.["piDateOfBirth"])
-        Assert.Equal(actualUser.["diLastSeedMod"], expectedUser.["diLastSeedMod"])
+        Assert.Equal(actualUser.["diLastMod"], expectedUser.["diLastMod"])
         Assert.Equal(actualUser.["piDateOfBirth"], expectedUser.["piDateOfBirth"])
         
         Assert.Equal(actualWeightMap, expectedWeightMap, MapComparator())

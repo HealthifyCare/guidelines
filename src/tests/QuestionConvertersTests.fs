@@ -364,7 +364,8 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         // 1. BUILD QUESTION STORE
         let biometricRule = MedicalCondition(MedicalCondition.Other "Ever smoker")
         
-        let inputQuestionStore = {QuestionId = testQuestion.Id; Question = testQuestion; BiometricRules = biometricRule}
+        let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+        let inputQuestionStore = {QuestionId = testQuestion.Id; SourceGuidelineId = 5; Question = testQuestion; BiometricRules = biometricRule; LastMod = lastMod}
         
         // 2. BUILD EXPECTED
         let expectedValidation, expectedAnswerRecipient, expectedQuestion = buildTestQuestionDicts()
@@ -375,6 +376,8 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         
         // 2.2 Build Expected: Add Biometric Rule
         expectedQuestion.["BiometricRules"] <- biometricRule.ToString()
+        expectedQuestion.["SourceGuidelineId"] <- 5
+        expectedQuestion.["LastMod"] <- lastMod
         
         // 2.3 Build Expected: Convert to Map for comparison
         let expectedValidationMap = expectedValidation  |> dictToMap
@@ -475,29 +478,21 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         inputQuestionDict.["UoMs"] <-  List (inputQuestionDict.["UoMs"] :?> List<String>  |> List.map (fun s -> s :> Object)) 
         inputQuestionDict.["SelectOptions"] <- List (inputQuestionDict.["SelectOptions"] :?> List<String>   |> List.map (fun s -> s :> Object))            
         
+        let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         // "MedicalCondition Ever smoker" -> Ever is treated as ICD10_PCS. We need to solve this!!!
         // inputQuestionDict.["BiometricRules"] <- "MedicalCondition Ever smoker"
         inputQuestionDict.["BiometricRules"] <- "MedicalCondition ICD Z83.3 Family history of diabetes mellitus"
+        inputQuestionDict.["SourceGuidelineId"] <- int64(2)
+        inputQuestionDict.["LastMod"] <- lastMod
         
         // 2. BUILD ACTUAL
         let actualQuestionStore = simpleQuestionConverter.questionStoreFromFirestore inputQuestionDict
         
         // 3. BUILD EXPECTED
-        let expectedQuestionStore = { QuestionId = testQuestion.Id; Question = testQuestion; BiometricRules = MedicalCondition(ICD({Code = "Z83.3"; Description = "Family history of diabetes mellitus"}))}
+        let expectedQuestionStore = { QuestionId = testQuestion.Id; SourceGuidelineId = 2; Question = testQuestion; BiometricRules = MedicalCondition(ICD({Code = "Z83.3"; Description = "Family history of diabetes mellitus"})); LastMod = lastMod}
         
         writeActual actualQuestionStore
         writeExpected expectedQuestionStore
         
         
         Assert.Equal(actualQuestionStore, expectedQuestionStore)
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-    

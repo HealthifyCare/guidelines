@@ -420,15 +420,6 @@ module Types =
         | GuidelineProposal of GuidelineRecommendation
         | Manifold of SelectionRules list
 
-    type UserSeed = {
-        Id: string
-        DateBirth: DateTime
-        Country: string
-        Sex: SexMeasure
-        Weight: BiometricMeasure
-        Height: BiometricMeasure
-        LastSeedMod: int64
-    }
     type UTCTick = int64
     
     type RoadmapStatus =
@@ -449,8 +440,10 @@ module Types =
         
     type QuestionStore = {
         QuestionId: string
+        SourceGuidelineId: int
         Question: SimpleQuestion
         BiometricRules: BiometricRules
+        LastMod: UTCTick
     }
     
     type MedicalConditionStore = {
@@ -475,15 +468,17 @@ module Types =
         LastMod: UTCTick
     }
     
+    type UserId = string
+    
     type User = {
-        Id: string
+        Id: UserId
         DateBirth: DateTime
         Country: string
         Age: AgeMeasure
         Sex: SexMeasure 
         Weight: BiometricMeasure
         Height: BiometricMeasure
-        LastSeedMod: int64
+        LastMod: UTCTick
         RoadmapStatus: RoadmapStatus
         LastProcessedGuidelineId: int
         QuestionsStore: QuestionStore list 
@@ -533,5 +528,9 @@ module Types =
         Recommendations: GuidelineLevelRecommendation list
     }
 
+    type NextQuestionResponse = {
+        NextQuestionStore: QuestionStore Option
+        UpdatedUser: User Option
+    }
     
 

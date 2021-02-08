@@ -57,17 +57,6 @@ module RandomEntityGenerator =
             Description = "Long Description - the text user will see" 
             Risks = risks
         }
-
-    let generateUserSeed () : UserSeed =
-        {
-            Id = generateRandomID()
-            DateBirth = generateRandomValidBirthDate()
-            Country = "US"
-            Sex = Male
-            Weight = { UoM = Some "kg"; Value = 70M }
-            Height = { UoM = Some "cm"; Value = 180M}
-            LastSeedMod = DateTime.Now.Ticks
-        }
     
     
     // let generateRealisticRecommendation offset =

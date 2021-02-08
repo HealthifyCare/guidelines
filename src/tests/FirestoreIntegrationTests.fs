@@ -30,34 +30,34 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let sex = Male
         let weight = {Value = Decimal 82; UoM = Some "kg"}
         let height = {Value = Decimal 182; UoM = Some "cm"}
-        let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+        let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         let roadmapStatus = Incomplete
         let lastProcessedGuidelineId = 0
         
         let medicalConditions = [{ MedicalCondition = ICD({Code = "Z83.3";
                                                            Description = "Family history of diabetes mellitus"});
-                                                           LastMod = lastSeedMod};
+                                                           LastMod = lastMod};
                                 { MedicalCondition = ICD({Code = "Z12.2";
                                                            Description = "Existing Medical Condition 2"});
-                                                           LastMod = lastSeedMod};
+                                                           LastMod = lastMod};
                                 { MedicalCondition = MedicalCondition.Other "African Americans";
-                                                           LastMod = lastSeedMod};]
+                                                           LastMod = lastMod};]
         let rejectedMedicalConditions = [{ RejectedMedicalCondition = ICD({Code = "Z13.1";
                                                            Description = "Rejected Medical Condition 1"});
-                                                           LastMod = lastSeedMod};
+                                                           LastMod = lastMod};
                                          { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
-                                                           LastMod = lastSeedMod};
+                                                           LastMod = lastMod};
                                         { RejectedMedicalCondition = ICD ({ Code = "B20";
                                                                      Description = "Human immunodeficiency virus HIV disease"});
-                                                                     LastMod = lastSeedMod};]
+                                                                     LastMod = lastMod};]
         
-        let scores = [{ScoreType = BMI; ScoreMeasure = Decimal 100; LastMod = lastSeedMod; };
-                      {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastSeedMod; }]
+        let scores = [{ScoreType = BMI; ScoreMeasure = Decimal 100; LastMod = lastMod; };
+                      {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastMod; }]
         
-        let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastSeedMod};
-                          {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastSeedMod}
-                          {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastSeedMod};
-                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastSeedMod}]
+        let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastMod};
+                          {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastMod}
+                          {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastMod};
+                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
         
         let user = {
             Id = id;
@@ -67,7 +67,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
             Sex = sex;
             Weight = weight;
             Height = height;
-            LastSeedMod = lastSeedMod;
+            LastMod = lastMod;
             RoadmapStatus = roadmapStatus;
             LastProcessedGuidelineId = lastProcessedGuidelineId;
             QuestionsStore = [];
@@ -96,7 +96,6 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
             Assert.Equal(false, true)
             
     let clearDB (userId: string option) =
-        
         userConnector.clearEmulator() |> ignore        
         
         match userId with
@@ -147,7 +146,6 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         // Post-Setup
         clearDB(Some(inputUser.Id))
         
-        
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
         
@@ -178,7 +176,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         clearDB(Some(inputUser.Id))
         
         // Save User, Updated Question, Save Updated Question, Read User, Updated inputUser QuestionStore
-        userConnector.saveUser inputUser |> ignore
+        let savedUser = userConnector.saveUser inputUser
         
         let currentQuestionStore = inputUser.QuestionsStore.[0]
         let currentQuestion = currentQuestionStore.Question
@@ -189,7 +187,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         let actualUserRaw = userConnector.readUser inputUser.Id 
         
-        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [updatedQuestionStore;]}
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [updatedQuestionStore;]; LastMod = savedUser.LastMod}
         
         // Compare Users
         compareUsers actualUserRaw expectedUser
@@ -214,4 +212,4 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
         
         // Post-Setup
-        clearDB(Some(inputUser.Id)) 
+        clearDB(Some(inputUser.Id))        

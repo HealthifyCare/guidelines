@@ -51,7 +51,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -75,7 +75,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -99,7 +99,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -125,7 +125,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -151,7 +151,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -175,7 +175,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -199,7 +199,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -224,7 +224,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -249,7 +249,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -275,7 +275,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -299,7 +299,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -323,7 +323,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -347,7 +347,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -371,7 +371,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -395,7 +395,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -450,7 +450,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
@@ -474,7 +474,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
             RoadmapStatus = Complete
             LastProcessedGuidelineId = 0
