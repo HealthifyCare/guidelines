@@ -79,7 +79,6 @@ module Questions =
             <*> jreq "Min" (Some << fun x -> x.Min)
             <*> jreq "Max" (Some << fun x -> x.Max)
     
-    
     type AnswerContent =
         | NA of string
         | Bool of bool

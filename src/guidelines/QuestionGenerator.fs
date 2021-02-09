@@ -5,18 +5,19 @@ module QuestionGenerator =
     open System
     open Types
     open GuidelinesGlobal
+    open QuestionContent
     open Questions
     open RoadmapGeneratorUtils
     open RandomEntityGenerator
 
     let biometricRuleToQuestion qid (br: BiometricRules) =
-        //TODO: Edit the formulation of the questions
+        
         match br with
         | Age(_, _) ->             
             {
                 Id = qid
                 QuestionType = QuestionType.Count
-                Content = "What is your age?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                Content = "How old are you?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Count
                 Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]
                 UoMs = [ "years" ]
@@ -37,7 +38,7 @@ module QuestionGenerator =
                 Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
                 Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
-                UoMs = ["mg/dL"; "mmol/L"] //TODO: check if these are all possible UoMs
+                UoMs = ["mg/dL"; "mmol/L"]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
@@ -52,12 +53,11 @@ module QuestionGenerator =
             {
                 Id = qid
                 QuestionType = QuestionType.SingleSelect
-                Content = "What is your biological gender?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
-                //Cred ca asta se cheama 'sex at birth' ce vrem noi aici
+                Content = "What was your sex at birth?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.SingleSelect
                 Validation = [ ]
                 UoMs = []
-                SelectOptions = [ "Female"; "Male" ] //TODO: consideram Intersex prea putini sa dam si optiunea aia?
+                SelectOptions = [ "Female"; "Male" ] //Nici Babylon nu are alte optiuni
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
@@ -125,7 +125,7 @@ module QuestionGenerator =
             {
                 Id = qid
                 QuestionType = QuestionType.YesNo
-                Content = "Is the following condition true in your case? Condition: " + desc
+                Content = contentMedicalConditionICD code desc
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -191,12 +191,12 @@ module QuestionGenerator =
             match mc with
             | MedicalCondition.ICD icd -> icd.Description
             | MedicalCondition.Other s -> s
-        let options = xs |> List.map extractText
+        let options = xs |> List.map extractText //TODO si aceste MCs trebuiesc formulate cumva
         let qid = generateRandomID() |> string
         {
             Id = qid
             QuestionType = QuestionType.MultipleSelect
-            Content = "Please indicate which of the following applies to you."
+            Content = "Have you ever been diagnosed with any of the following health problems?"
             AnswerType = AnswerType.MultipleSelect
             Validation = [ ]
             UoMs = []
@@ -286,7 +286,7 @@ module QuestionGenerator =
                         BiometricRules = res.NextQuestionSubject.Value 
                     |}
         // TODO: Are all of the Decisions picked up here or is it always just the first one ??
-        //Only first one - I think the plan is for the other decisions to be picket up in the next Qs
+        //Only first one - I think the plan is for the other decisions to be picked up in the next Qs
         | Manifold sr -> sr |> List.tryPick (generateNextAction user)
         | _ -> None
 

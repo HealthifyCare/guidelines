@@ -20,6 +20,7 @@
     <Compile Include="RoadmapGeneratorUtils.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RecommendationGenerator.fs" />
+    <Compile Include="QuestionContent.fs" />
     <Compile Include="QuestionGenerator.fs" />
     <Compile Include="RoadmapGenerator.fs" />
     <Compile Include="UserFactory.fs" />

@@ -35,7 +35,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[0].Id = inputQid))
         Assert.True((actual.[0].QuestionType = QuestionType.Count))
-        Assert.True((actual.[0].Content = "What is your age?"))
+        Assert.True((actual.[0].Content = "How old are you?"))
         Assert.True((actual.[0].AnswerType = AnswerType.Count))
         Assert.True((actual.[0].Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]))
         Assert.True((actual.[0].UoMs = [ "years" ]))
@@ -51,7 +51,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[2].Id = inputQid))
         Assert.True((actual.[2].QuestionType = QuestionType.SingleSelect))
-        Assert.True((actual.[2].Content = "What is your biological gender?"))
+        Assert.True((actual.[2].Content = "What was your sex at birth?"))
         Assert.True((actual.[2].AnswerType = AnswerType.SingleSelect))
         Assert.True((actual.[2].SelectOptions = [ "Female"; "Male" ]))
         Assert.True((actual.[2].AnswerRecipient.SourceQuestionId = inputQid))
@@ -165,7 +165,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let actual = medConditionsToQuestion (conditions: MedicalCondition list)
             
             Assert.True((actual.QuestionType = QuestionType.MultipleSelect))
-            Assert.True((actual.Content = "Please indicate which of the following applies to you."))
+            Assert.True((actual.Content = "Have you ever been diagnosed with any of the following health problems?"))
             Assert.True((actual.AnswerType = AnswerType.MultipleSelect))
             Assert.True((actual.SelectOptions = ["blabla"; "Encounter for screening for malignant neoplasm of cervix"]))
             
@@ -182,12 +182,12 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((actual.[0].[0].AnswerType = AnswerType.Bool))
             
             Assert.True((actual.[0].[1].QuestionType = QuestionType.SingleSelect))
-            Assert.True((actual.[0].[1].Content = "What is your biological gender?"))
+            Assert.True((actual.[0].[1].Content = "What was your sex at birth?"))
             Assert.True((actual.[0].[1].AnswerType = AnswerType.SingleSelect))
             Assert.True((actual.[0].[1].SelectOptions = [ "Female"; "Male" ]))
             
             Assert.True((actual.[0].[2].QuestionType = QuestionType.Count))
-            Assert.True((actual.[0].[2].Content = "What is your age?"))
+            Assert.True((actual.[0].[2].Content = "How old are you?"))
             Assert.True((actual.[0].[2].AnswerType = AnswerType.Count))
             Assert.True((actual.[0].[2].Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]))
             Assert.True((actual.[0].[2].UoMs = [ "years" ]))
@@ -375,6 +375,8 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             
             let actualAction = List.map2 generateNextAction inputUsers inputSelectionRules
             
+            writeActual actualAction
+            
             Assert.True((actualAction.[0] = None))
             Assert.True((actualAction.[1] = None))
             
@@ -446,6 +448,8 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let inputIds = [500; 15; 15; 15]
             
             let actualAction = List.map2 retrieveNextQuestion inputUsers inputIds
+            
+            writeActual actualAction
             
             Assert.True((actualAction.[0] = None))
             
