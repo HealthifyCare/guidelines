@@ -1,0 +1,218 @@
+module FirestoreIntegrationTests
+
+open System
+open System.Collections.Generic
+open Xunit
+open Xunit.Abstractions
+
+open Guidelines
+open Questions
+open QuestionGenerator
+open TypesUtils
+open Firestore
+open Types
+open FlowTypes
+
+type FirestoreIntegrationTests(output: ITestOutputHelper) =
+    
+    let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
+    let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
+    
+    let userConnector = UserConnector().useEmulator()
+    let questionConnector = QuestionsConnector()
+
+    let createTestUser numberOfQuestions =
+        let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
+        // TODO Check why does it need UTC transform
+        let dateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
+        
+        let country = "Romania"
+        let age = getAge dateOfBirth
+        let sex = Male
+        let weight = {Value = Decimal 82; UoM = Some "kg"}
+        let height = {Value = Decimal 182; UoM = Some "cm"}
+        let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+        let roadmapStatus = Incomplete
+        let lastProcessedGuidelineId = 0
+        
+        let medicalConditions = [{ MedicalCondition = ICD({Code = "Z83.3";
+                                                           Description = "Family history of diabetes mellitus"});
+                                                           LastMod = lastMod};
+                                { MedicalCondition = ICD({Code = "Z12.2";
+                                                           Description = "Existing Medical Condition 2"});
+                                                           LastMod = lastMod};
+                                { MedicalCondition = MedicalCondition.Other "African Americans";
+                                                           LastMod = lastMod};]
+        let rejectedMedicalConditions = [{ RejectedMedicalCondition = ICD({Code = "Z13.1";
+                                                           Description = "Rejected Medical Condition 1"});
+                                                           LastMod = lastMod};
+                                         { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
+                                                           LastMod = lastMod};
+                                        { RejectedMedicalCondition = ICD ({ Code = "B20";
+                                                                     Description = "Human immunodeficiency virus HIV disease"});
+                                                                     LastMod = lastMod};]
+        
+        let scores = [{ScoreType = BMI; ScoreMeasure = Decimal 100; LastMod = lastMod; };
+                      {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastMod; }]
+        
+        let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastMod};
+                          {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastMod}
+                          {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastMod};
+                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
+        
+        let user = {
+            Id = id;
+            DateBirth = dateOfBirth;
+            Country = country;
+            Age = age;
+            Sex = sex;
+            Weight = weight;
+            Height = height;
+            LastMod = lastMod;
+            RoadmapStatus = roadmapStatus;
+            LastProcessedGuidelineId = lastProcessedGuidelineId;
+            QuestionsStore = [];
+            MedicalConditions = medicalConditions;
+            RejectedMedicalConditions = rejectedMedicalConditions;
+            Scores = scores;
+            Biometrics = biometrics;
+        }
+        
+        let questionStore = List<QuestionStore>()
+        
+        for i = 0 to numberOfQuestions - 1 do
+            let nextQuestion = 
+                match retrieveNextQuestion user i with
+                | Some question -> question.QuestionContext
+                | None -> failwith "No Question Retrieved!"
+            questionStore.Add(nextQuestion)
+        
+        {user with QuestionsStore = List.sortBy (fun q -> q.QuestionId) (List.ofSeq questionStore) }
+
+    let compareUsers (actualUserRaw:Result<User,string>) expectedUser =
+        match actualUserRaw with
+        | Success actualUser ->
+            writeActual actualUser
+            writeExpected expectedUser
+            Assert.Equal(expectedUser, actualUser)
+        | Failure f ->
+            Assert.Equal(false, true)
+            
+    let clearDB (userId: string option) =
+        userConnector.clearEmulator() |> ignore        
+        
+        match userId with
+        | Some userId -> 
+            userConnector.deleteUser userId |> ignore
+            
+    [<Fact>]
+    let ``Integration Testing - Firestore.UserConnector: saveUser & readUser `` () =
+        
+        // Pre-Setup
+        let expectedUser = createTestUser(1)
+        clearDB(Some(expectedUser.Id))
+        
+        // Save & Read User
+        userConnector.saveUser expectedUser |> ignore
+        let actualUserRaw = userConnector.readUser expectedUser.Id
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(expectedUser.Id))
+    
+    [<Fact>]        
+    let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - NEW `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Generate New Question, Save New Question, Updated inputUser with New Question
+        userConnector.saveUser inputUser |> ignore
+        
+        let nextQuestion = 
+            match retrieveNextQuestion inputUser 1 with
+            | Some question -> question.QuestionContext
+            | None -> failwith "No Question Retrieved!"
+            
+        questionConnector.saveUserQuestion inputUser.Id nextQuestion |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))
+        
+    [<Fact>]        
+    let ``Integration Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(2)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Delete Question 2, Read New User, Updated inputUser QuestionStore
+        userConnector.saveUser inputUser |> ignore
+        
+        questionConnector.deleteUserQuestion inputUser.Id inputUser.QuestionsStore.[1].QuestionId |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [inputUser.QuestionsStore.[0]]}
+        
+        // Compare Users            
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))             
+        
+    [<Fact>]        
+    let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Updated Question, Save Updated Question, Read User, Updated inputUser QuestionStore
+        let savedUser = userConnector.saveUser inputUser
+        
+        let currentQuestionStore = inputUser.QuestionsStore.[0]
+        let currentQuestion = currentQuestionStore.Question
+        let updatedQuestion = {currentQuestion with Content = "Updated Content"}
+        let updatedQuestionStore = {currentQuestionStore with Question = updatedQuestion; BiometricRules = Age(GreaterThanOrEqual, Years(Decimal 30))}
+        
+        questionConnector.saveUserQuestion inputUser.Id updatedQuestionStore |> ignore
+        
+        let actualUserRaw = userConnector.readUser inputUser.Id 
+        
+        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [updatedQuestionStore;]; LastMod = savedUser.LastMod}
+        
+        // Compare Users
+        compareUsers actualUserRaw expectedUser
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))
+        
+    [<Fact>]        
+    let ``Integration Testing - Firestore.QuestionConnector.readUserQuestion`` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        // Save User, Read Question
+        userConnector.saveUser inputUser |> ignore
+        
+        let actualQuestionRaw = questionConnector.readUserQuestion inputUser.Id inputUser.QuestionsStore.[0].QuestionId
+        
+        // Compare Questions
+        match actualQuestionRaw with
+        | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))        

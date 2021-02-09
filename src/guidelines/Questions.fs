@@ -1,9 +1,10 @@
 namespace Guidelines
+
+open System
+
 module Questions =
-    open System
+    
     open FSharpPlus
-    open Newtonsoft.Json
-    open Fleece.Newtonsoft
     open Fleece.Newtonsoft.Operators
 
     type QuestionType =
@@ -17,23 +18,23 @@ module Questions =
     with 
         static member FromString s =
             match s with
-            | "yesno" -> YesNo
-            | "numerical" -> Numerical
-            | "count" -> Count
-            | "single_select" -> SingleSelect
-            | "multiple_select" -> MultipleSelect
-            | "complex" -> Complex
-            | "autosolve" -> AutoSolve
+            | "YesNo" -> YesNo
+            | "Numerical" -> Numerical
+            | "Count" -> Count
+            | "SingleSelect" -> SingleSelect
+            | "MultipleSelect" -> MultipleSelect
+            | "Complex" -> Complex
+            | "AutoSolve" -> AutoSolve
             | _ -> failwith ("Question Type Invalid! Value: " + s)
         override this.ToString() = 
             match this with
-            | YesNo -> "yesno"
-            | Numerical -> "numerical"
-            | Count -> "count"
-            | SingleSelect -> "single_select"
-            | MultipleSelect -> "multiple_select"
-            | Complex -> "complex"
-            | AutoSolve -> "autosolve"
+            | YesNo -> "YesNo"
+            | Numerical -> "Numerical"
+            | Count -> "Count"
+            | SingleSelect -> "SingleSelect"
+            | MultipleSelect -> "MultipleSelect"
+            | Complex -> "Complex"
+            | AutoSolve -> "AutoSolve"
 
     type AnswerType =
         | Float
@@ -46,23 +47,23 @@ module Questions =
     with
         static member FromString s =
             match s with
-            | "float" -> Float
-            | "count" -> Count
-            | "bool" -> Bool
-            | "integer" -> Integer
-            | "single_select" -> SingleSelect
-            | "multiple_select" -> MultipleSelect
-            | "score" -> Score
+            | "Float" -> Float
+            | "Count" -> Count
+            | "Bool" -> Bool
+            | "Integer" -> Integer
+            | "SingleSelect" -> SingleSelect
+            | "MultipleSelect" -> MultipleSelect
+            | "Score" -> Score
             | _ -> "Invalid AnswerType. Value: " + s |> failwith
         override this.ToString() =
             match this with
-            | Float -> "float"
-            | Count -> "count"
-            | Bool -> "bool"
-            | Integer -> "integer"
-            | SingleSelect -> "single_select"
-            | MultipleSelect -> "multiple_select"
-            | Score -> "score"
+            | Float -> "Float"
+            | Count -> "Count"
+            | Bool -> "Bool"
+            | Integer -> "Integer"
+            | SingleSelect -> "SingleSelect"
+            | MultipleSelect -> "MultipleSelect"
+            | Score -> "Score"
 
     type Interval = {
         UoM: string
@@ -87,6 +88,19 @@ module Questions =
         | SingleSelect of string
         | MultipleSelect of string list
     with
+    
+        static member splitToken = " | "
+        override this.ToString() =
+            match this with
+            | NA s -> "NA " + s
+            | Bool b -> "Bool " + b.ToString()
+            | Float f -> "Float " + f.ToString()
+            | Count c -> "Count " + c.ToString()
+            | SingleSelect v -> "SingleSelect " + v
+            | MultipleSelect strings ->
+                let values = strings |> List.fold (fun r s -> r + s + AnswerContent.splitToken) AnswerContent.splitToken
+                "MultipleSelect " + values
+                
         static member JsonObjCodec =
             Bool <!> jreq "Answer" (function Bool(v) -> Some v | _ -> None)            
             <|> (Count <!> jreq "Answer" (function Count v -> Some v | _ -> None))            
@@ -94,6 +108,20 @@ module Questions =
             <|> (SingleSelect <!> jreq "Answer" (function SingleSelect s -> Some s | _ -> None))
             <|> (MultipleSelect <!> jreq "Answer" (function MultipleSelect xs -> Some xs | _ -> None))
             <|> (NA <!> jreq "Answer" (function NA _ -> Some "NA" | _ -> None))
+    
+        static member FromString (s:string) =
+            match toTitleCase s with
+            | _ when s.StartsWith("NA") -> NA (s.Replace("NA ", "")) 
+            | _ when s.StartsWith("Bool") -> Bool (Boolean.Parse (s.Replace("Bool ", "")))
+            | _ when s.StartsWith("Float") -> Float (Double.Parse(s.Replace("Float ", "")))
+            | _ when s.StartsWith("Count") -> Count (Int32.Parse(s.Replace("Count ", "")))
+            | _ when s.StartsWith("SingleSelect") -> SingleSelect (s.Replace("SingleSelect ", ""))
+            | _ when s.StartsWith("MultipleSelect") ->
+                let valuesList = List.ofArray(s.Replace("MultipleSelect ", "").Split(AnswerContent.splitToken))
+                let filteredList = valuesList |> List.filter (fun s -> s.Length > 0)
+                MultipleSelect (filteredList)
+            | _ -> "Invalid AnswerContent Case: " + s |> failwith
+
     
     type Answer = {
         Id: string

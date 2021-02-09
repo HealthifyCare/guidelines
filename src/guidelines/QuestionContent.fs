@@ -7,7 +7,7 @@ module QuestionContent =
     open Questions
     open System
     open Types
-    open RoadmapGeneratorUtils
+    open GeneratorsUtils
     open RandomEntityGenerator
     
     let contentMedicalConditionICD icd description =

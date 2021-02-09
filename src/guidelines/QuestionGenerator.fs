@@ -7,7 +7,7 @@ module QuestionGenerator =
     open GuidelinesGlobal
     open QuestionContent
     open Questions
-    open RoadmapGeneratorUtils
+    open GeneratorsUtils
     open RandomEntityGenerator
 
     let biometricRuleToQuestion qid (br: BiometricRules) =
@@ -271,30 +271,31 @@ module QuestionGenerator =
                 | Some q -> q
                 | None -> {| evals.[0] with Eval = Some false |}
          
-    let rec generateNextAction (user: User) (selectionRules: SelectionRules) =
+    let rec generateNextAction (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
         match selectionRules with
         | Decision decision -> 
             match generateNextQuestion user decision.LogicalRules with
-            | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction user decision.Branches.Yes
-            | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction user decision.Branches.No
+            | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction guidelineId user decision.Branches.Yes 
+            | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction guidelineId user decision.Branches.No 
             | res ->
                 let qid = generateRandomID() |> string
                 Some 
-                    {| 
-                        QuestionId = qid; 
+                    {   QuestionId = qid
+                        SourceGuidelineId = guidelineId
                         Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
-                        BiometricRules = res.NextQuestionSubject.Value 
-                    |}
+                        BiometricRules = res.NextQuestionSubject.Value
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+                    }
         // TODO: Are all of the Decisions picked up here or is it always just the first one ??
         //Only first one - I think the plan is for the other decisions to be picked up in the next Qs
-        | Manifold sr -> sr |> List.tryPick (generateNextAction user)
+        | Manifold sr -> sr |> List.tryPick (generateNextAction guidelineId user)
         | _ -> None
 
     let rec retrieveNextQuestion (user: User) (guidelineId: int) =
         match guidelineId with
         | _ when guidelineId >= GUIDELINES_DATA.Length -> None
         | _ -> 
-            match generateNextAction user GUIDELINES_DATA.[guidelineId].Guideline with
+            match generateNextAction guidelineId user GUIDELINES_DATA.[guidelineId].Guideline with
             | None -> retrieveNextQuestion user (guidelineId + 1)
-            | Some x -> Some {| QuestionContext = x; CurrentGuidelineId = guidelineId |}
+            | Some questionStore -> Some {| QuestionContext = questionStore; CurrentGuidelineId = guidelineId |}
 

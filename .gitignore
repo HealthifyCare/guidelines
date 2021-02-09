@@ -368,3 +368,10 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/.gitignore
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/.idea.guidelines.dir.iml
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/encodings.xml
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/indexLayout.xml
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/misc.xml
+/src/guidelines/.idea/.idea.guidelines.dir/riderModule.iml
+/src/guidelines/.idea/.idea.guidelines.dir/.idea/vcs.xml

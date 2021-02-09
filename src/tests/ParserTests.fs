@@ -117,61 +117,6 @@ type ParserTests(output: ITestOutputHelper) =
         Assert.True((expectedValidCodes = actualValidCodes))
         
     [<Fact>]
-    let ``Testing - parseICD`` () =
-        
-        (* This was Marius' implementation - for now we maintain it here *)
-        
-        let parseICD_old (s: string) =
-            match s with
-            | x when x.Contains("[") && x.Contains("]") && x.Contains(":") ->
-                let [|code; description|] = x.Replace("[", "").Replace("]", "").Split(":")
-                {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
-            | _ -> None
-       
-        let inputICD = [
-                        "[Z17: Description Text Here]";
-                        "[D04.5: Description Text Here]";
-                        "[G42:Description Text Here]";
-                        "[  C17.2   :   Description Text Here    ]";
-                        "[ F99 :Description Text Here ]";
-                        "[Z17.21: Description Text Here]";
-                        "[Z17.21 Description Text Here]";
-                        "[Z7: Description Text Here]";
-                        "[Z: Description Text Here]";
-                        "[777: Description Text Here]";
-                        "[zZz: Description Text Here]";
-                        "[z89: Description Text Here]";
-                        "[z89..234 Description Text Here]";
-                        "[Z17.6.2.34 Description Text Here]";
-                        "[Z178 Test Description Here]";
-                        "[Z178.98 Description Text Here]";
-                        ]
-        
-        let expectedICD = [{Code = "Z17"; Description = "Description Text Here"} |> Some;
-                            {Code = "D04.5"; Description = "Description Text Here"} |> Some;
-                            {Code = "G42"; Description = "Description Text Here"} |> Some;
-                            {Code = "C17.2"; Description = "Description Text Here"} |> Some;
-                            {Code = "F99"; Description = "Description Text Here"} |> Some;
-                            {Code = "Z17.21"; Description = "Description Text Here"} |> Some;
-                            None;
-                            {Code = "Z7"; Description = "Description Text Here"} |> Some;
-                            {Code = "Z"; Description = "Description Text Here"} |> Some;
-                            {Code = "777"; Description = "Description Text Here"} |> Some;
-                            {Code = "ZZZ"; Description = "Description Text Here"} |> Some;
-                            {Code = "Z89"; Description = "Description Text Here"} |> Some;
-                            None; None; None; None;]
-        
-        let beforeICD = inputICD |> List.map(fun codeToken -> parseICD_old codeToken)
-        let actualICD = inputICD |> List.map(fun codeToken -> parseICD codeToken)
-        
-        writeActual actualICD
-        writeActual beforeICD
-        writeExpected expectedICD
-        
-        Assert.True((expectedICD = actualICD))
-        Assert.True((beforeICD = actualICD))
-        
-    [<Fact>]
     let ``Testing - parseMedicalCondition`` () =
         let inputStrings = [
             "High Blood Pressure"
@@ -278,7 +223,12 @@ type ParserTests(output: ITestOutputHelper) =
         let inputGrade = GradeB
         let inputText = "[GR.00050: Urine culture]"
         let inputPeriodicity = "every 2 years"
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"        
         
         let actualParsedRecommendation = parseRecommendation inputGrade inputText inputPeriodicity inputPath 
         
@@ -300,7 +250,13 @@ type ParserTests(output: ITestOutputHelper) =
     let ``Testing - parseTerminator`` () =
         let inputGrades = [Some GradeA; None; Some GradeB; None]
         let inputString = ["[GR.00050: Urine culture]"; "Rejection"; "Rejection"; "Urine culture"]
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            
         let inputPaths = [inputPath; inputPath; inputPath; inputPath]
         
         let expectedParsedTerminator = [GuidelineProposal (Recommendation { ID = "GR.00050"; Type = Screening; Grade = GradeA
@@ -335,7 +291,12 @@ type ParserTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - parseRawRecommendation`` () =
         let inputRecommendations: GuidelineRecommendation = Raw({ Text = "[GR.00050: Urine culture]"; Grade = NoGrade })
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
         
         let actualParsedRecommendation = parseRawRecommendation (inputRecommendations, inputPath)
         
@@ -355,8 +316,14 @@ type ParserTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - guidelineParser`` () =
-        let inputPath = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
-        //let inputPath = __SOURCE_DIRECTORY__ + @"\..\..\..\HBP-Experiments\HBP-Experiments.csv"
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
+        
+        printf "%s" __SOURCE_DIRECTORY__
         
         let actualParsedGuideline = guidelineParser inputPath
         

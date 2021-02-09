@@ -14,7 +14,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         (DATADIR |> loadPaths).[index].GuidelinePath
         
     [<Fact>]
-    let ``Testing - Lung Cancer Screening.csv`` () =
+    let ``Testing - Lung Cancer Screening`` () =
         // TODO: Warnings
         let logicalRules3 = OR(
                                 Singlet(MedicalCondition(MedicalCondition.Other("F17.21 Nicotine dependence, cigarettes"))),
@@ -64,7 +64,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
     
     [<Fact>]
-    let ``Testing - Prevention of Dental Caries.csv`` () =
+    let ``Testing - Prevention of Dental Caries`` () =
         
         let recommendation1 = { ID = "Z29.3"
                                 Type = Treatment
@@ -142,7 +142,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
     
     [<Fact>]
-    let ``Testing - Chlamydia and Gonorheea Screening.csv`` () =
+    let ``Testing - Chlamydia and Gonorheea Screening`` () =
         
         let multiple1 = {ID = "GR.00041" 
                          Type = Screening;
@@ -242,7 +242,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Diet and Physical Activity for Adults Without Known Risk Factors.csv`` () =
+    let ``Testing - Diet and Physical Activity for Adults Without Known Risk Factors`` () =
 
         let multiple1 = { ID = "Z71.3"
                           Type = Behavior;
@@ -299,7 +299,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Vision in Children Ages 6 Months to 5 Years.csv`` () =
+    let ``Testing - Vision in Children Ages 6 Months to 5 Years`` () =
 
         let expectedGuideline =
                 Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -346,7 +346,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Tuberculosis Screening.csv`` () =
+    let ``Testing - Tuberculosis Screening`` () =
 
         let expectedGuideline =
                  Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -412,7 +412,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Preeclampsia.csv`` () =
+    let ``Testing - Preeclampsia`` () =
 
         let expectedGuideline =
                           Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -445,7 +445,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Diet and Physical Activity for Adults with Risk Factors.csv`` () =
+    let ``Testing - Diet and Physical Activity for Adults with Risk Factors`` () =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {   ID = "Z71.6"
                                                                       Type = Behavior;
@@ -604,7 +604,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Gestational Diabetes Mellitus.csv`` () =
+    let ``Testing - Gestational Diabetes Mellitus`` () =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation{ ID = "GR.00045"
                                                                    Type = Screening;
@@ -663,7 +663,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Osteoporosis Screening.csv`` () =
+    let ``Testing - Osteoporosis Screening`` () =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00032"
                                                             Type = Screening;
@@ -783,7 +783,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Obesity in Children and Adolescents.csv`` () =
+    let ``Testing - Obesity in Children and Adolescents`` () =
         
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -822,7 +822,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
             
     [<Fact>]
-    let ``Testing - Cancer (Genetic testing).csv`` () =
+    let ``Testing - Cancer (Genetic testing)`` () =
         
         let expectedGuideline =
              Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -855,7 +855,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]
-    let ``Testing - Screening for Depression in Children and Adolescents.csv`` () =
+    let ``Testing - Screening for Depression in Children and Adolescents`` () =
         
         let expectedGuideline =
              Decision {| Branches = {| No = RejectionWithGrade NoGrade
@@ -917,7 +917,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Unhealthy Alcohol Use.csv`` () =
+    let ``Testing - Unhealthy Alcohol Use`` () =
         
         let expectedGuideline =
               Decision {| Branches = {| No = Rejection;
@@ -952,7 +952,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]      
-    let ``Testing - HBP.csv`` () =
+    let ``Testing - HBP`` () =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00026"
                                                             Type = Screening;
@@ -1056,7 +1056,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Colorectal Cancer Screening.csv`` () =
+    let ``Testing - Colorectal Cancer Screening`` () =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00002"
                                                             Type = Screening;
@@ -1170,7 +1170,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Tobacco Smoking Cessation (Unique).csv`` () =
+    let ``Testing - Tobacco Smoking Cessation (Unique)`` () =
         
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -1240,7 +1240,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults.csv`` () =
+    let ``Testing - Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults`` () =
         
         let guidelineProposal1 = GuidelineProposal(Multiple [{ ID = "Z71.3"
                                                                Type = Behavior;
@@ -1362,7 +1362,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Intimate Partner Violence Elder Abuse and Abuse of Vulnerable Adults.csv`` () =
+    let ``Testing - Intimate Partner Violence Elder Abuse and Abuse of Vulnerable Adults`` () =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ ID = "GR.00021"
                                                              Type = Screening;
@@ -1436,7 +1436,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Prevention of Falls in Community-dwelling Older Adults.csv`` () =
+    let ``Testing - Prevention of Falls in Community-dwelling Older Adults`` () =
         
         let manifold1 = Manifold [GuidelineProposal(Recommendation { ID = "GR.00036"
                                                                      Type = Behavior;
@@ -1495,7 +1495,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Rh(D) incompatibility (v2).csv`` () =
+    let ``Testing - Rh(D) incompatibility (v2)`` () =
         
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                   Yes = GuidelineProposal(Recommendation { ID = ""
@@ -1749,7 +1749,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
     
     [<Fact>]   
-    let ``Testing - Adult Depression Screening.csv`` () =
+    let ``Testing - Adult Depression Screening`` () =
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = GuidelineProposal(Recommendation { ID = "GR.00039"
                                                                                           Type = Screening;
@@ -1822,7 +1822,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Cancer (Tobacco use prevention).csv`` () =
+    let ``Testing - Cancer (Tobacco use prevention)`` () =
 
         let expectedGuideline =
               Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -1852,7 +1852,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Diabetes.csv`` () =
+    let ``Testing - Diabetes`` () =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation { ID = ""
                                                                     Type = Screening;
@@ -1920,8 +1920,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         Assert.True((expectedGuideline = actualGuideline))
         
-    [<Fact>]
-    let ``Testing - Hepatitis B Screening.csv`` () =
+    [<Fact>]   
+    let ``Testing - Hepatitis B Screening`` () =
         
         let manifold1 =  Manifold [GuidelineProposal(Recommendation { ID = "GR.00051"
                                                                       Type = Screening;
@@ -2052,7 +2052,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - HIV.csv`` () =
+    let ``Testing - HIV`` () =
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "new sex partners")),
                              OR(Singlet(MedicalCondition(MedicalCondition.Other "man who has sex with men")),
@@ -2132,7 +2132,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Abdominal Aortic Aneurysm.csv`` () =
+    let ``Testing - AbdominalAbdominal Aortic Aneurysm`` () =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {   ID = "BW40ZZZ"
                                                                       Type = Screening;
@@ -2209,7 +2209,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Screening for Hepatitis C Virus Infection in Adolescents and Adults.csv`` () =                        
+    let ``Testing - Screening for Hepatitis C Virus Infection in Adolescents and Adults`` () =                                            
         let guidelineProposal1 = GuidelineProposal(Recommendation {  ID = "Z11.59"
                                                                      Type = Screening;
                                                                      Grade = NoGrade;
@@ -2283,7 +2283,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Syphilis.csv`` () =
+    let ``Testing - Syphilis`` () =
         
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                 Yes = GuidelineProposal(Single [{ ID = "GR.00017"
@@ -2369,7 +2369,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
 
     [<Fact>]   
-    let ``Testing - Cervical Cancer.csv`` () =                      
+    let ``Testing - Cervical Cancer`` () =                      
                                   
         let manifold1 = Manifold [GuidelineProposal(Recommendation {  ID = "GR.00043"
                                                                       Type = Screening;
@@ -2469,7 +2469,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Asymptomatic Bacteriuria.csv`` () =                      
+    let ``Testing - Asymptomatic Bacteriuria`` () =                      
 
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade GradeD;
@@ -2498,7 +2498,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
     
     [<Fact>]       
-    let ``Testing - Prostate Cancer.csv`` () =                      
+    let ``Testing - Prostate Cancer`` () =                      
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z12.5"
                                                                    Type = Screening;
@@ -2540,7 +2540,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
             
     [<Fact>]       
-    let ``Testing - Sexually Transmited Disease.csv`` () =                      
+    let ``Testing - Sexually Transmited Disease`` () =                      
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z70"
                                                                    Type = Behavior;
@@ -2592,7 +2592,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
        
     [<Fact>]       
-    let ``Testing - Skin Cancer.csv`` () =                      
+    let ``Testing - Skin Cancer`` () =                      
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "GR.00001"
                                                                    Type = Behavior;
@@ -2644,7 +2644,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]  
-    let ``Testing - Breast Cancer.csv`` () =                      
+    let ``Testing - Breast Cancer`` () =                      
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z12.31"
                                                                    Type = Screening;
@@ -2700,7 +2700,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
     
     [<Fact>]  
-    let ``Testing - Breastfeeding Supporting Intervention.csv`` () =
+    let ``Testing - Breastfeeding Supporting Intervention`` () =
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Breastfeeding contraindications")),
                                OR(Singlet(MedicalCondition(MedicalCondition.Other "Child with Metabolic condition")),
@@ -2736,7 +2736,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]  
-    let ``Testing - Perinatal Depression.csv`` () =
+    let ``Testing - Perinatal Depression`` () =
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "current depressive symptoms")),

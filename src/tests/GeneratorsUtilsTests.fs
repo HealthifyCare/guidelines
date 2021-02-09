@@ -1,4 +1,4 @@
-module RoadmapGeneratorUtilTests
+module GeneratorsUtilsTests
 
 open System
 open FSharpPlus
@@ -7,58 +7,14 @@ open Xunit
 open Xunit.Abstractions
 
 open Guidelines
-open RoadmapGeneratorUtils
+open GeneratorsUtils
 open Types
 
-type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
+type GeneratorsUtilsTests(output: ITestOutputHelper) =
         
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
-    [<Fact>]
-    let ``Testing - getAge'`` () =
-        
-        //TODO - clarify how datetime will come from front-end
-        //http://www.fssnip.net/1G/title/Calculating-Age - source of Marius' function
-        
-        let referenceDateString : string = "11/27/2020"            
-        let birthDatesString : string list = ["4/26/1987"; "5/5/1993"; "5/10/2020"; "12/26/1987"; "12/26/2025"]
-        
-        let inputReferenceDate = DateTime.Parse(referenceDateString, System.Globalization.CultureInfo.InvariantCulture)
-        let inputBirthDates = [for date in birthDatesString do yield DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture)]
-                
-        let expectedAge = [Years 33.586073059360730593607305936M;
-                           Years 27.560273972602739726027397260M;
-                           Years 0.5465753424657534246575342466M;
-                           Years 32.919406392694063926940639270M;
-                           Years 0M]
-        
-        let actualAge = inputBirthDates |> List.map(fun inputDate -> getAge' inputReferenceDate inputDate)
-        
-        writeExpected expectedAge
-        writeActual actualAge
-        
-        Assert.True((expectedAge = actualAge))
-        
-//    [<Fact>]
-//    let ``Testing - getAge - impure function`` () =
-//        let InputBirthDatesString : string list = ["4/26/1987"; "5/5/1993"; "5/10/2020"; "4/2/1987"; "12/2/1987"]
-//        let InputBirthDates = [for date in InputBirthDatesString do yield DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture)]
-//        
-//        let calculateExpected (inputDates: DateTime list) =
-//            let dateNow = DateTime.Now
-//            [for date in inputDates -> Years (decimal dateNow.Year - decimal date.Year)]
-//        
-//        let expectedAge = [33, 27, 0, 33, 32]
-//        let expected = calculateExpected InputBirthDates
-//      
-//        let actualAge = InputBirthDates |> List.map(fun g -> getAge g)
-//        
-//        write_obj expected
-//        write_obj actualAge
-//        
-//        Assert.True(5 = 5)
-
     [<Fact>]
     let ``Testing - comparatorCheck`` () =
         let inputComparators: Comparator list = [GreaterThan; LowerThan; LowerThanOrEqual;
@@ -95,8 +51,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -116,8 +75,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -137,14 +99,17 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
-            Biometrics = [{| BiometricType = BiometricType.FromString "Glycemia";
+            Biometrics = [{ BiometricType = BiometricType.FromString "Glycemia";
                              BiometricMeasure = { Value = Decimal 100; UoM = Some "mg/dl" };
-                             LastMod = 637424640000000000L |}]
+                             LastMod = 637424640000000000L }]
         }
         
         let user4 = {
@@ -160,14 +125,17 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
-            Biometrics = [{| BiometricType = BiometricType.FromString "Glycemia";
+            Biometrics = [{ BiometricType = BiometricType.FromString "Glycemia";
                              BiometricMeasure = { Value = Decimal 100; UoM = Some "mg/dl" };
-                             LastMod = 637424640000000000L |}]
+                             LastMod = 637424640000000000L }]
         }
         
         let user5 = {
@@ -183,8 +151,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -204,8 +175,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -225,8 +199,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -247,10 +224,13 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
-            MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                   LastMod = 637424640000000000L|}]
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
+            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                   LastMod = 637424640000000000L} ]
             RejectedMedicalConditions = []
             Scores = []
             Biometrics = []
@@ -269,12 +249,15 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
-            RejectedMedicalConditions = [{|RejectedMedicalCondition = ICD({Code = "Z12.4";
+            RejectedMedicalConditions = [{RejectedMedicalCondition = ICD({Code = "Z12.4";
                                                        Description = "Encounter for screening for malignant neoplasm of cervix"});
-                                   LastMod = 637424640000000000L|}]
+                                   LastMod = 637424640000000000L}]
             Scores = []
             Biometrics = []
         }
@@ -292,8 +275,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -313,8 +299,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -334,12 +323,15 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
-            Biometrics = [{|BiometricType = DBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "Hg"}; LastMod = 600851475143L|}]
+            Biometrics = [{BiometricType = DBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "Hg"}; LastMod = 600851475143L}]
         }
         
         let user13 = {
@@ -355,11 +347,14 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
-            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Scores = [{ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L}]
             Biometrics = []
         }
         
@@ -376,11 +371,14 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
-            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Scores = [{ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L}]
             Biometrics = []
         }
         
@@ -397,8 +395,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -449,8 +450,11 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
             Scores = []
@@ -470,11 +474,14 @@ type RoadmapGeneratorUtilsTests(output: ITestOutputHelper) =
                 Value = Decimal 1.93
                 UoM = Some "m"
             }
-            LastSeedMod = 600851475143L
+            LastMod = 600851475143L
             Age = Years 34M
+            RoadmapStatus = Complete
+            LastProcessedGuidelineId = 0
+            QuestionsStore = []
             MedicalConditions = []
             RejectedMedicalConditions = []
-            Scores = [{|ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L|}]
+            Scores = [{ScoreType = BMI; ScoreMeasure = Decimal 26.8; LastMod = 600851475143L}]
             Biometrics = []
         }
         

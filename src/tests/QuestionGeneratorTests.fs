@@ -208,6 +208,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                             Country = "Romania"
+                            Age = Years 34M
                             Sex = Male
                             Weight = {
                                 Value = Decimal 100
@@ -217,16 +218,19 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
-                            Age = Years 34M
-                            MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                                   LastMod = 637424640000000000L|}]
+                            LastMod = 600851475143L
+                            RoadmapStatus = Complete
+                            LastProcessedGuidelineId = 0
+                            QuestionsStore = []
+                            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                                   LastMod = 637424640000000000L}]
                             RejectedMedicalConditions = []
                             Scores = []
                             Biometrics = []
                           }
             let user2 = {
                             Id = "user2"
+                            Age = Years 34M
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                             Country = "Romania"
                             Sex = Male
@@ -238,13 +242,15 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
-                            Age = Years 34M
-                            MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                                   LastMod = 637424640000000000L|}]
+                            LastMod = 600851475143L
+                            RoadmapStatus = Complete
+                            LastProcessedGuidelineId = 0
+                            QuestionsStore = []
+                            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                                   LastMod = 637424640000000000L}]
                             RejectedMedicalConditions = []
                             Scores = []
-                            Biometrics = [{|BiometricType = SBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L|}]
+                            Biometrics = [{ BiometricType = SBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L}]
                           }
             let users = [user1; user2; user1; user2; user1; user1; user1; user1; user2; user2; user1; user2; user2
                          user1; user1]
@@ -313,6 +319,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                             Country = "Romania"
+                            Age = Years 34M
                             Sex = Male
                             Weight = {
                                 Value = Decimal 100
@@ -322,10 +329,12 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                 Value = Decimal 1.93
                                 UoM = Some "m"
                             }
-                            LastSeedMod = 600851475143L
-                            Age = Years 34M
-                            MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                                   LastMod = 637424640000000000L|}]
+                            LastMod = 600851475143L
+                            RoadmapStatus = Complete
+                            LastProcessedGuidelineId = 0
+                            QuestionsStore = []
+                            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                                   LastMod = 637424640000000000L}]
                             RejectedMedicalConditions = []
                             Scores = []
                             Biometrics = []
@@ -370,10 +379,11 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
                                                    |}]
             
+            let sourceGuidelineIds = [0; 0; 0; 0]
             let inputUsers = [user1; user1; user1; user1]
             let inputSelectionRules = [selectionRule1; selectionRule2; selectionRule3; selectionRule4]
             
-            let actualAction = List.map2 generateNextAction inputUsers inputSelectionRules
+            let actualAction = List.map3 generateNextAction sourceGuidelineIds inputUsers inputSelectionRules
             
             writeActual actualAction
             
@@ -404,6 +414,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                         Id = "user1"
                         DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                         Country = "Romania"
+                        Age = Years 34M
                         Sex = Male
                         Weight = {
                             Value = Decimal 100
@@ -413,10 +424,12 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Value = Decimal 1.93
                             UoM = Some "m"
                         }
-                        LastSeedMod = 600851475143L
-                        Age = Years 34M
-                        MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                               LastMod = 637424640000000000L|}]
+                        LastMod = 600851475143L
+                        RoadmapStatus = Complete
+                        LastProcessedGuidelineId = 0
+                        QuestionsStore = []
+                        MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                               LastMod = 637424640000000000L }]
                         RejectedMedicalConditions = []
                         Scores = []
                         Biometrics = []
@@ -425,6 +438,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                         Id = "user1"
                         DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                         Country = "Romania"
+                        Age = Years 34M
                         Sex = Male
                         Weight = {
                             Value = Decimal 100
@@ -434,15 +448,17 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Value = Decimal 1.93
                             UoM = Some "m"
                         }
-                        LastSeedMod = 600851475143L
-                        Age = Years 34M
-                        MedicalConditions = [{|MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                               LastMod = 637424640000000000L|}]
+                        LastMod = 600851475143L
+                        RoadmapStatus = Complete
+                        LastProcessedGuidelineId = 0
+                        QuestionsStore = []
+                        MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+                                               LastMod = 637424640000000000L }]
                         RejectedMedicalConditions = []
                         Scores = []
-                        Biometrics = [{|BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L|}]
+                        Biometrics = [{ BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L}]
                       }
-            let user3 = {user2 with Biometrics = [{|BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 150; UoM = Some "mmHg"}; LastMod = 600851475143L|}]}
+            let user3 = {user2 with Biometrics = [{ BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 150; UoM = Some "mmHg"}; LastMod = 600851475143L }]}
             
             let inputUsers = [user1; user1; user2; user3]
             let inputIds = [500; 15; 15; 15]

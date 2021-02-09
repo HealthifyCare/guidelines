@@ -1,7 +1,25 @@
 namespace Guidelines
+
+open System.Collections.Generic
+
 [<AutoOpen>]
 module Utils =
+    
     open System
+    open System.Text
+    open ShapeDataHelper
+    
+    type OS =
+        | OSX            
+        | Windows
+        | Linux
+        
+    let getOS = 
+        match int Environment.OSVersion.Platform with
+        | 4 | 128 -> Linux
+        | 6       -> OSX
+        | _       -> Windows
+        
     let splitListAtElement splitElement xs =
         let rec hfun xs acc =
             match xs with
@@ -38,5 +56,21 @@ module Utils =
             | x when x.StartsWith("[") && x.EndsWith("]") -> x.WithDroppedExtremes
             | x -> x
 
-    
+    let getDateTimeNow =
+        DateTime.Now    
 
+    let toTitleCase = Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase
+    
+    let isICD10_CM input =
+        RegularExpressions.Regex.Match(trim input, ICD10_CM_PATTERN).Success
+        
+    let isICD10_PCS input =
+        RegularExpressions.Regex.Match(trim input, ICD10_PCS_PATTERN).Success
+        
+    type MapComparator() =
+        interface IEqualityComparer<Map<string, Object>> with
+            member this.Equals (x, y) =
+                x = y
+                
+            member this.GetHashCode x =
+                raise (NotImplementedException())

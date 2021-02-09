@@ -3,21 +3,21 @@ module Api
 open System
 open System.IO
 
+open Giraffe
 open Microsoft.AspNetCore.Builder
 open Microsoft.AspNetCore.Cors.Infrastructure
 open Microsoft.AspNetCore.Hosting
 open Microsoft.Extensions.Logging
 open Microsoft.Extensions.DependencyInjection
 open Microsoft.AspNetCore.Http
-
-open Giraffe
+open FSharp.Control.Tasks.V2.ContextInsensitive
 
 open FirebaseAdmin
 open FirebaseAdmin.Auth
 
 open Google.Apis.Auth.OAuth2
 
-open Handler
+open ProcessorHandler
 
 // firbase auth
 // Solution Hint: https://googleapis.dev/dotnet/Google.Apis.Auth/1.44.1/api/Google.Apis.Auth.OAuth2.GoogleCredential.html#Google_Apis_Auth_OAuth2_GoogleCredential_GetApplicationDefaultAsync_System_Threading_CancellationToken_
@@ -72,7 +72,6 @@ let validateApiKey (ctx : HttpContext) =
     
 // TODO: Firebase storing and getting user state
 // TODO: token only per request. 
-let mutable USER_ID = ""
 
 let validateToken (ctx: HttpContext) =
     match ctx.TryGetRequestHeader "Authorization" with
@@ -81,14 +80,17 @@ let validateToken (ctx: HttpContext) =
             let tokenCode = (token.Split ' ').[1]
             async {
                 let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
-                USER_ID <- decodedToken.Uid
-                printf "%s" USER_ID
                 return true
             } 
             |> Async.RunSynchronously           
         with 
             | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> false
-            | _ -> false
+            | _ ->
+                printf "Failed to retrieve token from Firestore!"
+                false
+    | _ ->
+        printf "validateToken - Authorization Field not present in Header!"
+        false
     //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
 
 let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - Invalid Key."
@@ -96,28 +98,33 @@ let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - Invalid Fi
 
 let requiresValidToken = authorizeRequest validateToken accessDeniedToken
 let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
+  
+let getUserId (handleUserState : string -> HttpHandler) =
+    fun (next: HttpFunc) (ctx: HttpContext) ->
+        task {
+            match ctx.TryGetRequestHeader "Authorization" with
+            | Some token -> 
+                try
+                    let tokenCode = (token.Split ' ').[1]
+                    let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
+                    return! handleUserState decodedToken.Uid next ctx 
+                with 
+                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> return None
+                    | _ ->
+                        printf "Failed to decode UserId from Firestore!"
+                        return None
+            | None ->
+                printf "getUserId - Authorization Field not present in Header!"
+                return None
+        }
 
 let webApp =
     choose [       
-        GET >=> requiresApiKey >=> requiresValidToken >=>
-            choose [
-                route "/" >=> indexHandler                
-                route "/isup" >=> isUpHandler
-                route "/sample/randomuser" >=> handleRandomUser
-                route "/sample/userseed" >=> handleGenerateUserSeed   
-                routef "/user/state/%s" handleUserState
-                routef "/nextquestion/%s" handleNextQuestion
-                routef "/roadmap/%s" handleRoadmap                
-                route "/guidelines" >=> handleGuidelines              
-                route "/users" >=> handleRetrieveAllUsers
-            ]
-        POST >=> requiresApiKey >=> requiresValidToken >=>
-            choose [
-                route "/user/create" >=> handleNewUser
-                route "/user/delete" >=> handleDeleteUser
-                route "/user/update" >=> handleUpdateUser
-            ]
-        setStatusCode 404 >=> text "Not Found" ]
+        requiresApiKey >=> requiresValidToken >=> choose [
+                GET >=> choose [route "/isUp" >=> isUpHandler]
+                POST >=> choose [route "/nextQuestion" >=> getUserId handleNextQuestion]
+        ]
+        RequestErrors.NOT_FOUND "Not Found" ]
 
 // ---------------------------------
 // Error handler

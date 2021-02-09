@@ -2,10 +2,11 @@ namespace Guidelines
 module Parser =
     open Types
     open System
-    open System.Text
     open ShapeDataHelper
-    open FSharp.Data
-    open Tokenizer    
+    open Tokenizer
+    open Utils
+    open FileUtils
+    open TypesUtils
 
     let parseComparator (s: string) =    
         let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
@@ -40,32 +41,6 @@ module Parser =
             | "f" -> Sex Female |> Some
             | x -> Sex (Other x) |> Some
         | _ -> None
-
-    let isICD10_CM input =
-        RegularExpressions.Regex.Match(trim input, ICD10_CM_PATTERN).Success
-        
-    let isICD10_PCS input =
-        RegularExpressions.Regex.Match(trim input, ICD10_PCS_PATTERN).Success 
-        
-    let parseICD (s: string) =
-        try
-            match s with
-            | t when t.Contains(LEFT_BRACKET) && t.Contains(RIGHT_BRACKET) ->
-                match t with
-                | c ->
-                    if c.Contains(ICD_DELIMITER) then
-                        let [|code; description|] = c.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
-                        if isICD10_CM code then
-                            {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
-                        elif isICD10_PCS code then
-                            {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
-                        else
-                            raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
-                    else
-                        raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
-            | _ -> None
-        with
-        | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None 
     
     let parseMedicalCondition (s: string) =
         // printfn "%A" s
@@ -163,8 +138,6 @@ module Parser =
             | _ -> failwith ("Unmatched token: " + (tokens |> string))
             
         hfun tokens
-
-    let toTitleCase = Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase
     
     let parseGrade (s: string) =
         match toTitleCase s with
