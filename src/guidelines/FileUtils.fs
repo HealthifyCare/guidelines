@@ -2,6 +2,7 @@ namespace Guidelines
 
 [<AutoOpen>]
 module FileUtils =
+    open System
     open System.IO
 
     [<Literal>]

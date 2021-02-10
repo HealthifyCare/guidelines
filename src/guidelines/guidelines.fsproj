@@ -23,6 +23,7 @@
     <Compile Include="GeneratorsUtils.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RecommendationGenerator.fs" />
+    <Compile Include="QuestionContent.fs" />
     <Compile Include="QuestionGenerator.fs" />
     <Compile Include="RequestProcessor.fs" />
     <!-- Program.fs is a place to test code parts. -->

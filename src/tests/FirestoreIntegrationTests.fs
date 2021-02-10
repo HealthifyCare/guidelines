@@ -24,7 +24,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     let createTestUser numberOfQuestions =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
         // TODO Check why does it need UTC transform
-        let dateOfBirth = DateTime.Parse("04/22/1990").ToUniversalTime()
+        let dateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
+        
         let country = "Romania"
         let age = getAge dateOfBirth
         let sex = Male
@@ -91,6 +92,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     let compareUsers (actualUserRaw:Result<User,string>) expectedUser =
         match actualUserRaw with
         | Success actualUser ->
+            writeActual actualUser
+            writeExpected expectedUser
             Assert.Equal(expectedUser, actualUser)
         | Failure f ->
             Assert.Equal(false, true)

@@ -2132,7 +2132,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Abdominal Aortic Aneurysm`` () =
+    let ``Testing - AbdominalAbdominal Aortic Aneurysm`` () =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {   ID = "BW40ZZZ"
                                                                       Type = Screening;

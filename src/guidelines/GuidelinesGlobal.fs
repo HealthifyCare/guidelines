@@ -65,13 +65,14 @@ module GuidelinesGlobal =
             | Any rules -> rules |> List.collect hfun
             | All rules -> rules |> List.collect hfun
             | Not rule -> hfun rule
-            | Singlet rule -> match rule with
-                                | MedicalCondition mc -> [mc]
-                                | Age (c, am) -> []
-                                | Glycemia (c, bm) -> []
-                                | Biometric (b, c, bm) -> []
-                                | Sex s -> []
-                                | Score (st, c, sm) -> []
+            | Singlet rule ->
+                match rule with
+                | MedicalCondition mc -> [mc]
+                | Age (c, am) -> []
+                | Glycemia (c, bm) -> []
+                | Biometric (b, c, bm) -> []
+                | Sex s -> []
+                | Score (st, c, sm) -> []
         
         lr |> hfun
     
