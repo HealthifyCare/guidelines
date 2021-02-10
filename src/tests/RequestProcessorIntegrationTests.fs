@@ -28,35 +28,38 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
         match userId with
         | Some userId -> 
             userConnector.deleteUser userId |> ignore
-            
-    [<Fact>]        
-    let ``RequestProcessor Integration Testing - William Oanta`` () =
-        
-        // User After Sign Up
-        let mutable userState = {
-            Id = "WilliamRichardOanta"
-            DateBirth = DateTime.Parse("04/22/1990").ToUniversalTime();
-            Country = "Romania";
-            Age = getAge(DateTime.Parse("04/22/1990"));
-            Sex = Male;
-            Weight = {Value = Decimal 82; UoM = Some "kg"};
-            Height = {Value = Decimal 182; UoM = Some "cm"};
-            LastMod = DateTimeOffset.Now.ToUnixTimeSeconds();
-            RoadmapStatus = Incomplete;
-            LastProcessedGuidelineId = 0;
-            QuestionsStore = [];
-            MedicalConditions = [];
-            RejectedMedicalConditions = [];
-            Scores = [];
-            Biometrics = [];
-        }
-        
-        clearDB(Some(userState.Id))
-        
-//        let respondToQuestion (question:SimpleQuestion): SimpleQuestion =
+//            
+//    [<Fact>]        
+//    let ``RequestProcessor Integration Testing - William Oanta`` () =
+//        
+//        // User After Sign Up
+//        let mutable userState = {
+//            Id = "WilliamRichardOanta"
+//            DateBirth = DateTime.Parse("04/22/1990").ToUniversalTime();
+//            Country = "Romania";
+//            Age = getAge(DateTime.Parse("04/22/1990"));
+//            Sex = Male;
+//            Weight = {Value = Decimal 82; UoM = Some "kg"};
+//            Height = {Value = Decimal 182; UoM = Some "cm"};
+//            LastMod = DateTimeOffset.Now.ToUnixTimeSeconds();
+//            RoadmapStatus = Incomplete;
+//            LastProcessedGuidelineId = 0;
+//            QuestionsStore = [];
+//            MedicalConditions = [];
+//            RejectedMedicalConditions = [];
+//            Scores = [];
+//            Biometrics = [];
+//        }
+//        
+//        clearDB(Some(userState.Id))
+//        
+//        let respondToQuestion (questionStore:QuestionStore): QuestionStore =
 //            // Respond to each user
-//            None
-        
+//            match questionStore.Question.Content with
+//            | "Is the following condition true in your case? Condition: Ever smoker" ->
+//                let answer = {questionStore.Question.AnswerRecipient with Content = AnswerContent.FromString "Bool true"}
+//                {questionStore with Question = {questionStore.Question with AnswerRecipient = answer} }
+//        
 //        let saveReadCompareUser (userState:User) =
 //            // Save User to Firestore
 //            userConnector.saveUser userState |> ignore
@@ -77,21 +80,23 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
 //            match nextQuestionResponseResult with
 //            | Success nextQuestionResponse ->
 //                // Get Question Response
-//                let questionResponse = respondToQuestion nextQuestionResponse
-//                
-//                // Update User
-//                let updatedUserResult = requestProcessor.PostAnsweredSimpleQuestion userState questionResponse
-//                match updatedUserResult with
-//                | Some updatedUser ->
-//                    userState <- updatedUser
+//                match nextQuestionResponse.NextQuestionStore with
+//                | Some nextQuestionStore ->
+//                    let questionResponse = respondToQuestion nextQuestionStore
+//                    let updatedUserResult = requestProcessor.PostAnsweredSimpleQuestion (userState, questionResponse)
+//                    
+//                    match updatedUserResult with
+//                    | Success updatedUser ->
+//                        userState <- updatedUser
+//                    // Save Read Compare User
+//                        saveReadCompareUser userState
+//                    | Failure f -> failwith f
+//                | None ->
+//                    // Update RoadmapStatus
+//                    userState <- {userState with RoadmapStatus = Complete}
 //                    // Save Read Compare User
 //                    saveReadCompareUser userState
-//                | None -> failwith "Error"
-//            | None ->
-//                // Update RoadmapStatus
-//                userState <- {userState with RoadmapStatus = Complete}
-//                // Save Read Compare User
-//                saveReadCompareUser userState
+//            | Failure f -> failwith f
 //        
 //        // Post-Setup
 //        clearDB(Some(userState.Id)) 
