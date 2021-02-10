@@ -25,7 +25,6 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
         // TODO Check why does it need UTC transform
         let dateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
-        
         let country = "Romania"
         let age = getAge dateOfBirth
         let sex = Male
