@@ -73,7 +73,7 @@ module RequestProcessor =
         member this.NextSimpleQuestion (userState:User):Result<NextQuestionResponse , string>=
             agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
             
-        member this.PostAnsweredSimpleQuestion (userId:UserId) (newQuestionStore:QuestionStore):Result<User, string> =
+        member this.PostAnsweredSimpleQuestion (userId:UserId, newQuestionStore:QuestionStore):Result<User, string> =
             (* Retrieve User *)
             let userResult = userConnector.readUser userId
             match userResult with
@@ -84,6 +84,9 @@ module RequestProcessor =
             | Failure f ->
                 printf "Failure: %s" f
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
+                
+        member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =
+            agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))    
         
         member this.Kill() = agent.Post KillRequestProcessor
 
