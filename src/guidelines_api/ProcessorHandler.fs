@@ -30,7 +30,7 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
             // Bind question
             let! questionStore = ctx.BindJsonAsync<QuestionStore>()
             // Update user based on answer
-            let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion guid questionStore
+            let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion (guid, questionStore)
             match updatedUserResult with
             | Success updatedUser ->
                 // Generate Next Question
