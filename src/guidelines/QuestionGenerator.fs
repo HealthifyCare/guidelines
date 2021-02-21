@@ -236,7 +236,7 @@ module QuestionGenerator =
         | AND(firstLogicalRule, secondLogicalRule) -> 
             let firstTopicOrAnswerOption = getNextQuestionTopicOrAnswer user firstLogicalRule
             match firstTopicOrAnswerOption with
-            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value -> getNextQuestionTopicOrAnswer user secondLogicalRules
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value -> getNextQuestionTopicOrAnswer user secondLogicalRule
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value -> topicOrAnswer
             | topicOrAnswer -> topicOrAnswer
 
