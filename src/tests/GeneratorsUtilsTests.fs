@@ -28,7 +28,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
         let expected = [true; true; true; true; true; true; true
                         false; false; false; false; false]
 
-        let actual = List.map3 comparatorCheck inputComparators inputX inputY
+        let actual = List.map3 compareValues inputComparators inputX inputY
         
         writeExpected expected
         writeActual actual
@@ -427,7 +427,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
         let expected = [Some true; Some false; Some true; Some false; None; Some false; Some true; Some true
                         Some false; None; None; Some true; Some true; Some false; None]
         
-        let actual = List.map2 checkBiometricRule inputUsers inputRules
+        let actual = List.map2 compareBiometricRule inputUsers inputRules
      
         writeExpected expected
         writeActual actual
@@ -503,7 +503,7 @@ type GeneratorsUtilsTests(output: ITestOutputHelper) =
         
         let expected = [false; true; true; true; false; true; false; true; true; false; true; false; true]
         
-        let actual = List.map2 checkLogicalRule inputUsers inputRules
+        let actual = List.map2 compareLogicalRule inputUsers inputRules
         
         writeExpected expected
         writeActual actual
