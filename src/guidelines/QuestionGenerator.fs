@@ -224,13 +224,13 @@ module QuestionGenerator =
         match logicalRules with
         | Singlet biometricRule ->
             match compareBiometricRule user biometricRule with
-            | None -> {| NextQuestionTopic = Some biometricRule; NextQuestionAnswer = None |}
-            | Some b -> {| NextQuestionTopic = None; NextQuestionAnswer = Some b |}
+            | None -> { NextQuestionTopic = Some biometricRule; NextQuestionAnswer = None }
+            | Some b -> { NextQuestionTopic = None; NextQuestionAnswer = Some b }
             
         | Not logicalRules -> 
             let topicOrAnswerOption = getNextQuestionTopicOrAnswer user logicalRules
             match topicOrAnswerOption with
-            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome -> {| topicOrAnswer with NextQuestionAnswer = Some (not topicOrAnswer.NextQuestionAnswer.Value) |}
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome -> { topicOrAnswer with NextQuestionAnswer = Some (not topicOrAnswer.NextQuestionAnswer.Value) }
             | _ -> topicOrAnswerOption
             
         | AND(firstLogicalRule, secondLogicalRule) -> 
@@ -274,12 +274,12 @@ module QuestionGenerator =
             | false ->
                 let hasFalseAnswer = topicOrAnswerList |> List.exists (fun topicOrAnswer -> topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value)
                 match hasFalseAnswer with
-                | true -> {| topicOrAnswerList.[0] with NextQuestionAnswer = Some false |}
+                | true -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }
                 | false -> 
                     let firstNextQuestionTopicOption = topicOrAnswerList |> List.tryFind (fun topicOrAnswer -> topicOrAnswer.NextQuestionTopic.IsSome)
                     match firstNextQuestionTopicOption with
                     | Some topicOrAnswer -> topicOrAnswer
-                    | None -> {| topicOrAnswerList.[0] with NextQuestionAnswer = Some false |}        
+                    | None -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }        
          
     let rec getNextQuestionStore (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
         match selectionRules with
@@ -299,17 +299,18 @@ module QuestionGenerator =
                         BiometricRules = topicOrAnswer.NextQuestionTopic.Value
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                     }
-        // Return the first generated questionStore.
+        // Multiple Selection Rules: Returns the first questionStore generated using a selectionRule from the list.
         | Manifold selectionRulesList -> selectionRulesList |> List.tryPick (getNextQuestionStore guidelineId user)
         | _ -> None
 
-    let rec getNextQuestionContext (user: User) (guidelineId: int) =
+    let rec getNextQuestionStoreContext (user: User) (guidelineId: int) =
         match guidelineId with
         // All Guidelines Were Processed
         | _ when guidelineId >= GUIDELINES_DATA.Length -> None
         | _ -> 
             let nextQuestionStoreOption = getNextQuestionStore guidelineId user GUIDELINES_DATA.[guidelineId].Guideline
             match nextQuestionStoreOption with
-            // Current Guideline Is Done. Process Next.
-            | None -> getNextQuestionContext user (guidelineId + 1)
-            | Some nextQuestionStore -> Some {| NextQuestionStore = nextQuestionStore; CurrentGuidelineId = guidelineId |}
+            // No more Questions in Guideline with guidelineId. Try Next Guideline.
+            | None -> getNextQuestionStoreContext user (guidelineId + 1)
+            // New Question Generated
+            | Some nextQuestionStore -> Some { NextQuestionStore = nextQuestionStore; CurrentGuidelineId = guidelineId }   

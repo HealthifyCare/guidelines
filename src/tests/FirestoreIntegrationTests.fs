@@ -81,7 +81,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         for i = 0 to numberOfQuestions - 1 do
             let nextQuestion = 
-                match getNextQuestionContext user i with
+                match getNextQuestionStoreContext user i with
                 | Some question -> question.NextQuestionStore
                 | None -> failwith "No Question Retrieved!"
             questionStore.Add(nextQuestion)
@@ -132,7 +132,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         userConnector.saveUser inputUser |> ignore
         
         let nextQuestion = 
-            match getNextQuestionContext inputUser 1 with
+            match getNextQuestionStoreContext inputUser 1 with
             | Some question -> question.NextQuestionStore
             | None -> failwith "No Question Retrieved!"
             

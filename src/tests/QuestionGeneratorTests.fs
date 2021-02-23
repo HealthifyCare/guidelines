@@ -101,7 +101,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         Assert.True((actual.[8].AnswerRecipient.SourceQuestionId = inputQid))
     
     [<Fact>]
-        let ``Testing - generateNextQuestion`` () =
+        let ``Testing - getNextQuestionTopicOrAnswer`` () =
             let user1 = {
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
@@ -189,30 +189,41 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             
             let actual = List.map2 getNextQuestionTopicOrAnswer users rules
             
-            Assert.True((actual.[0] = {|NextQuestionAnswer = None
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[1] = {|NextQuestionAnswer = Some true; NextQuestionTopic = None|}))
-            Assert.True((actual.[2] = {|NextQuestionAnswer = None
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[3] = {|NextQuestionAnswer = Some false; NextQuestionTopic = None|}))
-            Assert.True((actual.[4] = {|NextQuestionAnswer = Some false; NextQuestionTopic = None|}))
-            Assert.True((actual.[5] = {|NextQuestionAnswer = Some false; NextQuestionTopic = None|}))
-            Assert.True((actual.[6] = {|NextQuestionAnswer = None
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[7] = {|NextQuestionAnswer = None
-                                        NextQuestionTopic = Some (MedicalCondition(ICD {Code = "B00.1"; Description = "bazbaz"}))|}))
-            Assert.True((actual.[8] = {|NextQuestionAnswer = Some false; NextQuestionTopic = None|}))
-            Assert.True((actual.[9] = {|NextQuestionAnswer = Some true; NextQuestionTopic = None|}))
-            Assert.True((actual.[10] = {|NextQuestionAnswer = Some true; NextQuestionTopic = None|}))
-            Assert.True((actual.[11] = {|NextQuestionAnswer = Some true; NextQuestionTopic = None|}))
-            Assert.True((actual.[12] = {|NextQuestionAnswer = Some false; NextQuestionTopic = None|}))
-            Assert.True((actual.[13] = {|NextQuestionAnswer = None;
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[14] = {|NextQuestionAnswer = None;
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
+            let expected1 = { NextQuestionAnswer = None;
+                                         NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})) }
+            let expected2 = { NextQuestionAnswer = Some false; NextQuestionTopic = None }         
+            
+            let expected3 = { NextQuestionAnswer = None;
+                                        NextQuestionTopic = Some (MedicalCondition(ICD {Code = "B00.1"; Description = "bazbaz"})) }
+            
+            let expected4 = { NextQuestionAnswer = Some true; NextQuestionTopic = None }
+            
+            let expected5 = { NextQuestionAnswer = None;
+                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"})) }
+            
+            let expected = [expected1; expected4; expected1; expected2; expected2; expected2; expected1; expected3; expected2; expected4; expected4; expected4; expected2; expected5; expected2]
+            
+            writeActual actual
+            writeExpected expected
+            
+            Assert.True((actual.[0] = expected.[0]))
+            Assert.True((actual.[1] = expected.[1]))
+            Assert.True((actual.[2] = expected.[2]))
+            Assert.True((actual.[3] = expected.[3]))
+            Assert.True((actual.[4] = expected.[4]))
+            Assert.True((actual.[5] = expected.[5]))
+            Assert.True((actual.[6] = expected.[6]))
+            Assert.True((actual.[7] = expected.[7]))
+            Assert.True((actual.[8] = expected.[8]))
+            Assert.True((actual.[9] = expected.[9]))
+            Assert.True((actual.[10] = expected.[10]))
+            Assert.True((actual.[11] = expected.[11]))
+            Assert.True((actual.[12] = expected.[12]))
+            Assert.True((actual.[13] = expected.[13]))
+            Assert.True((actual.[14] = expected.[14]))
             
         [<Fact>]
-        let ``Testing - generateNextAction`` () =
+        let ``Testing - getNextQuestionStore`` () =
             let user1 = {
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
@@ -361,13 +372,13 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let inputUsers = [user1; user1; user2; user3]
             let inputIds = [500; 15; 15; 15]
             
-            let actualAction = List.map2 getNextQuestionContext inputUsers inputIds
+            let actualNextQuestionStoreContext = List.map2 getNextQuestionStoreContext inputUsers inputIds
             
-            writeActual actualAction
+            writeActual actualNextQuestionStoreContext
             
-            Assert.True((actualAction.[0] = None))
+            Assert.True((actualNextQuestionStoreContext.[0] = None))
             
-            let (Some record) = actualAction.[1]
+            let (Some record) = actualNextQuestionStoreContext.[1]
             Assert.True((record.CurrentGuidelineId = inputIds.[1]))
             Assert.True((record.NextQuestionStore.BiometricRules =
                 Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })))
@@ -379,7 +390,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record.NextQuestionStore.Question.Id))
             
-            let (Some record1) = actualAction.[2]
+            let (Some record1) = actualNextQuestionStoreContext.[2]
             Assert.True((record1.CurrentGuidelineId = inputIds.[2]))
             Assert.True((record1.NextQuestionStore.BiometricRules =
                 Biometric(Specified "diastolic blood pressure", GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })))
@@ -389,7 +400,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record1.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record1.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record1.NextQuestionStore.Question.Id))
             
-            let (Some record2) = actualAction.[3]
+            let (Some record2) = actualNextQuestionStoreContext.[3]
             Assert.True((record2.CurrentGuidelineId = inputIds.[3]))
             Assert.True((record2.NextQuestionStore.BiometricRules =
                 MedicalCondition(ICD{Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension"})))

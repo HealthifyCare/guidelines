@@ -221,18 +221,19 @@ module Firestore =
         (* Save USER to /root/users/userId *)     
         member this.saveUser (user: User) =
             
-            let convertedUser = this.userConverter.toFirestore user
+            // TODO 1. Update LastSeedMod in ALL places
+            let savedUser = {user with LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()}
+            let convertedUser = this.userConverter.toFirestore savedUser
    
             let documentReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(user.Id)
             
+            // You need to check if writes are a success - maybe with Transactions?
             let userDataWriteResult = documentReference.SetAsync(convertedUser, SetOptions.MergeAll)
                                     |> Async.AwaitTask |> Async.RunSynchronously
                                     
             let questionStoreWriteResult = this.questionConnector.saveUserQuestions user.Id user.QuestionsStore
             
-            // You need to check if writes are a success - maybe with Transactions?
-            // TODO 1. Update LastSeedMod in ALL places
-            {user with LastMod = userDataWriteResult.UpdateTime.ToDateTimeOffset().ToUnixTimeSeconds()}
+            savedUser
         
         (* Read USER from /root/users/userId *)    
         member this.readUser userId =

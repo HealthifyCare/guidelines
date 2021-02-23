@@ -533,4 +533,14 @@ module Types =
         UpdatedUser: User Option
     }
     
+    type NextQuestionTopicOrAnswer = {
+        NextQuestionAnswer: bool option
+        NextQuestionTopic: BiometricRules option
+    }
+    
+    type NextQuestionStoreContext = {
+        NextQuestionStore: QuestionStore
+        CurrentGuidelineId: int
+    } 
+    
 
