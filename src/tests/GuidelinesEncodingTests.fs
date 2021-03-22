@@ -6,9 +6,13 @@ open Xunit.Abstractions
 open Guidelines
 open Types
 open Parser
+open GuidelinesGlobal
         
 type GuidelinesEncodingTests(output: ITestOutputHelper) =
-    let write path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Encoding: \n %A \n" path guideline)
+    let writeActual path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Actual Encoding: \n %A \n" path guideline)
+    let writeExpected path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Expected Encoding: \n %A \n" path guideline)
+    
+    let writeObject object = output.WriteLine (sprintf "%A" object)
     
     let guidelinesLoader index =
         (DATADIR |> loadPaths).[index].GuidelinePath
@@ -17,22 +21,18 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     let ``Testing - Lung Cancer Screening`` () =
         // TODO: Warnings
         let logicalRules3 = OR(
-                                Singlet(MedicalCondition(MedicalCondition.Other("F17.21 Nicotine dependence, cigarettes"))),
-                                Singlet(Biometric(
-                                                  Specified ("[[f7.211: nicotine dependence, cigarettes, in remission] and duration  of [f7.211: nicotine dependence, cigarettes, in remission]"),
-                                                  LowerThanOrEqual,
-                                                  { Value = 15M; UoM = Some "years]" }
-                                                  )
-                                )
+                                Singlet (MedicalCondition (ICD { Code = "F17.21"; Description = "Nicotine dependence, cigarettes" })),
+                                   AND (Singlet (MedicalCondition (ICD { Code = "F7.211"; Description = "Nicotine dependence, cigarettes, in remission" })),
+                                      Singlet (Biometric (Specified "duration of [f7.211: nicotine dependence, cigarettes, in remission]", LowerThanOrEqual, { Value = 15M; UoM = Some "years" })))
                             )
         let logicalRules2 = Singlet(Biometric(Specified("pack-year"), GreaterThanOrEqual, { Value = 30M; UoM = None }))
         
         let logicalRules1 = AND(Singlet (Age (GreaterThanOrEqual, Years 55M)), Singlet (Age (LowerThanOrEqual, Years 80M)))
         let guidelineRecommendation = GuidelineProposal(
                                         Recommendation { ID = "GR.00035"; Type = Screening
-                                                         Grade = NoGrade
+                                                         Grade = GradeB
                                                          Description = "LDCT"
-                                                         Periodicity = Nothing
+                                                         Periodicity = EveryXYears 1
                                                          ICD = None
                                                          Details = {
                                                                 Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
@@ -58,8 +58,11 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 19
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
+        
+//        for item in GUIDELINES_DATA do
+//            writeObject item
         
         Assert.True((expectedGuideline = actualGuideline))
     
@@ -100,7 +103,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelineRecommendation1 = GuidelineProposal(Recommendation ({
                                                                ID = "GR.00020"
                                                                Type = Treatment
-                                                               Grade = NoGrade
+                                                               Grade = GradeB
                                                                Description = "topical fluoride varnish"
                                                                Periodicity = Nothing
                                                                ICD = None
@@ -125,19 +128,21 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("primary tooth eruption")))
                                                                 |})
                                                         |};
-                                                    LogicalRules = Singlet(Age(GreaterThan, Months 6M))
+                                                    LogicalRules = Singlet(Biometric (Specified "progeny age", GreaterThan, { Value = 6M; UoM = Some "months" }))
                                                 |})
                                             |};
                                             LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("water supply deficient in fluoride")))
                                         |})
                         |};
-            LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M))
+            LogicalRules = AND (Singlet (MedicalCondition (MedicalCondition.Other "Have kids")),
+                                Singlet (Biometric (Specified "progeny age", LowerThanOrEqual, { Value = 5M; UoM = Some "years" })))
             |})
             
         let guidelinePath = guidelinesLoader 24
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
     
@@ -236,8 +241,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 9
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -294,7 +299,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 12
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -306,7 +312,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                           Yes = Decision {| Branches = {| No = RejectionWithGrade GradeI;
                                                                           Yes = GuidelineProposal(Multiple[{  ID = "GR.00009"
                                                                                                               Type = Screening;
-                                                                                                              Grade = NoGrade;
+                                                                                                              Grade = GradeB;
                                                                                                               Description ="Visual acuity tests";
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
@@ -315,7 +321,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                         }};
                                                                                                             { ID = "GR.00010"
                                                                                                               Type = Screening;
-                                                                                                              Grade = NoGrade;
+                                                                                                              Grade = GradeB;
                                                                                                               Description = "Ocular alignment tests";
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
@@ -324,7 +330,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                         }};
                                                                                                             { ID = "GR.00011"
                                                                                                               Type = Screening;
-                                                                                                              Grade = NoGrade;
+                                                                                                              Grade = GradeB;
                                                                                                               Description = "Steroacuity tests";
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
@@ -334,14 +340,15 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                             ]
                                                                                                 )
                                                                          |};
-                                                           LogicalRules = Singlet(Age(GreaterThanOrEqual, Years 3M))
+                                                           LogicalRules = Singlet(Biometric(Specified "progeny age", GreaterThanOrEqual, { Value = 3M; UoM = Some "years" }))
                                                            |}
                                         |};
-                             LogicalRules = Singlet(Age(LowerThanOrEqual, Years 5M)) |}
+                             LogicalRules = Singlet(Biometric(Specified "progeny age", LowerThanOrEqual, { Value = 5M; UoM = Some "years" })) |}
         let guidelinePath = guidelinesLoader 36
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -353,7 +360,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                            Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                           Yes = GuidelineProposal(Single [{ ID = "GR.00030"
                                                                                                                                             Type = Screening;
-                                                                                                                                            Grade = NoGrade;
+                                                                                                                                            Grade = GradeB;
                                                                                                                                             Description = "TST";
                                                                                                                                             Periodicity = Nothing;
                                                                                                                                             ICD = None
@@ -362,7 +369,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                     }};
                                                                                                                                           { ID = "GR.00031"
                                                                                                                                             Type = Screening;
-                                                                                                                                            Grade = NoGrade;
+                                                                                                                                            Grade = GradeB;
                                                                                                                                             Description = "IGRA";
                                                                                                                                             Periodicity = Nothing;
                                                                                                                                             ICD = None
@@ -376,7 +383,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            |};
                                                                          Yes = GuidelineProposal(Single[{ ID = "GR.00030"
                                                                                                           Type = Screening;
-                                                                                                          Grade = NoGrade;
+                                                                                                          Grade = GradeB;
                                                                                                           Description = "TST";
                                                                                                           Periodicity = Nothing;
                                                                                                           ICD = None
@@ -385,7 +392,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                     }};
                                                                                                         { ID = "GR.00031"
                                                                                                           Type = Screening;
-                                                                                                          Grade = NoGrade;
+                                                                                                          Grade = GradeB;
                                                                                                           Description = "IGRA";
                                                                                                           Periodicity = Nothing;
                                                                                                           ICD = None
@@ -396,7 +403,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                 )
                                                                          |};
                                                             LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "born in country with increased TB prevalence")),
-                                                                             Singlet(MedicalCondition(MedicalCondition.Other "has lived in country with increased TB prevalence"))
+                                                                              Singlet(MedicalCondition(MedicalCondition.Other "has lived in country with increased TB prevalence"))
                                                                              )
                                                             |}
                                             |};
@@ -407,7 +414,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 34
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -419,7 +427,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                     Yes = Decision {| Branches = {| No = Delay;
                                                                                     Yes = GuidelineProposal(Recommendation{  ID = "GR.00016"
                                                                                                                              Type = Screening;
-                                                                                                                             Grade = NoGrade;
+                                                                                                                             Grade = GradeB;
                                                                                                                              Description = "Blood pressure measurement";
                                                                                                                              Periodicity = Nothing;
                                                                                                                              ICD = None
@@ -428,19 +436,20 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                         }}
                                                                                                             )
                                                                                  |};
-                                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "R03.0"
-                                                                                                                    Description = "Elevated blood-presure reading, without diagnosis of hypertension" }
+                                                                      LogicalRules = AND (Singlet (Biometric (Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
+                                                                                      AND (Singlet (Biometric (Specified "systolic blood pressure", LowerThanOrEqual, { Value = 129M; UoM = Some "mmHg" })),
+                                                                                         Singlet (Biometric (Specified "diastolic blood pressure", LowerThan, { Value = 80M; UoM = Some "mmHg" }))
                                                                                                             )
                                                                                             )
                                                                     |}
                                                 |};
-                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+                                      LogicalRules = AND(Singlet(Sex Female), Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
                                     |}
         let guidelinePath = guidelinesLoader 23
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -599,7 +608,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 13
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -658,7 +668,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 14
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -708,7 +719,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let logicalRules3 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Parental history of hip fracture")),
                                 OR(Singlet(MedicalCondition(ICD { Code = "F10.10"; Description = "Alcohol abuse, uncomplicated" })),
                                    OR(Singlet(MedicalCondition(ICD { Code = "F17.200"; Description = "Nicotine dependence, unspecified, uncomplicated" })),
-                                      Singlet(MedicalCondition(ICD { Code = "R63.6"; Description = "Underweight" })))))
+                                      Singlet(Score(BMI, LowerThanOrEqual, 18.5M)))))
         
         let guidelineProposal2 = GuidelineProposal(Single [{ID = "GR.00032"
                                                             Type = Screening;
@@ -745,7 +756,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                         Singlet(MedicalCondition(ICD { Code = "Z79.818"; Description = "Long term (current) use of other agents affecting estrogen receptors and estrogen levels" })))))))
 
         let expectedGuideline =
-            Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+            Decision {| Branches = {| No = Rejection;
                                       Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                                                                                      Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                                                                                                                      Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade
@@ -777,8 +788,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 21
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -817,7 +828,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 20
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
             
@@ -850,7 +862,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 6
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -912,7 +925,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 28
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -941,13 +955,14 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                         |}
                                      |};
                             LogicalRules = OR(Singlet(Age(GreaterThan, Years 18M)),
-                                              Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
+                                              AND(Singlet(Sex Female), Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))))
                         |}
 
         let guidelinePath = guidelinesLoader 35
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1051,7 +1066,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 15
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1060,7 +1076,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00002"
                                                             Type = Screening;
-                                                            Grade = NoGrade;
+                                                            Grade = GradeA;
                                                             Description = "Fecal occult blood test";
                                                             Periodicity = Nothing;
                                                             ICD = None
@@ -1069,7 +1085,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       }};
                                                            { ID = "GR.00003"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeA;
                                                              Description = "Fecal immunochemical test";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1078,7 +1094,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       }};
                                                            { ID = "GR.00004"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeA;
                                                              Description = "Fecal DNA test";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1087,7 +1103,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       }};
                                                            { ID = "GR.00005"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeA;
                                                              Description = "Flexible sigmoidoscopy";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1096,7 +1112,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       }};
                                                            { ID = "GR.00006"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeA;
                                                              Description = "Colonoscopy";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1105,7 +1121,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       }}
                                                            { ID = "GR.00007"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeA;
                                                              Description = "CT Colonography";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1118,10 +1134,10 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                       OR(Singlet(MedicalCondition(ICD { Code = "D12"; Description = "Benign neoplasm of colon, rectum, anus and anal canal" })),
                                          OR(Singlet(MedicalCondition(MedicalCondition.Other "Family history of colorectal cancer")),
                                             OR(Singlet(MedicalCondition(MedicalCondition.Other "Z85.03 Personal history of malignant neoplasm of large intestine")),
-                                               OR(Singlet(MedicalCondition(MedicalCondition.Other "Z85.04Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus")),
-                                                  OR(Singlet(MedicalCondition(ICD { Code = "C18 "; Description = "Malignant neoplasm of colon" })),
+                                               OR(Singlet(MedicalCondition(MedicalCondition.Other "Z85.04 Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus")),
+                                                  OR(Singlet(MedicalCondition(ICD { Code = "C18"; Description = "Malignant neoplasm of colon" })),
                                                      OR(Singlet(MedicalCondition(ICD { Code = "C19"; Description = "Malignant neoplasm of rectosigmoid junction" })),
-                                                        OR(Singlet(MedicalCondition(ICD { Code = "C20 "; Description = "Malignant neoplasm of rectum" })),
+                                                        OR(Singlet(MedicalCondition(ICD { Code = "C20"; Description = "Malignant neoplasm of rectum" })),
                                                            OR(Singlet(MedicalCondition(ICD { Code = "C21"; Description = "Malignant neoplasm of anus and anal canal" })),
                                                               OR(Singlet(MedicalCondition(ICD { Code = "K50"; Description = "Crohn's disease" })),
                                                                  Singlet(MedicalCondition(ICD { Code = "K51"; Description = "Ulcerative colitis" })))))))))))))
@@ -1136,16 +1152,6 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }})
         
-        let guidelineProposal3 = GuidelineProposal(Recommendation { ID = ""
-                                                                    Type = Screening;
-                                                                    Grade = NoGrade;
-                                                                    Description = "Other guideline";
-                                                                    Periodicity = Nothing;
-                                                                    ICD = None
-                                                                    Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }})
-        
         let expectedGuideline =
              Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                       Yes = Decision {| Branches = {| No = guidelineProposal1;
@@ -1156,7 +1162,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     |};
                                                         LogicalRules = AND(Singlet(Age(GreaterThanOrEqual, Years 50M)), Singlet (Age(LowerThanOrEqual, Years 85M)))
                                                      |};
-                                       Yes = guidelineProposal3
+                                       Yes = RejectionWithGrade NoGrade
                                     |};
                   LogicalRules = logicalRules1
                   |} 
@@ -1165,7 +1171,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 10
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1234,8 +1241,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 33
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1263,7 +1270,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00019"
                                                                    Type = Screening;
                                                                    Grade = NoGrade;
-                                                                   Description = "individualized decision";
+                                                                   Description = "Individualized decision";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
@@ -1289,15 +1296,15 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                           Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }}])
         
-        let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary ) hypertension" })),
+        let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
                               OR(Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })),
                                  OR(Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
-                                    Singlet(MedicalCondition(MedicalCondition.Other "E08-E13 Diabetes mellitus")))))
+                                    Singlet(MedicalCondition(ICD {Code = "E08-E13"; Description = "Diabetes mellitus"})))))
         
         let guidelineProposal4 = GuidelineProposal(Recommendation {ID = "GR.00019"
                                                                    Type = Screening;
                                                                    Grade = NoGrade;
-                                                                   Description = "individualized decision";
+                                                                   Description = "Individualized decision";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
@@ -1339,17 +1346,17 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = guidelineProposal4;
                                                                                                                                      Yes = guidelineProposal5 |};
                                                                                                                          LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
-                                                                                                                                          Singlet(MedicalCondition(MedicalCondition.Other "E08-E13 Diabetes mellitus"))) |};
+                                                                                                                                          Singlet(MedicalCondition(ICD {Code = "E08-E13"; Description = "Diabetes mellitus"}))) |};
                                                                                                         Yes = GuidelineProposal(Recommendation { ID = "GR.00019"
                                                                                                                                                  Type = Screening;
                                                                                                                                                  Grade = NoGrade;
-                                                                                                                                                 Description = "individualized decision";
+                                                                                                                                                 Description = "Individualized decision";
                                                                                                                                                  Periodicity = Nothing;
                                                                                                                                                  ICD = None
                                                                                                                                                  Details = {
                                                                                                                                                           Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }}) |};
-                                                                                       LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary ) hypertension" })),
+                                                                                       LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
                                                                                                         Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }))) |} |};
                                                           LogicalRules = AND(Singlet(Score(BMI, GreaterThanOrEqual, 18.5M)), Singlet(Score (BMI, LowerThan, 25M))) |} |};
                  LogicalRules = Singlet (Age (GreaterThan, Years 18M)) |} 
@@ -1357,7 +1364,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 3
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1366,7 +1374,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let guidelineProposal1 = GuidelineProposal(Single [{ ID = "GR.00021"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "HARK";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1375,7 +1383,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                         }};
                                                            { ID = "GR.00022"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "HITS";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1384,7 +1392,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                         }};
                                                            { ID = "GR.00023"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "E-HITS";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1393,7 +1401,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                         }};
                                                            { ID = "GR.00024"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "PVS";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1402,7 +1410,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                         }};
                                                            { ID = "GR.00025"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "WAST";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1422,7 +1430,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                        LogicalRules = logicalRules2
                                                                                     |};
                                                                         Yes = guidelineProposal1 |};
-                                                        LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "women of reproductive age"))
+                                                        LogicalRules = AND (Singlet (Age (GreaterThanOrEqual, Years 15M)), Singlet (Age (LowerThanOrEqual, Years 49M)))
                                                         |}
                                 |};
                     LogicalRules = Singlet (Sex Female) |} 
@@ -1431,7 +1439,9 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A" guidelinePath
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
+        
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1490,7 +1500,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 25
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1743,8 +1754,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 27
         let actualGuideline = guidelineParser guidelinePath
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
     
@@ -1795,29 +1806,22 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let logicalRules1 = OR(Singlet (Age (GreaterThanOrEqual, Years 18M)),
                              OR(Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
                                 Singlet (MedicalCondition (MedicalCondition.Other "Woman after birth"))))
-        let expectedGuideline =
-            Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = decision1;
-                                                                                                    Yes = decision2;
+        
+        let expectedGuideline =                    
+            Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                      Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = decision1;
+                                                                                                     Yes = decision2;
                                                                                                   |};
-                                                                                        LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
-                                                                                                         Singlet(MedicalCondition(MedicalCondition.Other "Woman after birth")))
-                                                                                     |};
-                                                                     Yes = decision3
-                                                                    |};
-                                                          LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Geriatric patient"))
-                                                        |};
-                                        Yes = RejectionWithGrade NoGrade |};
-                        LogicalRules = logicalRules1
-                    |}
+                                                                                       LogicalRules = OR (Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })), Singlet (MedicalCondition (MedicalCondition.Other "Woman after birth"))) |};
+                                                                      Yes = decision3 |};
+                                                        LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Geriatric patient")) |} |}
+                        LogicalRules = logicalRules1 |}
 
         let guidelinePath = guidelinesLoader 1
         let actualGuideline = guidelineParser guidelinePath
         
-        printf "%A" guidelinePath
-        printf "%A" actualGuideline
-        
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1847,21 +1851,13 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
     let ``Testing - Diabetes`` () =
-        
-        let guidelineProposal1 = GuidelineProposal(Recommendation { ID = ""
-                                                                    Type = Screening;
-                                                                    Grade = NoGrade;
-                                                                    Description = "Other guideline";
-                                                                    Periodicity = Nothing;
-                                                                    ICD = None
-                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                    })
         
         let guidelineProposal2 = GuidelineProposal(Multiple [{ID = "Z71.82"
                                                               Type = Behavior;
@@ -1891,7 +1887,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules3 = OR(Singlet(MedicalCondition(ICD { Code = "Z83.3"; Description = "Family history of diabetes mellitus" })),
                               OR(Singlet(MedicalCondition(ICD { Code = "Z86.32"; Description = "Personal history of gestational diabetes" })),
-                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "E28.2Polycystic ovarian syndrome")),
+                                 OR(Singlet(MedicalCondition(ICD { Code = "E28.2"; Description = "Polycystic ovarian syndrome"} )),
                                     OR(Singlet(MedicalCondition (MedicalCondition.Other "African Americans")),
                                        OR(Singlet(MedicalCondition (MedicalCondition.Other "American Indians")),
                                           OR(Singlet(MedicalCondition(MedicalCondition.Other "Alaskan Natives")),
@@ -1899,7 +1895,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "Hispanics or Latinos")),
                                                    Singlet(MedicalCondition(MedicalCondition.Other"Native Hawaiians or Pacific Islanders"))))))))))
         let expectedGuideline =
-                Decision {| Branches = {| No = guidelineProposal1;
+                Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                           Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                           Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                           Yes = guidelineProposal2  |};
@@ -1915,8 +1911,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -1925,7 +1921,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let manifold1 =  Manifold [GuidelineProposal(Recommendation { ID = "GR.00051"
                                                                       Type = Screening;
-                                                                      Grade = NoGrade;
+                                                                      Grade = GradeB;
                                                                       Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                       Periodicity = Nothing;
                                                                       ICD = None
@@ -1933,7 +1929,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       });
                                    GuidelineProposal(Multiple [{ ID = "GR.00014"
                                                                  Type = Screening;
-                                                                 Grade = NoGrade;
+                                                                 Grade = GradeB;
                                                                  Description = "screening for HBsAg";
                                                                  Periodicity = Nothing;
                                                                  ICD = None
@@ -1941,18 +1937,18 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  };
                                                                  { ID = "GR.00049"
                                                                    Type = Screening;
-                                                                   Grade = NoGrade;
+                                                                   Grade = GradeB;
                                                                    Description = "neutralizing confirmatory test for HBV";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                    }])
                                    ]
-        let singlet1 = Singlet(Biometric(Specified "born in country with hepatitis b prevalence", GreaterThanOrEqual, { Value = 2M; UoM = Some "%" }))
+        let singlet1 = Singlet (MedicalCondition (MedicalCondition.Other "born in country with hepatitis B prevalence greater than or equal to 2%"))
         
         let manifold2 = Manifold [GuidelineProposal(Recommendation { ID = "GR.00051"
                                                                      Type = Screening;
-                                                                     Grade = NoGrade;
+                                                                     Grade = GradeB;
                                                                      Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
@@ -1960,7 +1956,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      });
                                   GuidelineProposal(Multiple [{ ID = "GR.00014"
                                                                 Type = Screening;
-                                                                Grade = NoGrade;
+                                                                Grade = GradeB;
                                                                 Description = "screening for HBsAg";
                                                                 Periodicity = Nothing;
                                                                 ICD = None
@@ -1968,18 +1964,18 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                 };
                                                                 { ID = "GR.00049"
                                                                   Type = Screening;
-                                                                  Grade = NoGrade;
+                                                                  Grade = GradeB;
                                                                   Description = "neutralizing confirmatory test for HBV";
                                                                   Periodicity = Nothing;
                                                                   ICD = None
                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   }])]
         let logicalRules1 = AND(Not(Singlet(MedicalCondition(MedicalCondition.Other "Hepatitis B vaccinated as infant"))),
-                                Singlet(Biometric(Specified "parents born in country with hepatitis b prevalence", GreaterThanOrEqual, { Value = 8M; UoM = Some "%" })))
+                                Singlet (MedicalCondition (MedicalCondition.Other "parents born in country with hepatitis B prevalence greater than or equal to 8%")))
         
         let manifold3 = Manifold[GuidelineProposal(Recommendation { ID = "GR.00051"
                                                                     Type = Screening;
-                                                                    Grade = NoGrade;
+                                                                    Grade = GradeB;
                                                                     Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                     Periodicity = Nothing;
                                                                     ICD = None
@@ -1987,7 +1983,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     });
                                 GuidelineProposal(Multiple[{ ID = "GR.00014"
                                                              Type = Screening;
-                                                             Grade = NoGrade;
+                                                             Grade = GradeB;
                                                              Description = "screening for HBsAg";
                                                              Periodicity = Nothing;
                                                              ICD = None
@@ -1995,7 +1991,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              };
                                                              { ID = "GR.00049"
                                                                Type = Screening;
-                                                               Grade = NoGrade;
+                                                               Grade = GradeB;
                                                                Description = "neutralizing confirmatory test for HBV";
                                                                Periodicity = Nothing;
                                                                ICD = None
@@ -2004,9 +2000,9 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules2 = OR(Singlet(MedicalCondition(ICD { Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease" })),
                                OR(Singlet(MedicalCondition(MedicalCondition.Other "injection drug users")),
-                                  OR(Singlet(MedicalCondition(MedicalCondition.Other "man who has sex with men")),
+                                  OR(AND (Singlet (Sex Male), Singlet (MedicalCondition (MedicalCondition.Other "man who has sex with men"))),
                                      OR(Singlet(MedicalCondition(MedicalCondition.Other "household contact of person with HBV")),
-                                        OR(Singlet(MedicalCondition(MedicalCondition.Other "sexual partener of person with HBV")),
+                                        OR(Singlet(MedicalCondition(MedicalCondition.Other "sexual partner of person with HBV")),
                                            OR(Singlet(MedicalCondition(ICD { Code = "Z99.2"; Description = "Dependence on renal dialysis" })),
                                               Singlet(MedicalCondition(ICD { Code = "Z92.25"; Description = "Personal history of immunosupression therapy" }))))))))
         
@@ -2021,7 +2017,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     LogicalRules = logicalRules1
                                                                  |}
                                                 |};
-                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "born in US"))
+                                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "born in the USA"))
                                  |};
         
         let expectedGuideline =
@@ -2033,7 +2029,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                     |};
                                                                         Yes = Rejection
                                                                     |};
-                                                        LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+                                                        LogicalRules = AND (Singlet (Sex Female), Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
                                                       |}
                                     |};
                         LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 13M))
@@ -2046,8 +2042,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2055,15 +2051,15 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     let ``Testing - HIV`` () =
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "new sex partners")),
-                             OR(Singlet(MedicalCondition(MedicalCondition.Other "man who has sex with men")),
-                                OR(Singlet(MedicalCondition(MedicalCondition.Other "F19.10 Other psychoactive substance abuse, uncomplicated")),
+                             OR(AND(Singlet(Sex Male), Singlet(MedicalCondition(MedicalCondition.Other "man who has sex with men"))),
+                                OR(Singlet(MedicalCondition (ICD { Code = "F19.10"; Description = "Other psychoactive substance abuse, uncomplicated" })),
                                    OR(Singlet(MedicalCondition(MedicalCondition.Other "anal intercourse without a condom")),
                                       OR(AND(Singlet(MedicalCondition(MedicalCondition.Other "vaginal intercourse")),
                                             AND(Singlet(MedicalCondition(MedicalCondition.Other "inconsistent condom use")),
                                                AND(Singlet(MedicalCondition(MedicalCondition.Other "more than 1 partner")),
                                                   Singlet(MedicalCondition(MedicalCondition.Other "unknown partner HIV status"))))),
                                                     OR(Singlet(MedicalCondition(MedicalCondition.Other "transactional sex")),
-                                                            OR(Singlet(MedicalCondition(MedicalCondition.Other "A 64 Unspecified sexually transmitted disease")),
+                                                            OR(Singlet(MedicalCondition(ICD {Code = "A64"; Description = "Unspecified sexually transmitted disease"})),
                                                                 OR(Singlet(MedicalCondition (ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
                                                                     OR(Singlet(MedicalCondition (MedicalCondition.Other "sex partner who is living with HIV")),
                                                                         OR(Singlet(MedicalCondition (MedicalCondition.Other "sex partner at high-risk category of sexually transmitted infections")),
@@ -2071,7 +2067,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {  ID = "GR.00029"
                                                                      Type = Screening;
-                                                                     Grade = NoGrade;
+                                                                     Grade = GradeA;
                                                                      Description = "HIV-1 nucleic acid test";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
@@ -2079,7 +2075,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      })
         let guidelineProposal2 = GuidelineProposal(Recommendation {  ID = "GR.00029"
                                                                      Type = Screening;
-                                                                     Grade = NoGrade;
+                                                                     Grade = GradeA;
                                                                      Description = "HIV-1 nucleic acid test";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
@@ -2088,7 +2084,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          
         let decision1 = Decision {| Branches = {| No = GuidelineProposal(Recommendation {ID = "GR.00029"
                                                                                          Type = Screening;
-                                                                                         Grade = NoGrade;
+                                                                                         Grade = GradeA;
                                                                                          Description = "HIV-1 nucleic acid test";
                                                                                          Periodicity = Nothing;
                                                                                          ICD = None
@@ -2096,7 +2092,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                          });
                                                   Yes = GuidelineProposal(Recommendation { ID = "GR.00028"
                                                                                            Type = Screening;
-                                                                                           Grade = NoGrade;
+                                                                                           Grade = GradeA;
                                                                                            Description = "Rapid HIV test";
                                                                                            Periodicity = Nothing;
                                                                                            ICD = None
@@ -2118,7 +2114,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                     |};
                                         Yes = decision1
                                     |};
-                        LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+                        LogicalRules = AND(Singlet (Sex Female), Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
                      |}
 
         let guidelinePath = guidelinesLoader 16
@@ -2127,7 +2123,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2136,7 +2133,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {   ID = "BW40ZZZ"
                                                                       Type = Screening;
-                                                                      Grade = NoGrade;
+                                                                      Grade = GradeC;
                                                                       Description = "Ultrasonography of Abdomen";
                                                                       Periodicity = Nothing;
                                                                       ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
@@ -2147,7 +2144,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                  OR(Singlet(MedicalCondition(ICD { Code = "I67.9"; Description = "Cerebrovascular disease, unspecified" })),
                                     OR(Singlet(MedicalCondition(ICD { Code = "I70"; Description = "Atherosclerosis" })),
                                        OR(Singlet(MedicalCondition(ICD { Code = "E78.00"; Description = "Pure hypercholesterolemia, unspecified" })),
-                                          OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary ) hypertension" })),
+                                          OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
                                              Singlet(MedicalCondition(MedicalCondition.Other "Family history abdominal aortic aneurysm in a first-degree relative"))))))))
         
         let logicalRules2 = AND(Singlet(Age(GreaterThanOrEqual, Years 65M)), Singlet(Age(LowerThanOrEqual, Years 75M)))
@@ -2162,7 +2159,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let decision2 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                   Yes = GuidelineProposal(Recommendation { ID = "BW40ZZZ"
                                                                                            Type = Screening
-                                                                                           Grade = NoGrade
+                                                                                           Grade = GradeB
                                                                                            Description = "Ultrasonography of Abdomen"
                                                                                            Periodicity = Nothing
                                                                                            ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
@@ -2204,7 +2201,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2251,7 +2249,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                 Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                         Yes = guidelineProposal1
                                                                                                      |};
-                                                                                            LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+                                                                                            LogicalRules = AND(Singlet(Sex Female), Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
                                                                                        |};
                                                                          Yes = guidelineProposal2
                                                                       |};
@@ -2278,7 +2276,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2364,107 +2363,75 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
 
     [<Fact>]   
     let ``Testing - Cervical Cancer`` () =                      
-                                  
-        let manifold1 = Manifold [GuidelineProposal(Recommendation {  ID = "GR.00043"
-                                                                      Type = Screening;
-                                                                      Grade = NoGrade;
-                                                                      Description = "Cervical cytology";
-                                                                      Periodicity = EveryXYears 3;
-                                                                      ICD = None
-                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                      });
-                                    GuidelineProposal(Multiple [{ ID = "GR.00044"
-                                                                  Type = Screening;
-                                                                  Grade = NoGrade;
-                                                                  Description = "High-risk human papillomavirus testing";
-                                                                  Periodicity = Nothing;
-                                                                  ICD = None
-                                                                  Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  };
-                                                                  { ID = "GR.00043"
-                                                                    Type = Screening;
-                                                                    Grade = NoGrade;
-                                                                    Description = "Cervical cytology";
-                                                                    Periodicity = EveryXYears 5;
-                                                                    ICD = None
-                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                    }]);
-                                    GuidelineProposal(Recommendation { ID = "GR.00044"
-                                                                       Type = Screening;
-                                                                       Grade = NoGrade;
-                                                                       Description = "High-risk human papillomavirus testing";
-                                                                       Periodicity = EveryXYears 5;
-                                                                       ICD = None
-                                                                       Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                       })]
-        let decision1 = Decision {| Branches = {| No = manifold1;
-                                                 Yes = GuidelineProposal(Recommendation { ID = "GR.00008"
-                                                                                          Type = Screening;
-                                                                                          Grade = NoGrade;
-                                                                                          Description = "Individualized follow-up";
-                                                                                          Periodicity = Nothing;
-                                                                                          ICD = None
-                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                          }) |};
-                                    LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "D84.9"; Description = "Immunodeficiency, unspecified" })),
-                                                        Singlet(MedicalCondition(MedicalCondition.Other "Diethylstilbestrol treatment")))
-                                 |}
-        
-        let logicalRules1 = AND(Singlet(Age(GreaterThanOrEqual, Years 30M)), Singlet(Age(LowerThanOrEqual,Years 65M)))
-        
-        let decision2 = Decision {| Branches = {| No = GuidelineProposal(Recommendation {ID = "GR.00043"
-                                                                                         Type = Screening;
-                                                                                         Grade = NoGrade;
-                                                                                         Description = "Cervical cytology";
-                                                                                         Periodicity = EveryXYears 3;
-                                                                                         ICD = None
-                                                                                         Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                        });
-                                                 Yes = GuidelineProposal(Recommendation { ID = "GR.00008"
-                                                                                          Type = Screening;
-                                                                                          Grade = NoGrade;
-                                                                                          Description = "Individualized follow-up";
-                                                                                          Periodicity = Nothing;
-                                                                                          ICD = None
-                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                          }) |};
-                                    LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "D84.9"; Description = "Immunodeficiency, unspecified" })),
-                                                     Singlet(MedicalCondition(MedicalCondition.Other "Diethylstilbestrol treatment"))) |}
-        
+                                    
+        let logicalRules = OR (Singlet (MedicalCondition (MedicalCondition.Other "partner with concurrent partners")),
+                               OR (Singlet (MedicalCondition (MedicalCondition.Other "new sex partners")),
+                                  OR (Singlet (MedicalCondition (MedicalCondition.Other "more than 1 sex partner")),
+                                     OR (Singlet (MedicalCondition (ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
+                                        OR (Singlet (MedicalCondition (MedicalCondition.Other "transactional sex")),
+                                           OR (Singlet (MedicalCondition (MedicalCondition.Other "sexually transmitted infections")),
+                                              OR (Singlet (MedicalCondition (MedicalCondition.Other "history of sexually transmitted infections")),
+                                                 OR (Singlet (MedicalCondition (ICD { Code = "Z65.1"; Description = "Imprisonment and other incarceration" })),
+                                                    OR (Singlet (MedicalCondition (MedicalCondition.Other "Military recruit")),
+                                                       AND (Singlet (MedicalCondition (MedicalCondition.Other "inconsistent condom use")),
+                                                          AND (Singlet (MedicalCondition (MedicalCondition.Other "more than 1 sex partner")), Singlet (MedicalCondition (MedicalCondition.Other "partner with concurrent partners")))))))))))))
+                         
         let expectedGuideline =
-                Decision {| Branches = {| No = RejectionWithGrade NoGrade
-                                          Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade GradeD;
-                                                                                                                                        Yes = decision1
-                                                                                                                                     |};
-                                                                                                                          LogicalRules = logicalRules1
-                                                                                                                       |};
-                                                                                                         Yes = decision2 |};
-                                                                                            LogicalRules = AND(Singlet(Age(GreaterThanOrEqual, Years 21M)),
-                                                                                                               Singlet(Age(LowerThanOrEqual, Years 29M)))
-                                                                                        |};
-                                                                          Yes = RejectionWithGrade GradeD
-                                                                       |};
-                                                            LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z90.710"
-                                                                                                          Description = "Acquired absence of both cervix and uterus" }))
-                                                          |}
-                                        |};
-                            LogicalRules = Singlet (Sex Female)
-                         |}
-
+                Decision {| Branches = {| No = RejectionWithGrade GradeI
+                                          Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
+                                                                          Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade
+                                                                                                                                         Yes = Manifold [GuidelineProposal (Multiple
+                                                                                                                                                                               [{ ID = "GR.00041"
+                                                                                                                                                                                  Type = Screening
+                                                                                                                                                                                  Grade = GradeB
+                                                                                                                                                                                  Description = "NAAT for Chlamydia"
+                                                                                                                                                                                  Periodicity = Nothing
+                                                                                                                                                                                  ICD = None
+                                                                                                                                                                                  Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                                                { ID = "GR.00042"
+                                                                                                                                                                                  Type = Screening
+                                                                                                                                                                                  Grade = GradeB
+                                                                                                                                                                                  Description = "NAAT for Gonorheea"
+                                                                                                                                                                                  Periodicity = Nothing
+                                                                                                                                                                                  ICD = None
+                                                                                                                                                                                  Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
+                                                                                                                                                                                  Delay] |}
+                                                                                                                           LogicalRules = logicalRules |}
+                                                                                                          Yes = Manifold [GuidelineProposal (Multiple
+                                                                                                                                                   [{ ID = "GR.00041"
+                                                                                                                                                      Type = Screening
+                                                                                                                                                      Grade = GradeB
+                                                                                                                                                      Description = "NAAT for Chlamydia"
+                                                                                                                                                      Periodicity = Nothing
+                                                                                                                                                      ICD = None
+                                                                                                                                                      Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                    { ID = "GR.00042"
+                                                                                                                                                      Type = Screening
+                                                                                                                                                      Grade = GradeB
+                                                                                                                                                      Description = "NAAT for Gonorheea"
+                                                                                                                                                      Periodicity = Nothing
+                                                                                                                                                      ICD = None
+                                                                                                                                                      Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
+                                                                                                                                                      Delay] |}
+                                                                                            LogicalRules = Singlet (Age (LowerThanOrEqual, Years 24M)) |} |}
+                                                            LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Sexually active")) |} |}
+                            LogicalRules = Singlet (Sex Female) |}                                                                                          
+                                                                                                                                        
         let guidelinePath = guidelinesLoader 8
         let actualGuideline = guidelineParser guidelinePath
         
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2475,8 +2442,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
             Decision {| Branches = {| No = RejectionWithGrade GradeD;
                                       Yes = GuidelineProposal(Recommendation { ID = "GR.00050"
                                                                                Type = Screening;
-                                                                               Grade = NoGrade;
-                                                                               Description = "Urine culture";
+                                                                               Grade = GradeB;
+                                                                               Description = "Urine culture for Asymptomatic Bacteriuria screening";
                                                                                Periodicity = Nothing;
                                                                                ICD = None
                                                                                Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
@@ -2493,7 +2460,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
     
@@ -2502,7 +2470,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z12.5"
                                                                    Type = Screening;
-                                                                   Grade = NoGrade;
+                                                                   Grade = GradeC;
                                                                    Description = "Encounter for screening for malignant neoplasm of prostate";
                                                                    Periodicity = Nothing;
                                                                    ICD = Some { Code = "Z12.5"; Description = "Encounter for screening for malignant neoplasm of prostate" }
@@ -2535,7 +2503,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
             
@@ -2577,7 +2546,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                        LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Sexually active"))
                                                     |}
                                    |};
-                        LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Adolescent"))
+                        LogicalRules = Singlet (Age(LowerThanOrEqual, Years 19M))
                      |} 
          
         let guidelinePath = guidelinesLoader 30
@@ -2586,8 +2555,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
-        write guidelinePath expectedGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
        
@@ -2639,7 +2608,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
@@ -2695,7 +2665,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
     
@@ -2731,21 +2702,22 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         printf "%A\n" guidelinePath
         printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]  
     let ``Testing - Perinatal Depression`` () =
         
-        let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
+        let logicalRules1 = OR(Singlet (Age (LowerThanOrEqual, Years 19M)),
+                              OR(Singlet(MedicalCondition(ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "current depressive symptoms")),
-                                   OR(Singlet(MedicalCondition(MedicalCondition.Other "adolescent parenthood")),
-                                      OR(Singlet(MedicalCondition(ICD { Code = "Z63.32"; Description = "Other absence of family member" })),
-                                         OR(Singlet(MedicalCondition(ICD { Code = "T76"; Description = "Adult and child abuse, neglect and other maltreatment, suspected" })),
-                                            OR(Singlet(MedicalCondition(ICD{ Code = "T74"; Description = "Adult and child abuse, neglect and other maltreatment, confirmed" })),
-                                               OR(Singlet(MedicalCondition(ICD { Code = "F41.9"; Description = "Anxiety disorder, unspecified" })),
-                                                  Singlet(MedicalCondition(ICD { Code = "Z63.7"; Description = "Other stressful life events affecting family and household" })))))))))
+                                  OR(Singlet(MedicalCondition(ICD { Code = "Z63.32"; Description = "Other absence of family member" })),
+                                     OR(Singlet(MedicalCondition(ICD { Code = "T76"; Description = "Adult and child abuse, neglect and other maltreatment, suspected" })),
+                                        OR(Singlet(MedicalCondition(ICD{ Code = "T74"; Description = "Adult and child abuse, neglect and other maltreatment, confirmed" })),
+                                           OR(Singlet(MedicalCondition(ICD { Code = "F41.9"; Description = "Anxiety disorder, unspecified" })),
+                                              Singlet(MedicalCondition(ICD { Code = "Z63.7"; Description = "Other stressful life events affecting family and household" })))))))))
         
         let guidelineProposal1 = GuidelineProposal(Single [{ID = "GZ58ZZZ"
                                                             Type = Treatment;
@@ -2795,10 +2767,11 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let guidelinePath = guidelinesLoader 22
         let actualGuideline = guidelineParser guidelinePath
         
-        printf "%A\n" guidelinePath
-        printf "%A" actualGuideline
+//        printf "%A\n" guidelinePath
+//        printf "%A" actualGuideline
         
-        write guidelinePath actualGuideline
+        writeActual guidelinePath actualGuideline
+        writeExpected guidelinePath expectedGuideline
         
         Assert.True((expectedGuideline = actualGuideline))
     

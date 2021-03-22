@@ -1,52 +1,42 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,age>=21 AND age<=29 ,,,,,,
-3,Process,Flowchart Shapes,1,,,,,,,[Z12.4: Encounter for screening for malignant neoplasm of cervix],,,,,,
-4,Terminator,Flowchart Shapes,1,,,,,,,[GR.00043: Cervical cytology] every 3 years,,,,,,
-5,Decision,Flowchart Shapes,1,,,,,,,age>=30 AND age<=65,,,,,,
-6,Process,Flowchart Shapes,1,,,,,,,[Z12.4: Encounter for screening for malignant neoplasm of cervix],,,,,,
-7,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
-8,Terminator,Flowchart Shapes,1,,,,,,, [GR.00044: High-risk human papillomavirus testing] every 5 years,,,,,,
-9,Decision,Flowchart Shapes,1,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR [Diethylstilbestrol treatment]",,,,,,
-10,Terminator,Flowchart Shapes,1,,,,,,,[GR.00008: Individualized follow-up],,,,,,
-11,Decision,Flowchart Shapes,1,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR Diethylstilbestrol treatment",,,,,,
-12,Terminator,Flowchart Shapes,1,,,,,,,[GR.00008: Individualized follow-up],,,,,,
-13,Terminator,Flowchart Shapes,1,,,,,,, [GR.00044: High-risk human papillomavirus testing] AND [GR.00043: Cervical cytology] every 5 years,,,,,,
-14,Text,Standard,1,,,,,,,,,,,,,
-15,Text,Standard,1,,,,,,,Cervical Cancer,,,,,,
-16,Decision,Flowchart Shapes,1,,,,,,,sex=F,,,,,,
-17,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
-18,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation,,,,,,
-19,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation,,,,,,
-20,Process,Flowchart Shapes,1,,,,,,,Grade D Recommendation,,,,,,
-21,Decision,Flowchart Shapes,1,,,,,,,[Z90.710: Acquired absence of both cervix and uterus],,,,,,
-22,Sticky Note,Standard,1,,,,,,,"Harms and Benefits of Screening
-Harms of screening for cervical cancer in women younger than 21 years are moderate. screening for cervical cancer in women who have had a hysterectomy with removal of the cervix and do not have a history of a high-grade precancerous lesion or cervical cancer is associated with harms. All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.",,,,,,
-23,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
-There are 3 screening methods: cervical cytology alone, high-risk human papillomavirus testing alone or high-risk human papillomavirus testing and cervical cytology. High-grade cervical lesions may be treated with excisional and ablative therapies. Early-stage cervical cancer may be treated with surgery (hysterectomy) or chemotherapy. Treatment of precancerous lesions is less invasive than treatment of cancer.",,,,,,
-24,Sticky Note,Standard,1,,,,,,,Importance and Prevalence: All women aged 21 to 65 years are at risk for cervical cancer because of potential exposure to high-risk HPV types (hrHPV) through sexual intercourse and should be screened. Strategies that aim to ensure that all women are appropriately screened and receive adequate follow-up are most likely to succeed in further reducing cervical cancer incidence and mortality in the United States. ,,,,,,
-25,Sticky Note,Standard,1,,,,,,,"Certain risk factors further increase risk for cervical cancer, including HIV infection, a compromised immune system, in utero exposure to diethylstilbestrol, and previous treatment of a high-grade precancerous lesion or cervical cancer. Women with these risk factors should receive individualized follow-up.",,,,,,
-26,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
-High-risk HPV infection is associated with nearly all cases of cervical cancer, and women are exposed to hrHPV through sexual intercourse",,,,,,
-27,Sticky Note,Standard,1,,,,,,,"Benefits: All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.
-Harms:  diagnostic procedures could include moderate symptoms such as vaginal bleeding, pain, infection, and failure to diagnose.  ",,,,,,
-28,Table,Tables,1,,,,,,,GR.00026,Importance: something something GR.00026,Type: something else GR.00026,Why: some text GR.00026,What: some short description GR.00026,Explanation: I don't know how this is different from What GR.00026,Risks: some text diging a list of risks GR.00026
-29,Line,,1,,,3,4,None,Arrow,,,,,,,
-30,Line,,1,,,5,20,None,Arrow,No,,,,,,
-31,Line,,1,,,9,18,None,Arrow,No,,,,,,
-32,Line,,1,,,6,4,None,Arrow,,,,,,,
-33,Line,,1,,,9,10,None,Arrow,Yes,,,,,,
-34,Line,,1,,,11,12,None,Arrow,Yes,,,,,,
-35,Line,,1,,,11,19,None,Arrow,No,,,,,,
-36,Line,,1,,,6,13,None,Arrow,,,,,,,
-37,Line,,1,,,6,8,None,Arrow,,,,,,,
-38,Line,,1,,,16,17,None,Arrow,No,,,,,,
-39,Line,,1,,,18,3,None,Arrow,,,,,,,
-40,Line,,1,,,19,6,None,Arrow,,,,,,,
-41,Line,,1,,,20,7,None,Arrow,,,,,,,
-42,Line,,1,,,2,9,None,Arrow,Yes,,,,,,
-43,Line,,1,,,5,11,None,Arrow,Yes,,,,,,
-44,Line,,1,,,2,5,None,Arrow,No,,,,,,
-45,Line,,1,,,16,21,None,Arrow,Yes,,,,,,
-46,Line,,1,,,21,2,None,Arrow,No,,,,,,
-47,Line,,1,,,21,20,None,Arrow,Yes,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Sex = F,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,Sexually active,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,Age <= 24,,,,,,
+5,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
+6,Decision,Flowchart Shapes,1,,,,,,,partner with concurrent partners OR new sex partners OR more than 1 sex partner OR [Z20.2: Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission] OR transactional sex OR sexually transmitted infections OR history of sexually transmitted infections OR [Z65.1: Imprisonment and other incarceration] OR Military recruit OR (inconsistent condom use AND more than 1 sex partner AND partner with concurrent partners),,,,,,
+7,Text,Standard,1,,,,,,,"Chlamydia and gonorrhea are the most commonly reported sexually transmitted infections (STIs) in the United States even though most infections are asymptomatic and may go undetected. 
+In men, the infections are more symptomatic leading to a medical consultation thus being diagnosed and the complications are not as severe.
+In women, however, most often the infection is asymptomatic, but may nonetheless lead to pelvic inflammatory disease (PID) and its associated complications, such as ectopic pregnancy, infertility, and chronic pelvic pain. Newborns of women with untreated infection may develop neonatal chlamydial pneumonia or gonococcal or chlamydial ophthalmia.
+Both chlamydia and gonorheea infections may facilitate HIV transmission.
+
+
+Potential harms: 
+Harms associated with screening and treatment of chlamydia or gonorheea are small to none and are due to the possibility of false-negative or false positive results of screening. 	
+Benefits:
+Chlamidya and gonorheea are treatable, thus there is net benefit in screening for the infections. The benefits stem from the efficiency of treatment in reducing Pelvic Inflammatory Disease and it's complications in non-pregnant women. In pregnant women, treatment improves both maternal and infant outcome. 
+
+Notes:
+NAAT - nucleic acid amplification tests (NAATs) is the test used to screen for infection with Chlamydia or Gonorheea; The test for both infections can be done using the same sample. It can be done using urine as well as clinician-collected endocervical, vaginal and male urethral samples. They can also be done with vaginal samples which are self-collected in clinical settings.
+Rectal and pharyngeal swabs can be collected from persons who engage in receptive anal intercourse and oral sex.
+
+There is no universal time interval for the periodicity of screening, but a new screening should be done if a new risk factor is revealed in the sexual history or if the risk factors persist since the last screening. ",,,,,,
+8,Process,Flowchart Shapes,1,,,,,,,Grade I recommendation,,,,,,
+9,Delay,Flowchart Shapes,1,,,,,,,periodical screening,,,,,,
+10,Process,Flowchart Shapes,1,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission],,,,,,
+11,Terminator,Flowchart Shapes,1,,,,,,,[GR.00041: NAAT for Chlamydia] AND [GR.00042: NAAT for Gonorheea],,,,,,
+12,Table,Tables,1,,,,,,,GR.00026,Importance: something something GR.00026,Type: something else GR.00026,Why: some text GR.00026,What: some short description GR.00026,Explanation: I don't know how this is different from What GR.00026,Risks: some text diging a list of risks GR.00026
+13,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation,,,,,,
+14,Line,,1,,,2,3,None,Arrow,Yes,,,,,,
+15,Line,,1,,,3,4,None,Arrow,Yes,,,,,,
+16,Line,,1,,,4,10,None,Arrow,Yes,,,,,,
+17,Line,,1,,,2,8,None,Arrow,No,,,,,,
+18,Line,,1,,,3,5,None,Arrow,No,,,,,,
+19,Line,,1,,,4,6,None,Arrow,No,,,,,,
+20,Line,,1,,,6,10,None,Arrow,Yes,,,,,,
+21,Line,,1,,,8,5,None,Arrow,,,,,,,
+22,Line,,1,,,13,11,None,Arrow,,,,,,,
+23,Line,,1,,,10,13,None,Arrow,,,,,,,
+24,Line,,1,,,10,9,None,Arrow,,,,,,,
+25,Line,,1,,,9,6,None,Arrow,,,,,,,
+26,Line,,1,,,6,5,None,Arrow,No,,,,,,

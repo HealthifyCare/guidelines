@@ -1,4 +1,4 @@
-,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
 2,Text,Standard,1,,,,,,,"General information about the disease
 
@@ -66,7 +66,7 @@ TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers f
 22,Line,,1,,,6,9,None,Arrow,,,,,,,
 23,Line,,1,,,8,7,None,Arrow,No,,,,,,
 24,Line,,1,,,21,8,None,Arrow,,,,,,,
-25,Line,,1,,,8,6,None,Arrow,No,,,,,,
+25,Line,,1,,,8,6,None,Arrow,Yes,,,,,,
 26,Line,,1,,,9,10,None,Arrow,Yes,,,,,,
 27,Line,,1,,,9,11,None,Arrow,No,,,,,,
 28,Line,,1,,,10,18,None,Arrow,No,,,,,,
