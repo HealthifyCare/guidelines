@@ -232,8 +232,8 @@ module Types =
             <|> (Other <!> jreq "MedicalCondition" (function Other v -> Some v | _ -> None))
  
     type ScoreType =
-        | BMI
-        | Other of string //TODO: look what other types of scores we need
+        | BMI // TODO: if we ask for weight, height at registration we need to calculate BMI and add it to user.Biometrics
+        | Other of string //TODO: look what other types of scores we need, and what info we need to calculate them.
     with
         override this.ToString() =
             match this with
@@ -532,5 +532,15 @@ module Types =
         NextQuestionStore: QuestionStore Option
         UpdatedUser: User Option
     }
+    
+    type NextQuestionTopicOrAnswer = {
+        NextQuestionAnswer: bool option
+        NextQuestionTopic: BiometricRules option
+    }
+    
+    type NextQuestionStoreContext = {
+        NextQuestionStore: QuestionStore
+        CurrentGuidelineId: int
+    } 
     
 

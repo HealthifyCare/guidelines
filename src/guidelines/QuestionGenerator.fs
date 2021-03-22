@@ -9,13 +9,18 @@ module QuestionGenerator =
     open Questions
     open GeneratorsUtils
     open RandomEntityGenerator
+    
+    
+    (* Hack 1.1 *) 
+    let MULTIPLE_SELECT_TOKEN = "|MS|"
+    let SINGLE_SELECT_TOKEN = "|SS|"
 
-    let biometricRuleToQuestion qid (br: BiometricRules) =
+    let biometricRuleToQuestion questionId (biometricRules: BiometricRules) =
         
-        match br with
-        | Age(_, _) ->             
+        match biometricRules with
+        | Age _ ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.Count
                 Content = "How old are you?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Count
@@ -25,15 +30,15 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }
-        | Glycemia(_, _) ->            
+        | Glycemia _ ->            
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.Numerical
                 Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
@@ -43,7 +48,7 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
@@ -51,7 +56,7 @@ module QuestionGenerator =
             }
         | Sex _ ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.SingleSelect
                 Content = "What was your sex at birth?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.SingleSelect
@@ -61,15 +66,15 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }
-        | Biometric(bt, comp, bm) when bt = BiometricType.SBP ->             
+        | Biometric(biometricType, _, _) when biometricType = BiometricType.SBP ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.Numerical
                 Content = "Please indicate your most recent systolic blood pressure readings."
                 AnswerType = AnswerType.Integer
@@ -79,15 +84,15 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             } 
-        | Biometric(bt, comp, bm) when bt = BiometricType.DBP ->             
+        | Biometric(biometricType, _, _) when biometricType = BiometricType.DBP ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.Numerical
                 Content = "Please indicate your most recent diastolic blood pressure readings."
                 AnswerType = AnswerType.Integer
@@ -97,25 +102,64 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }
-        | Biometric(Specified s, comp, bm) ->             
+        | Biometric(Specified s, _, biometricMeasure) ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.Numerical
                 Content = sprintf "Please indicate your most recent value for %s." s
                 AnswerType = AnswerType.Float
-                UoMs = if bm.UoM.IsSome then [bm.UoM.Value] else []
+                UoMs = if biometricMeasure.UoM.IsSome then [biometricMeasure.UoM.Value] else []
                 Validation = [ ]
                 SelectOptions = []
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
+                        LastMod = DateTime.UtcNow.Ticks
+                        Content = NA ""
+                        UoM = None
+                    }
+            }
+            
+        (* Hack 1.2 *)     
+        | MedicalCondition(MedicalCondition.Other singleSelectDescription) when singleSelectDescription.StartsWith(SINGLE_SELECT_TOKEN) ->             
+            {
+                Id = questionId
+                QuestionType = QuestionType.SingleSelect
+                Content = "TBD"
+                AnswerType = AnswerType.SingleSelect
+                Validation = []
+                UoMs = []
+                SelectOptions = ["firstOption"; "secondOption"]
+                AnswerRecipient = 
+                    { 
+                        Id = generateRandomID() |> string
+                        SourceQuestionId = questionId
+                        LastMod = DateTime.UtcNow.Ticks
+                        Content = NA ""
+                        UoM = None
+                    }
+            }
+        (* Hack 1.3 *) 
+        | MedicalCondition(MedicalCondition.Other multipleSelectDescription) when multipleSelectDescription.StartsWith(MULTIPLE_SELECT_TOKEN) ->             
+            {
+                Id = questionId
+                QuestionType = QuestionType.MultipleSelect
+                Content = "TBD"
+                AnswerType = AnswerType.MultipleSelect
+                Validation = []
+                UoMs = []
+                SelectOptions = ["firstOption"; "secondOption"]
+                AnswerRecipient = 
+                    { 
+                        Id = generateRandomID() |> string
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
@@ -123,7 +167,7 @@ module QuestionGenerator =
             }
         | MedicalCondition(ICD{Code = code; Description = desc}) ->            
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.YesNo
                 Content = contentMedicalConditionICD code desc
                 AnswerType = AnswerType.Bool
@@ -133,17 +177,17 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }
-        | MedicalCondition(MedicalCondition.Other desc) ->             
+        | MedicalCondition(MedicalCondition.Other description) ->             
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.YesNo
-                Content = "Is the following condition true in your case? Condition: " + desc
+                Content = "Is the following condition true in your case? Condition: " + description
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -151,15 +195,15 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }
-        | BiometricRules.Score(stype, comparator, scoreMeasure) ->            
+        | BiometricRules.Score _ ->            
             {
-                Id = qid
+                Id = questionId
                 QuestionType = QuestionType.AutoSolve
                 Content = "This question is solved by the algorithm!"
                 AnswerType = AnswerType.Score
@@ -169,133 +213,104 @@ module QuestionGenerator =
                 AnswerRecipient = 
                     { 
                         Id = generateRandomID() |> string
-                        SourceQuestionId = qid
+                        SourceQuestionId = questionId
                         LastMod = DateTime.UtcNow.Ticks
                         Content = NA ""
                         UoM = None
                     }
             }  
-    
-    let rec partitionBiometricEntities (lr: LogicalRules) (acc: {| MC: BiometricRules list; Rest: BiometricRules list |}) =
-        match lr with
-        | Singlet (MedicalCondition mc) -> {| acc with MC = ((MedicalCondition mc))::acc.MC |}
-        | Singlet mc -> {| acc with Rest = mc::acc.Rest |}
-        | AND(a,b) -> (partitionBiometricEntities a acc) |> partitionBiometricEntities b
-        | OR(a,b) -> (partitionBiometricEntities a acc) |> partitionBiometricEntities b
-        | Any lrs -> lrs |> List.fold(fun state lr -> partitionBiometricEntities lr state) acc
-        | All lrs -> lrs |> List.fold(fun state lr -> partitionBiometricEntities lr state) acc
-        | Not lr -> partitionBiometricEntities lr acc
-    
-    let medConditionsToQuestion (xs: MedicalCondition list) =
-        let extractText (mc: MedicalCondition) =
-            match mc with
-            | MedicalCondition.ICD icd -> icd.Description
-            | MedicalCondition.Other s -> s
-        let options = xs |> List.map extractText //TODO si aceste MCs trebuiesc formulate cumva
-        let qid = generateRandomID() |> string
-        {
-            Id = qid
-            QuestionType = QuestionType.MultipleSelect
-            Content = "Have you ever been diagnosed with any of the following health problems?"
-            AnswerType = AnswerType.MultipleSelect
-            Validation = [ ]
-            UoMs = []
-            SelectOptions = options
-            AnswerRecipient = 
-                { 
-                    Id = generateRandomID() |> string
-                    SourceQuestionId = qid
-                    LastMod = DateTime.UtcNow.Ticks
-                    Content = NA ""
-                    UoM = None
-                }
-            }
 
-    let logicalRulesToQuestions (lr: LogicalRules) =
-        printfn "%A" lr
-        let partitions = partitionBiometricEntities lr {| MC = []; Rest = [] |}
-        match partitions.MC with
-        | [] -> partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
-        | [x] -> (x::partitions.Rest) |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
-        | xs -> 
-            let bioQuestions = partitions.Rest |> List.map (fun br -> biometricRuleToQuestion (generateRandomID() |> string) br)
-            let medQuestion = medConditionsToQuestion (partitions.MC |> List.map (fun (MedicalCondition mc) -> mc))
-            medQuestion::bioQuestions 
+    let rec getNextQuestionTopicOrAnswer (user: User) (logicalRules: LogicalRules) =
+        match logicalRules with
+        | Singlet biometricRule ->
+            match compareBiometricRule user biometricRule with
+            | None -> { NextQuestionTopic = Some biometricRule; NextQuestionAnswer = None }
+            | Some b -> { NextQuestionTopic = None; NextQuestionAnswer = Some b }
+            
+        | Not logicalRules -> 
+            let topicOrAnswerOption = getNextQuestionTopicOrAnswer user logicalRules
+            match topicOrAnswerOption with
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome -> { topicOrAnswer with NextQuestionAnswer = Some (not topicOrAnswer.NextQuestionAnswer.Value) }
+            | _ -> topicOrAnswerOption
+            
+        | AND(firstLogicalRule, secondLogicalRule) -> 
+            let firstTopicOrAnswerOption = getNextQuestionTopicOrAnswer user firstLogicalRule
+            match firstTopicOrAnswerOption with
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value -> getNextQuestionTopicOrAnswer user secondLogicalRule
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value -> topicOrAnswer
+            | topicOrAnswer -> topicOrAnswer
 
-    let rec generateNextQuestion (user: User) (lr: LogicalRules) =
-        // TODO: Check why is this line here?
-        // let questions = lr |> logicalRulesToQuestions   
-        match lr with
-        | Singlet br ->
-            match checkBiometricRule user br with
-            | None -> {| NextQuestionSubject = Some br; Eval = None |}
-            | Some b -> {| NextQuestionSubject = None; Eval = Some b |}
-        | Not lr -> 
-            let eval = generateNextQuestion user lr
-            match eval with
-            | r when r.Eval.IsSome -> {| r with Eval = Some (not r.Eval.Value) |}
-            | _ -> eval
-        | AND(lr1, lr2) -> 
-            let eval1 = generateNextQuestion user lr1
-            match eval1 with
-            | r when r.Eval.IsSome && not r.Eval.Value -> r
-            | r when r.Eval.IsSome -> generateNextQuestion user lr2
-            | r -> r
-        | OR(lr1, lr2) ->   
-            let eval1 = generateNextQuestion user lr1
-            match eval1 with
-            | r when r.Eval.IsNone -> r
-            | r when r.Eval.IsSome && r.Eval.Value -> r
-            | r -> generateNextQuestion user lr2 
-        | Any lrs -> 
-            let evals = lrs |> List.map (generateNextQuestion user)
-            let atLeastOneTrue = evals |> List.tryFind (fun r -> r.Eval.IsSome && r.Eval.Value)
-            match atLeastOneTrue with
-            | Some v -> v
+//            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value -> topicOrAnswer
+//            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome -> getNextQuestionTopicOrAnswer user secondLogicalRule
+//            | topicOrAnswer -> topicOrAnswer
+            
+        | OR(firstLogicalRule, secondLogicalRule) ->   
+            let firstTopicOrAnswerOption = getNextQuestionTopicOrAnswer user firstLogicalRule
+            match firstTopicOrAnswerOption with
+            | topicOrAnswer_1 when topicOrAnswer_1.NextQuestionAnswer.IsNone -> topicOrAnswer_1
+            | topicOrAnswer_1 when topicOrAnswer_1.NextQuestionAnswer.IsSome && topicOrAnswer_1.NextQuestionAnswer.Value -> topicOrAnswer_1
+            | topicOrAnswer_1 when topicOrAnswer_1.NextQuestionAnswer.IsSome && not topicOrAnswer_1.NextQuestionAnswer.Value -> getNextQuestionTopicOrAnswer user secondLogicalRule
+            | topicOrAnswer_1 -> topicOrAnswer_1
+
+        | Any logicalRulesList -> 
+            let topicOrAnswerList = logicalRulesList |> List.map (getNextQuestionTopicOrAnswer user)
+            let firstTrueTopicOrAnswerOption = topicOrAnswerList |> List.tryFind (fun topicOrAnswer -> topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value)
+            match firstTrueTopicOrAnswerOption with
+            | Some firstTrueTopicOrAnswer -> firstTrueTopicOrAnswer
             | None -> 
-                let atLeastOneQ = evals |> List.tryFind (fun r -> r.NextQuestionSubject.IsSome)
-                match atLeastOneQ with
-                | Some q -> q
-                | None -> evals.[0]
-        | All lrs ->
-            //Aici, daca stii ca unele reguli nu corespund (gen sexul), totusi pui intrebare daca una dintre reguli se
-            //refera la ceva ce nu stii despre user (gen intrebi despre o biometrica pentru care nu are valoare).
-            //Dar la AND case mai sus, daca stii ca e fals pe o regula, nu mai pui intrebare, chiar daca pentru cealalta
-            //regula nu ai valoare la user. Nu stiu daca vrem sa fie consistent. Las asa deocamdata.
-            let evals = lrs |> List.map (generateNextQuestion user)
-            let alltrue = evals |> List.forall (fun r -> r.Eval.IsSome && r.Eval.Value)
-            if alltrue 
-            then evals.[0]
-            else 
-                match evals |> List.tryFind (fun r -> r.NextQuestionSubject.IsSome) with
-                | Some q -> q
-                | None -> {| evals.[0] with Eval = Some false |}
+                let firstNextQuestionTopicOption = topicOrAnswerList |> List.tryFind (fun topicOrAnswer -> topicOrAnswer.NextQuestionTopic.IsSome)
+                match firstNextQuestionTopicOption with
+                | Some firstNextQuestionTopic -> firstNextQuestionTopic
+                // Case when all topicOrAnswer.NextQuestionAnswer.Value are false.
+                | None -> topicOrAnswerList.[0]  
+                
+        | All logicalRulesList ->
+            let topicOrAnswerList = logicalRulesList |> List.map (getNextQuestionTopicOrAnswer user)
+
+            let allAnswersTrue = topicOrAnswerList |> List.forall (fun topicOrAnswer -> topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value)
+            
+            match allAnswersTrue with
+            | true -> topicOrAnswerList.[0]
+            | false ->
+                let hasFalseAnswer = topicOrAnswerList |> List.exists (fun topicOrAnswer -> topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value)
+                match hasFalseAnswer with
+                | true -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }
+                | false -> 
+                    let firstNextQuestionTopicOption = topicOrAnswerList |> List.tryFind (fun topicOrAnswer -> topicOrAnswer.NextQuestionTopic.IsSome)
+                    match firstNextQuestionTopicOption with
+                    | Some topicOrAnswer -> topicOrAnswer
+                    | None -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }        
          
-    let rec generateNextAction (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
+    let rec getNextQuestionStore (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
         match selectionRules with
-        | Decision decision -> 
-            match generateNextQuestion user decision.LogicalRules with
-            | res when res.Eval.IsSome && res.Eval.Value -> generateNextAction guidelineId user decision.Branches.Yes 
-            | res when res.Eval.IsSome && not res.Eval.Value -> generateNextAction guidelineId user decision.Branches.No 
-            | res ->
+        // TODO: Shouldn't we use Delay in the Processing ?.
+        | Decision decision ->
+            let nextQuestionTopicOrAnswerOption = getNextQuestionTopicOrAnswer user decision.LogicalRules
+            match nextQuestionTopicOrAnswerOption with
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value -> getNextQuestionStore guidelineId user decision.Branches.Yes 
+            | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value -> getNextQuestionStore guidelineId user decision.Branches.No 
+            | topicOrAnswer ->
+                // TODO: Where do we generate these?
                 let qid = generateRandomID() |> string
                 Some 
                     {   QuestionId = qid
                         SourceGuidelineId = guidelineId
-                        Question = (res.NextQuestionSubject.Value) |> biometricRuleToQuestion qid;
-                        BiometricRules = res.NextQuestionSubject.Value
+                        Question = (topicOrAnswer.NextQuestionTopic.Value) |> biometricRuleToQuestion qid
+                        BiometricRules = topicOrAnswer.NextQuestionTopic.Value
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                     }
-        // TODO: Are all of the Decisions picked up here or is it always just the first one ??
-        //Only first one - I think the plan is for the other decisions to be picked up in the next Qs
-        | Manifold sr -> sr |> List.tryPick (generateNextAction guidelineId user)
+        // Multiple Selection Rules: Returns the first questionStore generated using a selectionRule from the list.
+        | Manifold selectionRulesList -> selectionRulesList |> List.tryPick (getNextQuestionStore guidelineId user)
         | _ -> None
 
-    let rec retrieveNextQuestion (user: User) (guidelineId: int) =
+    let rec getNextQuestionStoreContext (user: User) (guidelineId: int) =
         match guidelineId with
+        // All Guidelines Were Processed
         | _ when guidelineId >= GUIDELINES_DATA.Length -> None
         | _ -> 
-            match generateNextAction guidelineId user GUIDELINES_DATA.[guidelineId].Guideline with
-            | None -> retrieveNextQuestion user (guidelineId + 1)
-            | Some questionStore -> Some {| QuestionContext = questionStore; CurrentGuidelineId = guidelineId |}
-
+            let nextQuestionStoreOption = getNextQuestionStore guidelineId user GUIDELINES_DATA.[guidelineId].Guideline
+            match nextQuestionStoreOption with
+            // No more Questions in Guideline with guidelineId. Try Next Guideline.
+            | None -> getNextQuestionStoreContext user (guidelineId + 1)
+            // New Question Generated
+            | Some nextQuestionStore -> Some { NextQuestionStore = nextQuestionStore; CurrentGuidelineId = guidelineId }   

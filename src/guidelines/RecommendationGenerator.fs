@@ -10,7 +10,7 @@ module RecommendationGenerator =
     let rec retrieveRecommendations (user: User) (selectionRules: SelectionRules) =
         match selectionRules with
         | Decision decision -> 
-            match checkLogicalRule user decision.LogicalRules with
+            match compareLogicalRule user decision.LogicalRules with
             | true -> retrieveRecommendations user decision.Branches.Yes
             | false -> retrieveRecommendations user decision.Branches.No
         | Rejection -> []

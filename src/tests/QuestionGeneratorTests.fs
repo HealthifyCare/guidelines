@@ -99,111 +99,9 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         Assert.True((actual.[8].Content = "This question is solved by the algorithm!"))
         Assert.True((actual.[8].AnswerType = AnswerType.Score))
         Assert.True((actual.[8].AnswerRecipient.SourceQuestionId = inputQid))
-        
-    [<Fact>]
-        let ``Testing - partitionBiometricEntities`` () =
-            
-            let inputLogicalRules: LogicalRules list = [
-              Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"})));
-              Singlet(MedicalCondition (MedicalCondition.Other("Encounter for screening for malignant neoplasm of cervix")));
-              Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
-              AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female)));
-              OR(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))));
-              OR(AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female))), Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))));
-              Any[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Female)); Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"})))];
-              All[Singlet(Age (LowerThanOrEqual, Years 50M)); Singlet(Sex (Female)); Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"})))];
-              Not(Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))))]
-
-            let actual =  List.map2 partitionBiometricEntities inputLogicalRules [{| MC = [MedicalCondition (ICD({ Code = "Z11.1"; Description = "blabla"}))];
-                               Rest = [MedicalCondition (ICD({ Code = "Z22.2"; Description = "barbar"}))] |};
-                           {| MC = [MedicalCondition (ICD({ Code = "Z11.1"; Description = "blabla"}))];
-                              Rest = [MedicalCondition (ICD({ Code = "Z22.2"; Description = "barbar"}))] |};
-                           {| MC = [MedicalCondition (ICD({ Code = "Z11.1"; Description = "blabla"}))];
-                              Rest = [MedicalCondition (ICD({ Code = "Z22.2"; Description = "barbar"}))] |};
-                           {| MC = [MedicalCondition (ICD({ Code = "Z11.1"; Description = "blabla"}))];
-                              Rest = [MedicalCondition (ICD({ Code = "Z22.2"; Description = "barbar"}))] |};
-                           {| MC = []; Rest = [] |};
-                           {| MC = []; Rest = [] |};
-                           {| MC = []; Rest = [] |};
-                           {| MC = []; Rest = [] |};
-                           {| MC = []; Rest = [] |}]
-            
-            writeActual actual
-            
-            Assert.True((actual.[0].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" })); MedicalCondition (ICD ({ Code = "Z11.1"; Description = "blabla" }))]))
-            Assert.True((actual.[0].Rest = [MedicalCondition (ICD ({ Code = "Z22.2"; Description = "barbar" }))]))
-            
-            Assert.True((actual.[1].MC = [MedicalCondition (MedicalCondition.Other("Encounter for screening for malignant neoplasm of cervix")); MedicalCondition (ICD ({ Code = "Z11.1"; Description = "blabla" }))]))
-            Assert.True((actual.[1].Rest = [MedicalCondition (ICD ({ Code = "Z22.2"; Description = "barbar" }))]))
-            
-            Assert.True((actual.[2].MC = [MedicalCondition (ICD ({ Code = "Z11.1"; Description = "blabla" }))]))
-            Assert.True((actual.[2].Rest = [Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}); MedicalCondition (ICD ({ Code = "Z22.2"; Description = "barbar" }))]))
-            
-            Assert.True((actual.[3].MC = [MedicalCondition (ICD ({ Code = "Z11.1"; Description = "blabla" }))]))
-            Assert.True((actual.[3].Rest = [Sex(Female); Age(LowerThanOrEqual, Years 100M); MedicalCondition (ICD ({ Code = "Z22.2"; Description = "barbar" }))]))
-            
-            Assert.True((actual.[4].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" }))]))
-            Assert.True((actual.[4].Rest = [Age(LowerThanOrEqual, Years 100M)]))
-            
-            Assert.True((actual.[5].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" }))]))
-            Assert.True((actual.[5].Rest = [Sex(Female); Age(LowerThanOrEqual, Years 100M)]))
-            
-            Assert.True((actual.[6].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" }))]))
-            Assert.True((actual.[6].Rest = [Sex(Female); Age(LowerThanOrEqual, Years 50M)]))
-            
-            Assert.True((actual.[7].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" }))]))
-            Assert.True((actual.[7].Rest = [Sex(Female); Age(LowerThanOrEqual, Years 50M)]))
-            
-            Assert.True((actual.[8].MC = [MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz" }))]))
-            Assert.True((actual.[8].Rest = []))
-        
-    [<Fact>]
-        let ``Testing - medConditionsToQuestion`` () =
-            let conditions: MedicalCondition list = [MedicalCondition.ICD({ Code = "Z11.1"; Description = "blabla" });
-                                                     MedicalCondition.Other("Encounter for screening for malignant neoplasm of cervix")]
-            
-            let actual = medConditionsToQuestion (conditions: MedicalCondition list)
-            
-            Assert.True((actual.QuestionType = QuestionType.MultipleSelect))
-            Assert.True((actual.Content = "Have you ever been diagnosed with any of the following health problems?"))
-            Assert.True((actual.AnswerType = AnswerType.MultipleSelect))
-            Assert.True((actual.SelectOptions = ["blabla"; "Encounter for screening for malignant neoplasm of cervix"]))
-            
-    [<Fact>]
-        let ``Testing - logicalRulesToQuestions`` () =
-            let rules = [OR(AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female))), Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))));
-                         Not(Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))));
-                         Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})) ]
-            
-            let actual = List.map logicalRulesToQuestions rules
-            
-            Assert.True((actual.[0].[0].QuestionType = QuestionType.YesNo))
-            Assert.True((actual.[0].[0].Content = "Is the following condition true in your case? Condition: bazbaz"))
-            Assert.True((actual.[0].[0].AnswerType = AnswerType.Bool))
-            
-            Assert.True((actual.[0].[1].QuestionType = QuestionType.SingleSelect))
-            Assert.True((actual.[0].[1].Content = "What was your sex at birth?"))
-            Assert.True((actual.[0].[1].AnswerType = AnswerType.SingleSelect))
-            Assert.True((actual.[0].[1].SelectOptions = [ "Female"; "Male" ]))
-            
-            Assert.True((actual.[0].[2].QuestionType = QuestionType.Count))
-            Assert.True((actual.[0].[2].Content = "How old are you?"))
-            Assert.True((actual.[0].[2].AnswerType = AnswerType.Count))
-            Assert.True((actual.[0].[2].Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]))
-            Assert.True((actual.[0].[2].UoMs = [ "years" ]))
-            
-            Assert.True((actual.[1].[0].QuestionType = QuestionType.YesNo))
-            Assert.True((actual.[1].[0].Content = "Is the following condition true in your case? Condition: bazbaz"))
-            Assert.True((actual.[1].[0].AnswerType = AnswerType.Bool))
-            
-            Assert.True((actual.[2].[0].QuestionType = QuestionType.Numerical))
-            Assert.True((actual.[2].[0].AnswerType = AnswerType.Integer))
-            Assert.True((actual.[2].[0].Content = "Please indicate your most recent systolic blood pressure readings."))
-            Assert.True((actual.[2].[0].Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]))
-            Assert.True((actual.[2].[0].UoMs = ["mmHg"]))
     
     [<Fact>]
-        let ``Testing - generateNextQuestion`` () =
+        let ``Testing - getNextQuestionTopicOrAnswer`` () =
             let user1 = {
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
@@ -289,32 +187,43 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                              Singlet(Sex (Female))
                              Singlet(Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))]]
             
-            let actual = List.map2 generateNextQuestion users rules
+            let actual = List.map2 getNextQuestionTopicOrAnswer users rules
             
-            Assert.True((actual.[0] = {|Eval = None
-                                        NextQuestionSubject = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[1] = {|Eval = Some true; NextQuestionSubject = None|}))
-            Assert.True((actual.[2] = {|Eval = None
-                                        NextQuestionSubject = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[3] = {|Eval = Some false; NextQuestionSubject = None|}))
-            Assert.True((actual.[4] = {|Eval = Some false; NextQuestionSubject = None|}))
-            Assert.True((actual.[5] = {|Eval = Some false; NextQuestionSubject = None|}))
-            Assert.True((actual.[6] = {|Eval = None
-                                        NextQuestionSubject = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[7] = {|Eval = None
-                                        NextQuestionSubject = Some (MedicalCondition(ICD {Code = "B00.1"; Description = "bazbaz"}))|}))
-            Assert.True((actual.[8] = {|Eval = Some false; NextQuestionSubject = None|}))
-            Assert.True((actual.[9] = {|Eval = Some true; NextQuestionSubject = None|}))
-            Assert.True((actual.[10] = {|Eval = Some true; NextQuestionSubject = None|}))
-            Assert.True((actual.[11] = {|Eval = Some true; NextQuestionSubject = None|}))
-            Assert.True((actual.[12] = {|Eval = Some false; NextQuestionSubject = None|}))
-            Assert.True((actual.[13] = {|Eval = None;
-                                        NextQuestionSubject = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
-            Assert.True((actual.[14] = {|Eval = None;
-                                        NextQuestionSubject = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))|}))
+            let expected1 = { NextQuestionAnswer = None;
+                                         NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})) }
+            let expected2 = { NextQuestionAnswer = Some false; NextQuestionTopic = None }         
+            
+            let expected3 = { NextQuestionAnswer = None;
+                                        NextQuestionTopic = Some (MedicalCondition(ICD {Code = "B00.1"; Description = "bazbaz"})) }
+            
+            let expected4 = { NextQuestionAnswer = Some true; NextQuestionTopic = None }
+            
+            let expected5 = { NextQuestionAnswer = None;
+                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"})) }
+            
+            let expected = [expected1; expected4; expected1; expected2; expected2; expected2; expected1; expected3; expected2; expected4; expected4; expected4; expected2; expected5; expected2]
+            
+            writeActual actual
+            writeExpected expected
+            
+            Assert.True((actual.[0] = expected.[0]))
+            Assert.True((actual.[1] = expected.[1]))
+            Assert.True((actual.[2] = expected.[2]))
+            Assert.True((actual.[3] = expected.[3]))
+            Assert.True((actual.[4] = expected.[4]))
+            Assert.True((actual.[5] = expected.[5]))
+            Assert.True((actual.[6] = expected.[6]))
+            Assert.True((actual.[7] = expected.[7]))
+            Assert.True((actual.[8] = expected.[8]))
+            Assert.True((actual.[9] = expected.[9]))
+            Assert.True((actual.[10] = expected.[10]))
+            Assert.True((actual.[11] = expected.[11]))
+            Assert.True((actual.[12] = expected.[12]))
+            Assert.True((actual.[13] = expected.[13]))
+            Assert.True((actual.[14] = expected.[14]))
             
         [<Fact>]
-        let ``Testing - generateNextAction`` () =
+        let ``Testing - getNextQuestionStore`` () =
             let user1 = {
                             Id = "user1"
                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
@@ -383,7 +292,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let inputUsers = [user1; user1; user1; user1]
             let inputSelectionRules = [selectionRule1; selectionRule2; selectionRule3; selectionRule4]
             
-            let actualAction = List.map3 generateNextAction sourceGuidelineIds inputUsers inputSelectionRules
+            let actualAction = List.map3 getNextQuestionStore sourceGuidelineIds inputUsers inputSelectionRules
             
             writeActual actualAction
             
@@ -463,40 +372,40 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let inputUsers = [user1; user1; user2; user3]
             let inputIds = [500; 15; 15; 15]
             
-            let actualAction = List.map2 retrieveNextQuestion inputUsers inputIds
+            let actualNextQuestionStoreContext = List.map2 getNextQuestionStoreContext inputUsers inputIds
             
-            writeActual actualAction
+            writeActual actualNextQuestionStoreContext
             
-            Assert.True((actualAction.[0] = None))
+            Assert.True((actualNextQuestionStoreContext.[0] = None))
             
-            let (Some record) = actualAction.[1]
+            let (Some record) = actualNextQuestionStoreContext.[1]
             Assert.True((record.CurrentGuidelineId = inputIds.[1]))
-            Assert.True((record.QuestionContext.BiometricRules =
+            Assert.True((record.NextQuestionStore.BiometricRules =
                 Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })))
             //TODO check why the above biometric is not parsed as SBP type, but as Specified "systolic blood pressure"
             //This makes the program ask about systolic blod pressure even if it knows user's SBP
-            Assert.True((record.QuestionContext.Question.QuestionType = Numerical))
-            Assert.True((record.QuestionContext.Question.Content = "Please indicate your most recent value for systolic blood pressure."))
-            Assert.True((record.QuestionContext.Question.AnswerType = AnswerType.Float))
-            Assert.True((record.QuestionContext.Question.UoMs = ["mmHg"]))
-            Assert.True((record.QuestionContext.Question.AnswerRecipient.SourceQuestionId = record.QuestionContext.Question.Id))
+            Assert.True((record.NextQuestionStore.Question.QuestionType = Numerical))
+            Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure."))
+            Assert.True((record.NextQuestionStore.Question.AnswerType = AnswerType.Float))
+            Assert.True((record.NextQuestionStore.Question.UoMs = ["mmHg"]))
+            Assert.True((record.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record.NextQuestionStore.Question.Id))
             
-            let (Some record1) = actualAction.[2]
+            let (Some record1) = actualNextQuestionStoreContext.[2]
             Assert.True((record1.CurrentGuidelineId = inputIds.[2]))
-            Assert.True((record1.QuestionContext.BiometricRules =
+            Assert.True((record1.NextQuestionStore.BiometricRules =
                 Biometric(Specified "diastolic blood pressure", GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })))
-            Assert.True((record1.QuestionContext.Question.QuestionType = Numerical))
-            Assert.True((record1.QuestionContext.Question.Content = "Please indicate your most recent value for diastolic blood pressure."))
-            Assert.True((record1.QuestionContext.Question.AnswerType = AnswerType.Float))
-            Assert.True((record1.QuestionContext.Question.UoMs = ["mmHg"]))
-            Assert.True((record1.QuestionContext.Question.AnswerRecipient.SourceQuestionId = record1.QuestionContext.Question.Id))
+            Assert.True((record1.NextQuestionStore.Question.QuestionType = Numerical))
+            Assert.True((record1.NextQuestionStore.Question.Content = "Please indicate your most recent value for diastolic blood pressure."))
+            Assert.True((record1.NextQuestionStore.Question.AnswerType = AnswerType.Float))
+            Assert.True((record1.NextQuestionStore.Question.UoMs = ["mmHg"]))
+            Assert.True((record1.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record1.NextQuestionStore.Question.Id))
             
-            let (Some record2) = actualAction.[3]
+            let (Some record2) = actualNextQuestionStoreContext.[3]
             Assert.True((record2.CurrentGuidelineId = inputIds.[3]))
-            Assert.True((record2.QuestionContext.BiometricRules =
+            Assert.True((record2.NextQuestionStore.BiometricRules =
                 MedicalCondition(ICD{Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension"})))
-            Assert.True((record2.QuestionContext.Question.QuestionType = YesNo))
-            Assert.True((record2.QuestionContext.Question.Content = "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension"))
-            Assert.True((record2.QuestionContext.Question.AnswerType = AnswerType.Bool))
-            Assert.True((record2.QuestionContext.Question.UoMs = []))
-            Assert.True((record2.QuestionContext.Question.AnswerRecipient.SourceQuestionId = record2.QuestionContext.Question.Id))
+            Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
+            Assert.True((record2.NextQuestionStore.Question.Content = "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension"))
+            Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
+            Assert.True((record2.NextQuestionStore.Question.UoMs = []))
+            Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))

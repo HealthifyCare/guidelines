@@ -47,14 +47,14 @@ module BaseConverters =
         member this.convertFromNumber (rawValue:Object) =
             try
                 match rawValue with
-                | :? System.Double ->
+                | :? Double ->
                     Decimal (rawValue :?> double)
-                | :? System.Int64 ->
+                | :? Int64 ->
                     Decimal (rawValue :?> int64)
                 | _ ->
                     Decimal.MaxValue
             with
-            | :? System.InvalidCastException as ex ->
+            | :? InvalidCastException as ex ->
                 printfn "Exception! %s " (ex.Message);
                 Decimal (-infinity)
                 
@@ -70,19 +70,19 @@ module BaseConverters =
         member  this.convertFromTimestamp (rawDate:Object) =
             try   
                 match rawDate with
-                    | :? System.Int64 ->
+                    | :? Int64 ->
                         rawDate :?> int64
                     | :? Google.Cloud.Firestore.Timestamp ->
                         (rawDate :?> Google.Cloud.Firestore.Timestamp).ToDateTimeOffset().ToUnixTimeSeconds()
                     | :? Google.Protobuf.WellKnownTypes.Timestamp ->
                         (rawDate :?> Google.Protobuf.WellKnownTypes.Timestamp).ToDateTimeOffset().ToUnixTimeSeconds()
-                    | :? System.String  ->
+                    | :? String  ->
                         (DateTimeOffset (DateTime.Parse(rawDate :?> string, System.Globalization.CultureInfo.InvariantCulture))).ToUnixTimeSeconds()
                     | _ ->
                         printf "convertFromTimestamp() - Error converting %A to timestamp." rawDate
                         DateTimeOffset.MinValue.ToUnixTimeSeconds()
              with 
-             | :? System.FormatException as ex ->
+             | :? FormatException as ex ->
                 printfn "Format Exception for convertFromTimestamp: %s " (ex.Message)
                 DateTimeOffset.MinValue.ToUnixTimeSeconds()
             

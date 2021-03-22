@@ -4,7 +4,7 @@ module GeneratorsUtils =
     
     open Types
 
-    let comparatorCheck (comparator: Comparator) x y =
+    let compareValues (comparator: Comparator) x y =
         match comparator with
         | GreaterThan -> x > y
         | LowerThan -> x < y
@@ -12,58 +12,58 @@ module GeneratorsUtils =
         | GreaterThanOrEqual -> x >= y
         | LowerThanOrEqual -> x <= y
         
-    let checkBiometricRule (user: User) (br: BiometricRules) =
-        match br with
-        | Age(comparator, measure) -> Some (comparatorCheck comparator user.Age measure)
-        | Glycemia(comparator, measure) ->
-            let userGlycemia = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = BiometricType.Glycemia)
-            match userGlycemia with
+    let compareBiometricRule (user: User) (biometricRules: BiometricRules) =
+        match biometricRules with
+        | Age(comparator, ageMeasure) -> Some (compareValues comparator user.Age ageMeasure)
+        | Glycemia(comparator, biometricMeasure) ->
+            let glycemiaOption = user.Biometrics |> List.tryFind (fun biometricStore -> biometricStore.BiometricType = BiometricType.Glycemia)
+            match glycemiaOption with
             | None -> None
-            | Some gly -> Some (comparatorCheck comparator gly.BiometricMeasure measure) // TODO - make sure you create convertor for uoms
-        | Sex measure -> Some (user.Sex = measure)
-        | MedicalCondition mc -> 
-            let userHasMc = user.MedicalConditions |> List.exists (fun usermc -> usermc.MedicalCondition = mc)
-            match userHasMc with
+            | Some biometricStore -> Some (compareValues comparator biometricStore.BiometricMeasure biometricMeasure) // TODO - make sure you create convertor for uoms
+        | Sex sexMeasure -> Some (user.Sex = sexMeasure)
+        | MedicalCondition medicalCondition -> 
+            let medicalConditionOption = user.MedicalConditions |> List.exists (fun medicalConditionStore -> medicalConditionStore.MedicalCondition = medicalCondition)
+            match medicalConditionOption with
             | true -> Some true
             | false -> 
-                match user.RejectedMedicalConditions |> List.exists (fun usermc -> usermc.RejectedMedicalCondition = mc) with
+                match user.RejectedMedicalConditions |> List.exists (fun rejectedMedicalConditionStore -> rejectedMedicalConditionStore.RejectedMedicalCondition = medicalCondition) with
                 | true -> Some false
                 | false -> None
-        | Biometric(bt, comp, measure) -> 
-            let userBiom = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = bt)
-            match userBiom with
+        | Biometric(biometricType, comparator, biometricMeasure) -> 
+            let biometricStoreOption = user.Biometrics |> List.tryFind (fun x -> x.BiometricType = biometricType)
+            match biometricStoreOption with
             | None -> None
-            | Some bio -> Some (comparatorCheck comp bio.BiometricMeasure measure) //TODO: also check UOM
-        | BiometricRules.Score(st, comp, measure) ->
-            let userScore = user.Scores |> List.tryFind (fun x -> x.ScoreType = st)
-            match userScore with
+            | Some biometricStore -> Some (compareValues comparator biometricStore.BiometricMeasure biometricMeasure) //TODO: also check UOM
+        | BiometricRules.Score(scoreType, comparator, scoreMeasure) ->
+            let scoreStoreOption = user.Scores |> List.tryFind (fun x -> x.ScoreType = scoreType)
+            match scoreStoreOption with
             | None -> None
-            | Some score -> Some(comparatorCheck comp score.ScoreMeasure measure)
+            | Some scoreStore -> Some(compareValues comparator scoreStore.ScoreMeasure scoreMeasure)
     
-    let rec checkLogicalRule (user: User) (lr: LogicalRules) =
-        match lr with
-        | Singlet br -> 
-            match checkBiometricRule user br with
+    let rec compareLogicalRule (user: User) (logicalRules: LogicalRules) =
+        match logicalRules with
+        | Singlet biometricRules -> 
+            match compareBiometricRule user biometricRules with
             | None -> false
-            | Some x -> x
-        | Not lr -> not (checkLogicalRule user lr)            
-        | AND(lr1, lr2) -> 
-            let eval1 = checkLogicalRule user lr1
-            match eval1 with
+            | Some comparisonValue -> comparisonValue
+        | Not logicalRules -> not (compareLogicalRule user logicalRules)            
+        | AND(firstLogicalRules, secondLogicalRules) -> 
+            let comparisonValue = compareLogicalRule user firstLogicalRules
+            match comparisonValue with
             | false -> false
-            | true -> checkLogicalRule user lr2
-        | OR(lr1, lr2) ->
-            let eval1 = checkLogicalRule user lr1
-            match eval1 with
+            | true -> compareLogicalRule user secondLogicalRules
+        | OR(firstLogicalRules, secondLogicalRules) ->
+            let comparisonValue = compareLogicalRule user firstLogicalRules
+            match comparisonValue with
             | true -> true
-            | false -> checkLogicalRule user lr2
-        | Any lrs ->
-            let evals = lrs |> List.map (checkLogicalRule user)
-            let atLeastOneTrue = evals |> List.tryFind id
+            | false -> compareLogicalRule user secondLogicalRules
+        | Any logicalRulesList ->
+            let comparisonValueList = logicalRulesList |> List.map (compareLogicalRule user)
+            let atLeastOneTrue = comparisonValueList |> List.tryFind id
             match atLeastOneTrue with
             | Some _ -> true
             | None -> false
-        | All lrs ->
-            let evals = lrs |> List.map (checkLogicalRule user)
-            evals |> List.forall id
+        | All logicalRulesList ->
+            let comparisonValuesList = logicalRulesList |> List.map (compareLogicalRule user)
+            comparisonValuesList |> List.forall id
             

@@ -24,12 +24,12 @@ module RequestProcessor =
                 match msg with                  
                 | RetrieveNextSimpleQuestion (userState, channel) ->
                     // Retrieve Next Question
-                    let nQuestionStore = retrieveNextQuestion userState userState.LastProcessedGuidelineId
-                    match nQuestionStore with
+                    let nextQuestionStoreContextOption = getNextQuestionStoreContext userState userState.LastProcessedGuidelineId
+                    match nextQuestionStoreContextOption with
                     (* 1. New Question Exists *)
-                    | Some qs ->
+                    | Some questionStoreContext ->
                         // Return QuestionStore and User
-                        channel.Reply (Success({NextQuestionStore = Some(qs.QuestionContext); UpdatedUser = Some(userState) }))                        
+                        channel.Reply (Success({NextQuestionStore = Some(questionStoreContext.NextQuestionStore); UpdatedUser = Some(userState) }))                        
                         return! loop()
                     (* 1. No New Question *)
                     | None ->
