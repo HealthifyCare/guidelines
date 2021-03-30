@@ -95,21 +95,190 @@ type TypesUtilsTests(output: ITestOutputHelper) =
         Assert.True((expectedICD = actualICD))
         Assert.True((beforeICD = actualICD))
         
-//    [<Fact>]
-//    let ``Testing - getAge - impure function`` () =
-//        let InputBirthDatesString : string list = ["4/26/1987"; "5/5/1993"; "5/10/2020"; "4/2/1987"; "12/2/1987"]
-//        let InputBirthDates = [for date in InputBirthDatesString do yield DateTime.Parse(date, System.Globalization.CultureInfo.InvariantCulture)]
-//        
-//        let calculateExpected (inputDates: DateTime list) =
-//            let dateNow = DateTime.Now
-//            [for date in inputDates -> Years (decimal dateNow.Year - decimal date.Year)]
-//        
-//        let expectedAge = [33, 27, 0, 33, 32]
-//        let expected = calculateExpected InputBirthDates
-//      
-//        let actualAge = InputBirthDates |> List.map(fun g -> getAge g)
-//        
-//        write_obj expected
-//        write_obj actualAge
-//        
-//        Assert.True(5 = 5)
+    [<Fact>]
+    let ``Testing - toMeters`` () =
+        
+        let inputsInCentimeters = [{Value = Decimal (100); UoM = Some "cm"};
+                          {Value = Decimal (10); UoM = Some "cm"};
+                          {Value = Decimal (5050); UoM = Some "cm"};
+                          {Value = Decimal (80800); UoM = Some "cm"};
+                          {Value = Decimal (1324); UoM = Some "cm"}; 
+                          ]
+        
+        let inputsInMeters = [{Value = Decimal (1); UoM = Some "m"};
+                  {Value = Decimal (0.1); UoM = Some "m"};
+                  {Value = Decimal (50.5); UoM = Some "m"};
+                  {Value = Decimal (808); UoM = Some "m"};
+                  {Value = Decimal (13.24); UoM = Some "m"}; 
+                  ]
+        
+        let inputsInFeet = [{Value = Decimal (3.28084); UoM = Some "ft"};
+                              {Value = Decimal (0.328084); UoM = Some "ft"};
+                              {Value = Decimal (165.6824); UoM = Some "ft"};
+                              {Value = Decimal (2650.92); UoM = Some "ft"};
+                              {Value = Decimal (43.43832); UoM = Some "ft"}; 
+                              ]
+        
+        let inputsInInches = [{Value = Decimal (39.3701); UoM = Some "in"};
+                      {Value = Decimal (3.93701); UoM = Some "in"};
+                      {Value = Decimal (1988.189); UoM = Some "in"};
+                      {Value = Decimal (31811); UoM = Some "in"};
+                      {Value = Decimal (521.25984); UoM = Some "in"}; 
+                      ]
+        
+        let expectedInMeters = [{Value = Decimal (1); UoM = Some "m"};
+                          {Value = Decimal (0.1); UoM = Some "m"};
+                          {Value = Decimal (50.5); UoM = Some "m"};
+                          {Value = Decimal (808); UoM = Some "m"};
+                          {Value = Decimal (13.24); UoM = Some "m"}
+                          ]
+        
+        let actualsFromCentimeters = inputsInCentimeters |> List.map toMeters
+        let actualsFromMeters = inputsInMeters |> List.map toMeters
+        let actualsFromFeet = inputsInFeet |> List.map toMeters
+        let actualsFromInches = inputsInInches |> List.map toMeters
+        
+        writeActual actualsFromCentimeters
+        writeActual actualsFromMeters
+        writeActual actualsFromFeet
+        writeActual actualsFromInches
+        writeExpected expectedInMeters
+        
+        Assert.True((actualsFromCentimeters = expectedInMeters))
+        Assert.True((actualsFromMeters = expectedInMeters))
+        Assert.True((actualsFromFeet = expectedInMeters))
+        Assert.True((actualsFromInches = expectedInMeters))
+
+    [<Fact>]
+    let ``Testing - toFeet`` () =
+        
+        let inputsInCentimeters = [{Value = Decimal (100); UoM = Some "cm"};
+                                   {Value = Decimal (10); UoM = Some "cm"};
+                                   {Value = Decimal (5050); UoM = Some "cm"};
+                                   {Value = Decimal (80800); UoM = Some "cm"};
+                                   {Value = Decimal (1324); UoM = Some "cm"}]
+        
+        let inputsInMeters = [{Value = Decimal (1); UoM = Some "m"};
+                              {Value = Decimal (0.1); UoM = Some "m"};
+                              {Value = Decimal (50.5); UoM = Some "m"};
+                              {Value = Decimal (808); UoM = Some "m"};
+                              {Value = Decimal (13.24); UoM = Some "m"}]
+        
+        let inputsInFeet = [{Value = Decimal (3.28084); UoM = Some "ft"};
+                            {Value = Decimal (0.328084); UoM = Some "ft"};
+                            {Value = Decimal (165.6824); UoM = Some "ft"};
+                            {Value = Decimal (2650.92); UoM = Some "ft"};
+                            {Value = Decimal (43.43832); UoM = Some "ft"}]
+        
+        let inputsInInches = [{Value = Decimal (39.3701); UoM = Some "in"};
+                              {Value = Decimal (3.93701); UoM = Some "in"};
+                              {Value = Decimal (1988.189); UoM = Some "in"};
+                              {Value = Decimal (31811); UoM = Some "in"};
+                              {Value = Decimal (521.25984); UoM = Some "in"}]
+        
+        let expectedInFeet = [{Value = Decimal (3.28); UoM = Some "ft"};
+                                {Value = Decimal (0.33); UoM = Some "ft"};
+                                {Value = Decimal (165.68); UoM = Some "ft"};
+                                {Value = Decimal (2650.92); UoM = Some "ft"};
+                                {Value = Decimal (43.44); UoM = Some "ft"}]
+        
+        let actualsFromCentimeters = inputsInCentimeters |> List.map toFeet
+        let actualsFromMeters = inputsInMeters |> List.map toFeet
+        let actualsFromFeet = inputsInFeet |> List.map toFeet
+        let actualsFromInches = inputsInInches |> List.map toFeet
+        
+        writeActual actualsFromCentimeters
+        writeActual actualsFromMeters
+        writeActual actualsFromFeet
+        writeActual actualsFromInches
+        writeExpected expectedInFeet
+        
+        Assert.True((actualsFromCentimeters = expectedInFeet))
+        Assert.True((actualsFromMeters = expectedInFeet))
+        Assert.True((actualsFromFeet = expectedInFeet))
+        Assert.True((actualsFromInches = expectedInFeet))
+        
+    [<Fact>]
+    let ``Testing - toLbs`` () =
+        
+        let inputsInKg = [{Value = Decimal (83); UoM = Some "kg"};
+                                   {Value = Decimal (10); UoM = Some "kg"};
+                                   {Value = Decimal (100.3); UoM = Some "kg"};
+                                   {Value = Decimal (0.5); UoM = Some "kg"};
+                                   {Value = Decimal (75.3); UoM = Some "kg"}]
+        
+        let inputsInLbs = [{Value = Decimal (182.98); UoM = Some "lbs"};
+                              {Value = Decimal (22.05); UoM = Some "lbs"};
+                              {Value = Decimal (221.12); UoM = Some "lbs"};
+                              {Value = Decimal (1.10); UoM = Some "lbs"};
+                              {Value = Decimal (166.0081); UoM = Some "lbs"}]
+
+        let expectedInLbs = [{Value = Decimal (182.98); UoM = Some "lbs"};
+                              {Value = Decimal (22.05); UoM = Some "lbs"};
+                              {Value = Decimal (221.12); UoM = Some "lbs"};
+                              {Value = Decimal (1.10); UoM = Some "lbs"};
+                              {Value = Decimal (166.01); UoM = Some "lbs"}]
+        
+        let actualsFromKg = inputsInKg |> List.map toLbs
+        let actualsFromLbs = inputsInLbs |> List.map toLbs
+        
+        writeActual actualsFromKg
+        writeActual actualsFromLbs
+        writeExpected expectedInLbs
+        
+        Assert.True((actualsFromKg = expectedInLbs))
+        Assert.True((actualsFromLbs = expectedInLbs))
+        
+    [<Fact>]
+    let ``Testing - toKg`` () =
+        
+        let inputsInKg = [{Value = Decimal (83.00); UoM = Some "kg"};
+                                   {Value = Decimal (10.00); UoM = Some "kg"};
+                                   {Value = Decimal (100.30); UoM = Some "kg"};
+                                   {Value = Decimal (0.50); UoM = Some "kg"};
+                                   {Value = Decimal (75.30); UoM = Some "kg"}]
+        
+        let inputsInLbs = [{Value = Decimal (182.98); UoM = Some "lbs"};
+                              {Value = Decimal (22.05); UoM = Some "lbs"};
+                              {Value = Decimal (221.12); UoM = Some "lbs"};
+                              {Value = Decimal (1.10); UoM = Some "lbs"};
+                              {Value = Decimal (166.0081); UoM = Some "lbs"}]
+
+        let expectedInKg = [{Value = Decimal (83.00); UoM = Some "kg"};
+                                   {Value = Decimal (10.00); UoM = Some "kg"};
+                                   {Value = Decimal (100.30); UoM = Some "kg"};
+                                   {Value = Decimal (0.50); UoM = Some "kg"};
+                                   {Value = Decimal (75.30); UoM = Some "kg"}]
+        
+        let actualsFromKg = inputsInKg |> List.map toKg
+        let actualsFromLbs = inputsInLbs |> List.map toKg
+        
+        writeActual actualsFromKg
+        writeActual actualsFromLbs
+        writeExpected expectedInKg
+        
+        Assert.True((actualsFromKg = expectedInKg))
+        Assert.True((actualsFromLbs = expectedInKg))
+        
+    [<Fact>]
+    let ``Testing - calculateBMI`` () =
+        let inputWeights = [{Value = Decimal (83.00); UoM = Some "kg"};
+                           {Value = Decimal (99.208); UoM = Some "lbs"};
+                           {Value = Decimal (100.5); UoM = Some "kg"};
+                           {Value = Decimal (78.9); UoM = Some "kg"};
+                           {Value = Decimal (210.10); UoM = Some "lbs"}]
+        
+        let inputHeights = [{Value = Decimal (1.82); UoM = Some "m"};
+                              {Value = Decimal (160); UoM = Some "cm"};
+                              {Value = Decimal (6.135171); UoM = Some "ft"};
+                              {Value = Decimal (1.53); UoM = Some "m"};
+                              {Value = Decimal (6.2336); UoM = Some "ft"}]
+
+        let expectedBMI = [25.1; 17.6; 28.7; 33.7; 26.4] |> List.map Decimal
+        
+        let actualsBMI = (List.zip inputWeights inputHeights) |> List.map (fun (weight, height) -> calculateBMI weight height) 
+        
+        writeActual actualsBMI
+        writeExpected expectedBMI
+        
+        Assert.True((actualsBMI = expectedBMI))

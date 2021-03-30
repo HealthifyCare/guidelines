@@ -232,7 +232,7 @@ module Types =
             <|> (Other <!> jreq "MedicalCondition" (function Other v -> Some v | _ -> None))
  
     type ScoreType =
-        | BMI // TODO: if we ask for weight, height at registration we need to calculate BMI and add it to user.Biometrics
+        | BMI 
         | Other of string //TODO: look what other types of scores we need, and what info we need to calculate them.
     with
         override this.ToString() =
