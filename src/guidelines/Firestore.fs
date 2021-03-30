@@ -16,6 +16,8 @@ open UserConverters
 module Firestore =
     open Google.Cloud.Firestore
 
+    // TODO: Treat all ERRORS in communication with Firestore!!
+    // TODO: Add Logging while in Dev mode.
     type FirestoreConnector() =    
         static member private PROJECT_ID = "healthify-care-dev"
         static member private EMU_ENDPOINT_NAME = "FIRESTORE_EMULATOR_HOST"
@@ -177,9 +179,9 @@ module Firestore =
             
             let deleteResults = Dictionary<string, WriteResult>()
             while currentResult do
-                let r = enumerator.MoveNextAsync().Result 
-                currentResult <- r
-                if r then
+                let nextDocument = enumerator.MoveNextAsync().Result 
+                currentResult <- nextDocument
+                if nextDocument then
                     let deleteResult = enumerator.Current.DeleteAsync() |> Async.AwaitTask |> Async.RunSynchronously
                     deleteResults.Add(enumerator.Current.Id, deleteResult)
             
@@ -242,8 +244,7 @@ module Firestore =
                                             |> Async.AwaitTask |> Async.RunSynchronously
                                             
             let userData = this.readUserData userDocumentSnapshot
-            
-            printfn "%A" userData
+            printfn "Reading User: \n %A" userData
             let userQuestionsOptions = this.questionConnector.readUserQuestions userId
             let userQuestions = userQuestionsOptions |> List.choose id
             
