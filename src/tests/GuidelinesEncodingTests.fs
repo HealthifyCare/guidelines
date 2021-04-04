@@ -436,9 +436,9 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                         }}
                                                                                                             )
                                                                                  |};
-                                                                      LogicalRules = AND (Singlet (Biometric (Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
-                                                                                      AND (Singlet (Biometric (Specified "systolic blood pressure", LowerThanOrEqual, { Value = 129M; UoM = Some "mmHg" })),
-                                                                                         Singlet (Biometric (Specified "diastolic blood pressure", LowerThan, { Value = 80M; UoM = Some "mmHg" }))
+                                                                      LogicalRules = AND (Singlet (Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
+                                                                                      AND (Singlet (Biometric (SBP, LowerThanOrEqual, { Value = 129M; UoM = Some "mmHg" })),
+                                                                                         Singlet (Biometric (DBP, LowerThan, { Value = 80M; UoM = Some "mmHg" }))
                                                                                                             )
                                                                                             )
                                                                     |}
