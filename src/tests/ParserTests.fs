@@ -330,8 +330,8 @@ type ParserTests(output: ITestOutputHelper) =
         let expectedParsedGuideline = SelectionRules.Decision {| Branches = {| No = RejectionWithGrade GradeD;
                                                                 Yes = GuidelineProposal(Recommendation { ID = "GR.00050"
                                                                                                          Type = Screening
-                                                                                                         Grade = NoGrade
-                                                                                                         Description = "Urine culture"
+                                                                                                         Grade = GradeB
+                                                                                                         Description = "Urine culture for Asymptomatic Bacteriuria screening"
                                                                                                          Periodicity = Nothing
                                                                                                          ICD = None
                                                                                                          Details = { Importance = ""
