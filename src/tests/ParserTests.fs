@@ -145,7 +145,7 @@ type ParserTests(output: ITestOutputHelper) =
         let expectedBiometricRules = [
             Age (GreaterThanOrEqual, Years 18M)
             MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-pressure reading, without diagnosis of hypertension" })
-            Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })
+            Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })
             ]
         
         let actualBiometricRules = inputStrings |> List.map(fun string -> parseBiometricRule string)

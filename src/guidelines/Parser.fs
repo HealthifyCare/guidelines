@@ -9,28 +9,38 @@ module Parser =
     open TypesUtils
 
     let parseComparator (s: string) =    
-        let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
-        let comp = comps |> List.tryFind(fun (c, t) -> s.Contains c)
-        match comp with
+        let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
+        let foundComparator = availableComparators |> List.tryFind(fun (comparatorSymbol, _) -> s.Contains comparatorSymbol)
+        match foundComparator with
         | None -> None
-        | Some (c,t) -> 
-            let [|a;b|] = s.Split(c)
-            let withLetters = b |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
+        | Some (comparatorSymbol, comparatorCaseIdentifier) -> 
+            let [|leftVariable; rightVariable|] = s.Split(comparatorSymbol)
+            let withLetters = rightVariable |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
             let numValue, uom = 
                 match withLetters with
                 | true -> 
-                    let numPart = b |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
-                    let uomPart = b |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
+                    let numPart = rightVariable |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
+                    let uomPart = rightVariable |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
                     numPart |> Decimal.Parse, Some (trim uomPart)
-                | false -> b |> Decimal.Parse, None
+                | false -> rightVariable |> Decimal.Parse, None
 
-            match (trimlow a, numValue, uom) with
-            | "age", age, None -> Age(t, Years age) |> Some
-            | "age", age, Some uom when uom.Contains("week") -> Age(t, Weeks age) |> Some
-            | "age", age, Some uom when uom.Contains("month") -> Age(t, Months age) |> Some
-            | "age", age, Some uom when uom.Contains("year") -> Age(t, Years age) |> Some
-            | "bmi", score, None -> Score(BMI, t, score) |> Some
-            | s, numValue, uom -> Biometric(Specified s, t, { Value = numValue; UoM = uom}) |> Some
+            match (trimlow leftVariable, numValue, uom) with
+            | "age", age, None -> Age(comparatorCaseIdentifier, Years age) |> Some
+            | "age", age, Some uom when uom.Contains("week") -> Age(comparatorCaseIdentifier, Weeks age) |> Some
+            | "age", age, Some uom when uom.Contains("month") -> Age(comparatorCaseIdentifier, Months age) |> Some
+            | "age", age, Some uom when uom.Contains("year") -> Age(comparatorCaseIdentifier, Years age) |> Some
+            | "bmi", score, None -> Score(BMI, comparatorCaseIdentifier, score) |> Some
+            | biometricTypeRaw, biometricValue, biometricUoM ->
+                let biometricType =
+                    match biometricTypeRaw with
+                    | "sbp" -> BiometricType.SBP
+                    | "systolic blood pressure" -> BiometricType.SBP
+                    | "dbp" -> BiometricType.DBP
+                    | "diastolic blood pressure" -> BiometricType.DBP
+                    | "glycemia" -> BiometricType.Glycemia
+                    | other -> BiometricType.Specified other 
+                
+                Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
 
     let parseSex (s: string) =
         match s |> trimlow |> fun x -> x.StartsWith "sex" with

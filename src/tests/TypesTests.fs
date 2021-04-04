@@ -271,7 +271,7 @@ type TypesTests(output: ITestOutputHelper) =
         
         let inputs = [SBP; DBP; BiometricType.Glycemia; Specified "Specified";]
         
-        let expected = ["SBP"; "DBP"; "Glycemia"; "Specified"]
+        let expected = ["SBP"; "DBP"; "GLYCEMIA"; "Specified"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -412,7 +412,7 @@ type TypesTests(output: ITestOutputHelper) =
         let expectedGlycemiaSecond = "Glycemia <= 50"
         let expectedBiometricFirst = "Biometric SBP < 127 mmHg"
         let expectedBiometricSecond = "Biometric DBP < 330 mmHg"
-        let expectedBiometricThird = "Biometric Glycemia < 127 mmHg"
+        let expectedBiometricThird = "Biometric GLYCEMIA < 127 mmHg"
         let expectedBiometricFourth = "Biometric Specified < 127"
         let expectedSex = "Sex Female"
         let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 description"

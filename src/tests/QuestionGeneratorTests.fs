@@ -58,16 +58,16 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[3].Id = inputQid))
         Assert.True((actual.[3].QuestionType = QuestionType.Numerical))
-        Assert.True((actual.[3].AnswerType = AnswerType.Integer))
-        Assert.True((actual.[3].Content = "Please indicate your most recent systolic blood pressure readings."))
+        Assert.True((actual.[3].AnswerType = AnswerType.Float))
+        Assert.True((actual.[3].Content = "Please indicate your most recent value for systolic blood pressure readings."))
         Assert.True((actual.[3].Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]))
         Assert.True((actual.[3].UoMs = ["mmHg"]))
         Assert.True((actual.[3].AnswerRecipient.SourceQuestionId = inputQid))
         
         Assert.True((actual.[4].Id = inputQid))
         Assert.True((actual.[4].QuestionType = QuestionType.Numerical))
-        Assert.True((actual.[4].Content = "Please indicate your most recent diastolic blood pressure readings."))
-        Assert.True((actual.[4].AnswerType = AnswerType.Integer))
+        Assert.True((actual.[4].Content = "Please indicate your most recent value for diastolic blood pressure readings."))
+        Assert.True((actual.[4].AnswerType = AnswerType.Float))
         Assert.True((actual.[4].Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 } ]))
         Assert.True((actual.[4].UoMs = ["mmHg"]))
         Assert.True((actual.[4].AnswerRecipient.SourceQuestionId = inputQid))
@@ -302,8 +302,8 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let(Some record) = actualAction.[2]
             Assert.True((record.BiometricRules = Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })))
             Assert.True((record.Question.QuestionType = Numerical))
-            Assert.True((record.Question.Content = "Please indicate your most recent systolic blood pressure readings."))
-            Assert.True((record.Question.AnswerType = Integer))
+            Assert.True((record.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
+            Assert.True((record.Question.AnswerType = AnswerType.Float))
             Assert.True((record.Question.Validation = [{ UoM = "mmHg"; Min = 58.0; Max = 370.0 }]))
             Assert.True((record.Question.UoMs = ["mmHg"]))
             Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
@@ -365,9 +365,9 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                LastMod = 637424640000000000L }]
                         RejectedMedicalConditions = []
                         Scores = []
-                        Biometrics = [{ BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L}]
+                        Biometrics = [{ BiometricType = SBP; BiometricMeasure = {Value = Decimal 100; UoM = Some "mmHg"}; LastMod = 600851475143L}]
                       }
-            let user3 = {user2 with Biometrics = [{ BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 150; UoM = Some "mmHg"}; LastMod = 600851475143L }]}
+            let user3 = {user2 with Biometrics = [{ BiometricType = SBP; BiometricMeasure = {Value = Decimal 150; UoM = Some "mmHg"}; LastMod = 600851475143L }]}
             
             let inputUsers = [user1; user1; user2; user3]
             let inputIds = [500; 15; 15; 15]
@@ -381,11 +381,10 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record) = actualNextQuestionStoreContext.[1]
             Assert.True((record.CurrentGuidelineId = inputIds.[1]))
             Assert.True((record.NextQuestionStore.BiometricRules =
-                Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })))
-            //TODO check why the above biometric is not parsed as SBP type, but as Specified "systolic blood pressure"
+                Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })))
             //This makes the program ask about systolic blod pressure even if it knows user's SBP
             Assert.True((record.NextQuestionStore.Question.QuestionType = Numerical))
-            Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure."))
+            Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
             Assert.True((record.NextQuestionStore.Question.AnswerType = AnswerType.Float))
             Assert.True((record.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record.NextQuestionStore.Question.Id))
@@ -393,9 +392,9 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record1) = actualNextQuestionStoreContext.[2]
             Assert.True((record1.CurrentGuidelineId = inputIds.[2]))
             Assert.True((record1.NextQuestionStore.BiometricRules =
-                Biometric(Specified "diastolic blood pressure", GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })))
+                Biometric(DBP, GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })))
             Assert.True((record1.NextQuestionStore.Question.QuestionType = Numerical))
-            Assert.True((record1.NextQuestionStore.Question.Content = "Please indicate your most recent value for diastolic blood pressure."))
+            Assert.True((record1.NextQuestionStore.Question.Content = "Please indicate your most recent value for diastolic blood pressure readings."))
             Assert.True((record1.NextQuestionStore.Question.AnswerType = AnswerType.Float))
             Assert.True((record1.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record1.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record1.NextQuestionStore.Question.Id))

@@ -994,8 +994,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules2 = Singlet(MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension" }))
         
-        let logicalRules3 = OR(Singlet(Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })),
-                               OR(Singlet(Biometric(Specified "diastolic blood pressure", GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })),
+        let logicalRules3 = OR(Singlet(Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })),
+                               OR(Singlet(Biometric(DBP, GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })),
                                   OR(Singlet(MedicalCondition(ICD { Code = "E66.9"; Description = "Obesity, unspecified" })),
                                      OR(Singlet(MedicalCondition(ICD { Code = "E66.3"; Description = "Overweight" })),
                                         Singlet(MedicalCondition(MedicalCondition.Other "African Americans"))))))

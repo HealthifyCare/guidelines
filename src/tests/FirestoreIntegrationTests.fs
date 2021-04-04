@@ -112,11 +112,11 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         clearDB(Some(expectedUser.Id))
         
         // Save & Read User
-        userConnector.saveUser expectedUser |> ignore
+        let savedUser = userConnector.saveUser expectedUser
         let actualUserRaw = userConnector.readUser expectedUser.Id
         
         // Compare Users
-        compareUsers actualUserRaw expectedUser
+        compareUsers actualUserRaw {expectedUser with LastMod = savedUser.LastMod}
         
         // Post-Setup
         clearDB(Some(expectedUser.Id))
@@ -129,7 +129,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         clearDB(Some(inputUser.Id))
         
         // Save User, Generate New Question, Save New Question, Updated inputUser with New Question
-        userConnector.saveUser inputUser |> ignore
+        let savedUser = userConnector.saveUser inputUser
         
         let nextQuestion = 
             match getNextQuestionStoreContext inputUser 1 with
@@ -140,7 +140,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         let actualUserRaw = userConnector.readUser inputUser.Id 
         
-        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
+        let expectedUser = {savedUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
         
         // Compare Users
         compareUsers actualUserRaw expectedUser

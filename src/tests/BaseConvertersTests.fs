@@ -90,7 +90,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         
         let thirdExpectedBiometric = Dictionary<string, Object>( )
         thirdExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[2].BiometricMeasure)
-        thirdExpectedBiometric.Add("BiometricType", "Glycemia")
+        thirdExpectedBiometric.Add("BiometricType", "GLYCEMIA")
         thirdExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[2].LastMod)
         
         let fourthExpectedBiometric = Dictionary<string, Object>( )

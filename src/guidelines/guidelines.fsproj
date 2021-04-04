@@ -25,6 +25,7 @@
     <Compile Include="RecommendationGenerator.fs" />
     <Compile Include="QuestionContent.fs" />
     <Compile Include="QuestionGenerator.fs" />
+    <Compile Include="QuestionResponder.fs" />
     <Compile Include="RequestProcessor.fs" />
     <!-- Program.fs is a place to test code parts. -->
     <Compile Include="Program.fs" />

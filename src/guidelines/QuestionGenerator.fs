@@ -31,7 +31,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -49,7 +49,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -67,7 +67,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -76,8 +76,8 @@ module QuestionGenerator =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent systolic blood pressure readings."
-                AnswerType = AnswerType.Integer
+                Content = "Please indicate your most recent value for systolic blood pressure readings."
+                AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
                 SelectOptions = []
@@ -85,7 +85,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -94,8 +94,8 @@ module QuestionGenerator =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent diastolic blood pressure readings."
-                AnswerType = AnswerType.Integer
+                Content = "Please indicate your most recent value for diastolic blood pressure readings."
+                AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
                 SelectOptions = []
@@ -103,7 +103,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -121,7 +121,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -141,7 +141,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -160,7 +160,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -178,7 +178,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -196,7 +196,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }
@@ -214,7 +214,7 @@ module QuestionGenerator =
                     { 
                         Id = generateRandomID() |> string
                         SourceQuestionId = questionId
-                        LastMod = DateTime.UtcNow.Ticks
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
                         UoM = None
                     }

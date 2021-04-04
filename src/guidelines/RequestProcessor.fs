@@ -1,10 +1,13 @@
 namespace Guidelines
 
+open Guidelines.Questions
+
 module RequestProcessor =
     
     open Types
     open UserUpdater
     open QuestionGenerator
+    open QuestionResponder
     open Firestore
     open FlowTypes
     
@@ -16,6 +19,7 @@ module RequestProcessor =
     type RequestProcessor(userConnector, questionConnector) =
         let userConnector:UserConnector = userConnector
         let questionConnector:QuestionsConnector = questionConnector
+        let questionResponder:QuestionResponder = QuestionResponder()
         
         let agent = MailboxProcessor<RequestProcessorMessages>.Start(fun inbox ->
             
@@ -57,6 +61,26 @@ module RequestProcessor =
 
         member this.ReadUser userId =
             userConnector.readUser userId
+        
+        member private this.ProcessNextQuestionResult (userState:User) (nextQuestionOptionResult:Result<NextQuestionResponse,string>): Result<NextQuestionResponse,string> =
+            match nextQuestionOptionResult with
+            | Success nextQuestionOption ->
+                match nextQuestionOption.NextQuestionStore with
+                | Some nextQuestionStore ->
+                    match nextQuestionStore.Question.QuestionType with
+                    | QuestionType.AutoSolve ->
+                        // Question is AutoSolve
+                        let answer = questionResponder.respondToQuestion userState nextQuestionStore
+                        let writtenUserOption = this.PostAnsweredSimpleQuestion (userState, answer)
+                        match writtenUserOption with
+                        | Success writtenUser -> 
+                            this.NextSimpleQuestion writtenUser
+                        | Failure f -> failwith f
+                    | _ -> 
+                        // Question is Other. Return QuestionStore and User
+                        Success({NextQuestionStore = Some(nextQuestionStore); UpdatedUser = Some(userState) })
+                | None -> nextQuestionOptionResult
+            | Failure f -> failwith f
             
         member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionResponse , string>=
             (* Retrieve User *)
@@ -64,15 +88,17 @@ module RequestProcessor =
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
-                agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
+                let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
+                this.ProcessNextQuestionResult userState nextQuestionOptionResult
             (* Retrieve User Failure *)
             | Failure f ->
                 printf "Failure: %s" f
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
                 
         member this.NextSimpleQuestion (userState:User):Result<NextQuestionResponse , string>=
-            agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
-            
+            let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
+            this.ProcessNextQuestionResult userState nextQuestionOptionResult
+
         member this.PostAnsweredSimpleQuestion (userId:UserId, newQuestionStore:QuestionStore):Result<User, string> =
             (* Retrieve User *)
             let userResult = userConnector.readUser userId

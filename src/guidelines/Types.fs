@@ -263,14 +263,14 @@ module Types =
             match this with
             | SBP -> "SBP"
             | DBP -> "DBP"
-            | Glycemia -> "Glycemia"
+            | Glycemia -> "GLYCEMIA"
             | Specified s -> s
             
-        static member FromString s =
-            match s with
-            | "SBP" -> SBP
-            | "DBP" -> DBP
-            | "Glycemia" -> Glycemia
+        static member FromString (s:String) =
+            match s.Trim().ToUpper() with
+            | "SBP" | "SYSTOLIC BLOOD PRESSURE" -> SBP
+            | "DBP" | "DIASTOLIC BLOOD PRESSURE" -> DBP
+            | "GLYCEMIA" -> Glycemia
             | _ -> Specified s
                     
         static member ToJson t =
