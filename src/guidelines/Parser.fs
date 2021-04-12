@@ -66,7 +66,7 @@ module Parser =
         let parsers = seq { parseComparator; parseSex; parseMedicalCondition }
         parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
         
-    let skeletonParser (xs: ShapeDataProvider.Row list) =
+    let skeletonParser (xs: GuidelineShapeDataProvider.Row list) =
         let nodesNames = NODE_NAMES
         let nodesMap =
             xs

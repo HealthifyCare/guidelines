@@ -12,6 +12,7 @@
     <Compile Include="Questions.fs" />
     <Compile Include="Types.fs" />
     <Compile Include="TypesUtils.fs" />
+    <Compile Include="GuidelineUtils.fs" />
     <Compile Include="BaseConverters.fs" />
     <Compile Include="QuestionConverters.fs" />
     <Compile Include="UserConverters.fs" />
@@ -37,5 +38,6 @@
     <PackageReference Include="Fleece.NewtonsoftJson" Version="0.8.0" />
     <PackageReference Include="FSharp.Data" Version="3.3.3" />
     <PackageReference Include="Google.Cloud.Firestore" Version="2.3.0" />
+    <PackageReference Include="Deedle" Version="2.3.0" />
   </ItemGroup>
 </Project>

@@ -541,6 +541,29 @@ module Types =
     type NextQuestionStoreContext = {
         NextQuestionStore: QuestionStore
         CurrentGuidelineId: int
-    } 
+    }
+    
+    type WeightStatus = 
+    | UnderWeight
+    | NormalWeight
+    | OverWeight
+    | Obese
+    
+    with
+        override this.ToString() =
+            match this with
+            | UnderWeight -> "Underweight"
+            | NormalWeight -> "Normalweight"
+            | OverWeight -> "Overweight"
+            | Obese -> "Obese"
+                
+        static member FromString (s: string) =
+            match toTitleCase s with
+            | "Underweight" -> UnderWeight
+            | "Normalweight" -> NormalWeight
+            | "Overweight" -> OverWeight
+            | "Obese" -> Obese
+            | _ -> failwith (sprintf "Invalid WeightStatus: %s" s)
+    
     
 

@@ -97,9 +97,3 @@ module TypesUtils =
         | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
         | None -> failwith (sprintf "No Unit of Measurement")        
-            
-    let calculateBMI (weight:BiometricMeasure) (height:BiometricMeasure) =
-        let weight = toKg weight
-        let height = toMeters height
-        
-        Math.Round((weight.Value / height.Value / height.Value), 1)        

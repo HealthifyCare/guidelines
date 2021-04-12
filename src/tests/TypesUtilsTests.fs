@@ -259,26 +259,3 @@ type TypesUtilsTests(output: ITestOutputHelper) =
         
         Assert.True((actualsFromKg = expectedInKg))
         Assert.True((actualsFromLbs = expectedInKg))
-        
-    [<Fact>]
-    let ``Testing - calculateBMI`` () =
-        let inputWeights = [{Value = Decimal (83.00); UoM = Some "kg"};
-                           {Value = Decimal (99.208); UoM = Some "lbs"};
-                           {Value = Decimal (100.5); UoM = Some "kg"};
-                           {Value = Decimal (78.9); UoM = Some "kg"};
-                           {Value = Decimal (210.10); UoM = Some "lbs"}]
-        
-        let inputHeights = [{Value = Decimal (1.82); UoM = Some "m"};
-                              {Value = Decimal (160); UoM = Some "cm"};
-                              {Value = Decimal (6.135171); UoM = Some "ft"};
-                              {Value = Decimal (1.53); UoM = Some "m"};
-                              {Value = Decimal (6.2336); UoM = Some "ft"}]
-
-        let expectedBMI = [25.1; 17.6; 28.7; 33.7; 26.4] |> List.map Decimal
-        
-        let actualsBMI = (List.zip inputWeights inputHeights) |> List.map (fun (weight, height) -> calculateBMI weight height) 
-        
-        writeActual actualsBMI
-        writeExpected expectedBMI
-        
-        Assert.True((actualsBMI = expectedBMI))

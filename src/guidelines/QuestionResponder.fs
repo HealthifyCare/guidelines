@@ -3,7 +3,7 @@ namespace Guidelines
 open Guidelines
 open Guidelines.Questions
 open Types
-open TypesUtils
+open GuidelineUtils
 
 module QuestionResponder =
     
