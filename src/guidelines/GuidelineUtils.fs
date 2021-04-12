@@ -19,6 +19,7 @@ module GuidelineUtils =
        which are based on US-specific, population-based norms for children 2 years and older.
        Obesity is defined as an age- and sex-specific BMI in the 95th percentile or greater.
        
+       https://www.cdc.gov/growthcharts/cdc_charts.htm
        https://www.uspreventiveservicestaskforce.org/uspstf/document/RecommendationStatementFinal/obesity-in-children-and-adolescents-screening
        https://www.cdc.gov/growthcharts/html_charts/bmiagerev.htm
     *)
