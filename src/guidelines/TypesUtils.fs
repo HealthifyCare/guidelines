@@ -96,4 +96,19 @@ module TypesUtils =
         | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
-        | None -> failwith (sprintf "No Unit of Measurement")        
+        | None -> failwith (sprintf "No Unit of Measurement")
+        
+    let ageToYears (age:AgeMeasure) =
+        match age with
+        | Years y -> Math.Round(y, 1, MidpointRounding.AwayFromZero)
+        | Months m -> Math.Round(m / 12M, 1, MidpointRounding.AwayFromZero)
+        | Weeks w -> Math.Round(w / 4M / 12M, 1, MidpointRounding.AwayFromZero)
+        
+    let ageToMonths (age:AgeMeasure) =
+        match age with
+        | Years y -> Math.Round(y * 12M, 1, MidpointRounding.AwayFromZero)
+        | Months m -> Math.Round(m, 1, MidpointRounding.AwayFromZero)
+        | Weeks w -> Math.Round (w / 4M, 1, MidpointRounding.AwayFromZero)
+        
+    let getFirstDigit (number:decimal) =
+        Decimal.Parse (number.ToString().Substring(0, 1)) 

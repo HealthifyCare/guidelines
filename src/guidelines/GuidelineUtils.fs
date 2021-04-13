@@ -24,12 +24,10 @@ module GuidelineUtils =
        https://www.cdc.gov/growthcharts/html_charts/bmiagerev.htm
     *)
     let assessWeightStatus (userBMI:Decimal) (age:AgeMeasure) (sex:SexMeasure) =   
-        let ageInMonths = match age with
-            | Years y -> y * 12M
-            | Months m -> m
-            | Weeks w -> w / 4M
         
-        match ageInMonths with
+        let ageInMonths = ageToMonths age
+        
+        match ageToMonths with
         | _ when ageInMonths >= (2M * 12M) && ageInMonths <= (20M * 12M) ->
             let dataPath =
                 match sex with
@@ -58,6 +56,111 @@ module GuidelineUtils =
             | bmi when bmi >= 18.5M && bmi <= 24.9M -> NormalWeight
             | bmi when bmi >= 25M && bmi <= 29.9M -> OverWeight
             | bmi when bmi >= 30M -> Obese
-                
+    
+    (*
+    Development and validation of a simple questionnaire to facilitate identification of women likely
+    to have low bone density. (SCORE)
+    
+    Lydick E, Cook K, Turpin J, Melton M, Stine R, Byrnes C.; 1998
+    
+    Threshold: totalScore >= 6
+    *)
+    let simpleCalculatedOsteoporosisRiskEstimation (age:AgeMeasure)
+                                                   (weight:BiometricMeasure)
+                                                   (isNotBlack:bool)
+                                                   (hasRheumatoidArthritis:bool)
+                                                   (neverReceivedEstrogen:bool)
+                                                   (numberOfNonTraumaticFracturesAfter45:int) =
+        
+        let notBlackScore = if isNotBlack then 5 else 0
+        let rheumatoidArthritisScore = if hasRheumatoidArthritis then 4 else 0
+        let historyOfFracturesScore = Math.Min(numberOfNonTraumaticFracturesAfter45 * 4, 12)
+        let ageScore = int(3M * getFirstDigit (ageToYears age))
+        let estrogenScore = if neverReceivedEstrogen then 1 else 0
+        let weightScore = int(-1M * (toKg weight).Value / 10M) 
+        
+        let totalScore = notBlackScore + rheumatoidArthritisScore + historyOfFracturesScore + ageScore
+                         + estrogenScore + weightScore
+                         
+        totalScore
+    (*
+    Development and validation of the Osteoporosis Risk Assessment Instrument to facilitate selection
+    of women for bone densitometry. (ORAI)
+    
+    Suzanne M. Cadarette, Susan B. Jaglal, Nancy Kreiger,
+    Warren J. McIsaac, Gerarda A. Darlington, Jack V. Tu.
+    
+    Threshold: totalScore >= 9
+    *)
+    let osteoporosisRiskAssessmentInstrument (age:AgeMeasure)
+                                             (weight:BiometricMeasure)
+                                             (noCurrentEstrogenUse:bool) = 
+        
+        let ageInYears = ageToYears age
+        let ageScore =
+            match ageInYears with
+            | _ when ageInYears >= 75M -> 15
+            | _ when ageInYears >= 65M && ageInYears <= 74M -> 9
+            | _ when ageInYears >= 55M && ageInYears <= 64M -> 5
+            | _ when ageInYears <= 54M -> 0
+            
+        let weightInKg = toKg weight
+        
+        let weightScore =
+            match weightInKg with
+            | _ when ageInYears < 60M -> 9
+            | _ when ageInYears >= 60M && ageInYears <= 69M -> 3
+            | _ when ageInYears >= 70M -> 0
+
+        let estrogenScore = if noCurrentEstrogenUse then 2 else 0
+        
+        let totalScore = ageScore + weightScore + estrogenScore
+                 
+        totalScore
+        
+    (*
+    
+    Development and assessment of the Osteoporosis Index of Risk (OSIRIS) to facilitate
+    selection of women for bone densitometry.
+    
+    Sedrine WB, Chevallier T, Zegels B, et al.
+    
+    Threshold: totalScore < 1
+    
+    *)
+    let osteoporosisIndexOfRisk (age:AgeMeasure)
+                                (weight:BiometricMeasure)
+                                (currentEstrogenUse:bool)
+                                (priorLowImpactFracture:bool)= 
+        
+        let ageInYears = ageToYears age
+        let weightInKg = toKg weight
+
+        let ageScore = ageInYears * -0.2M
+        let weightScore = weightInKg.Value * 0.2M
+        let estrogenScore = if currentEstrogenUse then 2M else 0M
+        let priorLowImpactFracture = if priorLowImpactFracture then -2M else 0M
+        
+        let totalScore = ageScore + weightScore + estrogenScore + priorLowImpactFracture
+                 
+        totalScore            
+        
+        
+    (*
+    
+    A Simple Tool to Identify Asian Women at Increased Risk of Osteoporosis (OST)
+    
+    L. K. H. Koh, W. Ben Sedrine, T. P. Torralba, A. Kung, S. Fujiwara, S. P. Chan, Q. R. Huang,
+    R. Rajatanavin, K. S. Tsai, H. M. Park and J. Y. Reginster
+    
+    Threshold: totalScore < 2
+    *)
+    let osteoporosisSelfAssessmentTool (age:AgeMeasure)
+                                (weight:BiometricMeasure) =         
+        
+        let ageInYears = ageToYears age
+        let weightInKg = toKg weight
+        
+        int((weightInKg.Value - ageInYears) * 0.2M)
 
 

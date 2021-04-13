@@ -259,3 +259,68 @@ type TypesUtilsTests(output: ITestOutputHelper) =
         
         Assert.True((actualsFromKg = expectedInKg))
         Assert.True((actualsFromLbs = expectedInKg))
+        
+    [<Fact>]
+    let ``Testing - ageToYears`` () =
+        
+        let inputsInMonths = [Months 20M; Months 63M; Months 44M; Months 145M]
+        let inputsInWeeks = [Weeks 120M; Weeks 255M; Weeks 680M; Weeks 1692M]
+        let inputsInYears = [Years 12M; Years 25M; Years 3M; Years 57M]
+        
+        let actualFromMonths = inputsInMonths |> List.map ageToYears
+        let actualFromWeeks = inputsInWeeks |> List.map ageToYears
+        let actualFromYears = inputsInYears |> List.map ageToYears
+        
+        let expectedFromMonths = [1.7M; 5.3M; 3.7M; 12.1M]
+        let expectedFromWeeks = [2.5M; 5.3M; 14.2M; 35.3M]
+        let expectedFromYears = [12M; 25M; 3M; 57M]
+        
+        writeActual actualFromMonths
+        writeExpected expectedFromMonths
+        writeActual actualFromWeeks
+        writeExpected expectedFromWeeks
+        writeActual actualFromYears
+        writeExpected expectedFromYears
+        
+        Assert.True((actualFromMonths = expectedFromMonths))
+        Assert.True((actualFromWeeks = expectedFromWeeks))
+        Assert.True((actualFromYears = expectedFromYears))
+        
+    [<Fact>]
+    let ``Testing - ageToMonths`` () =
+        
+        let inputsInMonths = [Months 20M; Months 63M; Months 44M; Months 145M]
+        let inputsInWeeks = [Weeks 120M; Weeks 255M; Weeks 680M; Weeks 1692M]
+        let inputsInYears = [Years 12M; Years 25M; Years 3M; Years 57M]
+        
+        let actualFromMonths = inputsInMonths |> List.map ageToMonths
+        let actualFromWeeks = inputsInWeeks |> List.map ageToMonths
+        let actualFromYears = inputsInYears |> List.map ageToMonths
+        
+        let expectedFromMonths = [20M; 63M; 44M; 145M]
+        let expectedFromWeeks = [30M; 63.8M; 170M; 423M]
+        let expectedFromYears = [144M; 300M; 36M; 684M]
+        
+        writeActual actualFromMonths
+        writeExpected expectedFromMonths
+        writeActual actualFromWeeks
+        writeExpected expectedFromWeeks
+        writeActual actualFromYears
+        writeExpected expectedFromYears
+        
+        Assert.True((actualFromMonths = expectedFromMonths))
+        Assert.True((actualFromWeeks = expectedFromWeeks))
+        Assert.True((actualFromYears = expectedFromYears))
+        
+    [<Fact>]
+    let ``Testing - getFirstDigit`` () =
+        
+        let inputs = [3M; 1M; 42M; 832M; 5048M; 7043.32M; 0.432M; 21.43M]
+        
+        let expected = [3M; 1M; 4M; 8M; 5M; 7M; 0M; 2M]
+        
+        let actual = inputs |> List.map getFirstDigit 
+        writeActual actual
+        writeExpected expected
+        
+        Assert.True((actual = expected))              
