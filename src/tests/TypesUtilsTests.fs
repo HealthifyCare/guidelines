@@ -10,6 +10,7 @@ open Guidelines
 open TypesUtils
 open Types
 
+[<Trait("Category", "UnitTest")>]
 type TypesUtilsTests(output: ITestOutputHelper) =
         
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

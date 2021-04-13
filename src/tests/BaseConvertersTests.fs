@@ -12,6 +12,7 @@ open Xunit.Abstractions
 open Guidelines
 open BaseConverters
 
+[<Trait("Category", "UnitTest")>]
 type BaseToConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -132,7 +133,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         Assert.Equal(thirdExpectedMap, actualOutputMaps.[2], MapComparator())
         Assert.Equal(fourthExpectedMap, actualOutputMaps.[3], MapComparator())
         
-
+[<Trait("Category", "UnitTest")>]
 type BaseFromConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

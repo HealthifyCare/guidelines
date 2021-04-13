@@ -10,6 +10,7 @@ open Xunit.Abstractions
 open Questions
 open Types
 
+[<Trait("Category", "UnitTest")>]
 type TypesTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

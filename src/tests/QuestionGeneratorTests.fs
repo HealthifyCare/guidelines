@@ -10,6 +10,7 @@ open Types
 open QuestionGenerator
 open RandomEntityGenerator
 
+[<Trait("Category", "UnitTest")>]
 type QuestionGeneratorTests(output: ITestOutputHelper) =
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)

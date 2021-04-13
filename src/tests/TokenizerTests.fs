@@ -6,6 +6,7 @@ open Xunit.Abstractions
 open Guidelines
 open Tokenizer
 
+[<Trait("Category", "UnitTest")>]
 type TokenizerTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual result was %A" result)
     let writeExpected result = output.WriteLine (sprintf "Expected result was %A" result)

@@ -7,7 +7,8 @@ open Guidelines
 open Types
 open Parser
 open GuidelinesGlobal
-        
+
+[<Trait("Category", "UnitTest")>]        
 type GuidelinesEncodingTests(output: ITestOutputHelper) =
     let writeActual path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Actual Encoding: \n %A \n" path guideline)
     let writeExpected path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Expected Encoding: \n %A \n" path guideline)

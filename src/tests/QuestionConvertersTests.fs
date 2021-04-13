@@ -13,6 +13,7 @@ open Guidelines
 open Questions
 open QuestionConverters
 
+[<Trait("Category", "UnitTest")>]
 type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -182,7 +183,8 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
         writeActual actualOutput
         
         Assert.Equal(expectedMap, actualMap, MapComparator())        
-    
+
+[<Trait("Category", "UnitTest")>]    
 type SimpleQuestionFromConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -290,7 +292,8 @@ type SimpleQuestionFromConverterTests(output: ITestOutputHelper) =
         Assert.True((expectedSingleSelect = actualSingleSelect))
         Assert.True((expectedMultipleSelect = actualMultipleSelect))
         Assert.True((expectedNA = actualError))
-  
+ 
+[<Trait("Category", "UnitTest")>]  
 type SimpleQuestionConverterTests(output: ITestOutputHelper) =
 
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

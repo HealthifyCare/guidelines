@@ -12,6 +12,7 @@ open Firestore
 open Types
 open FlowTypes
 
+[<Trait("Category", "FirestoreIntegrationTest")>]
 type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

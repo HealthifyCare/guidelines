@@ -9,6 +9,7 @@ open Parser
 open ShapeDataHelper
 open Tokenizer
 
+[<Trait("Category", "UnitTest")>]
 type ParserTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual result was %A" result)
     let writeExpected result = output.WriteLine (sprintf "Expected result was %A" result)
