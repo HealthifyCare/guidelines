@@ -120,7 +120,9 @@ module RequestProcessor =
 
         let mutable lastServed = -1
         
-        member private this.factoryPool = [ for _ in 0 .. factorySize -> RequestProcessor(UserConnector(), QuestionsConnector())]    
+        let firestoreConnector = FirestoreConnector()
+        
+        member private this.factoryPool = [ for _ in 0 .. factorySize -> RequestProcessor(UserConnector(firestoreConnector), QuestionsConnector(firestoreConnector))]    
         
         member this.getWorker =
             lastServed <- lastServed + 1

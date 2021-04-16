@@ -18,12 +18,13 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
-    let userConnector = UserConnector().useEmulator()
-    let questionConnector = QuestionsConnector().useEmulator();
+    let firestoreConnector = FirestoreConnector().useEmulator()
+    let userConnector = UserConnector(firestoreConnector)
+    let questionConnector = QuestionsConnector(firestoreConnector)
     let requestProcessor = RequestProcessor(userConnector, questionConnector)
     
     let clearDB (userId: string option) =
-        userConnector.clearEmulator() |> ignore        
+        firestoreConnector.clearEmulator() |> ignore        
         match userId with
         | Some userId -> 
             userConnector.deleteUser userId |> ignore

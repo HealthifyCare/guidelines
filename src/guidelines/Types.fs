@@ -487,6 +487,12 @@ module Types =
         Scores: ScoreStore list
         Biometrics: BiometricStore list
     }
+    
+    type UserBackup = {
+        DateAdded: UTCTick
+        QuestionStore: QuestionStore
+        UserState: User
+    }
 
     type GuidelineInfo = {
         ID: string

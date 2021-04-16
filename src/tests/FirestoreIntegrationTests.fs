@@ -18,9 +18,11 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
-    
-    let userConnector = UserConnector().useEmulator()
-    let questionConnector = QuestionsConnector()
+        
+    let firestoreConnector = FirestoreConnector().useEmulator()
+    let userConnector = UserConnector(firestoreConnector)
+    let questionConnector = QuestionsConnector(firestoreConnector) 
+    let backupConnector = BackupConnector(firestoreConnector)
 
     let createTestUser numberOfQuestions =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
@@ -98,8 +100,17 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Failure f ->
             Assert.Equal(false, true)
             
+    let compareBackups (actualBackupRaw:Result<UserBackup,string>) (expectedBackup:UserBackup) =
+        match actualBackupRaw with
+        | Success actualBackup ->
+            writeActual actualBackup
+            writeExpected expectedBackup
+            Assert.Equal(expectedBackup, actualBackup)
+        | Failure f ->
+            Assert.Equal(false, true)            
+            
     let clearDB (userId: string option) =
-        userConnector.clearEmulator() |> ignore        
+        firestoreConnector.clearEmulator() |> ignore        
         
         match userId with
         | Some userId -> 
@@ -215,4 +226,25 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
         
         // Post-Setup
-        clearDB(Some(inputUser.Id))        
+        clearDB(Some(inputUser.Id))
+
+    [<Fact>]        
+    let ``Integration Testing - Firestore.UserConnector: saveStateBackup & readStateBackup`` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        let dateAdded = DateTimeOffset.Now.ToUnixTimeSeconds()
+        
+        backupConnector.saveStateBackup inputUser inputUser.QuestionsStore.[0] dateAdded |> ignore
+        
+        let actualBackupRaw = backupConnector.readStateBackup inputUser.Id dateAdded
+        
+        let expectedBackup = {DateAdded = dateAdded; QuestionStore = inputUser.QuestionsStore.[0]; UserState = inputUser}
+        
+        // Compare Users
+        compareBackups actualBackupRaw expectedBackup
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))           
