@@ -9,7 +9,6 @@ module UserUpdater =
     open Questions
     open TypesUtils
     
-    (* Hack 1.4 *) 
     let UserAnswerToMedicalConditionList = ["One", ""; "Two", ""]
     let UserAnswerToMedicalCondition = Dictionary<string, MedicalCondition>()
     UserAnswerToMedicalConditionList |> Seq.iter (fun (key, value) -> UserAnswerToMedicalCondition.Add(key, MedicalCondition.FromString ("Other " + value)))
@@ -27,20 +26,20 @@ module UserUpdater =
     let updateUserFromAnswer (user: User) (userQuestionsStore: QuestionStore list) (newQuestionStore: QuestionStore)=
         
         let answer = newQuestionStore.Question.AnswerRecipient
-        
+        // TODO: Implement also All Yes OR All No Answer when needed.
         let partiallyUpdatedUser =
             match newQuestionStore.BiometricRules with
-            | Glycemia _ ->
+            | [Glycemia _] ->
                 let updatedBiometricsList = user.Biometrics |> List.filter (fun biometricStore -> biometricStore.BiometricType <> BiometricType.Glycemia)               
                 let biometricStore = { BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod }
                 {user with Biometrics = biometricStore::(updatedBiometricsList)}
 
-            | Biometric(questionBiometricType, _, _) ->
+            | [Biometric(questionBiometricType, _, _)] ->
                 let updatedBiometricsList = user.Biometrics |> List.filter (fun biometricStore -> biometricStore.BiometricType <> questionBiometricType)         
                 let biometricStore = { BiometricType = questionBiometricType; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod }    
                 {user with Biometrics = biometricStore::(updatedBiometricsList)}
                 
-            | MedicalCondition questionMedicalCondition when newQuestionStore.Question.QuestionType = QuestionType.YesNo ->
+            | [MedicalCondition questionMedicalCondition] when newQuestionStore.Question.QuestionType = QuestionType.YesNo ->
                  let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun medicalConditionStore -> medicalConditionStore.MedicalCondition <> questionMedicalCondition)
                  let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun rejectedMedicalConditionStore -> rejectedMedicalConditionStore.RejectedMedicalCondition <> questionMedicalCondition)
                  
@@ -50,29 +49,33 @@ module UserUpdater =
                  | _ ->
                      failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)
             
-            | MedicalCondition _ when newQuestionStore.Question.QuestionType = QuestionType.SingleSelect ->
-                (* Hack 1.4 *)
-                
+            | _ when newQuestionStore.Question.QuestionType = QuestionType.SingleSelect ->
                 // 1. Transform all options in MedicalConditions
-                let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault              
+                let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault
+                
                 // 2. Delete all medical conditions that were answer options from MedicalConditions and RejectedMedicalConditions
                 let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun userMedicalConditionStore ->  not (List.contains userMedicalConditionStore.MedicalCondition questionMedicalConditions))
                 let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun userRejectedMedicalConditionStore ->  not (List.contains userRejectedMedicalConditionStore.RejectedMedicalCondition questionMedicalConditions))
                   
-                // 3. Create selected medical condition store 
-                let selectedCondition = { MedicalCondition = UserAnswerToMedicalCondition.GetValueOrDefault(answer.Content.ToString()); LastMod = answer.LastMod }
-                // 4. Create rejected medical condition stores
-                let rejectedOptions = newQuestionStore.Question.SelectOptions |> List.filter (fun option -> option <> answer.Content.ToString())
-                let rejectedConditions = rejectedOptions |> List.map (fun rejectedOption -> { RejectedMedicalCondition = UserAnswerToMedicalCondition.GetValueOrDefault(rejectedOption); LastMod = answer.LastMod })
+                match answer.Content with
+                | SingleSelect singleSelectAnswer ->
+                    // 3. Create selected medical condition store 
+                    let selectedCondition = { MedicalCondition = UserAnswerToMedicalCondition.GetValueOrDefault(singleSelectAnswer); LastMod = answer.LastMod }
+
+                    // 4. Create rejected medical condition stores
+                    let rejectedOptions = newQuestionStore.Question.SelectOptions |> List.filter (fun option -> option <> singleSelectAnswer)
+                    let rejectedConditions = rejectedOptions |> List.map (fun rejectedOption -> { RejectedMedicalCondition = UserAnswerToMedicalCondition.GetValueOrDefault(rejectedOption); LastMod = answer.LastMod })
+                    
+                    // 5. Update User
+                    { user with MedicalConditions =  selectedCondition::updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
                 
-                // 5. Update User
-                { user with MedicalConditions =  selectedCondition::updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
-                 
-            | MedicalCondition _ when newQuestionStore.Question.QuestionType = QuestionType.MultipleSelect ->
-                (* Hack 1.5 *)
+                | _ -> failwith "Error - selected option from AnswerContent is not SingleSelect"
+                
+            | _ when newQuestionStore.Question.QuestionType = QuestionType.MultipleSelect ->
                 
                 // 1. Transform all options in MedicalConditions
-                let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault              
+                let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault
+                
                 // 2. Delete all medical conditions that were answer options from MedicalConditions and RejectedMedicalConditions
                 let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun userMedicalConditionStore ->  not (List.contains userMedicalConditionStore.MedicalCondition questionMedicalConditions))
                 let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun userRejectedMedicalConditionStore ->  not (List.contains userRejectedMedicalConditionStore.RejectedMedicalCondition questionMedicalConditions)) 
@@ -92,7 +95,7 @@ module UserUpdater =
                 
                 | _ -> failwith "Error - selected options from AnswerContent are not MultipleSelect"
                  
-            | BiometricRules.Score(scoreType, _, _) ->
+            | [BiometricRules.Score(scoreType, _, _)] ->
                 let updatedScoresList = user.Scores |> List.filter (fun scoreStore -> scoreStore.ScoreType <> scoreType)         
                 let scoreStore = {ScoreType = scoreType; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get; LastMod = answer.LastMod}    
                 {user with Scores = scoreStore::(updatedScoresList)}

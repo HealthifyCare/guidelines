@@ -408,6 +408,7 @@ module Types =
         | AND of LogicalRules * LogicalRules
         | OR of LogicalRules * LogicalRules
         | Any of LogicalRules list
+        | Single of LogicalRules list
         | All of LogicalRules list
         | Not of LogicalRules
         | Singlet of BiometricRules
@@ -442,7 +443,7 @@ module Types =
         QuestionId: string
         SourceGuidelineId: int
         Question: SimpleQuestion
-        BiometricRules: BiometricRules
+        BiometricRules: BiometricRules list
         LastMod: UTCTick
     }
     
@@ -541,7 +542,7 @@ module Types =
     
     type NextQuestionTopicOrAnswer = {
         NextQuestionAnswer: bool option
-        NextQuestionTopic: BiometricRules option
+        NextQuestionTopic: BiometricRules list option
     }
     
     type NextQuestionStoreContext = {

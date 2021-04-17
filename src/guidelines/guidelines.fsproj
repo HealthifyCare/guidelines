@@ -24,7 +24,9 @@
     <Compile Include="GeneratorsUtils.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RecommendationGenerator.fs" />
-    <Compile Include="QuestionContent.fs" />
+    <Compile Include="QuestionContent .fs" />
+    <Compile Include="MultipleQuestionContent.fs" />
+    <Compile Include="SingleQuestionContent.fs" />
     <Compile Include="QuestionGenerator.fs" />
     <Compile Include="QuestionResponder.fs" />
     <Compile Include="RequestProcessor.fs" />

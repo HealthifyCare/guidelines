@@ -359,12 +359,12 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let expectedGuideline =
                  Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                            Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                                                                          Yes = GuidelineProposal(Single [{ ID = "GR.00030"
+                                                                                                          Yes = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00030";
                                                                                                                                             Type = Screening;
                                                                                                                                             Grade = GradeB;
                                                                                                                                             Description = "TST";
                                                                                                                                             Periodicity = Nothing;
-                                                                                                                                            ICD = None
+                                                                                                                                            ICD = None;
                                                                                                                                             Details = {
                                                                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                     }};
@@ -382,12 +382,12 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                         |};
                                                                                             LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "has lived in high risk TB congregate settings"))
                                                                                            |};
-                                                                         Yes = GuidelineProposal(Single[{ ID = "GR.00030"
+                                                                         Yes = GuidelineProposal(GuidelineRecommendation.Single[{ ID = "GR.00030";
                                                                                                           Type = Screening;
                                                                                                           Grade = GradeB;
                                                                                                           Description = "TST";
                                                                                                           Periodicity = Nothing;
-                                                                                                          ICD = None
+                                                                                                          ICD = None;
                                                                                                           Details = {
                                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }};
@@ -677,21 +677,21 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Osteoporosis Screening`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00032"
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GR.00032";
                                                             Type = Screening;
                                                             Grade = NoGrade;
                                                             Description = "Central DXA";
                                                             Periodicity = Nothing;
-                                                            ICD = None
+                                                            ICD = None;
                                                             Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00033"
+                                                           { ID = "GR.00033";
                                                              Type = Screening;
                                                              Grade = NoGrade;
                                                              Description = "Peripheral DXA";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
@@ -700,7 +700,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Grade = NoGrade;
                                                              Description = "QUS";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
@@ -722,12 +722,12 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                    OR(Singlet(MedicalCondition(ICD { Code = "F17.200"; Description = "Nicotine dependence, unspecified, uncomplicated" })),
                                       Singlet(Score(BMI, LowerThanOrEqual, 18.5M)))))
         
-        let guidelineProposal2 = GuidelineProposal(Single [{ID = "GR.00032"
+        let guidelineProposal2 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GR.00032";
                                                             Type = Screening;
                                                             Grade = NoGrade;
                                                             Description = "Central DXA";
                                                             Periodicity = Nothing;
-                                                            ICD = None
+                                                            ICD = None;
                                                             Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
@@ -739,13 +739,13 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              ICD = None
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }}
-                                                           { ID = "GR.00034"
+                                                                        }};
+                                                           { ID = "GR.00034";
                                                              Type = Screening;
                                                              Grade = NoGrade;
                                                              Description = "QUS";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
@@ -970,30 +970,30 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]      
     let ``Testing - HBP`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00026"
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GR.00026";
                                                             Type = Screening;
                                                             Grade = NoGrade;
                                                             Description = "Ambulatory blood pressure measurement";
                                                             Periodicity = Nothing;
-                                                            ICD = None
+                                                            ICD = None;
                                                             Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00027"
+                                                           { ID = "GR.00027";
                                                              Type = Screening;
                                                              Grade = NoGrade;
                                                              Description = "Home blood pressure measurement";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
-        let guidelineProposal2 = GuidelineProposal(Single [{ ID = "GR.00026"
+        let guidelineProposal2 = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00026";
                                                              Type = Screening;
                                                              Grade = NoGrade;
                                                              Description = "Ambulatory blood pressure measurement";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
@@ -1016,12 +1016,12 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                      OR(Singlet(MedicalCondition(ICD { Code = "E66.3"; Description = "Overweight" })),
                                         Singlet(MedicalCondition(MedicalCondition.Other "African Americans"))))))
         
-        let guidelineProposal3 = GuidelineProposal(Single [{ID = "GR.00026"
+        let guidelineProposal3 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GR.00026";
                                                             Type = Screening;
                                                             Grade = NoGrade;
                                                             Description = "Ambulatory blood pressure measurement";
                                                             Periodicity = Nothing;
-                                                            ICD = None
+                                                            ICD = None;
                                                             Details = {
                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
@@ -1075,57 +1075,57 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Colorectal Cancer Screening`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Single [{ID = "GR.00002"
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GR.00002";
                                                             Type = Screening;
                                                             Grade = GradeA;
                                                             Description = "Fecal occult blood test";
                                                             Periodicity = Nothing;
-                                                            ICD = None
+                                                            ICD = None;
                                                             Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
-                                                           { ID = "GR.00003"
+                                                           { ID = "GR.00003";
                                                              Type = Screening;
                                                              Grade = GradeA;
                                                              Description = "Fecal immunochemical test";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
-                                                           { ID = "GR.00004"
+                                                           { ID = "GR.00004";
                                                              Type = Screening;
                                                              Grade = GradeA;
                                                              Description = "Fecal DNA test";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
-                                                           { ID = "GR.00005"
+                                                           { ID = "GR.00005";
                                                              Type = Screening;
                                                              Grade = GradeA;
                                                              Description = "Flexible sigmoidoscopy";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
-                                                           { ID = "GR.00006"
+                                                           { ID = "GR.00006";
                                                              Type = Screening;
                                                              Grade = GradeA;
                                                              Description = "Colonoscopy";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }}
-                                                           { ID = "GR.00007"
+                                                                      }};
+                                                           { ID = "GR.00007";
                                                              Type = Screening;
                                                              Grade = GradeA;
                                                              Description = "CT Colonography";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                       Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }}])
@@ -1201,30 +1201,30 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                         Details = {
                                                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                     }});
-                                                                                     Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = "HZ80"
+                                                                                     Decision {| Branches = {| No = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "HZ80";
                                                                                                                                                 Type = Behavior;
                                                                                                                                                 Grade = NoGrade;
                                                                                                                                                 Description = "Nicotine Replacement";
                                                                                                                                                 Periodicity = Nothing;
-                                                                                                                                                ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+                                                                                                                                                ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                                                                 Details = {
                                                                                                                                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                            }};
-                                                                                                                                             { ID = "HZ87"
+                                                                                                                                             { ID = "HZ87";
                                                                                                                                                Type = Treatment;
                                                                                                                                                Grade = NoGrade;
                                                                                                                                                Description = "Bupropion";
                                                                                                                                                Periodicity = Nothing;
-                                                                                                                                               ICD = Some { Code = "HZ87"; Description = "Bupropion" }
+                                                                                                                                               ICD = Some { Code = "HZ87"; Description = "Bupropion" };
                                                                                                                                                Details = {
                                                                                                                                                           Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }};
-                                                                                                                                             { ID = "GR.00012"
+                                                                                                                                             { ID = "GR.00012";
                                                                                                                                                Type = Treatment;
                                                                                                                                                Grade = NoGrade;
                                                                                                                                                Description = "Varenicline treatment";
                                                                                                                                                Periodicity = Nothing;
-                                                                                                                                               ICD = None
+                                                                                                                                               ICD = None;
                                                                                                                                                Details = {
                                                                                                                                                           Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }}]);
@@ -1373,48 +1373,48 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Intimate Partner Violence Elder Abuse and Abuse of Vulnerable Adults`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Single [{ ID = "GR.00021"
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00021";
                                                              Type = Screening;
                                                              Grade = GradeB;
                                                              Description = "HARK";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00022"
+                                                           { ID = "GR.00022";
                                                              Type = Screening;
                                                              Grade = GradeB;
                                                              Description = "HITS";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00023"
+                                                           { ID = "GR.00023";
                                                              Type = Screening;
                                                              Grade = GradeB;
                                                              Description = "E-HITS";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00024"
+                                                           { ID = "GR.00024";
                                                              Type = Screening;
                                                              Grade = GradeB;
                                                              Description = "PVS";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
-                                                           { ID = "GR.00025"
+                                                           { ID = "GR.00025";
                                                              Type = Screening;
                                                              Grade = GradeB;
                                                              Description = "WAST";
                                                              Periodicity = Nothing;
-                                                             ICD = None
+                                                             ICD = None;
                                                              Details = {
                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
@@ -2286,20 +2286,20 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     let ``Testing - Syphilis`` () =
         
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                Yes = GuidelineProposal(Single [{ ID = "GR.00017"
-                                                                                  Type = Screening
-                                                                                  Grade = NoGrade
-                                                                                  Description = "FTA-ABS test"
-                                                                                  Periodicity = Nothing
-                                                                                  ICD = None
+                                                Yes = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00017";
+                                                                                  Type = Screening;
+                                                                                  Grade = NoGrade;
+                                                                                  Description = "FTA-ABS test";
+                                                                                  Periodicity = Nothing;
+                                                                                  ICD = None;
                                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                   };
-                                                                                  { ID = "GR.00018"
-                                                                                    Type = Screening
-                                                                                    Grade = NoGrade
-                                                                                    Description = "TP-PA test"
-                                                                                    Periodicity = Nothing
-                                                                                    ICD = None
+                                                                                  { ID = "GR.00018";
+                                                                                    Type = Screening;
+                                                                                    Grade = NoGrade;
+                                                                                    Description = "TP-PA test";
+                                                                                    Periodicity = Nothing;
+                                                                                    ICD = None;
                                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                     }])
                                               |};
@@ -2308,20 +2308,20 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                 |};
         
         let decision2 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                   Yes = GuidelineProposal(Single [{ ID = "GR.00017"
-                                                                                     Type = Screening
-                                                                                     Grade = NoGrade
-                                                                                     Description = "FTA-ABS test"
-                                                                                     Periodicity = Nothing
-                                                                                     ICD = None
+                                                   Yes = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00017";
+                                                                                     Type = Screening;
+                                                                                     Grade = NoGrade;
+                                                                                     Description = "FTA-ABS test";
+                                                                                     Periodicity = Nothing;
+                                                                                     ICD = None;
                                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                      };
-                                                                                    { ID = "GR.00018"
-                                                                                      Type = Screening
-                                                                                      Grade = NoGrade
-                                                                                      Description = "TP-PA test"
-                                                                                      Periodicity = Nothing
-                                                                                      ICD = None
+                                                                                    { ID = "GR.00018";
+                                                                                      Type = Screening;
+                                                                                      Grade = NoGrade;
+                                                                                      Description = "TP-PA test";
+                                                                                      Periodicity = Nothing;
+                                                                                      ICD = None;
                                                                                       Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                       }])
                                                 |};
@@ -2720,20 +2720,20 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                            OR(Singlet(MedicalCondition(ICD { Code = "F41.9"; Description = "Anxiety disorder, unspecified" })),
                                               Singlet(MedicalCondition(ICD { Code = "Z63.7"; Description = "Other stressful life events affecting family and household" })))))))))
         
-        let guidelineProposal1 = GuidelineProposal(Single [{ID = "GZ58ZZZ"
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [{ID = "GZ58ZZZ";
                                                             Type = Treatment;
                                                             Grade = GradeB;
                                                             Description = "Individual Psychotherapy, Cognitive-Behavioral";
                                                             Periodicity = Nothing;
-                                                            ICD = Some { Code = "GZ58ZZZ"; Description =  "Individual Psychotherapy, Cognitive-Behavioral" }
+                                                            ICD = Some { Code = "GZ58ZZZ"; Description =  "Individual Psychotherapy, Cognitive-Behavioral" };
                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                            };
-                                                          { ID = "GZ53ZZZ"
+                                                          { ID = "GZ53ZZZ";
                                                             Type = Treatment;
                                                             Grade = GradeB;
                                                             Description = "Individual Psychotherapy, Interpersonal";
                                                             Periodicity = Nothing;
-                                                            ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" }
+                                                            ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" };
                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                             }])
         

@@ -115,7 +115,7 @@ module QuestionConverters =
         member this.questionStoreToFirestore (simpleStoreQuestion: QuestionStore) =
             
             let convertedQuestion = (this :> IFirestoreConverter<SimpleQuestion>).ToFirestore simpleStoreQuestion.Question
-            convertedQuestion.Add("BiometricRules", simpleStoreQuestion.BiometricRules.ToString())
+            convertedQuestion.Add("BiometricRules", simpleStoreQuestion.BiometricRules |> List.map (fun biometric -> biometric.ToString()))
             convertedQuestion.Add("SourceGuidelineId", simpleStoreQuestion.SourceGuidelineId)
             convertedQuestion.Add("LastMod", simpleStoreQuestion.LastMod)
             
@@ -129,11 +129,11 @@ module QuestionConverters =
             let simpleQuestion = (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dict
             
             // Don't have this saved - I need to save one first
-            let rawBiometricRules = dict.["BiometricRules"] :?> string
+            let biometricRules = dict.["BiometricRules"] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> BiometricRules.FromString (m :?> string))
             let sourceGuidelineId = int(dict.["SourceGuidelineId"] :?> int64)
             let lastMod = this.fc.convertFromTimestamp dict.["LastMod"]
             
-            { QuestionId = simpleQuestion.Id; SourceGuidelineId = sourceGuidelineId; Question = simpleQuestion; BiometricRules = BiometricRules.FromString rawBiometricRules; LastMod = lastMod }
+            { QuestionId = simpleQuestion.Id; SourceGuidelineId = sourceGuidelineId; Question = simpleQuestion; BiometricRules = biometricRules; LastMod = lastMod }
             
         interface IFirestoreConverter<SimpleQuestion> with
             member this.ToFirestore simpleQuestion =
@@ -152,39 +152,45 @@ module QuestionConverters =
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
                 
-                printf "Dictionary Values %A \n \n" dict.["Id"]
+                printf "QuestionConverter From Firestore: User Id  %A \n \n" dict.["Id"]
                 
-                let validations = dict.["Validation"] :?> ResizeArray<Object> |> Seq.toList
-                let uoms = dict.["UoMs"] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
-                let selectOptions = dict.["SelectOptions"] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
-                let answerRecipient = dict.["AnswerRecipient"] :?> Dictionary<string, Object>
-                
-                let id = dict.["Id"] :?> string
-                let questionType = QuestionType.FromString(dict.["QuestionType"] :?> string)
-                let content = dict.["Content"] :?> string
-                let answerType = AnswerType.FromString(dict.["AnswerType"] :?> string)
-                let validation = this.fc.convertFromValidation validations
-                let answerId = answerRecipient.["Id"] :?> string
-                let answerLastMod = this.fc.convertFromTimestamp answerRecipient.["LastMod"]
-                let answerContent = this.fc.convertFromAnswerContent answerRecipient.["Content"]                  
-                let answerUoM = this.fc.convertFromAnswerUoM answerRecipient.["UoM"]
+                try
+                    let validations = dict.["Validation"] :?> ResizeArray<Object> |> Seq.toList
+                    let uoms = dict.["UoMs"] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
+                    let selectOptions = dict.["SelectOptions"] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
+                    let answerRecipient = dict.["AnswerRecipient"] :?> Dictionary<string, Object>
+                    
+                    let id = dict.["Id"] :?> string
+                    let questionType = QuestionType.FromString(dict.["QuestionType"] :?> string)
+                    let content = dict.["Content"] :?> string
+                    let answerType = AnswerType.FromString(dict.["AnswerType"] :?> string)
+                    let validation = this.fc.convertFromValidation validations
+                    let answerId = answerRecipient.["Id"] :?> string
+                    let answerLastMod = this.fc.convertFromTimestamp answerRecipient.["LastMod"]
+                    let answerContent = this.fc.convertFromAnswerContent answerRecipient.["Content"]                  
+                    let answerUoM = this.fc.convertFromAnswerUoM answerRecipient.["UoM"]
+                    
+                    {
+                        Id = id
+                        QuestionType = questionType
+                        Content = content
+                        AnswerType = answerType
+                        Validation = validation
+                        UoMs = uoms
+                        SelectOptions = selectOptions
+                        AnswerRecipient = 
+                            { 
+                                Id = answerId
+                                SourceQuestionId = id
+                                LastMod = answerLastMod
+                                Content = answerContent
+                                UoM = answerUoM 
+                            }
+                    } 
+                    
+                with 
+                    | :? Exception as e ->
+                        failwith (sprintf "Failed to decode Question from Firestore: %A. \n \n Error: \n %A" dict e)
+                                            
                         
-                let question = {
-                    Id = id
-                    QuestionType = questionType
-                    Content = content
-                    AnswerType = answerType
-                    Validation = validation
-                    UoMs = uoms
-                    SelectOptions = selectOptions
-                    AnswerRecipient = 
-                        { 
-                            Id = answerId
-                            SourceQuestionId = id
-                            LastMod = answerLastMod
-                            Content = answerContent
-                            UoM = answerUoM 
-                        }
-                } 
                 
-                question

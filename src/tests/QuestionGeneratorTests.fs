@@ -9,6 +9,7 @@ open Guidelines
 open Types
 open QuestionGenerator
 open RandomEntityGenerator
+open SingleQuestionContent
 
 [<Trait("Category", "UnitTest")>]
 type QuestionGeneratorTests(output: ITestOutputHelper) =
@@ -29,7 +30,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         let inputQid = generateRandomID()
         
-        let biometricRuleToQuestion' = biometricRuleToQuestion inputQid
+        let biometricRuleToQuestion' = biometricRuleToSingleQuestion inputQid
         let actual = inputBiometricRules |> List.map biometricRuleToQuestion'
         
         writeActual actual
@@ -154,18 +155,18 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let users = [user1; user2; user1; user2; user1; user1; user1; user1; user2; user2; user1; user2; user2
                          user1; user1]
             
-            let rules = [Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))
-                         Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))
-                         Not(Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})))
-                         Not(Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})))
-                         AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female)))
+            let rules = [Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
+                         Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
+                         Not(Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})));
+                         Not(Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})));
+                         AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female)));
                          AND(Singlet(Age (LowerThanOrEqual, Years 100M)), AND((Singlet(Sex (Female))),
-                             Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))))
+                             Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}))));
                          OR(AND(Singlet(Age (LowerThanOrEqual, Years 100M)), Singlet(Sex (Female))),
-                             Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})))
+                             Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})));
                          Any[Singlet(Age (LowerThanOrEqual, Years 10M))
                              Singlet(Sex (Female))
-                             Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"})))]
+                             Singlet(MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"})))];
                          Any[Singlet(Age (LowerThanOrEqual, Years 10M))
                              Singlet(Sex (Female))
                              Singlet(Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"}))]
@@ -191,18 +192,25 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let actual = List.map2 getNextQuestionTopicOrAnswer users rules
             
             let expected1 = { NextQuestionAnswer = None;
-                                         NextQuestionTopic = Some (BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})) }
+                                         NextQuestionTopic = Some ([BiometricRules.Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"})]) }
+            
             let expected2 = { NextQuestionAnswer = Some false; NextQuestionTopic = None }         
             
-            let expected3 = { NextQuestionAnswer = None;
-                                        NextQuestionTopic = Some (MedicalCondition(ICD {Code = "B00.1"; Description = "bazbaz"})) }
+            let expected3 = { NextQuestionAnswer = Some true; NextQuestionTopic = None }
             
-            let expected4 = { NextQuestionAnswer = Some true; NextQuestionTopic = None }
+            let expected4 = { NextQuestionAnswer = None;
+                                        NextQuestionTopic = Some ([Age (LowerThanOrEqual, Years 10M); Sex (Female); MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))]) }
             
             let expected5 = { NextQuestionAnswer = None;
-                                        NextQuestionTopic = Some (BiometricRules.Biometric(SBP, GreaterThanOrEqual, {Value = Decimal 120; UoM = Some "mmHg"})) }
+                                        NextQuestionTopic = Some ( [Age (LowerThanOrEqual, Years 100M); Sex Male; Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })]) }
             
-            let expected = [expected1; expected4; expected1; expected2; expected2; expected2; expected1; expected3; expected2; expected4; expected4; expected4; expected2; expected5; expected2]
+            let expected6 = { NextQuestionAnswer = None;
+                            NextQuestionTopic = Some ([Age (LowerThanOrEqual, Years 10M); Sex (Female); MedicalCondition (ICD({ Code = "B00.1"; Description = "bazbaz"}))]) }
+            
+            let expected7 = { NextQuestionAnswer = None;
+                            NextQuestionTopic = Some ( [Age (LowerThanOrEqual, Years 10M); Sex Female; Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })]) }
+            
+            let expected = [expected1; expected3; expected1; expected2; expected2; expected2; expected1; expected6; expected2; expected3; expected3; expected3; expected5; expected5; expected7]
             
             writeActual actual
             writeExpected expected
@@ -266,22 +274,22 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                               Branches = {| No = RejectionWithGrade(NoGrade);
                                                             Yes = GuidelineProposal(recommendation1)|}|})
             let selectionRule4 = Manifold [
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
+                                         Decision {| Branches = {| No = GuidelineProposal(GuidelineRecommendation.Single [{ ID = ""; Type = Behavior;
                                                                                                     Grade = NoGrade;
                                                                                                     Description = "Nicotine Replacement";
                                                                                                     Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                     Details = {
                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                     }}]);
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                                                    |}
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
+                                         Decision {| Branches = {| No = GuidelineProposal(GuidelineRecommendation.Single [{ ID = ""; Type = Behavior;
                                                                                                     Grade = NoGrade;
                                                                                                     Description = "Nicotine Replacement";
                                                                                                     Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                     Details = {
                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                     }}]);
@@ -301,7 +309,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((actualAction.[1] = None))
             
             let(Some record) = actualAction.[2]
-            Assert.True((record.BiometricRules = Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })))
+            Assert.True((record.BiometricRules = [Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })]))
             Assert.True((record.Question.QuestionType = Numerical))
             Assert.True((record.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
             Assert.True((record.Question.AnswerType = AnswerType.Float))
@@ -310,7 +318,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
             
             let(Some record) = actualAction.[3]
-            Assert.True((record.BiometricRules = MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
+            Assert.True((record.BiometricRules = [MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })]))
             Assert.True((record.Question.QuestionType = YesNo))
             Assert.True((record.Question.Content = "Is the following condition true in your case? Condition: Pregnant state, incidental"))
             Assert.True((record.Question.AnswerType = AnswerType.Bool))
@@ -382,7 +390,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record) = actualNextQuestionStoreContext.[1]
             Assert.True((record.CurrentGuidelineId = inputIds.[1]))
             Assert.True((record.NextQuestionStore.BiometricRules =
-                Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })))
+                [Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })]))
             //This makes the program ask about systolic blod pressure even if it knows user's SBP
             Assert.True((record.NextQuestionStore.Question.QuestionType = Numerical))
             Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
@@ -393,7 +401,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record1) = actualNextQuestionStoreContext.[2]
             Assert.True((record1.CurrentGuidelineId = inputIds.[2]))
             Assert.True((record1.NextQuestionStore.BiometricRules =
-                Biometric(DBP, GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })))
+                [Biometric(DBP, GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })]))
             Assert.True((record1.NextQuestionStore.Question.QuestionType = Numerical))
             Assert.True((record1.NextQuestionStore.Question.Content = "Please indicate your most recent value for diastolic blood pressure readings."))
             Assert.True((record1.NextQuestionStore.Question.AnswerType = AnswerType.Float))
@@ -403,7 +411,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record2) = actualNextQuestionStoreContext.[3]
             Assert.True((record2.CurrentGuidelineId = inputIds.[3]))
             Assert.True((record2.NextQuestionStore.BiometricRules =
-                MedicalCondition(ICD{Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension"})))
+                [MedicalCondition(ICD{Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension"})]))
             Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
             Assert.True((record2.NextQuestionStore.Question.Content = "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension"))
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))

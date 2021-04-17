@@ -120,20 +120,6 @@ module Parser =
 
 
     let decisionParser (tokens: Token list) =
-        let rec rulesAnd (xs: LogicalRules list) =
-            match xs with
-            | [] -> failwith "Empty is not valid option"
-            | [x] -> x
-            | [x; y] -> AND(x, y)
-            | _ -> All xs
-            
-        let rec rulesOr (xs: LogicalRules list) =
-            match xs with
-            | [] -> failwith "Empty is not valid option"
-            | [x] -> x
-            | [x; y] -> OR(x, y)
-            | _ -> Any xs
-        
         let rec hfun (tokens: Token list) =
             match tokens with
             | SimpleToken tkn::[] -> Singlet(parseBiometricRule tkn)

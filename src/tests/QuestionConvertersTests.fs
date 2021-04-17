@@ -365,7 +365,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
     let ``Testing - SimpleQuestionConverter.questionStoreToFirestore`` () =
         
         // 1. BUILD QUESTION STORE
-        let biometricRule = MedicalCondition(MedicalCondition.Other "Ever smoker")
+        let biometricRule = [MedicalCondition(MedicalCondition.Other "Ever smoker")]
         
         let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         let inputQuestionStore = {QuestionId = testQuestion.Id; SourceGuidelineId = 5; Question = testQuestion; BiometricRules = biometricRule; LastMod = lastMod}
@@ -484,7 +484,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         // "MedicalCondition Ever smoker" -> Ever is treated as ICD10_PCS. We need to solve this!!!
         // inputQuestionDict.["BiometricRules"] <- "MedicalCondition Ever smoker"
-        inputQuestionDict.["BiometricRules"] <- "MedicalCondition ICD Z83.3 Family history of diabetes mellitus"
+        inputQuestionDict.["BiometricRules"] <- List (["MedicalCondition ICD Z83.3 Family history of diabetes mellitus"]   |> List.map (fun s -> s :> Object))  
         inputQuestionDict.["SourceGuidelineId"] <- int64(2)
         inputQuestionDict.["LastMod"] <- lastMod
         
@@ -492,7 +492,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         let actualQuestionStore = simpleQuestionConverter.questionStoreFromFirestore inputQuestionDict
         
         // 3. BUILD EXPECTED
-        let expectedQuestionStore = { QuestionId = testQuestion.Id; SourceGuidelineId = 2; Question = testQuestion; BiometricRules = MedicalCondition(ICD({Code = "Z83.3"; Description = "Family history of diabetes mellitus"})); LastMod = lastMod}
+        let expectedQuestionStore = { QuestionId = testQuestion.Id; SourceGuidelineId = 2; Question = testQuestion; BiometricRules = [MedicalCondition(ICD({Code = "Z83.3"; Description = "Family history of diabetes mellitus"}))]; LastMod = lastMod}
         
         writeActual actualQuestionStore
         writeExpected expectedQuestionStore

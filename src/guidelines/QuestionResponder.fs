@@ -10,7 +10,7 @@ module QuestionResponder =
     type QuestionResponder() =
         member this.respondToQuestion (userState:User) (questionStore:QuestionStore):QuestionStore =
             match questionStore.BiometricRules with 
-            | Score (scoreType, _, _) ->
+            | [Score (scoreType, _, _)] ->
                 match scoreType with
                 | BMI _ ->
                     let bmi = calculateBMI userState.Weight userState.Height

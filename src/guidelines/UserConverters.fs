@@ -149,49 +149,50 @@ module UserConverters =
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
                 
-                printf "Dictionary Values %A \n \n" dict.["uid"]
+                printf "UserConverter From Firestore: User Id %A \n \n" dict.["uid"]
+                
+                try     
+                    let dateOfBirthOffset = DateTimeOffset.FromUnixTimeSeconds (this.fc.convertFromTimestamp dict.["piDateOfBirth"])
+                    let dateBirth = dateOfBirthOffset.DateTime
+                    let weight = dict.["hiWeight"] :?> Dictionary<string, Object>
+                    let height = dict.["hiHeight"] :?> Dictionary<string, Object>
+                    let medicalConditions = dict.["hiMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
+                    let rejectedMedicalConditions = dict.["hiRejectedMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
+                    let scores = dict.["hiScores"] :?> ResizeArray<Object> |> Seq.toList
+                    let biometrics = dict.["hiBiometrics"] :?> ResizeArray<Object> |> Seq.toList
                     
-                let dateOfBirthOffset = DateTimeOffset.FromUnixTimeSeconds (this.fc.convertFromTimestamp dict.["piDateOfBirth"])
-                let dateBirth = dateOfBirthOffset.DateTime
-                let weight = dict.["hiWeight"] :?> Dictionary<string, Object>
-                let height = dict.["hiHeight"] :?> Dictionary<string, Object>
-                let medicalConditions = dict.["hiMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
-                let rejectedMedicalConditions = dict.["hiRejectedMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
-                let scores = dict.["hiScores"] :?> ResizeArray<Object> |> Seq.toList
-                let biometrics = dict.["hiBiometrics"] :?> ResizeArray<Object> |> Seq.toList
+                    let id = dict.["uid"] :?> string;
+                    let country = dict.["piCountry"] :?> string;
+                    let sex = SexMeasure.FromString(dict.["piSex"] :?> string);
+                    let weight = this.fc.convertFromBiometricMeasure weight
+                    let height = this.fc.convertFromBiometricMeasure height
+                    let roadmapStatus = RoadmapStatus.FromString(dict.["diRoadmapStatus"] :?> string);
+                    let lastProcessedGuidelineId = int (dict.["diLastProcessedGuidelineId"] :?> int64);
+                    let lastMod = this.fc.convertFromTimestamp dict.["diLastMod"]
+                    let age = getAge dateBirth;
+                    let medicalConditions = this.fc.convertFromMedicalConditions medicalConditions;
+                    let rejectedMedicalConditions = this.fc.convertFromRejectedMedicalConditions rejectedMedicalConditions;
+                    let scores = this.fc.convertFromScores scores;
+                    let biometrics = this.fc.convertFromBiometrics biometrics
+                    
+                    {
+                        Id = id
+                        DateBirth = dateBirth;
+                        Country = country
+                        Sex = sex
+                        Weight = weight
+                        Height = height
+                        RoadmapStatus = roadmapStatus
+                        LastProcessedGuidelineId = lastProcessedGuidelineId
+                        QuestionsStore = []
+                        LastMod = lastMod
+                        Age = age
+                        MedicalConditions = medicalConditions
+                        RejectedMedicalConditions = rejectedMedicalConditions
+                        Scores = scores
+                        Biometrics = biometrics
+                    }
                 
-                let id = dict.["uid"] :?> string;
-                let country = dict.["piCountry"] :?> string;
-                let sex = SexMeasure.FromString(dict.["piSex"] :?> string);
-                let weight = this.fc.convertFromBiometricMeasure weight
-                let height = this.fc.convertFromBiometricMeasure height
-                let roadmapStatus = RoadmapStatus.FromString(dict.["diRoadmapStatus"] :?> string);
-                let lastProcessedGuidelineId = int (dict.["diLastProcessedGuidelineId"] :?> int64);
-                let lastMod = this.fc.convertFromTimestamp dict.["diLastMod"]
-                let age = getAge dateBirth;
-                let medicalConditions = this.fc.convertFromMedicalConditions medicalConditions;
-                let rejectedMedicalConditions = this.fc.convertFromRejectedMedicalConditions rejectedMedicalConditions;
-                let scores = this.fc.convertFromScores scores;
-                let biometrics = this.fc.convertFromBiometrics biometrics
-                
-                {
-                    Id = id
-                    DateBirth = dateBirth;
-                    Country = country
-                    Sex = sex
-                    Weight = weight
-                    Height = height
-                    RoadmapStatus = roadmapStatus
-                    LastProcessedGuidelineId = lastProcessedGuidelineId
-                    QuestionsStore = []
-                    LastMod = lastMod
-                    Age = age
-                    MedicalConditions = medicalConditions
-                    RejectedMedicalConditions = rejectedMedicalConditions
-                    Scores = scores
-                    Biometrics = biometrics
-                }        
-                
-                
-                
-                
+                with
+                | :? Exception as e ->
+                        failwith (sprintf "Failed to decode User from Firestore: %A. \n \n Error: \n %A" dict e)                     
