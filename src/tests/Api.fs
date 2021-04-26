@@ -28,7 +28,7 @@ type FirestoreTokenResponse = JsonProvider<""" {
   "expiresIn": "3600"
 } """>
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "ApiTests")>]
 type JsonTests(output: ITestOutputHelper) =
     
     let writeActual result = output.WriteLine (sprintf "Actual result was %A" result)
