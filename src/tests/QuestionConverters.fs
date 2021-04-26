@@ -1,4 +1,4 @@
-module QuestionConvertersTests
+module Tests.QuestionConverters
 
 open System
 open System.Collections.Generic

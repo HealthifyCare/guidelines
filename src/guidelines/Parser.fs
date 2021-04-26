@@ -148,7 +148,7 @@ module Parser =
         let rows = extractRows path
         let noDetails = {
                         Importance = ""
-                        Category = ""
+                        Category = RecommendationCategory.NoCategory
                         Why = ""
                         What = ""
                         Explanation = ""
@@ -162,7 +162,7 @@ module Parser =
                   | [] -> noDetails
                   | table -> {
                              Importance = table.Head.``Text Area 2``.Replace("Importance:", "").Trim()
-                             Category = table.Head.``Text Area 3``.Replace("Category:", "").Trim()
+                             Category = RecommendationCategory.FromString (table.Head.``Text Area 3``.Replace("Category:", "").Trim())
                              Why = table.Head.``Text Area 4``.Replace("Why:", "").Trim()
                              What = table.Head.``Text Area 5``.Replace("What:", "").Trim()
                              Explanation = table.Head.``Text Area 6``.Replace("Explanation:", "").Trim()

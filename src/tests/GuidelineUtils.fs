@@ -1,4 +1,4 @@
-module GuidelineUtilsTests
+module Tests.GuidelineUtils
 
 open System
 open FSharpPlus

@@ -14,7 +14,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Model.fs" />
+    <Compile Include="Json.fs" />
     <Compile Include="ProcessorHandler.fs" />
     <Compile Include="Program.fs" />
     <None Include="web.config" />
@@ -23,6 +23,7 @@
     </Content>    
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="FSharpPlus" Version="1.1.1" />
     <PackageReference Include="FirebaseAdmin" Version="2.0.0" />
     <PackageReference Include="Giraffe" Version="4.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Cors" Version="2.2.0" />

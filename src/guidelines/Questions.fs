@@ -102,12 +102,12 @@ module Questions =
                 "MultipleSelect " + values
                 
         static member JsonObjCodec =
-            Bool <!> jreq "Answer" (function Bool(v) -> Some v | _ -> None)            
-            <|> (Count <!> jreq "Answer" (function Count v -> Some v | _ -> None))            
-            <|> (Float <!> jreq "Answer" (function Float v -> Some v | _ -> None))
-            <|> (SingleSelect <!> jreq "Answer" (function SingleSelect s -> Some s | _ -> None))
-            <|> (MultipleSelect <!> jreq "Answer" (function MultipleSelect xs -> Some xs | _ -> None))
-            <|> (NA <!> jreq "Answer" (function NA _ -> Some "NA" | _ -> None))
+            Bool <!> jreq "Bool" (function Bool(v) -> Some v | _ -> None)            
+            <|> (Count <!> jreq "Count" (function Count v -> Some v | _ -> None))            
+            <|> (Float <!> jreq "Float" (function Float v -> Some v | _ -> None))
+            <|> (SingleSelect <!> jreq "SingleSelect" (function SingleSelect s -> Some s | _ -> None))
+            <|> (MultipleSelect <!> jreq "MultipleSelect" (function MultipleSelect xs -> Some xs | _ -> None))
+            <|> (NA <!> jreq "NA" (function NA s -> Some s | s -> None))
     
         static member FromString (s:string) =
             match toTitleCase s with
@@ -201,7 +201,7 @@ module Questions =
         | Complex of ComplexQuestion
     with
         static member JsonObjCodec =
-            Simple <!> jreq "Question" (function Simple (v) -> Some v | _ -> None)
-            <|> (Complex <!> jreq "Question" (function Complex v -> Some v | _ -> None))
+            Simple <!> jreq "SimpleQuestion" (function Simple (v) -> Some v | _ -> None)
+            <|> (Complex <!> jreq "ComplexQuestion" (function Complex v -> Some v | _ -> None))
     
     

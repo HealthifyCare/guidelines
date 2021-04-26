@@ -7,7 +7,7 @@
   <ItemGroup>
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="FileUtils.fs" />
-    <Compile Include="ProcessUtils.fs" />
+    <Compile Include="Utils.fs" />
     <Compile Include="FlowTypes.fs" />
     <Compile Include="Questions.fs" />
     <Compile Include="Types.fs" />
@@ -37,7 +37,7 @@
     <PackageReference Update="FSharp.Core" Version="4.7" />
     <PackageReference Include="FSharpPlus" Version="1.1.1" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
-    <PackageReference Include="Fleece.NewtonsoftJson" Version="0.8.0" />
+    <PackageReference Include="Healthify.Fleece.NewtonsoftJson" Version="0.9.0" />
     <PackageReference Include="FSharp.Data" Version="3.3.3" />
     <PackageReference Include="Google.Cloud.Firestore" Version="2.3.0" />
     <PackageReference Include="Deedle" Version="2.3.0" />

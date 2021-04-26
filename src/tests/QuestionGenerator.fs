@@ -1,4 +1,4 @@
-module QuestionGeneratorTests
+module Tests.QuestionGenerator
 
 open System
 open Guidelines.Questions
@@ -23,7 +23,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                    Sex (Male);
                                                    Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"});
                                                    Biometric(DBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"});
-                                                   Biometric(Specified "other", LowerThan, {Value = Decimal 120; UoM = Some "mm"});
+                                                   Biometric(Specified "OTHER", LowerThan, {Value = Decimal 120; UoM = Some "mm"});
                                                    MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}));
                                                    MedicalCondition (MedicalCondition.Other("Encounter for screening for malignant neoplasm of cervix"));
                                                    BiometricRules.Score(BMI, LowerThan, Decimal 18)]
@@ -262,7 +262,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                     Grade = NoGrade; Description = "topical fluoride varnish"
                                                     Periodicity = Nothing; ICD = None
                                                     Details = {
-                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                     }})
             let selectionRule1 = Decision ({| LogicalRules = Singlet(Age (GreaterThanOrEqual, Years 5M));
                                               Branches = {| No = RejectionWithGrade(NoGrade);
@@ -280,7 +280,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                                                                     Periodicity = Nothing;
                                                                                                     ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                     Details = {
-                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                     }}]);
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
@@ -291,7 +291,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                                                                     Periodicity = Nothing;
                                                                                                     ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                     Details = {
-                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                     }}]);
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))

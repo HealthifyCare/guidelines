@@ -1,4 +1,4 @@
-module GeneratorsUtilsTests
+module Tests.GeneratorsUtils
 
 open System
 open FSharpPlus

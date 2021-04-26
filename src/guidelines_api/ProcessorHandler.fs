@@ -1,13 +1,16 @@
-module ProcessorHandler
+module Api.ProcessorHandler
 
+open System
 open Giraffe
 open Guidelines
 open Guidelines.Types
 open GuidelinesGlobal
+open Microsoft.AspNetCore.Http
 open RequestProcessor
 open FSharp.Control.Tasks.V2.ContextInsensitive
-open Microsoft.AspNetCore.Http
 open FlowTypes
+open Json
+open Fleece.Newtonsoft
 
 let Processor = ProcessorPool(10)
 
@@ -26,36 +29,48 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
         task {    
         // Check if Question Answer was sent
         // TODO implement entire algorithm for questions generation if previous question answered.
-        if ctx.Request.Body.Length > int64 10 then
-            // Bind question
-            let! questionStore = ctx.BindJsonAsync<QuestionStore>()
-            // Update user based on answer
-            let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion (guid, questionStore)
-            match updatedUserResult with
-            | Success updatedUser ->
-                // Generate Next Question
-                let nextQuestionAndUserResult = Processor.getWorker.NextSimpleQuestion updatedUser
-                match nextQuestionAndUserResult with
-                | Success nextQuestionResponse ->
-                    match nextQuestionResponse.NextQuestionStore with
-                    // Send Next Question and Updated User
-                    | Some _ ->
-                        match nextQuestionResponse.UpdatedUser with
-                            | Some _ ->                     
-                                return! json nextQuestionResponse next ctx
+        
+        let! requestBody = ctx.ReadBodyFromRequestAsync()
+        printfn "Read Body Request: \n %s" requestBody
+        
+        if requestBody.Length > 0 then
+            try
+                match parseJson requestBody with
+                | Ok (nextQuestionPayload: NextQuestionPayload) ->
+                    // Update user based on answer
+                    let updatedUserResult = Processor.getWorker.PostAnsweredSimpleQuestion (guid, Option.get nextQuestionPayload.NextQuestionStore)
+                    match updatedUserResult with
+                    | Success updatedUser ->
+                        // Generate Next Question
+                        let nextQuestionAndUserResult = Processor.getWorker.NextSimpleQuestion updatedUser
+                        match nextQuestionAndUserResult with
+                        | Success nextQuestionResponse ->
+                            match nextQuestionResponse.NextQuestionStore with
+                            // Send Next Question and Updated User
+                            | Some _ ->
+                                match nextQuestionResponse.UserState with
+                                    | Some _ ->                     
+                                        return! json nextQuestionResponse next ctx
+                                    | None ->
+                                        return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
+                            // Send User with Roadmap Complete
                             | None ->
-                                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
-                    // Send User with Roadmap Complete
-                    | None ->
-                        match nextQuestionResponse.UpdatedUser with
-                            | Some _ ->                     
-                                return! json nextQuestionResponse next ctx
-                            | None ->
-                                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User after Roadmap Completed: %s" guid) next ctx
-                | Failure f ->
-                    return! ServerErrors.INTERNAL_ERROR (f) next ctx
-            | Failure f ->
-                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User from Question Answer: %s \n \n %s" guid f) next ctx
+                                match nextQuestionResponse.UserState with
+                                    | Some _ ->                     
+                                        return! json nextQuestionResponse next ctx
+                                    | None ->
+                                        return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User after Roadmap Completed: %s" guid) next ctx
+                        | Failure f ->
+                            return! ServerErrors.INTERNAL_ERROR (f) next ctx
+                    | Failure f ->
+                        return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User from Question Answer: %s \n \n %s" guid f) next ctx
+                | Result.Error e ->
+                    printf "Error reading Payload: %A" e
+                    return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to read body: %s \n" guid) next ctx                        
+            with
+            | :? Exception as e ->
+                printf "Error: %A" e
+                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to decode NextQuestionPayload from REST for Guid: %s" guid) next ctx
         else
             // Generate Next Question and Updated User
             let nextQuestionResponseResult = Processor.getWorker.NextSimpleQuestion guid
@@ -64,14 +79,14 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                 match nextQuestionResponse.NextQuestionStore with
                 // Send Next Question and Updated User
                 | Some _ ->
-                    match nextQuestionResponse.UpdatedUser with
+                    match nextQuestionResponse.UserState with
                         | Some _ ->                     
                             return! json nextQuestionResponse next ctx
                         | None ->
                             return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
                 // Send User with Roadmap Complete
                 | None ->
-                    match nextQuestionResponse.UpdatedUser with
+                    match nextQuestionResponse.UserState with
                         | Some _ ->                     
                             return! json nextQuestionResponse next ctx
                         | None ->

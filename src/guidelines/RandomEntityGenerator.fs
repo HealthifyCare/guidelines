@@ -33,12 +33,13 @@ module RandomEntityGenerator =
             ScreeningId = Guid.NewGuid() |> string
             RecommendationId = Guid.NewGuid() |> string
             Importance = importance.[rnd.Next(importance.Length)]
+            Category = "Category Name"
             Type = testType.[rnd.Next(testType.Length)]
             Name = "Screening Name"
             Why = "TBD"
             What = "TBD"
             When = screeningDate
-            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
+            Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
             Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
     }
@@ -48,12 +49,13 @@ module RandomEntityGenerator =
             ScreeningId = screeningId
             RecommendationId = Guid.NewGuid() |> string
             Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
+            Category = "Category Name"
             Type = recomm.Type |> string //testType.[rnd.Next(testType.Length)]
             Name = recomm.Description
             Why = "TBD"
             What = "TBD"
             When = screeningDate
-            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
+            Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
             Risks = risks
         }

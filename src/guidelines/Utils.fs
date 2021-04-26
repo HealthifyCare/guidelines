@@ -74,3 +74,20 @@ module Utils =
                 
             member this.GetHashCode x =
                 raise (NotImplementedException())
+                
+    let cleanSpace s =
+        let noSpaceAfterColon = System.Text.RegularExpressions.Regex.Replace(s, ":{1}(\s*|(\r\n?)*|\n*)", ":")
+        let noSpaceBeforeColon = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterColon, "(\s*|(\r\n?)*|\n*):{1}", ":")
+        let noSpaceAfterComa = System.Text.RegularExpressions.Regex.Replace(noSpaceBeforeColon, ",{1}(\s*|(\r\n?)*|\n*)", ",")
+        let noSpaceBeforeComa = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterComa, "(\s*|(\r\n?)*|\n*),{1}", ",")
+        let noSpaceAfterOpenBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceBeforeComa, "\{{1}(\s*|(\r\n?)*|\n*)", "{")
+        let noSpaceAfterClosingBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterOpenBracket, "\}{1}(\s*|(\r\n?)*|\n*)", "}")
+        let noSpaceBeforeOpenBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterClosingBracket, "(\s*|(\r\n?)*|\n*)\{{1}", "{")
+        let noSpaceAfterClosingBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceBeforeOpenBracket, "(\s*|(\r\n?)*|\n*)\}{1}", "}")
+        
+        let noSpaceAfterOpenSquareBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterClosingBracket, "\[{1}(\s*|(\r\n?)*|\n*)", "[")
+        let noSpaceAfterClosingSquareBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterOpenSquareBracket, "\]{1}(\s*|(\r\n?)*|\n*)", "]")
+        let noSpaceBeforeOpenSquareBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceAfterClosingSquareBracket, "(\s*|(\r\n?)*|\n*)\[{1}", "[")
+        let noSpaceAfterClosingSquareBracket = System.Text.RegularExpressions.Regex.Replace(noSpaceBeforeOpenSquareBracket, "(\s*|(\r\n?)*|\n*)\]{1}", "]")
+        
+        noSpaceAfterClosingSquareBracket                

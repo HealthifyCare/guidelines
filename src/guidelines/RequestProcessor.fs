@@ -12,7 +12,7 @@ module RequestProcessor =
     open FlowTypes
     
     type RequestProcessorMessages =
-        | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionResponse,string>>
+        | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
         | PostAnsweredSimpleQuestion of User * QuestionStore * AsyncReplyChannel<Result<User, string>>
         | KillRequestProcessor
     
@@ -33,7 +33,7 @@ module RequestProcessor =
                     (* 1. New Question Exists *)
                     | Some questionStoreContext ->
                         // Return QuestionStore and User
-                        channel.Reply (Success({NextQuestionStore = Some(questionStoreContext.NextQuestionStore); UpdatedUser = Some(userState) }))                        
+                        channel.Reply (Success({NextQuestionStore = Some(questionStoreContext.NextQuestionStore); UserState = Some(userState) }))                        
                         return! loop()
                     (* 1. No New Question *)
                     | None ->
@@ -43,7 +43,7 @@ module RequestProcessor =
                         // Save Updated User
                         let writtenUser = userConnector.saveUser updatedUser
                         // Return User
-                        channel.Reply (Success({ NextQuestionStore = None; UpdatedUser = Some(writtenUser) }))
+                        channel.Reply (Success({ NextQuestionStore = None; UserState = Some(writtenUser) }))
                         return! loop()
                     
                 | PostAnsweredSimpleQuestion (userState, newQuestionStore, channel) ->
@@ -62,10 +62,10 @@ module RequestProcessor =
         member this.ReadUser userId =
             userConnector.readUser userId
         
-        member private this.ProcessNextQuestionResult (userState:User) (nextQuestionOptionResult:Result<NextQuestionResponse,string>): Result<NextQuestionResponse,string> =
-            match nextQuestionOptionResult with
-            | Success nextQuestionOption ->
-                match nextQuestionOption.NextQuestionStore with
+        member private this.tryAnswerQuestion (userState:User) (nextQuestionPayloadOptionResult:Result<NextQuestionPayload,string>): Result<NextQuestionPayload,string> =
+            match nextQuestionPayloadOptionResult with
+            | Success nextQuestionPayloadOption ->
+                match nextQuestionPayloadOption.NextQuestionStore with
                 | Some nextQuestionStore ->
                     match nextQuestionStore.Question.QuestionType with
                     | QuestionType.AutoSolve ->
@@ -78,26 +78,26 @@ module RequestProcessor =
                         | Failure f -> failwith f
                     | _ -> 
                         // Question is Other. Return QuestionStore and User
-                        Success({NextQuestionStore = Some(nextQuestionStore); UpdatedUser = Some(userState) })
-                | None -> nextQuestionOptionResult
+                        Success({NextQuestionStore = Some(nextQuestionStore); UserState = Some(userState) })
+                | None -> nextQuestionPayloadOptionResult
             | Failure f -> failwith f
             
-        member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionResponse , string>=
+        member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionPayload , string>=
             (* Retrieve User *)
             let userResult = userConnector.readUser userId
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
-                let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
-                this.ProcessNextQuestionResult userState nextQuestionOptionResult
+                let nextQuestionPayloadOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
+                this.tryAnswerQuestion userState nextQuestionPayloadOptionResult
             (* Retrieve User Failure *)
             | Failure f ->
                 printf "Failure: %s" f
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
                 
-        member this.NextSimpleQuestion (userState:User):Result<NextQuestionResponse , string>=
+        member this.NextSimpleQuestion (userState:User):Result<NextQuestionPayload , string>=
             let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
-            this.ProcessNextQuestionResult userState nextQuestionOptionResult
+            this.tryAnswerQuestion userState nextQuestionOptionResult
 
         member this.PostAnsweredSimpleQuestion (userId:UserId, newQuestionStore:QuestionStore):Result<User, string> =
             (* Retrieve User *)

@@ -1,4 +1,4 @@
-module ParserTests
+module Tests.Parser
 
 open Xunit
 open Xunit.Abstractions
@@ -236,7 +236,7 @@ type ParserTests(output: ITestOutputHelper) =
         let expectedParsedRecommendation =  { ID = "GR.00050"; Type = Screening; Grade = GradeB
                                               Description = "Urine culture"; Periodicity = EveryXYears 2; ICD = None
                                               Details = { Importance = ""
-                                                          Category = ""
+                                                          Category = RecommendationCategory.NoCategory
                                                           Why = ""
                                                           What = ""
                                                           Explanation = ""
@@ -264,7 +264,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                             Description = "Urine culture"
                                                                             Periodicity = Nothing; ICD = None
                                                                             Details = { Importance = ""
-                                                                                        Category = ""
+                                                                                        Category = RecommendationCategory.NoCategory
                                                                                         Why = ""
                                                                                         What = ""
                                                                                         Explanation = ""
@@ -275,7 +275,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                             Description = "Urine culture"
                                                                             Periodicity = Nothing; ICD = None
                                                                             Details = { Importance = ""
-                                                                                        Category = ""
+                                                                                        Category = RecommendationCategory.NoCategory
                                                                                         Why = ""
                                                                                         What = ""
                                                                                         Explanation = ""
@@ -305,7 +305,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                              Description = "Urine culture"
                                                              Periodicity = Nothing; ICD = None
                                                              Details = { Importance = ""
-                                                                         Category = ""
+                                                                         Category = RecommendationCategory.NoCategory
                                                                          Why = ""
                                                                          What = ""
                                                                          Explanation = ""
@@ -336,7 +336,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                                                          Periodicity = Nothing
                                                                                                          ICD = None
                                                                                                          Details = { Importance = ""
-                                                                                                                     Category = ""
+                                                                                                                     Category = RecommendationCategory.NoCategory
                                                                                                                      Why = ""
                                                                                                                      What = ""
                                                                                                                      Explanation = ""

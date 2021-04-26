@@ -1,4 +1,4 @@
-module FirestoreIntegrationTests
+module Tests.FirestoreIntegration
 
 open System
 open System.Collections.Generic
@@ -60,7 +60,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastMod};
                           {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastMod}
                           {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastMod};
-                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
+                          {BiometricType = Specified "SPECIFIED"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
         
         let user = {
             Id = id;

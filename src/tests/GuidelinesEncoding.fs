@@ -1,4 +1,4 @@
-module GuidelinesEncodingTests
+module Tests.GuidelinesEncoding
 
 open Xunit
 open Xunit.Abstractions
@@ -36,7 +36,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                          Periodicity = EveryXYears 1
                                                          ICD = None
                                                          Details = {
-                                                                Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                             } }
                                         )
         
@@ -77,7 +77,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                 Periodicity = Nothing
                                 ICD = Some({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
                                 Details = {
-                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                         }}
         let recommendation2 = { ID = "GR.00020"
                                 Type = Treatment
@@ -86,7 +86,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                 Periodicity = Nothing
                                 ICD = None
                                 Details = {
-                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                         }}
         
         let guidelineRecommendation3 = GuidelineProposal(GuidelineRecommendation.Multiple([recommendation1; recommendation2]))
@@ -98,7 +98,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  Periodicity = Nothing
                                                                  ICD = Some ({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
                                                                  Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                     }}))
        
         let guidelineRecommendation1 = GuidelineProposal(Recommendation ({
@@ -109,7 +109,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                Periodicity = Nothing
                                                                ICD = None
                                                                Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                     }}))
         
         let expectedGuideline =
@@ -157,7 +157,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          Periodicity = Nothing;
                          ICD = None
                          Details = {
-                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }};
 
         let multiple2 = {    ID = "GR.00042"
@@ -167,7 +167,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                              Periodicity = Nothing;
                              ICD = None
                              Details = {
-                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }};
         
         let guidelineRecommendation1 = Manifold([GuidelineProposal(Multiple([multiple1; multiple2])); Delay])
@@ -206,7 +206,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                           Periodicity = Nothing
                           ICD = None
                           Details = {
-                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }};
 
         let multiple4 = {ID = "GR.00042"
@@ -216,7 +216,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          Periodicity = Nothing;
                          ICD = None
                          Details = {
-                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }}
 
         let guidelineRecommendation2 = Manifold([GuidelineProposal(Multiple([multiple3; multiple4])); Delay])
@@ -257,7 +257,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                           Periodicity = Nothing;
                           ICD = Some({ Code = "Z71.3"; Description = "Dietary counseling and surveillance" })
                           Details = {
-                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                     }}
         let multiple2 = { ID = "Z71.82"
                           Type = Behavior;
@@ -266,7 +266,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                           Periodicity = Nothing;
                           ICD = Some({ Code = "Z71.82"; Description = "Exercise counseling" })
                           Details = {
-                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }}
         
         let logicalRules1 = OR(Singlet(MedicalCondition (ICD ({ Code = "E66.9"; Description = "Obesity, unspecified" }))),
@@ -318,7 +318,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
                                                                                                               Details = {
-                                                                                                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                         }};
                                                                                                             { ID = "GR.00010"
                                                                                                               Type = Screening;
@@ -327,7 +327,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
                                                                                                               Details = {
-                                                                                                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                         }};
                                                                                                             { ID = "GR.00011"
                                                                                                               Type = Screening;
@@ -336,7 +336,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                               Periodicity = Nothing;
                                                                                                               ICD = None
                                                                                                               Details = {
-                                                                                                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                         }}
                                                                                                             ]
                                                                                                 )
@@ -366,7 +366,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                             Periodicity = Nothing;
                                                                                                                                             ICD = None;
                                                                                                                                             Details = {
-                                                                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                     }};
                                                                                                                                           { ID = "GR.00031"
                                                                                                                                             Type = Screening;
@@ -375,7 +375,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                             Periodicity = Nothing;
                                                                                                                                             ICD = None
                                                                                                                                             Details = {
-                                                                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                     }}
                                                                                                                                           ]
                                                                                                                                 )
@@ -389,7 +389,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                           Periodicity = Nothing;
                                                                                                           ICD = None;
                                                                                                           Details = {
-                                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }};
                                                                                                         { ID = "GR.00031"
                                                                                                           Type = Screening;
@@ -398,7 +398,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                           Periodicity = Nothing;
                                                                                                           ICD = None
                                                                                                           Details = {
-                                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }}
                                                                                                         ]
                                                                                                 )
@@ -433,7 +433,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                              Periodicity = Nothing;
                                                                                                                              ICD = None
                                                                                                                              Details = {
-                                                                                                                                            Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                         }}
                                                                                                             )
                                                                                  |};
@@ -464,7 +464,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Periodicity = Nothing;
                                                                       ICD = Some { Code = "Z71.6"; Description = "Tobacco abuse counseling" }
                                                                       Details = {
-                                                                                 Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                 Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                 }
                                                                   }
                                                   )
@@ -476,7 +476,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = Some{ Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }
                                                          };
                                                            { ID = "Z71.82"
@@ -486,7 +486,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }
                                                            }
                                                          ]
@@ -514,7 +514,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }
                                                             };
                                                            { ID = "Z71.82"
@@ -524,7 +524,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing
                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }
                                                             }
                                                            ]
@@ -546,7 +546,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                      Periodicity = Nothing;
                                                      ICD = Some { Code = "Z13.2"; Description = "Encounter for screening for nutritional, metabolic and other endocrine disorders" }
                                                      Details = {
-                                                                 Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                 Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                 } })
         
         let guidelineProposal5 = GuidelineProposal(Recommendation{ID = "Z71.6"
@@ -556,7 +556,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                   Periodicity = Nothing;
                                                                   ICD = Some { Code = "Z71.6"; Description = "Tobacco abuse counseling" }
                                                                   Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         } })
         
         let decision2 =
@@ -588,7 +588,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     Periodicity = Nothing;
                                                                     ICD = Some { Code = "Z71.6"; Description = "Tobacco abuse counseling" }
                                                                     Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }
                                                                  }
                                                 )
@@ -624,7 +624,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
-                                                                             Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                             Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                             }
                                                                    })
         
@@ -636,7 +636,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                           Periodicity = Nothing;
                                                                                           ICD = None
                                                                                           Details = {
-                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                     }
                                                                                          }
                                                                         )
@@ -684,7 +684,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Periodicity = Nothing;
                                                             ICD = None;
                                                             Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00033";
                                                              Type = Screening;
@@ -693,7 +693,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00034"
                                                              Type = Screening;
@@ -702,7 +702,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
         
         let logicalRules1 = Not(OR(Singlet(MedicalCondition(MedicalCondition.Other "metabolic bone disease")),
@@ -729,7 +729,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Periodicity = Nothing;
                                                             ICD = None;
                                                             Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00033"
                                                              Type = Screening;
@@ -738,7 +738,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00034";
                                                              Type = Screening;
@@ -747,7 +747,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
         
         let logicalRules4 = Not(OR(Singlet(MedicalCondition(MedicalCondition.Other "metabolic bone disease")),
@@ -807,7 +807,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                           Periodicity = Nothing
                                                                                                           ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                                                                           Details = {
-                                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }};
                                                                                                         { ID = "Z71.3"
                                                                                                           Type = Behavior
@@ -816,7 +816,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                           Periodicity = Nothing
                                                                                                           ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                                                                           Details = {
-                                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }}
                                                                                                         ]
                                                                                               )
@@ -847,7 +847,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                 Periodicity = Nothing
                                                                                                                 ICD = Some { Code = "Z71.83"; Description = "Encounter for nonprocreative genetic counseling" }
                                                                                                                 Details = {
-                                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                     }})
                                                                      |};
                                                         LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "Z80.3"; Description = "Family history of malignant neoplasm of brest" })),
@@ -882,7 +882,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                            Periodicity = Nothing;
                                                                                                                                            ICD = None
                                                                                                                                            Details = {
-                                                                                                                                                     Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                     }};
                                                                                                                                            { ID = "GZ53ZZZ"
                                                                                                                                              Type = Treatment;
@@ -891,7 +891,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                              Periodicity = Nothing;
                                                                                                                                              ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" }
                                                                                                                                              Details = {
-                                                                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                         }};
                                                                                                                                            { ID = "GR.00047"
                                                                                                                                              Type = Treatment;
@@ -900,7 +900,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                              Periodicity = Nothing;
                                                                                                                                              ICD = None
                                                                                                                                              Details = {
-                                                                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                         }};
                                                                                                                                            { ID = "GZ53ZZZ"
                                                                                                                                              Type = Treatment;
@@ -909,7 +909,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                              Periodicity = Nothing;
                                                                                                                                              ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" }
                                                                                                                                              Details = {
-                                                                                                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                         }}
                                                                                                                                            ]
                                                                                                                                 )
@@ -945,7 +945,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                  ICD = Some { Code = "Z71.4"
                                                                                                                               Description = "Alcohol abuse counseling and surveillance" }
                                                                                                                  Details = {
-                                                                                                                             Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                             Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                             }}
                                                                         )
                                                                      |};
@@ -977,7 +977,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Periodicity = Nothing;
                                                             ICD = None;
                                                             Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00027";
                                                              Type = Screening;
@@ -986,7 +986,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
         let guidelineProposal2 = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "GR.00026";
                                                              Type = Screening;
@@ -995,7 +995,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                              { ID = "GR.00027"
                                                                Type = Screening;
@@ -1004,7 +1004,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                Periodicity = Nothing;
                                                                ICD = None
                                                                Details = {
-                                                                             Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                             Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                             }}])
         let logicalRules1 = Singlet(MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension" }))
         
@@ -1023,7 +1023,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Periodicity = Nothing;
                                                             ICD = None;
                                                             Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                             { ID = "GR.00027"
                                                               Type = Screening;
@@ -1032,7 +1032,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                               Periodicity = Nothing;
                                                               ICD = None
                                                               Details = {
-                                                                         Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
         
         let logicalRules4 = Singlet(MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension" }))
@@ -1082,7 +1082,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Periodicity = Nothing;
                                                             ICD = None;
                                                             Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
                                                            { ID = "GR.00003";
                                                              Type = Screening;
@@ -1091,7 +1091,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
                                                            { ID = "GR.00004";
                                                              Type = Screening;
@@ -1100,7 +1100,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
                                                            { ID = "GR.00005";
                                                              Type = Screening;
@@ -1109,7 +1109,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
                                                            { ID = "GR.00006";
                                                              Type = Screening;
@@ -1118,7 +1118,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }};
                                                            { ID = "GR.00007";
                                                              Type = Screening;
@@ -1127,7 +1127,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }}])
         
         let logicalRules1 = OR(Singlet (MedicalCondition(MedicalCondition.Other "Lynch Syndrome")),
@@ -1150,7 +1150,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
-                                                                      Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                       }})
         
         let expectedGuideline =
@@ -1190,7 +1190,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                          Periodicity = Nothing;
                                                                                                                          ICD = Some { Code = "Z71.6"; Description = "Tobacco abuse counseling" }
                                                                                                                          Details = {
-                                                                                                                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                     }});
                                                                                      GuidelineProposal(Recommendation { ID = "GR.00013"
                                                                                                                         Type = Behavior;
@@ -1199,7 +1199,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                         Periodicity = Nothing;
                                                                                                                         ICD = None
                                                                                                                         Details = {
-                                                                                                                                    Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                     }});
                                                                                      Decision {| Branches = {| No = GuidelineProposal(GuidelineRecommendation.Single [{ ID = "HZ80";
                                                                                                                                                 Type = Behavior;
@@ -1208,7 +1208,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                 Periodicity = Nothing;
                                                                                                                                                 ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
                                                                                                                                                 Details = {
-                                                                                                                                                           Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                           Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                            }};
                                                                                                                                              { ID = "HZ87";
                                                                                                                                                Type = Treatment;
@@ -1217,7 +1217,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                Periodicity = Nothing;
                                                                                                                                                ICD = Some { Code = "HZ87"; Description = "Bupropion" };
                                                                                                                                                Details = {
-                                                                                                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }};
                                                                                                                                              { ID = "GR.00012";
                                                                                                                                                Type = Treatment;
@@ -1226,7 +1226,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                Periodicity = Nothing;
                                                                                                                                                ICD = None;
                                                                                                                                                Details = {
-                                                                                                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }}]);
                                                                                                                 Yes = RejectionWithGrade NoGrade |};
                                                                                                  LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
@@ -1257,7 +1257,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                Periodicity = Nothing;
                                                                ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                                Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }};
                                                             { ID = "Z71.82"
                                                               Type = Behavior;
@@ -1266,7 +1266,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                               Periodicity = Nothing;
                                                               ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                               Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }}])
         let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00019"
                                                                    Type = Screening;
@@ -1275,7 +1275,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }})
         
         let guidelineProposal3 = GuidelineProposal(Multiple [{ID = "Z71.3"
@@ -1285,7 +1285,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                               Periodicity = Nothing;
                                                               ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                               Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }};
                                                             { ID = "Z71.82"
                                                               Type = Behavior;
@@ -1294,7 +1294,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                               Periodicity = Nothing;
                                                               ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                               Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }}])
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
@@ -1309,7 +1309,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = Nothing;
                                                                    ICD = None
                                                                    Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }})
         
         let guidelineProposal5 =  GuidelineProposal(Multiple [ { ID = "Z71.3"
@@ -1319,7 +1319,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  Periodicity = Nothing
                                                                  ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
                                                                  Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }}
                                                                { ID = "Z71.82"
                                                                  Type = Behavior
@@ -1328,7 +1328,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  Periodicity = Nothing
                                                                  ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
                                                                  Details = {
-                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                           }}]) 
 
         let expectedGuideline =
@@ -1355,7 +1355,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                  Periodicity = Nothing;
                                                                                                                                                  ICD = None
                                                                                                                                                  Details = {
-                                                                                                                                                          Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                                                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                                                                                                           }}) |};
                                                                                        LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
                                                                                                         Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }))) |} |};
@@ -1380,7 +1380,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00022";
                                                              Type = Screening;
@@ -1389,7 +1389,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00023";
                                                              Type = Screening;
@@ -1398,7 +1398,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00024";
                                                              Type = Screening;
@@ -1407,7 +1407,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }};
                                                            { ID = "GR.00025";
                                                              Type = Screening;
@@ -1416,7 +1416,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Periodicity = Nothing;
                                                              ICD = None;
                                                              Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }}])
         
         let logicalRules1 = OR(Singlet(Age(GreaterThanOrEqual, Years 60M)), Singlet(MedicalCondition(ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" })))
@@ -1456,7 +1456,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Periodicity = Nothing;
                                                                      ICD = None
                                                                      Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }});
                                   GuidelineProposal(Recommendation { ID = "GR.00038"
                                                                      Type = Behavior;
@@ -1465,7 +1465,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Periodicity = Nothing;
                                                                      ICD = None
                                                                      Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }});
                                   GuidelineProposal(Recommendation { ID = ""
                                                                      Type = Screening;
@@ -1474,7 +1474,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Periodicity = Nothing;
                                                                      ICD = None
                                                                      Details = {
-                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                                                         }})]
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z91.81"; Description = "History of falling" })),
                                 OR(Singlet(MedicalCondition(ICD { Code = "R26"; Description = "Abnormalities of gait and mobility" })),
@@ -1516,7 +1516,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                            Periodicity = Nothing;
                                                                                            ICD = None
-                                                                                           Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}}) |};
+                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}}) |};
                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
                                  |}
                                  
@@ -1527,7 +1527,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                         Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                         Periodicity = Nothing;
                                                                                         ICD = None
-                                                                                        Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                        Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                         }) |};
                                   LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
                                 |}
@@ -1540,7 +1540,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                             Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                             Periodicity = Nothing;
                                                                                             ICD = None
-                                                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                             })
                                                   Yes = GuidelineProposal(Recommendation { ID = ""
                                                                                            Type = Treatment;
@@ -1548,7 +1548,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin";
                                                                                            Periodicity = Nothing;
                                                                                            ICD = None
-                                                                                           Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                            })
                                         |};
                                       LogicalRules = Singlet(Biometric(Specified "weeks of gestation", LowerThan, { Value = 13M; UoM = Some "weeks" }))
@@ -1590,7 +1590,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                            Periodicity = Nothing;
                                                                                            ICD = None
-                                                                                           Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                            }) |};
                                                   LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
                                   |}
@@ -1612,7 +1612,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                              Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                              Periodicity = Nothing;
                                                                                              ICD = None
-                                                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                             Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                              }) |};
                                        LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
                                     |}
@@ -1629,7 +1629,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                             Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin"
                                                                                                                             Periodicity = Nothing
                                                                                                                             ICD = None
-                                                                                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                                             });
                                                                                    Yes = GuidelineProposal(Recommendation { ID = ""
                                                                                                                             Type = Treatment
@@ -1637,7 +1637,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                             Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin"
                                                                                                                             Periodicity = Nothing
                                                                                                                             ICD = None
-                                                                                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                                             })
                                                                                  |};
                                                               
@@ -1668,7 +1668,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                             Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                                                                                             Periodicity = Nothing;
                                                                                                                                                             ICD = None
-                                                                                                                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                                                                             })
                                                                                                                 |};
                                                                                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Rh(D) positive infant"))
@@ -1688,7 +1688,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                           Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                                                           Periodicity = Nothing;
                                                                                                                           ICD = None
-                                                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                                          Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                                           })
                                                                               |};
                                                                   LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "unsensitized"))
@@ -1704,7 +1704,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                           Description = "Administration of a  300 mcg dose of Rh(D) Immunoglobulin";
                                                                                           Periodicity = Nothing;
                                                                                           ICD = None
-                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                          Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                           });
                                                   Yes = GuidelineProposal(Recommendation {ID = ""
                                                                                           Type = Treatment;
@@ -1712,7 +1712,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                           Description = "Administration of a 50 mcg dose of Rh(D) Immunoglobulin";
                                                                                           Periodicity = Nothing;
                                                                                           ICD = None
-                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                          Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                           })
                                                 |};
                                       LogicalRules = Singlet(Biometric(Specified "weeks of gestation", LowerThan, { Value = 13M; UoM = Some "weeks" }))
@@ -1769,7 +1769,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                           Description = "Additional assessment";
                                                                                           Periodicity = Nothing;
                                                                                           ICD = None
-                                                                                          Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                          Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                           })
                                              |};
                                 LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Patient Health Questionnaire")),
@@ -1784,7 +1784,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                              Description = "Additional assessment";
                                                                                              Periodicity = Nothing;
                                                                                              ICD = None
-                                                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                             Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                              }) |};
                                       LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Edinburgh Postnatal Depression Scale")),
                                                         Singlet(MedicalCondition(ICD { Code = "Z13.31"; Description = "Encounter for screening for depression" })))
@@ -1797,7 +1797,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                              Description = "Additional assessment";
                                                                                              Periodicity = Nothing;
                                                                                              ICD = None
-                                                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                             Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                              })
                                                  |};
                                       LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "Geriatric Depression Scale")),
@@ -1837,7 +1837,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                 Description = "Encounter for behavioral counseling interventions to prevent tobacco use";
                                                                                                                 Periodicity = Nothing;
                                                                                                                 ICD = None
-                                                                                                                Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                                Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                                 });
                                                                         Yes = RejectionWithGrade GradeI |};
                                                          LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "ever smoker"))
@@ -1866,7 +1866,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                               Description = "Exercise counseling";
                                                               Periodicity = Nothing;
                                                               ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                              Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                              Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                               };
                                                               { ID = "Z71.3"
                                                                 Type = Behavior;
@@ -1874,7 +1874,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                 Description = "Dietary counseling and surveillance";
                                                                 Periodicity = Nothing;
                                                                 ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                                Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                 }])
         
         let logicalRules1 = OR(Singlet(Biometric(Specified "hemoglobin a1c", GreaterThanOrEqual, { Value = 5.7M; UoM = Some "%" })),
@@ -1926,7 +1926,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                       Periodicity = Nothing;
                                                                       ICD = None
-                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                       });
                                    GuidelineProposal(Multiple [{ ID = "GR.00014"
                                                                  Type = Screening;
@@ -1934,7 +1934,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                  Description = "screening for HBsAg";
                                                                  Periodicity = Nothing;
                                                                  ICD = None
-                                                                 Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                 Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                  };
                                                                  { ID = "GR.00049"
                                                                    Type = Screening;
@@ -1942,7 +1942,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "neutralizing confirmatory test for HBV";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                    }])
                                    ]
         let singlet1 = Singlet (MedicalCondition (MedicalCondition.Other "born in country with hepatitis B prevalence greater than or equal to 2%"))
@@ -1953,7 +1953,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
-                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                      });
                                   GuidelineProposal(Multiple [{ ID = "GR.00014"
                                                                 Type = Screening;
@@ -1961,7 +1961,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                 Description = "screening for HBsAg";
                                                                 Periodicity = Nothing;
                                                                 ICD = None
-                                                                Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                 };
                                                                 { ID = "GR.00049"
                                                                   Type = Screening;
@@ -1969,7 +1969,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                   Description = "neutralizing confirmatory test for HBV";
                                                                   Periodicity = Nothing;
                                                                   ICD = None
-                                                                  Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                  Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   }])]
         let logicalRules1 = AND(Not(Singlet(MedicalCondition(MedicalCondition.Other "Hepatitis B vaccinated as infant"))),
                                 Singlet (MedicalCondition (MedicalCondition.Other "parents born in country with hepatitis B prevalence greater than or equal to 8%")))
@@ -1980,7 +1980,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     Description = "Testing for antibodies to HBsAg (anti-HBs) and hepatitis B core antigen (anti-HBc)";
                                                                     Periodicity = Nothing;
                                                                     ICD = None
-                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                     });
                                 GuidelineProposal(Multiple[{ ID = "GR.00014"
                                                              Type = Screening;
@@ -1988,7 +1988,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                              Description = "screening for HBsAg";
                                                              Periodicity = Nothing;
                                                              ICD = None
-                                                             Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                             Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                              };
                                                              { ID = "GR.00049"
                                                                Type = Screening;
@@ -1996,7 +1996,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                Description = "neutralizing confirmatory test for HBV";
                                                                Periodicity = Nothing;
                                                                ICD = None
-                                                               Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                               Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                }])]
         
         let logicalRules2 = OR(Singlet(MedicalCondition(ICD { Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease" })),
@@ -2072,7 +2072,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Description = "HIV-1 nucleic acid test";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
-                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                      })
         let guidelineProposal2 = GuidelineProposal(Recommendation {  ID = "GR.00029"
                                                                      Type = Screening;
@@ -2080,7 +2080,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Description = "HIV-1 nucleic acid test";
                                                                      Periodicity = Nothing;
                                                                      ICD = None
-                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                      })
                          
         let decision1 = Decision {| Branches = {| No = GuidelineProposal(Recommendation {ID = "GR.00029"
@@ -2089,7 +2089,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                          Description = "HIV-1 nucleic acid test";
                                                                                          Periodicity = Nothing;
                                                                                          ICD = None
-                                                                                         Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                         Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                          });
                                                   Yes = GuidelineProposal(Recommendation { ID = "GR.00028"
                                                                                            Type = Screening;
@@ -2097,7 +2097,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            Description = "Rapid HIV test";
                                                                                            Periodicity = Nothing;
                                                                                            ICD = None
-                                                                                           Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                            })
                                                  |};
                                    LogicalRules = Singlet(MedicalCondition(ICD { Code = "O80-O82"; Description = "Encounter for delivery" }))
@@ -2138,7 +2138,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Description = "Ultrasonography of Abdomen";
                                                                       Periodicity = Nothing;
                                                                       ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
-                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                       })
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "History of vascular aneurysms")),
                               OR(Singlet(MedicalCondition(ICD { Code = "I25.10"; Description = "Atherosclerotic heart disease of native coronary artery without angina pectoris" })),
@@ -2164,7 +2164,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                            Description = "Ultrasonography of Abdomen"
                                                                                            Periodicity = Nothing
                                                                                            ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
-                                                                                           Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                            })
                                                |};
                                      LogicalRules = AND(Singlet(Age(GreaterThanOrEqual, Years 65M)),
@@ -2215,7 +2215,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                      Description = "Encounter for screening for other viral diseases";
                                                                      Periodicity = OneTime;
                                                                      ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                      })
         
         let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "Z11.59"
@@ -2224,7 +2224,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "Encounter for screening for other viral diseases";
                                                                    Periodicity = Nothing;
                                                                    ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   })
         let guidelineProposal3 = GuidelineProposal(Recommendation { ID = "Z11.59"
                                                                     Type = Screening;
@@ -2232,7 +2232,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     Description = "Encounter for screening for other viral diseases";
                                                                     Periodicity = OneTime;
                                                                     ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                     })
         
         let guidelineProposal4 = GuidelineProposal(Recommendation { ID = "Z11.59"
@@ -2241,7 +2241,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     Description = "Encounter for screening for other viral diseases";
                                                                     Periodicity = Nothing;
                                                                     ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                     })
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "K76.9"; Description = "Liver disease, unspecified" })),
@@ -2292,7 +2292,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                   Description = "FTA-ABS test";
                                                                                   Periodicity = Nothing;
                                                                                   ICD = None;
-                                                                                  Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                  Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                   };
                                                                                   { ID = "GR.00018";
                                                                                     Type = Screening;
@@ -2300,7 +2300,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                     Description = "TP-PA test";
                                                                                     Periodicity = Nothing;
                                                                                     ICD = None;
-                                                                                    Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                     }])
                                               |};
                                    LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "VDRL test")),
@@ -2314,7 +2314,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                      Description = "FTA-ABS test";
                                                                                      Periodicity = Nothing;
                                                                                      ICD = None;
-                                                                                     Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                      };
                                                                                     { ID = "GR.00018";
                                                                                       Type = Screening;
@@ -2322,7 +2322,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                       Description = "TP-PA test";
                                                                                       Periodicity = Nothing;
                                                                                       ICD = None;
-                                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                       }])
                                                 |};
                                      LogicalRules = OR(Singlet(MedicalCondition(MedicalCondition.Other "VDRL test")),
@@ -2395,14 +2395,14 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                                                   Description = "NAAT for Chlamydia"
                                                                                                                                                                                   Periodicity = Nothing
                                                                                                                                                                                   ICD = None
-                                                                                                                                                                                  Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                                                  Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                                                                                                                                                                 { ID = "GR.00042"
                                                                                                                                                                                   Type = Screening
                                                                                                                                                                                   Grade = GradeB
                                                                                                                                                                                   Description = "NAAT for Gonorheea"
                                                                                                                                                                                   Periodicity = Nothing
                                                                                                                                                                                   ICD = None
-                                                                                                                                                                                  Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
+                                                                                                                                                                                  Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
                                                                                                                                                                                   Delay] |}
                                                                                                                            LogicalRules = logicalRules |}
                                                                                                           Yes = Manifold [GuidelineProposal (Multiple
@@ -2412,14 +2412,14 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                                       Description = "NAAT for Chlamydia"
                                                                                                                                                       Periodicity = Nothing
                                                                                                                                                       ICD = None
-                                                                                                                                                      Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                                                                                                                                     { ID = "GR.00042"
                                                                                                                                                       Type = Screening
                                                                                                                                                       Grade = GradeB
                                                                                                                                                       Description = "NAAT for Gonorheea"
                                                                                                                                                       Periodicity = Nothing
                                                                                                                                                       ICD = None
-                                                                                                                                                      Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
+                                                                                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]);
                                                                                                                                                       Delay] |}
                                                                                             LogicalRules = Singlet (Age (LowerThanOrEqual, Years 24M)) |} |}
                                                             LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Sexually active")) |} |}
@@ -2447,7 +2447,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                Description = "Urine culture for Asymptomatic Bacteriuria screening";
                                                                                Periodicity = Nothing;
                                                                                ICD = None
-                                                                               Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                               Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                })
                                    |};
                         LogicalRules = Singlet(MedicalCondition(ICD {Code = "Z33.1"; Description = "Pregnant state, incidental"}))
@@ -2475,7 +2475,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "Encounter for screening for malignant neoplasm of prostate";
                                                                    Periodicity = Nothing;
                                                                    ICD = Some { Code = "Z12.5"; Description = "Encounter for screening for malignant neoplasm of prostate" }
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                    })
         
         let logicalRules1 = Singlet(Biometric(Specified "time passed from last screening", GreaterThanOrEqual, { Value = 2M; UoM = Some "years" }))
@@ -2518,7 +2518,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "Counseling related to sexual attitude, behavior and orientation";
                                                                    Periodicity = Nothing;
                                                                    ICD = Some { Code = "Z70"; Description = "Counseling related to sexual attitude, behavior and orientation" }
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   })
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "sexually transmitted infections")),
@@ -2533,7 +2533,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                       Description = "Counseling related to sexual attitude, behavior and orientation";
                                                                       Periodicity = Nothing;
                                                                       ICD = Some { Code = "Z70"; Description = "Counseling related to sexual attitude, behavior and orientation" }
-                                                                      Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                       })
         let expectedGuideline =
             Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -2570,7 +2570,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   })
         
         let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00001"
@@ -2579,7 +2579,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
                                                                    Periodicity = Nothing;
                                                                    ICD = None
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   })
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Fair skin type")),
@@ -2624,7 +2624,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = EveryXYears 2;
                                                                    ICD = Some { Code = "Z12.31"
                                                                                 Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                   })
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = guidelineProposal1
@@ -2640,7 +2640,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Periodicity = EveryXYears 2;
                                                                    ICD = Some { Code = "Z12.31"; 
                                                                    Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
-                                                                   Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                    })
         
         let logicalRules2 = AND(Singlet(Age (GreaterThanOrEqual, Years 50M)), Singlet (Age (LowerThanOrEqual, Years 74M)))
@@ -2686,7 +2686,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                               Description = "Breastfeeding supporting intervention"
                                                                                                               Periodicity = Nothing
                                                                                                               ICD = None
-                                                                                                              Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                                                                              Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                                                               });
                                                                       Yes = RejectionWithGrade NoGrade |};
                                                         LogicalRules = logicalRules1
@@ -2726,7 +2726,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Description = "Individual Psychotherapy, Cognitive-Behavioral";
                                                             Periodicity = Nothing;
                                                             ICD = Some { Code = "GZ58ZZZ"; Description =  "Individual Psychotherapy, Cognitive-Behavioral" };
-                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                            };
                                                           { ID = "GZ53ZZZ";
                                                             Type = Treatment;
@@ -2734,7 +2734,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                             Description = "Individual Psychotherapy, Interpersonal";
                                                             Periodicity = Nothing;
                                                             ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" };
-                                                            Details = {Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""}
+                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                             }])
         
         let logicalRules2 = Singlet(MedicalCondition(ICD { Code = "F33"; Description = "Major depressive disorder, recurrent" }))

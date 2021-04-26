@@ -1,4 +1,4 @@
-module RequestProcessorIntegrationTests
+module Tests.RequestProcessorIntegration
 
 open System
 open Guidelines.RequestProcessor
@@ -112,7 +112,7 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
                     output.WriteLine (sprintf "Next Question \n \n %A \n" nextQuestionStore.Question)
                     
                     let questionResponse = respondToQuestion nextQuestionStore
-                    let updatedUserResult = requestProcessor.PostAnsweredSimpleQuestion (nextQuestionResponse.UpdatedUser.Value, questionResponse)
+                    let updatedUserResult = requestProcessor.PostAnsweredSimpleQuestion (nextQuestionResponse.UserState.Value, questionResponse)
                     
                     match updatedUserResult with
                     | Success updatedUser ->

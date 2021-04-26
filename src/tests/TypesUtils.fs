@@ -1,4 +1,4 @@
-module TypesUtilsTests
+module Tests.TypesUtils
 
 open System
 open FSharpPlus
