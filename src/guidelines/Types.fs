@@ -85,6 +85,7 @@ module Types =
         | Periodical
         | Repeated
         | EveryXYears of int
+        | EveryXMonths of int
     with
         override this.ToString() =
             match this with
@@ -93,6 +94,7 @@ module Types =
             | Periodical -> "Periodical"
             | Repeated -> "Repeated"
             | EveryXYears x -> "Every " + (string x) + " Years"
+            | EveryXMonths x -> "Every " + (string x) + " Months"
             
         static member FromString (s: string) =
             match s with
@@ -167,15 +169,15 @@ module Types =
     
     type GuidelineRecommendation =
         | Recommendation of Recommendation
-        | Multiple of Recommendation list
-        | Single of Recommendation list
+        | Multiple of GuidelineRecommendation list
+        | Single of GuidelineRecommendation list
         | Raw of RawRecommendation  
     with
-        static member JsonObjCodec =
+        static member JsonObjCodec = //TODO change to reflect mods regarding Multiple and Single
             Recommendation <!> jreq "Answer" (function Recommendation(v) -> Some v | _ -> None)            
             <|> (Multiple <!> jreq "Answer" (function Multiple v -> Some v | _ -> None))            
             <|> (Single <!> jreq "Answer" (function Single v -> Some v | _ -> None))
-            <|> (Raw <!> jreq "Answer" (function Raw s -> Some s | _ -> None))        
+            <|> (Raw <!> jreq "Answer" (function Raw s -> Some s | _ -> None)) 
 
     type Comparator =
         | GreaterThan
@@ -409,6 +411,7 @@ module Types =
         | OR of LogicalRules * LogicalRules
         | Any of LogicalRules list
         | All of LogicalRules list
+        | Single of LogicalRules List
         | Not of LogicalRules
         | Singlet of BiometricRules
         

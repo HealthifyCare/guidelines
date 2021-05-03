@@ -3,6 +3,7 @@ namespace Guidelines
 [<AutoOpen>]
 module FileUtils =
     open System.IO
+    open System
 
     [<Literal>]
     let DATADIR = __SOURCE_DIRECTORY__ + @"/data/"

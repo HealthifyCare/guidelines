@@ -124,6 +124,11 @@ module Parser =
             | [x; y] -> OR(x, y)
             | _ -> Any xs
         
+        let detokenize token =
+            match token with
+            | SimpleToken tkn -> tkn
+            | _ -> failwith ("not a simple token")
+        
         let rec hfun (tokens: Token list) =
             match tokens with
             | SimpleToken tkn::[] -> Singlet(parseBiometricRule tkn)
@@ -135,6 +140,14 @@ module Parser =
             | SimpleToken "NOT"::tkn::Empty::[] -> Not(hfun [tkn])
             | SimpleToken "NOT"::tkn::SimpleToken "AND"::xs -> AND(hfun [SimpleToken "NOT"; tkn], hfun xs)
             | SimpleToken "NOT"::tkn::SimpleToken "OR"::xs -> OR(hfun [SimpleToken "NOT"; tkn], hfun xs)
+            | SimpleToken "|MS|"::tkn::SimpleToken "~"::xs ->
+                let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty)
+                                   |> List.map detokenize
+                Any(List.collect (fun token -> [Singlet(parseBiometricRule token)]) orRemoved)
+            | SimpleToken "|SS|"::tkn::SimpleToken "~"::xs ->
+                let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty)
+                                   |> List.map detokenize
+                LogicalRules.Single(List.collect (fun token -> [Singlet(parseBiometricRule token)]) orRemoved)
             | _ -> failwith ("Unmatched token: " + (tokens |> string))
             
         hfun tokens
@@ -200,6 +213,9 @@ module Parser =
             | x when x.StartsWith "every" && x.EndsWith "years" -> 
                 let y = x.Replace("every", "").Replace("years", "") |> int
                 EveryXYears y
+            | x when x.StartsWith "every" && x.EndsWith "months" -> 
+                let y = x.Replace("every", "").Replace("months", "") |> int
+                EveryXMonths y
             | _ -> Nothing
 
         let recommendationType =
@@ -229,27 +245,50 @@ module Parser =
             Details = details
         }
 
+//    let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
+//        let rec hfun (grade: Grade) (tokens: Token list)  =
+//            match tokens with
+//            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" path |> Recommendation
+//            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" path |> Recommendation
+//            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated"  path|> Recommendation
+//            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" path |> Recommendation
+//            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period path |> Recommendation
+//            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period path |> Recommendation
+//            | tkns when tkns |> List.contains (SimpleToken "AND") -> 
+//                let splitted = tkns |> splitListAtElement (SimpleToken "AND")
+//                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
+//                GuidelineRecommendation.Multiple parsed
+//            | tkns when tkns |> List.contains (SimpleToken "OR") -> 
+//                let splitted = tkns |> splitListAtElement (SimpleToken "OR")
+//                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
+//                GuidelineRecommendation.Single parsed
+//        match r with
+//        | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
+//        | _ -> r    
     let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
-        let rec hfun (grade: Grade) (tkns: Token list)  =
-            match tkns with
+        let rec hfun (grade: Grade) (tokens: Token list)  =
+            match tokens with
             | SimpleToken tkn::[] -> parseRecommendation grade tkn "" path |> Recommendation
             | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" path |> Recommendation
             | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated"  path|> Recommendation
             | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" path |> Recommendation
             | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period path |> Recommendation
             | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period path |> Recommendation
-            | tkns' when tkns' |> List.contains (SimpleToken "AND") -> 
-                let splitted = tkns' |> splitListAtElement (SimpleToken "AND")
-                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
-                GuidelineRecommendation.Multiple parsed
-            | tkns' when tkns' |> List.contains (SimpleToken "OR") -> 
-                let splitted = tkns' |> splitListAtElement (SimpleToken "OR")
-                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
-                GuidelineRecommendation.Single parsed
+            | ComposedToken tkns::[] -> hfun grade tkns
+            | tkn::Empty::[] -> hfun grade [tkn]  
+            | tkn::SimpleToken "AND"::xs -> 
+                GuidelineRecommendation.Multiple [hfun grade [tkn]; hfun grade xs]
+            | tkn::SimpleToken period::SimpleToken "AND"::xs -> 
+                GuidelineRecommendation.Multiple [hfun grade [tkn; SimpleToken period]; hfun grade xs]
+            | tkn::SimpleToken "OR"::xs -> 
+                GuidelineRecommendation.Single [hfun grade [tkn]; hfun grade xs]
+            | tkn::SimpleToken period::SimpleToken "OR"::xs -> 
+                GuidelineRecommendation.Single [hfun grade [tkn; SimpleToken period]; hfun grade xs]
+            | _ -> failwith ("Unmatched token: " + (tokens |> string))
         match r with
         | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
         | _ -> r    
-    
+        
     let parseTerminator (grade: Grade option) (s: String) (path: String) = 
         match grade, s.Trim() with
         | None, s' when s'.ToLower() = "rejection" -> Rejection

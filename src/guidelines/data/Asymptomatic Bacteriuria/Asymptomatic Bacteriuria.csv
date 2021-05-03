@@ -1,6 +1,6 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental]",,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,"sex = F AND [Z33.1:Pregnant state, incidental]",,,,,,
 3,Process,Flowchart Shapes,1,,,,,,,Grade D Recommendation,,,,,,
 4,Process,Flowchart Shapes,1,,,,,,,Asymptomatic bacteriuria screening,,,,,,
 5,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,

@@ -222,100 +222,100 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((actual.[13] = expected.[13]))
             Assert.True((actual.[14] = expected.[14]))
             
-        [<Fact>]
-        let ``Testing - getNextQuestionStore`` () =
-            let user1 = {
-                            Id = "user1"
-                            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                            Country = "Romania"
-                            Age = Years 34M
-                            Sex = Male
-                            Weight = {
-                                Value = Decimal 100
-                                UoM = Some "kg"
-                            }
-                            Height = {
-                                Value = Decimal 1.93
-                                UoM = Some "m"
-                            }
-                            LastMod = 600851475143L
-                            RoadmapStatus = Complete
-                            LastProcessedGuidelineId = 0
-                            QuestionsStore = []
-                            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
-                                                   LastMod = 637424640000000000L}]
-                            RejectedMedicalConditions = []
-                            Scores = []
-                            Biometrics = []
-                          }
-            
-            let recommendation1 = Recommendation ({ ID = ""; Type = Treatment
-                                                    Grade = NoGrade; Description = "topical fluoride varnish"
-                                                    Periodicity = Nothing; ICD = None
-                                                    Details = {
-                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                    }})
-            let selectionRule1 = Decision ({| LogicalRules = Singlet(Age (GreaterThanOrEqual, Years 5M));
-                                              Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
-            let selectionRule2 = Decision ({| LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M));
-                                              Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
-            let selectionRule3 = Decision ({| LogicalRules = Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
-                                              Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
-            let selectionRule4 = Manifold [
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
-                                                                                                    Grade = NoGrade;
-                                                                                                    Description = "Nicotine Replacement";
-                                                                                                    Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
-                                                                                                    Details = {
-                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                    }}]);
-                                                                    Yes = RejectionWithGrade NoGrade |};
-                                                     LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
-                                                   |}
-                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
-                                                                                                    Grade = NoGrade;
-                                                                                                    Description = "Nicotine Replacement";
-                                                                                                    Periodicity = Nothing;
-                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
-                                                                                                    Details = {
-                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                    }}]);
-                                                                    Yes = RejectionWithGrade NoGrade |};
-                                                     LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
-                                                   |}]
-            
-            let sourceGuidelineIds = [0; 0; 0; 0]
-            let inputUsers = [user1; user1; user1; user1]
-            let inputSelectionRules = [selectionRule1; selectionRule2; selectionRule3; selectionRule4]
-            
-            let actualAction = List.map3 getNextQuestionStore sourceGuidelineIds inputUsers inputSelectionRules
-            
-            writeActual actualAction
-            
-            Assert.True((actualAction.[0] = None))
-            Assert.True((actualAction.[1] = None))
-            
-            let(Some record) = actualAction.[2]
-            Assert.True((record.BiometricRules = Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })))
-            Assert.True((record.Question.QuestionType = Numerical))
-            Assert.True((record.Question.Content = "Please indicate your most recent systolic blood pressure readings."))
-            Assert.True((record.Question.AnswerType = Integer))
-            Assert.True((record.Question.Validation = [{ UoM = "mmHg"; Min = 58.0; Max = 370.0 }]))
-            Assert.True((record.Question.UoMs = ["mmHg"]))
-            Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
-            
-            let(Some record) = actualAction.[3]
-            Assert.True((record.BiometricRules = MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
-            Assert.True((record.Question.QuestionType = YesNo))
-            Assert.True((record.Question.Content = "Is the following condition true in your case? Condition: Pregnant state, incidental"))
-            Assert.True((record.Question.AnswerType = AnswerType.Bool))
-            Assert.True((record.Question.Validation = []))
-            Assert.True((record.Question.UoMs = []))
-            Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
+//        [<Fact>]
+//        let ``Testing - getNextQuestionStore`` () =
+//            let user1 = {
+//                            Id = "user1"
+//                            DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+//                            Country = "Romania"
+//                            Age = Years 34M
+//                            Sex = Male
+//                            Weight = {
+//                                Value = Decimal 100
+//                                UoM = Some "kg"
+//                            }
+//                            Height = {
+//                                Value = Decimal 1.93
+//                                UoM = Some "m"
+//                            }
+//                            LastMod = 600851475143L
+//                            RoadmapStatus = Complete
+//                            LastProcessedGuidelineId = 0
+//                            QuestionsStore = []
+//                            MedicalConditions = [{ MedicalCondition = ICD({Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"})
+//                                                   LastMod = 637424640000000000L}]
+//                            RejectedMedicalConditions = []
+//                            Scores = []
+//                            Biometrics = []
+//                          }
+//            
+//            let recommendation1 = Recommendation ({ ID = ""; Type = Treatment
+//                                                    Grade = NoGrade; Description = "topical fluoride varnish"
+//                                                    Periodicity = Nothing; ICD = None
+//                                                    Details = {
+//                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+//                                                    }})
+//            let selectionRule1 = Decision ({| LogicalRules = Singlet(Age (GreaterThanOrEqual, Years 5M));
+//                                              Branches = {| No = RejectionWithGrade(NoGrade);
+//                                                            Yes = GuidelineProposal(recommendation1)|}|})
+//            let selectionRule2 = Decision ({| LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M));
+//                                              Branches = {| No = RejectionWithGrade(NoGrade);
+//                                                            Yes = GuidelineProposal(recommendation1)|}|})
+//            let selectionRule3 = Decision ({| LogicalRules = Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
+//                                              Branches = {| No = RejectionWithGrade(NoGrade);
+//                                                            Yes = GuidelineProposal(recommendation1)|}|})
+//            let selectionRule4 = Manifold [
+//                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
+//                                                                                                    Grade = NoGrade;
+//                                                                                                    Description = "Nicotine Replacement";
+//                                                                                                    Periodicity = Nothing;
+//                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+//                                                                                                    Details = {
+//                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+//                                                                                                    }}]);
+//                                                                    Yes = RejectionWithGrade NoGrade |};
+//                                                     LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+//                                                   |}
+//                                         Decision {| Branches = {| No = GuidelineProposal(Single [{ ID = ""; Type = Behavior;
+//                                                                                                    Grade = NoGrade;
+//                                                                                                    Description = "Nicotine Replacement";
+//                                                                                                    Periodicity = Nothing;
+//                                                                                                    ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+//                                                                                                    Details = {
+//                                                                                                        Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = ""
+//                                                                                                    }}]);
+//                                                                    Yes = RejectionWithGrade NoGrade |};
+//                                                     LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
+//                                                   |}]
+//            
+//            let sourceGuidelineIds = [0; 0; 0; 0]
+//            let inputUsers = [user1; user1; user1; user1]
+//            let inputSelectionRules = [selectionRule1; selectionRule2; selectionRule3; selectionRule4]
+//            
+//            let actualAction = List.map3 getNextQuestionStore sourceGuidelineIds inputUsers inputSelectionRules
+//            
+//            writeActual actualAction
+//            
+//            Assert.True((actualAction.[0] = None))
+//            Assert.True((actualAction.[1] = None))
+//            
+//            let(Some record) = actualAction.[2]
+//            Assert.True((record.BiometricRules = Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })))
+//            Assert.True((record.Question.QuestionType = Numerical))
+//            Assert.True((record.Question.Content = "Please indicate your most recent systolic blood pressure readings."))
+//            Assert.True((record.Question.AnswerType = Integer))
+//            Assert.True((record.Question.Validation = [{ UoM = "mmHg"; Min = 58.0; Max = 370.0 }]))
+//            Assert.True((record.Question.UoMs = ["mmHg"]))
+//            Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
+//            
+//            let(Some record) = actualAction.[3]
+//            Assert.True((record.BiometricRules = MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })))
+//            Assert.True((record.Question.QuestionType = YesNo))
+//            Assert.True((record.Question.Content = "Is the following condition true in your case? Condition: Pregnant state, incidental"))
+//            Assert.True((record.Question.AnswerType = AnswerType.Bool))
+//            Assert.True((record.Question.Validation = []))
+//            Assert.True((record.Question.UoMs = []))
+//            Assert.True((record.Question.Id = record.Question.AnswerRecipient.SourceQuestionId))
             
         [<Fact>]
         let ``Testing - retrieveNextQuestion`` () =
@@ -370,7 +370,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let user3 = {user2 with Biometrics = [{ BiometricType = Specified "systolic blood pressure"; BiometricMeasure = {Value = Decimal 150; UoM = Some "mmHg"}; LastMod = 600851475143L }]}
             
             let inputUsers = [user1; user1; user2; user3]
-            let inputIds = [500; 15; 15; 15]
+            let inputIds = [500; 15; 15; 17]
             
             let actualNextQuestionStoreContext = List.map2 getNextQuestionStoreContext inputUsers inputIds
             
@@ -403,9 +403,9 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let (Some record2) = actualNextQuestionStoreContext.[3]
             Assert.True((record2.CurrentGuidelineId = inputIds.[3]))
             Assert.True((record2.NextQuestionStore.BiometricRules =
-                MedicalCondition(ICD{Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension"})))
+                MedicalCondition(ICD{Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease"})))
             Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
-            Assert.True((record2.NextQuestionStore.Question.Content = "Is the following condition true in your case? Condition: Elevated blood-presure reading, without diagnosis of hypertension"))
+            Assert.True((record2.NextQuestionStore.Question.Content = "Is the following condition true in your case? Condition: Human immunodeficiency virus (HIV) disease"))
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
             Assert.True((record2.NextQuestionStore.Question.UoMs = []))
             Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))

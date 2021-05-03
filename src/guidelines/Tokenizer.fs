@@ -30,7 +30,7 @@ module Tokenizer =
         s.[startIndex..endIndex].Trim()
         
     let extractToNextToken (s: String) =
-        let validPredefined = ["NOT"; " AND "; " OR "]
+        let validPredefined = ["NOT"; " AND "; " OR "; "~"]
         let nextTokensIndex = 
             validPredefined
             |> List.map s.IndexOf
@@ -48,10 +48,16 @@ module Tokenizer =
         | x when x.StartsWith("[") ->
             let extracted = extractMatching x '[' ']'
             (SimpleToken extracted.Token)::(tokenize extracted.Rest)
+        | x when x.StartsWith("{") ->
+            let extracted = extractMatching x '{' '}'
+            ComposedToken (tokenize extracted.Token.WithDroppedExtremes)::(tokenize extracted.Rest)
         | x when x.StartsWith("(") ->
             let extracted = extractMatching x '(' ')'
             ComposedToken (tokenize extracted.Token.WithDroppedExtremes)::(tokenize extracted.Rest)
         | x when x.StartsWith("AND ") -> (SimpleToken "AND")::(tokenize x.[3..])
+        | x when x.StartsWith("|MS|") -> (SimpleToken "|MS|")::(tokenize x.[4..])
+        | x when x.StartsWith("|SS|") -> (SimpleToken "|SS|")::(tokenize x.[4..])
+        | x when x.StartsWith("~") -> (SimpleToken "~")::(tokenize x.[1..])
         | x when x.StartsWith("OR ") -> (SimpleToken "OR")::(tokenize x.[2..])
         | x when x.StartsWith("OR\n") -> (SimpleToken "OR")::(tokenize x.[2..])
         | x when x.StartsWith("OR \n") -> (SimpleToken "OR")::(tokenize x.[2..])

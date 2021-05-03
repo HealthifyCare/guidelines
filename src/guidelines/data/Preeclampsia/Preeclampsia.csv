@@ -14,7 +14,7 @@ Preeclampsia, a relatively common hypertensive disorder occurring during pregnan
 9,Process,Flowchart Shapes,1,,,,,,,"[Z34.90: Encounter for supervision of normal pregnancy, unspecified, unspecified trimester]",,,,,,
 10,Process,Flowchart Shapes,1,,,,,,,Blood pressure measurement,,,,,,
 11,Text,Standard,1,,,,,,,,,,,,,
-12,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND Diastolic blood pressure < 80 mmHg,,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,
 13,Process,Flowchart Shapes,1,,,,,,,each prenatal care visit,,,,,,
 14,Delay,Flowchart Shapes,1,,,,,,,Delay,,,,,,
 15,Terminator,Flowchart Shapes,1,,,,,,,Repeated [GR.00016: Blood pressure measurement],,,,,,

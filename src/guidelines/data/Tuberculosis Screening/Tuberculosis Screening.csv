@@ -1,7 +1,7 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,Age >= 18 AND NOT Symptoms of tuberculosis,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,born in country with increased TB prevalence OR has lived in country with increased TB prevalence ,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Age >= 18 AND NOT [Symptoms of tuberculosis],,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,[Born in country with increased TB prevalence or has lived in country with increased TB prevalence],,,,,,
 4,Decision,Flowchart Shapes,1,,,,,,,has lived in high risk TB congregate settings,,,,,,
 5,Text,Standard,1,,,,,,,"Tuberculosis is an infectious disease with main involvement of the lung. The course of the disease is often chronic with slow degradation of the general health, with high contagion and often complications and death if left untreated.
 

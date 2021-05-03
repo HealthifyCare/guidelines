@@ -262,7 +262,7 @@ module QuestionGenerator =
                 match firstNextQuestionTopicOption with
                 | Some firstNextQuestionTopic -> firstNextQuestionTopic
                 // Case when all topicOrAnswer.NextQuestionAnswer.Value are false.
-                | None -> topicOrAnswerList.[0]  
+                | None -> topicOrAnswerList.[0]
                 
         | All logicalRulesList ->
             let topicOrAnswerList = logicalRulesList |> List.map (getNextQuestionTopicOrAnswer user)
@@ -279,7 +279,7 @@ module QuestionGenerator =
                     let firstNextQuestionTopicOption = topicOrAnswerList |> List.tryFind (fun topicOrAnswer -> topicOrAnswer.NextQuestionTopic.IsSome)
                     match firstNextQuestionTopicOption with
                     | Some topicOrAnswer -> topicOrAnswer
-                    | None -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }        
+                    | None -> { topicOrAnswerList.[0] with NextQuestionAnswer = Some false }
          
     let rec getNextQuestionStore (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
         match selectionRules with

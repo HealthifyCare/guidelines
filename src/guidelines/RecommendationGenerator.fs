@@ -35,41 +35,43 @@ module RecommendationGenerator =
 //            Risks = [ "from json"; "examples: "; "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" ]
 //        }
     
-    let recommendationToUserRecommendation (gi: GuidelineInfo) (reccom: Recommendation) =
+    let recommendationToUserRecommendation (gi: GuidelineInfo) (recommendation: Recommendation) =
          {
             ScreeningId = gi.ID
-            RecommendationId = reccom.ID
-            Importance = reccom.Details.Importance
-            Type = reccom.Type |> string
-            Name = reccom.Description
-            Why = reccom.Details.Why
-            What = reccom.Details.What
+            RecommendationId = recommendation.ID
+            Importance = recommendation.Details.Importance
+            Type = recommendation.Type |> string
+            Name = recommendation.Description
+            Why = recommendation.Details.Why
+            What = recommendation.Details.What
             When = DateTime.Now
             Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
-            Description = reccom.Details.Explanation
-            Risks = [reccom.Details.Risks]
+            Description = recommendation.Details.Explanation
+            Risks = [recommendation.Details.Risks]
         }
-    
-    let makeUserRecommendation (user: User) (gd: GuidelineData) (recom: GuidelineRecommendation) =
-        match recom with
-        | Recommendation r -> 
-            let crec = recommendationToUserRecommendation gd.Info r
-            {
-                GuidelineInfo = gd.Info
-                UserRecommendations = [crec]
-            }
-        | GuidelineRecommendation.Multiple rs ->
-            let crecs = rs |> List.map (recommendationToUserRecommendation gd.Info)
-            {
-                GuidelineInfo = gd.Info
-                UserRecommendations = crecs
-            }
-        | GuidelineRecommendation.Single rs ->
-            let crecs = rs |> List.map (recommendationToUserRecommendation gd.Info)
-            {
-                GuidelineInfo = gd.Info
-                UserRecommendations = crecs
-            }
+         
+    //TODO make unit test for the below function
+    let makeUserRecommendation (user: User) (guidelineData: GuidelineData) (guidelineRecommendation: GuidelineRecommendation) =
+        let rec hfun recommendation = 
+            match recommendation with
+            | GuidelineRecommendation.Recommendation recom -> 
+                let userRecommendation = recommendationToUserRecommendation guidelineData.Info recom
+                [userRecommendation]
+            | GuidelineRecommendation.Multiple guidelineRecoms ->
+                let userRecommendations = guidelineRecoms |> List.collect hfun
+                userRecommendations
+            | GuidelineRecommendation.Single guidelineRecoms -> 
+                let userRecommendations = guidelineRecoms |> List.collect hfun
+                userRecommendations
+
+        let userRecoms = hfun guidelineRecommendation
+        {
+            GuidelineInfo = guidelineData.Info
+            UserRecommendations = userRecoms
+        }
+        
+// Asta era un case in functia de mai sus (inainte sa o modific) si noi l-am scos pt ca nu era folosit, ca nu venea
+// niciodata un RawRecommendation
 //        | GuidelineRecommendation.Raw r -> 
 //            let crec = rawRecommendationToUserRecommendation gd.Info r
 //            {

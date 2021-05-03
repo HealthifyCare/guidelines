@@ -12,6 +12,7 @@
         <Compile Include="UserConvertersTests.fs" />
         <Compile Include="FirestoreIntegrationTests.fs" />
         <Compile Include="RequestProcessorIntegrationTests.fs" />
+        <Compile Include="RecommendationGeneratorTests.fs" />
         <Compile Include="TypesUtilsTests.fs" />
         <Compile Include="TypesTests.fs" />
         <Compile Include="ParserTests.fs" />
