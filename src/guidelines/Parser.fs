@@ -9,28 +9,38 @@ module Parser =
     open TypesUtils
 
     let parseComparator (s: string) =    
-        let comps = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
-        let comp = comps |> List.tryFind(fun (c, t) -> s.Contains c)
-        match comp with
+        let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
+        let foundComparator = availableComparators |> List.tryFind(fun (comparatorSymbol, _) -> s.Contains comparatorSymbol)
+        match foundComparator with
         | None -> None
-        | Some (c,t) -> 
-            let [|a;b|] = s.Split(c)
-            let withLetters = b |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
+        | Some (comparatorSymbol, comparatorCaseIdentifier) -> 
+            let [|leftVariable; rightVariable|] = s.Split(comparatorSymbol)
+            let withLetters = rightVariable |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
             let numValue, uom = 
                 match withLetters with
                 | true -> 
-                    let numPart = b |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
-                    let uomPart = b |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
+                    let numPart = rightVariable |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
+                    let uomPart = rightVariable |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
                     numPart |> Decimal.Parse, Some (trim uomPart)
-                | false -> b |> Decimal.Parse, None
+                | false -> rightVariable |> Decimal.Parse, None
 
-            match (trimlow a, numValue, uom) with
-            | "age", age, None -> Age(t, Years age) |> Some
-            | "age", age, Some uom when uom.Contains("week") -> Age(t, Weeks age) |> Some
-            | "age", age, Some uom when uom.Contains("month") -> Age(t, Months age) |> Some
-            | "age", age, Some uom when uom.Contains("year") -> Age(t, Years age) |> Some
-            | "bmi", score, None -> Score(BMI, t, score) |> Some
-            | s, numValue, uom -> Biometric(Specified s, t, { Value = numValue; UoM = uom}) |> Some
+            match (trimlow leftVariable, numValue, uom) with
+            | "age", age, None -> Age(comparatorCaseIdentifier, Years age) |> Some
+            | "age", age, Some uom when uom.Contains("week") -> Age(comparatorCaseIdentifier, Weeks age) |> Some
+            | "age", age, Some uom when uom.Contains("month") -> Age(comparatorCaseIdentifier, Months age) |> Some
+            | "age", age, Some uom when uom.Contains("year") -> Age(comparatorCaseIdentifier, Years age) |> Some
+            | "bmi", score, None -> Score(BMI, comparatorCaseIdentifier, score) |> Some
+            | biometricTypeRaw, biometricValue, biometricUoM ->
+                let biometricType =
+                    match biometricTypeRaw with
+                    | "sbp" -> BiometricType.SBP
+                    | "systolic blood pressure" -> BiometricType.SBP
+                    | "dbp" -> BiometricType.DBP
+                    | "diastolic blood pressure" -> BiometricType.DBP
+                    | "glycemia" -> BiometricType.Glycemia
+                    | other -> BiometricType.Specified other 
+                
+                Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
 
     let parseSex (s: string) =
         match s |> trimlow |> fun x -> x.StartsWith "sex" with
@@ -56,7 +66,7 @@ module Parser =
         let parsers = seq { parseComparator; parseSex; parseMedicalCondition }
         parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
         
-    let skeletonParser (xs: ShapeDataProvider.Row list) =
+    let skeletonParser (xs: GuidelineShapeDataProvider.Row list) =
         let nodesNames = NODE_NAMES
         let nodesMap =
             xs
@@ -165,7 +175,7 @@ module Parser =
         let rows = extractRows path
         let noDetails = {
                         Importance = ""
-                        Category = ""
+                        Category = RecommendationCategory.NoCategory
                         Why = ""
                         What = ""
                         Explanation = ""
@@ -179,7 +189,7 @@ module Parser =
                   | [] -> noDetails
                   | table -> {
                              Importance = table.Head.``Text Area 2``.Replace("Importance:", "").Trim()
-                             Category = table.Head.``Text Area 3``.Replace("Category:", "").Trim()
+                             Category = RecommendationCategory.FromString (table.Head.``Text Area 3``.Replace("Category:", "").Trim())
                              Why = table.Head.``Text Area 4``.Replace("Why:", "").Trim()
                              What = table.Head.``Text Area 5``.Replace("What:", "").Trim()
                              Explanation = table.Head.``Text Area 6``.Replace("Explanation:", "").Trim()
@@ -245,26 +255,6 @@ module Parser =
             Details = details
         }
 
-//    let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
-//        let rec hfun (grade: Grade) (tokens: Token list)  =
-//            match tokens with
-//            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" path |> Recommendation
-//            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" path |> Recommendation
-//            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated"  path|> Recommendation
-//            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" path |> Recommendation
-//            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period path |> Recommendation
-//            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period path |> Recommendation
-//            | tkns when tkns |> List.contains (SimpleToken "AND") -> 
-//                let splitted = tkns |> splitListAtElement (SimpleToken "AND")
-//                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
-//                GuidelineRecommendation.Multiple parsed
-//            | tkns when tkns |> List.contains (SimpleToken "OR") -> 
-//                let splitted = tkns |> splitListAtElement (SimpleToken "OR")
-//                let parsed = splitted |> List.map (hfun grade >> (fun (Recommendation r) -> r))
-//                GuidelineRecommendation.Single parsed
-//        match r with
-//        | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
-//        | _ -> r    
     let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
         let rec hfun (grade: Grade) (tokens: Token list)  =
             match tokens with
@@ -288,7 +278,7 @@ module Parser =
         match r with
         | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
         | _ -> r    
-        
+    
     let parseTerminator (grade: Grade option) (s: String) (path: String) = 
         match grade, s.Trim() with
         | None, s' when s'.ToLower() = "rejection" -> Rejection

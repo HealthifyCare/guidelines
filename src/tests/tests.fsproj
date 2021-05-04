@@ -7,23 +7,26 @@
         <GenerateProgramFile>false</GenerateProgramFile>
     </PropertyGroup>
     <ItemGroup>
-        <Compile Include="BaseConvertersTests.fs" />
-        <Compile Include="QuestionConvertersTests.fs" />
-        <Compile Include="UserConvertersTests.fs" />
-        <Compile Include="FirestoreIntegrationTests.fs" />
-        <Compile Include="RequestProcessorIntegrationTests.fs" />
-        <Compile Include="RecommendationGeneratorTests.fs" />
-        <Compile Include="TypesUtilsTests.fs" />
-        <Compile Include="TypesTests.fs" />
-        <Compile Include="ParserTests.fs" />
-        <Compile Include="GeneratorsUtilsTests.fs" />
-        <Compile Include="QuestionGeneratorTests.fs" />
-        <Compile Include="GuidelinesEncodingTests.fs" />
-        <Compile Include="TokenizerTests.fs" />
+        <Compile Include="BaseConverters.fs" />
+        <Compile Include="QuestionConverters.fs" />
+        <Compile Include="UserConverters.fs" />
+        <Compile Include="FirestoreIntegration.fs" />
+        <Compile Include="RequestProcessorIntegration.fs" />
+        <Compile Include="TypesUtils.fs" />
+        <Compile Include="GuidelineUtils.fs" />
+        <Compile Include="Types.fs" />
+        <Compile Include="Parser.fs" />
+        <Compile Include="GeneratorsUtils.fs" />
+        <Compile Include="QuestionGenerator.fs" />
+        <Compile Include="GuidelinesEncoding.fs" />
+        <Compile Include="Tokenizer.fs" />
+        <Compile Include="Json.fs" />
+        <Compile Include="Api.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.5.0" />
+        <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="3.1.*" />        
         <PackageReference Include="xunit" Version="2.4.0" />
         <PackageReference Include="xunit.runner.visualstudio" Version="2.4.0" />
         <PackageReference Include="coverlet.collector" Version="1.2.0" />

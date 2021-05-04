@@ -1,4 +1,4 @@
-module TypesTests
+module Tests.Types
 
 open Guidelines
 open System
@@ -10,7 +10,8 @@ open Xunit.Abstractions
 open Questions
 open Types
 
-type TypesTests(output: ITestOutputHelper) =
+[<Trait("Category", "UnitTest")>]
+type TypesStringConversionTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
@@ -269,9 +270,9 @@ type TypesTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - BiometricType.ToString`` () =
         
-        let inputs = [SBP; DBP; BiometricType.Glycemia; Specified "Specified";]
+        let inputs = [SBP; DBP; BiometricType.Glycemia; Specified "SPECIFIED";]
         
-        let expected = ["SBP"; "DBP"; "Glycemia"; "Specified"]
+        let expected = ["SBP"; "DBP"; "GLYCEMIA"; "SPECIFIED"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -283,9 +284,9 @@ type TypesTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - BiometricType.FromString`` () =
         
-        let inputs = ["SBP"; "DBP"; "Glycemia"; "Specified"]
+        let inputs = ["SBP"; "DBP"; "Glycemia"; "SPECIFIED"]
         
-        let expected = [SBP; DBP; BiometricType.Glycemia; Specified "Specified";]
+        let expected = [SBP; DBP; BiometricType.Glycemia; Specified "SPECIFIED";]
         let actuals = inputs |> List.map (fun s -> BiometricType.FromString s)
         
         writeExpected expected
@@ -400,7 +401,7 @@ type TypesTests(output: ITestOutputHelper) =
         let biometricFirstInput = Biometric(SBP, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
         let biometricSecondInput = Biometric(DBP, LowerThan, {Value = Decimal(330); UoM = Some "mmHg"})
         let biometricThirdInput = Biometric(BiometricType.Glycemia, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
-        let biometricFourthInput = Biometric(BiometricType.Specified("Specified"), LowerThan, {Value = Decimal(127); UoM = None})
+        let biometricFourthInput = Biometric(BiometricType.Specified("SPECIFIED"), LowerThan, {Value = Decimal(127); UoM = None})
         let sexInput = BiometricRules.Sex(Female)
         let medicalConditionFirstInput = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
         let medicalConditionSecondInput = MedicalCondition(MedicalCondition.Other "Medical Condition")
@@ -412,8 +413,8 @@ type TypesTests(output: ITestOutputHelper) =
         let expectedGlycemiaSecond = "Glycemia <= 50"
         let expectedBiometricFirst = "Biometric SBP < 127 mmHg"
         let expectedBiometricSecond = "Biometric DBP < 330 mmHg"
-        let expectedBiometricThird = "Biometric Glycemia < 127 mmHg"
-        let expectedBiometricFourth = "Biometric Specified < 127"
+        let expectedBiometricThird = "Biometric GLYCEMIA < 127 mmHg"
+        let expectedBiometricFourth = "Biometric SPECIFIED < 127"
         let expectedSex = "Sex Female"
         let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let expectedMedicalConditionSecond = "MedicalCondition Other Medical Condition"
@@ -454,7 +455,7 @@ type TypesTests(output: ITestOutputHelper) =
         let expectedBiometricFirst = Biometric(SBP, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
         let expectedBiometricSecond = Biometric(DBP, LowerThan, {Value = Decimal(330); UoM = Some "mmHg"})
         let expectedBiometricThird = Biometric(BiometricType.Glycemia, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
-        let expectedBiometricFourth = Biometric(BiometricType.Specified("Specified"), LowerThan, {Value = Decimal(127); UoM = None})
+        let expectedBiometricFourth = Biometric(BiometricType.Specified("SPECIFIED"), LowerThan, {Value = Decimal(127); UoM = None})
         let expectedSex = BiometricRules.Sex(Female)
         let expectedMedicalConditionFirst = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
         let expectedMedicalConditionSecond = MedicalCondition(MedicalCondition.Other "Medical Condition")
@@ -467,7 +468,7 @@ type TypesTests(output: ITestOutputHelper) =
         let inputBiometricFirst = "Biometric SBP < 127 mmHg"
         let inputBiometricSecond = "Biometric DBP < 330 mmHg"
         let inputBiometricThird = "Biometric Glycemia < 127 mmHg"
-        let inputBiometricFourth = "Biometric Specified < 127"
+        let inputBiometricFourth = "Biometric SPECIFIED < 127"
         let inputSex = "Sex Female"
         let inputMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let inputMedicalConditionSecond = "MedicalCondition Other Medical Condition"

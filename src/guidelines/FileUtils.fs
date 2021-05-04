@@ -9,21 +9,21 @@ module FileUtils =
     let DATADIR = __SOURCE_DIRECTORY__ + @"/data/"
 
     [<Literal>]
-    let TemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
+    let GuidelineTemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
 
     [<Literal>]
-    let MetaPath = DATADIR + "meta.json"
+    let GuidelineMetaPath = DATADIR + "meta.json"
 
-    type MetaDataProvider = FSharp.Data.JsonProvider<MetaPath>
+    type GuidelineMetaDataProvider = FSharp.Data.JsonProvider<GuidelineMetaPath>
 
-    type ShapeDataProvider = FSharp.Data.CsvProvider<TemplatePath>
-
-    let extractRows (path: string) : (ShapeDataProvider.Row list) =
-        let rows = ShapeDataProvider.Load path |> fun x -> x.Rows
+    type GuidelineShapeDataProvider = FSharp.Data.CsvProvider<GuidelineTemplatePath>
+   
+    let extractRows (path: string) : (GuidelineShapeDataProvider.Row list) =
+        let rows = GuidelineShapeDataProvider.Load path |> fun x -> x.Rows
         rows |> Seq.toList
 
     let loadMetaJson (path: string) =
-        MetaDataProvider.Load path
+        GuidelineMetaDataProvider.Load path
 
     let extractPaths (files: string []) =
         let json = files |> Array.find (fun x -> x.EndsWith ".json")

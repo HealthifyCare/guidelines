@@ -1,4 +1,4 @@
-module ParserTests
+module Tests.Parser
 
 open Xunit
 open Xunit.Abstractions
@@ -9,6 +9,7 @@ open Parser
 open ShapeDataHelper
 open Tokenizer
 
+[<Trait("Category", "UnitTest")>]
 type ParserTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual result was %A" result)
     let writeExpected result = output.WriteLine (sprintf "Expected result was %A" result)
@@ -146,7 +147,7 @@ type ParserTests(output: ITestOutputHelper) =
         let expectedBiometricRules = [
             Age (GreaterThanOrEqual, Years 18M)
             MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-pressure reading, without diagnosis of hypertension" })
-            Biometric(Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })
+            Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })
             Score (BMI, GreaterThanOrEqual, 25M)
             ]
         
@@ -160,24 +161,24 @@ type ParserTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - skeletonParser`` () =
        //guideline from path = __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Asymptomatic Bacteriuria\Asymptomatic Bacteriuria.csv"
-       let inputRows = [ShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "", "", "", "", "", "", "");
-                        ShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "", "", "", "", "", "", "")]
+       let inputRows = [GuidelineShapeDataProvider.Row(1, "Page", "", System.Nullable(), "", "", System.Nullable(), System.Nullable(), "", "", "Page 1", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(2, "Decision", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","[Z33.1:Pregnant state, incidental]", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(3, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade D Recommendation", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(4, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymptomatic bacteriuria screening", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(5, "Process", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Grade B Recommendation", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(6, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Urine culture", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(7, "Terminator", "Flowchart Shapes", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Rejection", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(8, "Text", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Asymoptomatic Bacteuria", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(9, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance During pregnancy, physiologic changes that affect the urinary tract increase the risk of asymptomatic bacteriuria and symptomatic urinary tract infections, including pyelonephritis (a urinary tract infection in which one or both kidneys become infected).7Pyelonephritis is one of the most common nonobstetric reasons for hospitalization in pregnant women.8Pyelonephritis is associated with perinatal complications including septicemia, respiratory distress, low birth weight, and spontaneous preterm birth.", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(10, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Benefits of Screening Screening for and treatment of asymptomatic bacteriuria in pregnant persons has moderate net benefit in reducing perinatal complications.", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(11, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Disease Risk Factors The risk of developing asymptomatic bacteriuria varies by age, sex, and pregnancy status.6Because of the location and length of the female urethra, women are predisposed to infections of the urinary tract, including asymptomatic bacteriuria.5Physiologic changes in both pregnant and older women increase the risk of asymptomatic bacteriuria and a urinary tract infection.", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(12, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Screening Methods and Treatment Screening for asymptomatic bacteriuria during pregnancy is done with a urine culture at 12 to 16 weeks of gestation or at the first prenatal visit. Urine culture is currently recommended for screening in pregnancy and is the established method for diagnosis. Pregnant persons with asymptomatic bacteriuria usually receive antibiotic therapy, based on urine culture results and follow-up monitoring. The choice of antibacterial regimen for treatment of asymptomatic bacteriuria during pregnancy is based on safety in pregnancy and patterns of antimicrobial resistance in the particular setting.", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(13, "Sticky Note", "Standard", System.Nullable(1), "", "", System.Nullable(), System.Nullable(), "", "","Prevalence and Importance Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen isEscherichia coli, although other bacteria such asKlebsiella,Proteus mirabilis, and group B streptococcus can be involved", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(14, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(5), "None", "Arrow", "Yes", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(15, "Line", "", System.Nullable(1), "", "", System.Nullable(2), System.Nullable(3), "None", "Arrow", "No", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(16, "Line", "", System.Nullable(1), "", "", System.Nullable(5), System.Nullable(4), "None", "Arrow", "", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "", "", "", "", "", "", "");
+                        GuidelineShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "", "", "", "", "", "", "")]
 
        let expectedSkeleton = Decision(NodeIndex 2, Process (NodeIndex 5, Process (NodeIndex 4, Terminator (NodeIndex 6))), Process (NodeIndex 3, Terminator (NodeIndex 7)))
        
@@ -229,7 +230,7 @@ type ParserTests(output: ITestOutputHelper) =
         let expectedParsedRecommendation =  { ID = "GR.00050"; Type = Screening; Grade = GradeB
                                               Description = "Urine culture"; Periodicity = EveryXYears 2; ICD = None
                                               Details = { Importance = ""
-                                                          Category = ""
+                                                          Category = RecommendationCategory.NoCategory
                                                           Why = ""
                                                           What = ""
                                                           Explanation = ""
@@ -257,7 +258,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                             Description = "Urine culture"
                                                                             Periodicity = Nothing; ICD = None
                                                                             Details = { Importance = ""
-                                                                                        Category = ""
+                                                                                        Category = RecommendationCategory.NoCategory
                                                                                         Why = ""
                                                                                         What = ""
                                                                                         Explanation = ""
@@ -268,7 +269,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                             Description = "Urine culture"
                                                                             Periodicity = Nothing; ICD = None
                                                                             Details = { Importance = ""
-                                                                                        Category = ""
+                                                                                        Category = RecommendationCategory.NoCategory
                                                                                         Why = ""
                                                                                         What = ""
                                                                                         Explanation = ""
@@ -306,71 +307,71 @@ type ParserTests(output: ITestOutputHelper) =
             [GuidelineRecommendation.Recommendation  { ID = "GR.00050"; Type = Screening; Grade = NoGrade
                                                        Description = "Urine culture"
                                                        Periodicity = Nothing; ICD = None
-                                                       Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                       Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
              GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation { ID = "GR1"
                                                                                       Type = Screening
                                                                                       Grade = NoGrade
                                                                                       Description = "prima"
                                                                                       Periodicity = Nothing
                                                                                       ICD = Some { Code = "GR1"; Description = "prima" }
-                                                                                      Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                              GuidelineRecommendation.Multiple [GuidelineRecommendation.Recommendation { ID = "GR2"
                                                                                                                         Type = Screening
                                                                                                                         Grade = NoGrade
                                                                                                                         Description = "doua"
                                                                                                                         Periodicity = Nothing
                                                                                                                         ICD = Some { Code = "GR2"; Description = "doua" }
-                                                                                                                        Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                        Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                                                                GuidelineRecommendation.Recommendation { ID = "GR3"
                                                                                                                         Type = Screening
                                                                                                                         Grade = NoGrade
                                                                                                                         Description = "treia"
                                                                                                                         Periodicity = Nothing
                                                                                                                         ICD = Some { Code = "GR3"; Description = "treia" }
-                                                                                                                        Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]]
+                                                                                                                        Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]]
              GuidelineRecommendation.Single [Recommendation { ID = "GR1"
                                                               Type = Screening
                                                               Grade = NoGrade
                                                               Description = "prima"
                                                               Periodicity = EveryXYears 2
                                                               ICD = Some { Code = "GR1"; Description = "prima" }
-                                                              Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                              Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                              Recommendation { ID = "GR2"
                                                               Type = Screening
                                                               Grade = NoGrade
                                                               Description = "doua"
                                                               Periodicity = EveryXYears 5
                                                               ICD = Some { Code = "GR2"; Description = "doua" }
-                                                              Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }];
+                                                              Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }];
              GuidelineRecommendation.Single [Recommendation { ID = "GR1"
                                                               Type = Screening
                                                               Grade = GradeB
                                                               Description = "prima"
                                                               Periodicity = EveryXYears 2
                                                               ICD = Some { Code = "GR1"; Description = "prima" }
-                                                              Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                              Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                              GuidelineRecommendation.Multiple [Recommendation { ID = "GR2"
                                                                                                 Type = Screening
                                                                                                 Grade = GradeB
                                                                                                 Description = "doua"
                                                                                                 Periodicity = EveryXYears 5
                                                                                                 ICD = Some { Code = "GR2"; Description = "doua" }
-                                                                                                Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
                                                                                Recommendation { ID = "GR3"
                                                                                                 Type = Screening
                                                                                                 Grade = GradeB
                                                                                                 Description = "treia"
                                                                                                 Periodicity = EveryXYears 5
                                                                                                 ICD = Some { Code = "GR3"; Description = "treia" }
-                                                                                                Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } }]];
+                                                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]];
              GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
                                                               { ID = "GR.00060"; Type = Screening; Grade = GradeA
                                                                 Description = "VDRL test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } });
+                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
                                                              GuidelineRecommendation.Recommendation(
                                                                { ID = "GR.00061"; Type = Screening; Grade = GradeA
                                                                  Description = "RPR test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                 Details = { Importance = ""; Category = ""; Why = ""; What = ""; Explanation = ""; Risks = "" } })]]
+                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]]
      
         writeActual actualParsedRecommendations
         writeExpected expectedParsedRecommendations
@@ -398,7 +399,7 @@ type ParserTests(output: ITestOutputHelper) =
                                                                                                          Periodicity = Nothing
                                                                                                          ICD = None
                                                                                                          Details = { Importance = ""
-                                                                                                                     Category = ""
+                                                                                                                     Category = RecommendationCategory.NoCategory
                                                                                                                      Why = ""
                                                                                                                      What = ""
                                                                                                                      Explanation = ""

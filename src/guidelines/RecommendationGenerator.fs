@@ -40,12 +40,13 @@ module RecommendationGenerator =
             ScreeningId = gi.ID
             RecommendationId = recommendation.ID
             Importance = recommendation.Details.Importance
+            Category = "Category Name"
             Type = recommendation.Type |> string
             Name = recommendation.Description
             Why = recommendation.Details.Why
             What = recommendation.Details.What
             When = DateTime.Now
-            Where = {| Longitude = -74.006058; Latitude = 40.712772 |}
+            Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = recommendation.Details.Explanation
             Risks = [recommendation.Details.Risks]
         }

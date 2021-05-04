@@ -7,6 +7,20 @@ module TypesUtils =
     open Types
     open ShapeDataHelper
     
+    let KG_TO_POUND_RATIO = Decimal(2.2046)
+    let POUND_TO_KG_RATIO = Decimal(0.453592)
+    
+    let CM_TO_INCH = Decimal(0.393701)
+    
+    let CM_TO_METER_RATIO = Decimal(0.01)
+    let INCH_TO_METER_RATIO = Decimal(0.0254)
+    let FOOT_TO_METER_RATIO = Decimal(0.3048)
+    
+
+    let CM_TO_FOOT_RATIO = Decimal(0.0328084)
+    let INCH_TO_FOOT_RATIO = Decimal(0.083333336)
+    let METER_TO_FOOT_RATIO = Decimal(3.28084)
+    
     let getAge' (d_now : DateTime) (d_input : DateTime) =
         match d_now > d_input with
         | true ->
@@ -46,4 +60,55 @@ module TypesUtils =
                         raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
             | _ -> None
         with
-        | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None 
+        | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None
+    
+    let toLbs (biometricMeasure:BiometricMeasure) =
+            match biometricMeasure.UoM with
+            | Some "lbs" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "lbs"}
+            | Some "kg" ->
+                {Value = Math.Round(biometricMeasure.Value * KG_TO_POUND_RATIO, 2); UoM = Some "lbs"}
+            | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
+            | None -> failwith (sprintf "No Unit of Measurement")
+    
+    let toKg (biometricMeasure:BiometricMeasure) =
+            match biometricMeasure.UoM with
+            | Some "kg" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "kg"}
+            | Some "lbs" ->
+                {Value = Math.Round(biometricMeasure.Value * POUND_TO_KG_RATIO, 2); UoM = Some "kg"}
+            | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
+            | None -> failwith (sprintf "No Unit of Measurement")
+        
+    let toFeet (biometricMeasure:BiometricMeasure) =
+        match biometricMeasure.UoM with
+        | Some "ft" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "ft"}
+        | Some "m" ->
+            {Value = Math.Round(biometricMeasure.Value * METER_TO_FOOT_RATIO, 2); UoM = Some "ft"}
+        | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_FOOT_RATIO, 2); UoM = Some "ft"}
+        | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_FOOT_RATIO, 2); UoM = Some "ft"}
+        | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None -> failwith (sprintf "No Unit of Measurement")
+        
+    let toMeters (biometricMeasure:BiometricMeasure) =
+        match biometricMeasure.UoM with
+        | Some "m" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "m"}
+        | Some "ft" ->
+            {Value = Math.Round(biometricMeasure.Value * FOOT_TO_METER_RATIO, 2); UoM = Some "m"}
+        | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_METER_RATIO, 2); UoM = Some "m"}
+        | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
+        | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None -> failwith (sprintf "No Unit of Measurement")
+        
+    let ageToYears (age:AgeMeasure) =
+        match age with
+        | Years y -> Math.Round(y, 1, MidpointRounding.AwayFromZero)
+        | Months m -> Math.Round(m / 12M, 1, MidpointRounding.AwayFromZero)
+        | Weeks w -> Math.Round(w / 4M / 12M, 1, MidpointRounding.AwayFromZero)
+        
+    let ageToMonths (age:AgeMeasure) =
+        match age with
+        | Years y -> Math.Round(y * 12M, 1, MidpointRounding.AwayFromZero)
+        | Months m -> Math.Round(m, 1, MidpointRounding.AwayFromZero)
+        | Weeks w -> Math.Round (w / 4M, 1, MidpointRounding.AwayFromZero)
+        
+    let getFirstDigit (number:decimal) =
+        Decimal.Parse (number.ToString().Substring(0, 1)) 

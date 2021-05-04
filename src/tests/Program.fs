@@ -17,13 +17,14 @@ module Program =
     [<EntryPoint>]
     let main argv =
         
-            
-        let userConnector = UserConnector().useEmulator()
-        let questionConnector = QuestionsConnector().useEmulator();
+        
+        let firestoreConnector = FirestoreConnector().useEmulator()
+        let userConnector = UserConnector(firestoreConnector)
+        let questionConnector = QuestionsConnector(firestoreConnector)
         let requestProcessor = RequestProcessor(userConnector, questionConnector)
         
         let clearDB (userId: string option) =
-            userConnector.clearEmulator() |> ignore        
+            firestoreConnector.clearEmulator() |> ignore        
             match userId with
             | Some userId -> 
                 userConnector.deleteUser userId |> ignore

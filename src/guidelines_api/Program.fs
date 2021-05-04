@@ -1,4 +1,4 @@
-module Api
+module Api.Program
 
 open System
 open System.IO
@@ -111,7 +111,7 @@ let getUserId (handleUserState : string -> HttpHandler) =
                 with 
                     | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> return None
                     | _ ->
-                        printf "Failed to decode UserId from Firestore!"
+                        printf "Failed to decode UserId from Firestore: %s" token
                         return None
             | None ->
                 printf "getUserId - Authorization Field not present in Header!"
@@ -139,7 +139,7 @@ let errorHandler (ex : Exception) (logger : ILogger) =
 // ---------------------------------
 
 let configureCors (builder : CorsPolicyBuilder) =
-    builder.WithOrigins([|"http://localhost:8080"; "http://localhost:80"; "localhost:4600"|])
+    builder.WithOrigins([|"http://localhost:8081"; "http://localhost:80"; "localhost:4600"|])
            .AllowAnyMethod()
            .AllowAnyHeader()
            .AllowAnyOrigin()
@@ -178,7 +178,7 @@ let main _ =
         .UseContentRoot(contentRoot)
         .UseIISIntegration()
         .UseWebRoot(webRoot)        
-        .UseUrls("http://0.0.0.0:8080")
+        .UseUrls("http://0.0.0.0:8081")
         .Configure(Action<IApplicationBuilder> configureApp)
         .ConfigureServices(configureServices)
         .ConfigureLogging(configureLogging)

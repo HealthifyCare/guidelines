@@ -1,4 +1,4 @@
-module BaseConvertersTests
+module Tests.BaseConverters
 
 open System
 open System.Collections.Generic
@@ -12,6 +12,7 @@ open Xunit.Abstractions
 open Guidelines
 open BaseConverters
 
+[<Trait("Category", "UnitTest")>]
 type BaseToConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -76,7 +77,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
                   [{BiometricType = BiometricType.SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastSeedMod};
                   {BiometricType = BiometricType.DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastSeedMod};
                   {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastSeedMod};
-                  {BiometricType = BiometricType.Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit"}; LastMod = lastSeedMod}]
+                  {BiometricType = BiometricType.Specified "SPECIFIED"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit"}; LastMod = lastSeedMod}]
         
         let firstExpectedBiometric = Dictionary<string, Object>( )
         firstExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[0].BiometricMeasure)
@@ -90,12 +91,12 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         
         let thirdExpectedBiometric = Dictionary<string, Object>( )
         thirdExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[2].BiometricMeasure)
-        thirdExpectedBiometric.Add("BiometricType", "Glycemia")
+        thirdExpectedBiometric.Add("BiometricType", "GLYCEMIA")
         thirdExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[2].LastMod)
         
         let fourthExpectedBiometric = Dictionary<string, Object>( )
         fourthExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[3].BiometricMeasure)
-        fourthExpectedBiometric.Add("BiometricType", "Specified")
+        fourthExpectedBiometric.Add("BiometricType", "SPECIFIED")
         fourthExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[3].LastMod)
         
         let convertToMap (biometricDict:Dictionary<string, Object>) =
@@ -132,7 +133,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         Assert.Equal(thirdExpectedMap, actualOutputMaps.[2], MapComparator())
         Assert.Equal(fourthExpectedMap, actualOutputMaps.[3], MapComparator())
         
-
+[<Trait("Category", "UnitTest")>]
 type BaseFromConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)

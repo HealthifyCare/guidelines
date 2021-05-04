@@ -7,6 +7,28 @@ module Types =
     open Fleece.Newtonsoft.Operators
     open Questions
 
+    type WeightStatus = 
+    | UnderWeight
+    | NormalWeight
+    | OverWeight
+    | Obese
+    
+    with
+        override this.ToString() =
+            match this with
+            | UnderWeight -> "Underweight"
+            | NormalWeight -> "Normalweight"
+            | OverWeight -> "Overweight"
+            | Obese -> "Obese"
+                
+        static member FromString (s: string) =
+            match toTitleCase s with
+            | "Underweight" -> UnderWeight
+            | "Normalweight" -> NormalWeight
+            | "Overweight" -> OverWeight
+            | "Obese" -> Obese
+            | _ -> failwith (sprintf "Invalid WeightStatus: %s" s)
+            
     type ICD = {
         Code: string
         Description: string
@@ -51,7 +73,27 @@ module Types =
             | "Genetic" -> Genetic
             | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
             
-    
+    type RecommendationCategory =
+        | LifeSaving
+        | PersonalChoice
+        | GoodHabit
+        | NoCategory
+    with
+        override this.ToString() =  
+            match this with
+            | LifeSaving -> "LifeSaving"
+            | PersonalChoice -> "PersonalChoice"
+            | GoodHabit -> "GoodHabit"
+            | NoCategory -> ""
+            
+        static member FromString s =
+            match toTitleCase s with
+            | "LifeSaving" -> LifeSaving
+            | "PersonalChoice" -> PersonalChoice
+            | "GoodHabit" -> GoodHabit
+            | "" -> NoCategory
+            | _ -> failwith (sprintf "Invalid RecommendationCategory: %s" s)            
+            
     type Grade =
         | GradeA
         | GradeB
@@ -110,12 +152,27 @@ module Types =
 
     type RecommendationDetails = {
         Importance: string
-        Category: string //Life saving / Personal choice / etc.
+        Category: RecommendationCategory
         Why: string
         What: string
         Explanation: string
         Risks: string
-    }
+    } with
+        static member JsonObjCodec =
+            (fun imp cat why what exp rsk -> {
+                Importance= imp
+                Category = cat |> RecommendationCategory.FromString
+                Why =  why
+                What = what
+                Explanation = exp
+                Risks = rsk
+            })
+            <!> jreq "Importance" (Some << fun x -> x.Importance)
+            <*> jreq "Category" (Some << fun x -> x.Category.ToString())
+            <*> jreq "Why" (Some << fun x -> x.Why)
+            <*> jreq "What" (Some << fun x -> x.What)
+            <*> jreq "Explanation" (Some << fun x -> x.Explanation)
+            <*> jreq "Risks" (Some << fun x -> x.Risks)
     
     type Recommendation = {
         ID: string
@@ -127,37 +184,27 @@ module Types =
         Details: RecommendationDetails
     } with
         static member JsonObjCodec =
-            fun id tp gr desc per icd imp cat why what exp rsk -> {
+            (fun id tp gr desc per icd det -> {
                 ID = id
                 Type = tp |> RecommendationType.FromString
                 Grade = gr |> Grade.FromString
                 Description = desc
                 Periodicity = per |> Periodicity.FromString
                 ICD = icd
-                Details = {
-                    Importance = imp
-                    Category = cat
-                    Why = why
-                    What = what
-                    Explanation = exp
-                    Risks = rsk
-                }
-            }
-            <!> jreq "ID" (Some << fun x -> x.ID)
-            <*> jreq "Type" (Some << fun x -> x.Type |> string)
-            <*> jreq "Grade" (Some << fun x -> x.Grade |> string)
+                Details = det
+            })
+            
+            <!> jreq "Id" (Some << fun x -> x.ID)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Grade" (Some << fun x -> x.Grade.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
-            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity |> string)
+            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
             <*> jopt "Icd" (fun x -> x.ICD)
-            <*> jreq "Importance" (Some << fun x -> x.Details.Importance)
-            <*> jreq "Category" (Some << fun x -> x.Details.Category)
-            <*> jreq "Why" (Some << fun x -> x.Details.Why)
-            <*> jreq "What" (Some << fun x -> x.Details.What)
-            <*> jreq "Explanation" (Some << fun x -> x.Details.Explanation)
-            <*> jreq "Risks" (Some << fun x -> x.Details.Risks)
+            <*> jreq "Details" (Some << fun x -> x.Details)
             
     type RawRecommendation = {
-        Grade: Grade; Text: string
+        Grade: Grade
+        Text: string
     } with
         static member JsonObjCodec =
             fun gr txt -> {
@@ -173,12 +220,13 @@ module Types =
         | Single of GuidelineRecommendation list
         | Raw of RawRecommendation  
     with
-        static member JsonObjCodec = //TODO change to reflect mods regarding Multiple and Single
-            Recommendation <!> jreq "Answer" (function Recommendation(v) -> Some v | _ -> None)            
-            <|> (Multiple <!> jreq "Answer" (function Multiple v -> Some v | _ -> None))            
-            <|> (Single <!> jreq "Answer" (function Single v -> Some v | _ -> None))
-            <|> (Raw <!> jreq "Answer" (function Raw s -> Some s | _ -> None)) 
+        static member JsonObjCodec =
+            Recommendation <!> jreq "Recommendation" (function Recommendation(v) -> Some v | _ -> None)            
+            <|> (Multiple <!> jreq "Multiple" (function Multiple v -> Some v | _ -> None))            
+            <|> (Single <!> jreq "Single" (function Single v -> Some v | _ -> None))
+            <|> (Raw <!> jreq "Raw" (function Raw s -> Some s | _ -> None))        
 
+    // Not sure if the Json conversion is correct.
     type Comparator =
         | GreaterThan
         | LowerThan
@@ -230,11 +278,11 @@ module Types =
             | _ -> failwith (sprintf "Invalid MedicalCondition: %s" ts)
             
         static member JsonObjCodec =
-            ICD <!> jreq "MedicalCondition" (function ICD v -> Some v | _ -> None)            
-            <|> (Other <!> jreq "MedicalCondition" (function Other v -> Some v | _ -> None))
+            ICD <!> jreq "ICD" (function ICD v -> Some v | _ -> None)            
+            <|> (Other <!> jreq "Other" (function Other v -> Some v | _ -> None))
  
     type ScoreType =
-        | BMI // TODO: if we ask for weight, height at registration we need to calculate BMI and add it to user.Biometrics
+        | BMI 
         | Other of string //TODO: look what other types of scores we need, and what info we need to calculate them.
     with
         override this.ToString() =
@@ -265,14 +313,14 @@ module Types =
             match this with
             | SBP -> "SBP"
             | DBP -> "DBP"
-            | Glycemia -> "Glycemia"
-            | Specified s -> s
+            | Glycemia -> "GLYCEMIA"
+            | Specified s -> s.ToUpper()
             
-        static member FromString s =
-            match s with
-            | "SBP" -> SBP
-            | "DBP" -> DBP
-            | "Glycemia" -> Glycemia
+        static member FromString (s:String) =
+            match s.Trim().ToUpper() with
+            | "SBP" | "SYSTOLIC BLOOD PRESSURE" -> SBP
+            | "DBP" | "DIASTOLIC BLOOD PRESSURE" -> DBP
+            | "GLYCEMIA" -> Glycemia
             | _ -> Specified s
                     
         static member ToJson t =
@@ -400,28 +448,11 @@ module Types =
         static member JsonObjCodec =
             [Age <!> jreq "Age" (function Age (comp, ageMeasure) -> Some (comp, ageMeasure) | _ -> None)
              Glycemia <!> jreq "Glycemia" (function Glycemia (comp, bioMeasure) -> Some (comp, bioMeasure) | _ -> None)
-             Biometric <!> jreq "BiometricRule" (function Biometric (bt, comp, bm) -> Some (bt, comp, bm) | _ -> None)
+             Biometric <!> jreq "Biometric" (function Biometric (bt, comp, bm) -> Some (bt, comp, bm) | _ -> None)
              Sex <!> jreq "Sex" (function Sex s -> Some (s) | _ -> None)
              MedicalCondition <!> jreq "MedicalCondition" (function MedicalCondition x -> Some x | _ -> None)
              Score <!> jreq "Score" (function Score (st, comp, scoreMeasure) -> Some (st, comp, scoreMeasure) | _ -> None)
             ] |> jchoice
-            
-    type LogicalRules =
-        | AND of LogicalRules * LogicalRules
-        | OR of LogicalRules * LogicalRules
-        | Any of LogicalRules list
-        | All of LogicalRules list
-        | Single of LogicalRules List
-        | Not of LogicalRules
-        | Singlet of BiometricRules
-        
-    type SelectionRules =
-        | Decision of {| LogicalRules: LogicalRules; Branches :  {| Yes: SelectionRules; No: SelectionRules |} |}
-        | Rejection
-        | Delay
-        | RejectionWithGrade of Grade
-        | GuidelineProposal of GuidelineRecommendation
-        | Manifold of SelectionRules list
 
     type UTCTick = int64
     
@@ -440,36 +471,68 @@ module Types =
                 | "Incomplete" -> Incomplete
                 | _ -> failwith (sprintf "Invalid RoadmapStatus: %s" s)
                 
+            static member ToJson t =
+                JString (t.ToString())
+        
+            static member OfJson j =
+                match j with
+                | JString s -> Ok (RoadmapStatus.FromString s)
+                | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type QuestionStore = {
         QuestionId: string
         SourceGuidelineId: int
         Question: SimpleQuestion
-        BiometricRules: BiometricRules
+        BiometricRules: BiometricRules list
         LastMod: UTCTick
-    }
+    } with
+        static member JsonObjCodec =
+            (fun qid s q b l -> {QuestionId = qid; SourceGuidelineId = s; Question = q; BiometricRules = b; LastMod = l})
+            <!> jreq "QuestionId" (Some << fun x -> x.QuestionId)
+            <*> jreq "SourceGuidelineId" (Some << fun x -> x.SourceGuidelineId)
+            <*> jreq "Question" (Some << fun x -> x.Question)
+            <*> jreq "BiometricRules" (Some << fun x -> x.BiometricRules)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
     
     type MedicalConditionStore = {
         MedicalCondition: MedicalCondition
         LastMod: UTCTick
-    }
+    } with
+        static member JsonObjCodec =
+            (fun mc l -> {MedicalCondition = mc; LastMod = l;})
+            <!> jreq "MedicalCondition" (Some << fun x -> x.MedicalCondition)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
     
     type RejectedMedicalConditionStore = {
         RejectedMedicalCondition: MedicalCondition
         LastMod: UTCTick
-    }
+    } with
+        static member JsonObjCodec =
+            (fun rmc l -> {RejectedMedicalCondition = rmc; LastMod = l;})
+            <!> jreq "RejectedMedicalCondition" (Some << fun x -> x.RejectedMedicalCondition)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
     
     type ScoreStore = {
         ScoreType: ScoreType
         ScoreMeasure: ScoreMeasure
         LastMod: UTCTick
-    }
+    } with
+        static member JsonObjCodec =
+            (fun st sm l -> {ScoreType = st; ScoreMeasure = sm; LastMod = l;})
+            <!> jreq "ScoreType" (Some << fun x -> x.ScoreType)
+            <*> jreq "ScoreMeasure" (Some << fun x -> x.ScoreMeasure)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
     
     type BiometricStore = {
         BiometricType: BiometricType
         BiometricMeasure: BiometricMeasure
         LastMod: UTCTick
-    }
+    } with
+        static member JsonObjCodec =
+            (fun bt bm l -> {BiometricType = bt; BiometricMeasure = bm; LastMod = l;})
+            <!> jreq "BiometricType" (Some << fun x -> x.BiometricType)
+            <*> jreq "BiometricMeasure" (Some << fun x -> x.BiometricMeasure)
+            <*> jreq "LastMod" (Some << fun x -> x.LastMod)
     
     type UserId = string
     
@@ -478,7 +541,7 @@ module Types =
         DateBirth: DateTime
         Country: string
         Age: AgeMeasure
-        Sex: SexMeasure 
+        Sex: SexMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
         LastMod: UTCTick
@@ -489,7 +552,82 @@ module Types =
         RejectedMedicalConditions: RejectedMedicalConditionStore list
         Scores: ScoreStore list
         Biometrics: BiometricStore list
-    }
+    } with
+      static member JsonObjCodec =
+        (fun id db co ag se we he lm rs lid qs mc rmc sc bi ->
+          {Id = id; DateBirth = db; Country = co; Age = ag; Sex = se;  Weight = we; Height = he;
+           LastMod = lm; RoadmapStatus = rs; LastProcessedGuidelineId = lid; QuestionsStore = qs;
+           MedicalConditions = mc; RejectedMedicalConditions = rmc; Scores = sc; Biometrics = bi })
+            
+        <!> jreq "Id" (Some << fun x -> x.Id)
+        <*> jreq "DateBirth" (Some << fun x -> x.DateBirth)
+        <*> jreq "Country" (Some << fun x -> x.Country)
+        <*> jreq "Age" (Some << fun x -> x.Age)
+        <*> jreq "Sex" (Some << fun x -> x.Sex)
+        <*> jreq "Weight" (Some << fun x -> x.Weight)
+        <*> jreq "Height" (Some << fun x -> x.Height)
+        <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+        <*> jreq "RoadmapStatus" (Some << fun x -> x.RoadmapStatus)
+        <*> jreq "LastProcessedGuidelineId" (Some << fun x -> x.LastProcessedGuidelineId)
+        <*> jreq "QuestionsStore" (Some << fun x -> x.QuestionsStore)
+        <*> jreq "MedicalConditions" (Some << fun x -> x.MedicalConditions)
+        <*> jreq "RejectedMedicalConditions" (Some << fun x -> x.RejectedMedicalConditions)
+        <*> jreq "Scores" (Some << fun x -> x.Scores)
+        <*> jreq "Biometrics" (Some << fun x -> x.Biometrics)
+    
+    type Coordinates = {
+        Longitude: float
+        Latitude: float
+    } with
+        static member JsonObjCodec =
+            (fun long lat -> {
+                Longitude = long
+                Latitude = lat
+            })
+            <!> jreq "Longitude" (Some << fun x -> x.Longitude)
+            <*> jreq "Latitude" (Some << fun x -> x.Latitude)
+    
+    type UserRecommendation = {
+        ScreeningId: string        
+        RecommendationId: string
+        Importance: string
+        Category: string 
+        Type: string
+        Name: string
+        Why: string
+        What: string
+        When: DateTime
+        Where: Coordinates // How do we solve this?
+        Description: string
+        Risks: string list
+    } with
+        static member JsonObjCodec =
+            (fun id rid imp cat tp nm why what whe where desc risks -> {
+                ScreeningId = id
+                RecommendationId = rid
+                Importance = imp
+                Category = cat
+                Type = tp
+                Name = nm
+                Why = why
+                What = what
+                When = whe
+                Where = where
+                Description = desc
+                Risks = risks
+            })
+            <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
+            <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Importance" (Some << fun x -> x.Importance)
+            <*> jreq "Category" (Some << fun x -> x.Category)
+            <*> jreq "Type" (Some << fun x -> x.Type)
+            <*> jreq "Name" (Some << fun x -> x.Name)
+            <*> jreq "Why" (Some << fun x -> x.Why)
+            <*> jreq "What" (Some << fun x -> x.What)
+            <*> jreq "When" (Some << fun x -> x.When)
+            <*> jreq "Where" (Some << fun x -> x.Where)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Risks" (Some << fun x -> x.Risks)
 
     type GuidelineInfo = {
         ID: string
@@ -498,7 +636,75 @@ module Types =
         Description: string
         Multistage: bool
         Stages: string list
-    } 
+    } with 
+        static member JsonObjCodec =
+            (fun id nm lk desc ms stg  -> {
+                ID = id
+                Name = nm
+                Link = lk
+                Description = desc
+                Multistage = ms
+                Stages = stg
+            })
+            <!> jreq "ID" (Some << fun x -> x.ID)
+            <*> jreq "Name" (Some << fun x -> x.Name)
+            <*> jreq "Link" (Some << fun x -> x.Link)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Multistage" (Some << fun x -> x.Multistage)
+            <*> jreq "Stages" (Some << fun x -> x.Stages)
+        
+    type GuidelineLevelRecommendation = {
+        GuidelineInfo: GuidelineInfo
+        UserRecommendations: UserRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun ginf urec -> {GuidelineInfo = ginf; UserRecommendations = urec;})
+            <!> jreq "GuidelineInfo" (Some << fun x -> x.GuidelineInfo)
+            <*> jreq "UserRecommendations" (Some << fun x -> x.UserRecommendations)
+
+    type Roadmap = {
+        UserId: string
+        Status: RoadmapStatus
+        Recommendations: GuidelineLevelRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun uid status reccs -> {UserId = uid; Status = status; Recommendations = reccs;})
+            <!> jreq "UserId" (Some << fun x -> x.UserId)
+            <*> jreq "Status" (Some << fun x -> x.Status)
+            <*> jreq "Recommendations" (Some << fun x -> x.Recommendations)
+
+    type NextQuestionPayload = {
+        NextQuestionStore: QuestionStore Option
+        UserState: User Option
+    } with
+        static member JsonObjCodec =
+            (fun nqs us -> {NextQuestionStore = nqs; UserState = us;})
+            <!> jreq "NextQuestionStore" (Some << fun x -> x.NextQuestionStore)
+            <*> jreq "UserState" (Some << fun x -> x.UserState)
+    
+    (* Internal Types *) 
+    type LogicalRules =
+        | AND of LogicalRules * LogicalRules
+        | OR of LogicalRules * LogicalRules
+        | Any of LogicalRules list
+        | Single of LogicalRules list
+        | All of LogicalRules list
+        | Not of LogicalRules
+        | Singlet of BiometricRules
+        
+    type SelectionRules =
+        | Decision of {| LogicalRules: LogicalRules; Branches :  {| Yes: SelectionRules; No: SelectionRules |} |}
+        | Rejection
+        | Delay
+        | RejectionWithGrade of Grade
+        | GuidelineProposal of GuidelineRecommendation
+        | Manifold of SelectionRules list
+    
+    type UserBackup = {
+        DateAdded: UTCTick
+        QuestionStore: QuestionStore
+        UserState: User
+    }
     
     type GuidelineData = {
         Info: GuidelineInfo
@@ -506,44 +712,14 @@ module Types =
         PotentialRecommendations: GuidelineRecommendation list
     }
     
-    type UserRecommendation = {
-        ScreeningId: string        
-        RecommendationId: string
-        Importance: string
-        Type: string
-        Name: string
-        Why: string
-        What: string
-        When: DateTime
-        Where: {| Longitude: float; Latitude: float |}
-        Description: string
-        Risks: string list
-    }
-
-    type GuidelineLevelRecommendation = {
-        GuidelineInfo: GuidelineInfo
-        UserRecommendations: UserRecommendation list
-    }
-
-    type Roadmap = {
-        UserId: string
-        Status: RoadmapStatus
-        Recommendations: GuidelineLevelRecommendation list
-    }
-
-    type NextQuestionResponse = {
-        NextQuestionStore: QuestionStore Option
-        UpdatedUser: User Option
-    }
-    
     type NextQuestionTopicOrAnswer = {
         NextQuestionAnswer: bool option
-        NextQuestionTopic: BiometricRules option
+        NextQuestionTopic: BiometricRules list option
     }
     
     type NextQuestionStoreContext = {
         NextQuestionStore: QuestionStore
         CurrentGuidelineId: int
-    } 
+    }
     
 

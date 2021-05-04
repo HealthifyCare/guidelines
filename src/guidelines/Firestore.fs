@@ -16,6 +16,8 @@ open UserConverters
 module Firestore =
     open Google.Cloud.Firestore
 
+    // TODO: Treat all ERRORS in communication with Firestore!!
+    // TODO: Add Logging while in Dev mode.
     type FirestoreConnector() =    
         static member private PROJECT_ID = "healthify-care-dev"
         static member private EMU_ENDPOINT_NAME = "FIRESTORE_EMULATOR_HOST"
@@ -44,10 +46,12 @@ module Firestore =
         member this.useEmulator() =
             this.db <- this.emu
             printf "Using Emulator @ %s." FirestoreConnector.EMU_ENDPOINT_VAL
+            this
         
         member this.useProduction() =
             this.db <- this.prod
             printf "Using Production Environment."
+            this
             
         member this.snapshotToDictionary (snapshot:DocumentSnapshot) =
             if snapshot.Exists then
@@ -59,23 +63,23 @@ module Firestore =
             let client = new HttpClient()
             client.DeleteAsync(FirestoreConnector.CLEAR_DB_URL)
             
-    type QuestionsConnector() =
-        inherit FirestoreConnector()
-    
+    type QuestionsConnector(firestoreConnector: FirestoreConnector) =
         static member private C_USER_QUESTIONS = "answeredQuestions"
         static member private GENERICS = "generics"
         static member private QUESTIONS = "questions"
         
-        member private this.documentReference = this.getDB.Collection(QuestionsConnector.GENERICS).Document(QuestionsConnector.QUESTIONS)
+        member private this.fc = firestoreConnector
+        
+        member private this.documentReference = this.fc.getDB.Collection(QuestionsConnector.GENERICS).Document(QuestionsConnector.QUESTIONS)
         
         member private this.questionConverter = SimpleQuestionConverter()
         
         member this.useEmulator() =
-            base.useEmulator()
+            this.fc.useEmulator() |> ignore
             this
         
         member this.useProduction() =
-            base.useProduction()
+            this.fc.useProduction() |> ignore
             this 
     
         (* Saving to /root/generics/questions *)        
@@ -124,7 +128,7 @@ module Firestore =
 
             let questions = questionsList |> Seq.map (fun q -> q.QuestionId, q |> this.questionConverter.questionStoreToFirestore) |> Map.ofSeq
             
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             
             let setDocumentReference key value =
                 collectionReference.Document(key).SetAsync(value, SetOptions.MergeAll)
@@ -137,7 +141,7 @@ module Firestore =
             
             let question = q |> this.questionConverter.questionStoreToFirestore
             
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let questionDocumentReference = collectionReference.Document(q.QuestionId)
             
             questionDocumentReference.SetAsync(question, SetOptions.MergeAll)
@@ -146,40 +150,40 @@ module Firestore =
         (* Reading ALL from /root/users/userId/answeredQuestions *)            
         member this.readUserQuestions userId =
             
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let collectionSnapshot = collectionReference.GetSnapshotAsync()
                                         |> Async.AwaitTask |> Async.RunSynchronously
                                         
             let questionsDict = collectionSnapshot.Documents |> List.ofSeq
-                                |> List.map this.snapshotToDictionary
+                                |> List.map this.fc.snapshotToDictionary
                                 
             let questions = questionsDict |> List.map this.processQuestionDict
             questions
         
         (* Reading ONE from /root/users/userId/answeredQuestions *)          
         member this.readUserQuestion userId questionId =
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let questionDocumentReference = collectionReference.Document(questionId)
             
             let questionDocumentSnapshot = questionDocumentReference.GetSnapshotAsync()
                                         |> Async.AwaitTask |> Async.RunSynchronously
                                         
-            let question = questionDocumentSnapshot |> this.snapshotToDictionary  |> this.processQuestionDict
+            let question = questionDocumentSnapshot |> this.fc.snapshotToDictionary  |> this.processQuestionDict
                                   
             question
             
         (* Deleting ALL from /root/users/userId/answeredQuestions *)     
         member this.deleteUserQuestions userId =
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let enumerator = collectionReference.ListDocumentsAsync().GetAsyncEnumerator()
             
             let mutable currentResult = true
             
             let deleteResults = Dictionary<string, WriteResult>()
             while currentResult do
-                let r = enumerator.MoveNextAsync().Result 
-                currentResult <- r
-                if r then
+                let nextDocument = enumerator.MoveNextAsync().Result 
+                currentResult <- nextDocument
+                if nextDocument then
                     let deleteResult = enumerator.Current.DeleteAsync() |> Async.AwaitTask |> Async.RunSynchronously
                     deleteResults.Add(enumerator.Current.Id, deleteResult)
             
@@ -187,7 +191,7 @@ module Firestore =
             
         (* Deleting ONE from /root/users/userId/answeredQuestions *)     
         member this.deleteUserQuestion userId questionId =
-            let collectionReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(QuestionsConnector.C_USER_QUESTIONS)
             let questionDocumentReference = collectionReference.Document(questionId)
             
             let deleteResult = questionDocumentReference.DeleteAsync()
@@ -195,22 +199,23 @@ module Firestore =
                                         
             deleteResult
                 
-    type UserConnector() =
-        inherit FirestoreConnector()
+    type UserConnector(firestoreConnector: FirestoreConnector) =
         
+        member private this.fc = firestoreConnector
         member private this.userConverter = UserConverter()
-        member private this.questionConnector = QuestionsConnector()
+        member private this.questionConnector = QuestionsConnector(this.fc)
+        
         
         member this.useEmulator() =
-            base.useEmulator()
+            this.fc.useEmulator() |> ignore
             this
         
         member this.useProduction() =
-            base.useProduction()
+            this.fc.useProduction() |> ignore
             this
             
         member private this.readUserData userDocumentSnapshot =
-            match this.snapshotToDictionary userDocumentSnapshot with
+            match this.fc.snapshotToDictionary userDocumentSnapshot with
             | Success userData ->
                 let convertedUser = userData |> this.userConverter.fromFirestore
                 Success convertedUser
@@ -225,7 +230,7 @@ module Firestore =
             let savedUser = {user with LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()}
             let convertedUser = this.userConverter.toFirestore savedUser
    
-            let documentReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(user.Id)
+            let documentReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(user.Id)
             
             // You need to check if writes are a success - maybe with Transactions?
             let userDataWriteResult = documentReference.SetAsync(convertedUser, SetOptions.MergeAll)
@@ -237,19 +242,18 @@ module Firestore =
         
         (* Read USER from /root/users/userId *)    
         member this.readUser userId =
-            let documentReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId)
+            let documentReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId)
             let userDocumentSnapshot = documentReference.GetSnapshotAsync()
                                             |> Async.AwaitTask |> Async.RunSynchronously
                                             
             let userData = this.readUserData userDocumentSnapshot
-            
-            printfn "%A" userData
+            printfn "Reading User: \n %A" userData
             let userQuestionsOptions = this.questionConnector.readUserQuestions userId
             let userQuestions = userQuestionsOptions |> List.choose id
             
             match userData with
-            | Success d -> 
-                Success {d with QuestionsStore = userQuestions }
+            | Success user -> 
+                Success {user with QuestionsStore = userQuestions }
             | Failure f ->
                 printf "Failure to readUser with Id: %s; Error Message: %A" userId f 
                 Failure f
@@ -260,8 +264,120 @@ module Firestore =
             this.questionConnector.deleteUserQuestions userId |> ignore
             
             // Deleting userData
-            let documentReference = this.getDB.Collection(FirestoreConnector.C_USERS).Document(userId)
+            let documentReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId)
             let deleteResult = documentReference.DeleteAsync()
                                             |> Async.AwaitTask |> Async.RunSynchronously
                                             
-            deleteResult       
+            deleteResult
+            
+    // TODO: To be refactored using functionality from UserConnector and QuestionConnector
+    type BackupConnector(firestoreConnector: FirestoreConnector) =
+        
+        static member inline C_STATE_BACKUP = "stateBackup"
+        static member private C_USER_QUESTIONS_BACKUP = "questionsStoreBackup"
+        
+        member private this.fc = firestoreConnector
+        member private this.userConverter = UserConverter()
+        member private this.questionConverter = SimpleQuestionConverter()
+        
+        member this.useEmulator() =
+            this.fc.useEmulator() |> ignore
+            this
+        
+        member this.useProduction() =
+            this.fc.useProduction() |> ignore
+            this
+        
+        member private this.backupFromFirestore (backupDict:Dictionary<string, Object>) =
+            
+            let userState = this.userConverter.fromFirestore (backupDict.["UserState"] :?> Dictionary<string, Object>)
+            let questionStore = this.questionConverter.questionStoreFromFirestore (backupDict.["QuestionStore"] :?> Dictionary<string, Object>)
+            let dateAdded = backupDict.["DateAdded"] :?> int64
+                
+            Success {DateAdded = dateAdded; QuestionStore = questionStore; UserState = userState;}
+        
+        member private this.readBackupDict backupDocumentSnapshot =
+            match this.fc.snapshotToDictionary backupDocumentSnapshot with
+            | Success backupDict ->
+                
+                printfn "Processing Backup State --> %A \n" backupDict
+                this.backupFromFirestore backupDict
+                
+            | Failure f -> 
+                printfn "Failure: %s" f
+                Failure f
+                
+        (* Saving ONE to /root/users/userId/stateBackup *)        
+        member this.saveStateBackup (user: User) (questionStore: QuestionStore) (dateAdded: int64) =
+            
+            // Saving User State First
+            let convertedStateBackup = user |> this.userConverter.toFirestore
+            let convertedQuestionStoreBackup = questionStore |> this.questionConverter.questionStoreToFirestore
+            
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(user.Id).Collection(BackupConnector.C_STATE_BACKUP)
+            let userStateBackupDocumentReference = collectionReference.Document(dateAdded.ToString())
+            
+            let convertedBackup = Dictionary<string, Object>()
+            convertedBackup.Add("DateAdded", dateAdded)
+            convertedBackup.Add("QuestionStore", convertedQuestionStoreBackup)
+            convertedBackup.Add("UserState", convertedStateBackup)
+   
+            userStateBackupDocumentReference.SetAsync(convertedBackup, SetOptions.MergeAll)
+                |> Async.AwaitTask |> Async.RunSynchronously |> ignore
+                
+            // Saving User Questions Store Second    
+            let questionsBackup = user.QuestionsStore |> Seq.map (fun q -> q.QuestionId, q |> this.questionConverter.questionStoreToFirestore) |> Map.ofSeq
+            
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS)
+                                          .Document(user.Id).Collection(BackupConnector.C_STATE_BACKUP)
+                                          .Document(dateAdded.ToString()).Collection(BackupConnector.C_USER_QUESTIONS_BACKUP)
+            
+            let setDocumentReference key value =
+                collectionReference.Document(key).SetAsync(value, SetOptions.MergeAll)
+                |> Async.AwaitTask |> Async.RunSynchronously
+            
+            questionsBackup |> Map.map setDocumentReference
+            
+        member private this.processQuestionDict questionDict =
+
+            match questionDict with
+            | Success question ->
+                printfn "Processing Question --> %A \n" question
+                let answeredQuestions = this.questionConverter.questionStoreFromFirestore question
+                Some answeredQuestions
+            | Failure f -> 
+                printfn "Failure: %s" f
+                None                 
+
+        (* Read ONE from /root/users/userId/stateBackup *)        
+        member this.readStateBackup (userId:string) (dateAdded: int64) =
+            
+            // Get Questions Store First
+            let questionsStoreCollectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS)
+                                                        .Document(userId).Collection(BackupConnector.C_STATE_BACKUP)
+                                                        .Document(dateAdded.ToString()).Collection(BackupConnector.C_USER_QUESTIONS_BACKUP)            
+            
+            let collectionSnapshot = questionsStoreCollectionReference.GetSnapshotAsync()
+                                        |> Async.AwaitTask |> Async.RunSynchronously
+                                        
+            let questionsDict = collectionSnapshot.Documents |> List.ofSeq
+                                |> List.map this.fc.snapshotToDictionary
+                                
+            let questions = questionsDict |> List.map this.processQuestionDict |> List.choose id
+            
+            // Get User State Second
+            let collectionReference = this.fc.getDB.Collection(FirestoreConnector.C_USERS).Document(userId).Collection(BackupConnector.C_STATE_BACKUP)
+            let documentReference = collectionReference.Document(dateAdded.ToString())
+            let documentSnapshot = documentReference.GetSnapshotAsync()
+                                            |> Async.AwaitTask |> Async.RunSynchronously
+                                            
+            let partialUserBackupResult = documentSnapshot |> this.readBackupDict
+            
+            match partialUserBackupResult with
+            | Success partialUserBackup ->
+                Success {DateAdded = partialUserBackup.DateAdded
+                         QuestionStore = partialUserBackup.QuestionStore
+                         UserState = {partialUserBackup.UserState with QuestionsStore = questions;}}
+            | Failure f -> 
+                printfn "Failure: %s" f
+                Failure f          

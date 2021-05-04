@@ -1,4 +1,4 @@
-module UserConvertersTests
+module Tests.UserConverters
 
 open System
 open System.Collections.Generic
@@ -13,6 +13,7 @@ open Guidelines
 open UserConverters
 open TypesUtils
 
+[<Trait("Category", "UnitTest")>]
 type UserToConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -156,7 +157,8 @@ type UserToConverterTests(output: ITestOutputHelper) =
         Assert.Equal(actualOutput.Length, 2)
         Assert.Equal(firstExpectedMap, firstActualMap, MapComparator())
         Assert.Equal(secondExpectedMap, secondActualMap, MapComparator())
-        
+
+[<Trait("Category", "UnitTest")>]        
 type UserFromConverterTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -277,7 +279,8 @@ type UserFromConverterTests(output: ITestOutputHelper) =
         Assert.Equal(actualOutput.Length, 2)
         Assert.Equal(expectedOutput.[0], actualOutput.[0])
         Assert.Equal(expectedOutput.[1], actualOutput.[1])
-         
+
+[<Trait("Category", "UnitTest")>]         
 type UserConverterTests(output: ITestOutputHelper) =
 
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
@@ -324,7 +327,7 @@ type UserConverterTests(output: ITestOutputHelper) =
         let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastSeedMod};
                           {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastSeedMod}
                           {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastSeedMod};
-                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastSeedMod}]
+                          {BiometricType = Specified "SPECIFIED"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastSeedMod}]
         
         {
             Id = id;

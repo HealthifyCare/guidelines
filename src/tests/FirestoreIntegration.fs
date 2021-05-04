@@ -1,4 +1,4 @@
-module FirestoreIntegrationTests
+module Tests.FirestoreIntegration
 
 open System
 open System.Collections.Generic
@@ -13,13 +13,16 @@ open Firestore
 open Types
 open FlowTypes
 
+[<Trait("Category", "FirestoreIntegrationTest")>]
 type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
-    
-    let userConnector = UserConnector().useEmulator()
-    let questionConnector = QuestionsConnector()
+        
+    let firestoreConnector = FirestoreConnector().useEmulator()
+    let userConnector = UserConnector(firestoreConnector)
+    let questionConnector = QuestionsConnector(firestoreConnector) 
+    let backupConnector = BackupConnector(firestoreConnector)
 
     let createTestUser numberOfQuestions =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
@@ -57,7 +60,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let biometrics = [{BiometricType = SBP; BiometricMeasure = {Value = Decimal 120; UoM = Some "mmHg"}; LastMod = lastMod};
                           {BiometricType = DBP; BiometricMeasure = {Value = Decimal 70; UoM = Some "mmHg"}; LastMod = lastMod}
                           {BiometricType = BiometricType.Glycemia; BiometricMeasure = {Value = Decimal 5; UoM = Some "mmol/L"}; LastMod = lastMod};
-                          {BiometricType = Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
+                          {BiometricType = Specified "SPECIFIED"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit "}; LastMod = lastMod}]
         
         let user = {
             Id = id;
@@ -97,8 +100,17 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Failure f ->
             Assert.Equal(false, true)
             
+    let compareBackups (actualBackupRaw:Result<UserBackup,string>) (expectedBackup:UserBackup) =
+        match actualBackupRaw with
+        | Success actualBackup ->
+            writeActual actualBackup
+            writeExpected expectedBackup
+            Assert.Equal(expectedBackup, actualBackup)
+        | Failure f ->
+            Assert.Equal(false, true)            
+            
     let clearDB (userId: string option) =
-        userConnector.clearEmulator() |> ignore        
+        firestoreConnector.clearEmulator() |> ignore        
         
         match userId with
         | Some userId -> 
@@ -112,11 +124,11 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         clearDB(Some(expectedUser.Id))
         
         // Save & Read User
-        userConnector.saveUser expectedUser |> ignore
+        let savedUser = userConnector.saveUser expectedUser
         let actualUserRaw = userConnector.readUser expectedUser.Id
         
         // Compare Users
-        compareUsers actualUserRaw expectedUser
+        compareUsers actualUserRaw {expectedUser with LastMod = savedUser.LastMod}
         
         // Post-Setup
         clearDB(Some(expectedUser.Id))
@@ -129,7 +141,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         clearDB(Some(inputUser.Id))
         
         // Save User, Generate New Question, Save New Question, Updated inputUser with New Question
-        userConnector.saveUser inputUser |> ignore
+        let savedUser = userConnector.saveUser inputUser
         
         let nextQuestion = 
             match getNextQuestionStoreContext inputUser 1 with
@@ -140,7 +152,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         let actualUserRaw = userConnector.readUser inputUser.Id 
         
-        let expectedUser = {inputUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
+        let expectedUser = {savedUser with QuestionsStore = List.sortBy (fun q -> q.QuestionId) [nextQuestion; inputUser.QuestionsStore.[0]]}
         
         // Compare Users
         compareUsers actualUserRaw expectedUser
@@ -183,7 +195,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let currentQuestionStore = inputUser.QuestionsStore.[0]
         let currentQuestion = currentQuestionStore.Question
         let updatedQuestion = {currentQuestion with Content = "Updated Content"}
-        let updatedQuestionStore = {currentQuestionStore with Question = updatedQuestion; BiometricRules = Age(GreaterThanOrEqual, Years(Decimal 30))}
+        let updatedQuestionStore = {currentQuestionStore with Question = updatedQuestion; BiometricRules = [Age(GreaterThanOrEqual, Years(Decimal 30))]}
         
         questionConnector.saveUserQuestion inputUser.Id updatedQuestionStore |> ignore
         
@@ -214,4 +226,25 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
         
         // Post-Setup
-        clearDB(Some(inputUser.Id))        
+        clearDB(Some(inputUser.Id))
+
+    [<Fact>]        
+    let ``Integration Testing - Firestore.UserConnector: saveStateBackup & readStateBackup`` () =
+        
+        // Pre-Setup
+        let inputUser = createTestUser(1)
+        clearDB(Some(inputUser.Id))
+        
+        let dateAdded = DateTimeOffset.Now.ToUnixTimeSeconds()
+        
+        backupConnector.saveStateBackup inputUser inputUser.QuestionsStore.[0] dateAdded |> ignore
+        
+        let actualBackupRaw = backupConnector.readStateBackup inputUser.Id dateAdded
+        
+        let expectedBackup = {DateAdded = dateAdded; QuestionStore = inputUser.QuestionsStore.[0]; UserState = inputUser}
+        
+        // Compare Users
+        compareBackups actualBackupRaw expectedBackup
+        
+        // Post-Setup
+        clearDB(Some(inputUser.Id))           
