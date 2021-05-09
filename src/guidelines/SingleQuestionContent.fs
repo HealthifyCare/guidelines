@@ -6,8 +6,20 @@ module SingleQuestionContent =
     open Questions
     open System
     open RandomEntityGenerator
-    open QuestionContent
+    open GuidelinesGlobal
     
+    let contentMedicalConditionICD icd description =
+        let found = questionsMap.TryFind (icd + " " + description)
+        match found with
+        | Some x -> questionsMap.[icd + " " + description]
+        | None -> "Does the following apply to you: " + description
+    
+    let contentMedicalConditionOther description =
+        let found = questionsMap.TryFind (description)
+        match found with
+        | Some x -> questionsMap.[description]
+        | None -> "Does the following apply to you: " + description
+        
     let biometricRuleToSingleQuestion questionId (biometricRules: BiometricRules) =
         match biometricRules with
         | Age _ ->             
@@ -140,7 +152,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.YesNo
-                Content = "Is the following condition true in your case? Condition: " + description
+                Content = contentMedicalConditionOther description
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []

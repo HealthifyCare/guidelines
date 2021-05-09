@@ -1,4 +1,4 @@
-﻿module tests.MultiSelectQuestionsContentGeneration
+﻿module tests.QuestionsContentGeneration
 
 open System
 open Guidelines.Questions
@@ -6,8 +6,8 @@ open Guidelines.Types
 open Xunit
 open Xunit.Abstractions
 open Guidelines
-open GuidelinesGlobal
 open MultipleQuestionContent
+open SingleQuestionContent
 
 [<Trait("Category", "UnitTest")>]
 
@@ -42,3 +42,34 @@ type MSQContentGeneratorTests(output: ITestOutputHelper) =
                                                  "Atherosclerotic heart disease of native coronary artery without angina pectoris";
                                                  "Cerebrovascular disease, unspecified"; "Atherosclerosis";
                                                  "Pure hypercholesterolemia, unspecified"; "Essential (primary) hypertension"]))
+
+type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
+    let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
+    
+    [<Fact>]
+    let ``Testing - contentMedicalConditionICD`` () =
+        let inputICD = ["E10"; "Z80.3"]
+        let inputDecription = ["bambam"; "Family history of malignant neoplasm of breast"]
+        
+        let actualResult = List. map2 contentMedicalConditionICD inputICD inputDecription
+
+        let expectedResult = ["Does the following apply to you: bambam";
+                              "Has any of your first-degree relatives (parent, child, sibling) been diagnosed with breast cancer?"]
+        
+        writeActual actualResult
+        
+        Assert.True((actualResult = expectedResult))
+        
+    [<Fact>]
+    let ``Testing - contentMedicalConditionOther`` () =
+        
+        let inputDecription = ["bambam"; "family history of peritoneal cancer"]
+        
+        let actualResult = List.map contentMedicalConditionOther inputDecription
+
+        let expectedResult = ["Does the following apply to you: bambam";
+                              "Has any of your first-degree relatives suffered from peritoneal cancer?"]
+        
+        writeActual actualResult
+        
+        Assert.True((actualResult = expectedResult))
