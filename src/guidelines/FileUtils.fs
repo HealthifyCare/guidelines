@@ -10,6 +10,9 @@ module FileUtils =
 
     [<Literal>]
     let GuidelineTemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
+    
+    [<Literal>]
+    let MultiSelectQuestionsTemplatePath = DATADIR + "MSQ_back.tsv"
 
     [<Literal>]
     let GuidelineMetaPath = DATADIR + "meta.json"

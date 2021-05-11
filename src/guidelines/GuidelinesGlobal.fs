@@ -111,3 +111,12 @@ module GuidelinesGlobal =
         
         Array.map2 makeGuidelineData GUIDELINES GUIDELINES_INFO    
 
+    [<Literal>]
+    let MultiSelectQuestionsTemplatePath = DATADIR + "MSQ_back.tsv"
+    type MultiSelectQuestionShapeDataProvider = FSharp.Data.CsvProvider<MultiSelectQuestionsTemplatePath,"\t">
+    let extractMSQRows (path: string) =
+        let rows = MultiSelectQuestionShapeDataProvider.Load path |> fun x -> x.Rows
+        rows |> Seq.toArray
+        
+    let MSQ_FRONT = extractMSQRows (DATADIR + "MSQ_front.tsv")
+    let MSQ_BACK = extractMSQRows (DATADIR + "MSQ_back.tsv")
