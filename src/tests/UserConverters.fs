@@ -359,7 +359,7 @@ type UserConverterTests(output: ITestOutputHelper) =
         userDict.Add("hiScores", tc.convertToScores testUser.Scores)
         userDict.Add("hiWeight", tc.convertToBiometricMeasure testUser.Weight)
         userDict.Add("piDateOfBirth", tc.convertToTimestamp (DateTimeOffset(testUser.DateBirth).ToUnixTimeSeconds()))
-        userDict.Add("piSex", testUser.Sex.ToString())
+        userDict.Add("piSexAtBirth", testUser.Sex.ToString())
         userDict.Add("piCountry", testUser.Country)
         userDict.Add("uid", testUser.Id)
         
@@ -432,7 +432,7 @@ type UserConverterTests(output: ITestOutputHelper) =
         Assert.Equal(actualUser.["diLastProcessedGuidelineId"], expectedUser.["diLastProcessedGuidelineId"])
         Assert.Equal(actualUser.["uid"], expectedUser.["uid"])
         Assert.Equal(actualUser.["piCountry"], expectedUser.["piCountry"])
-        Assert.Equal(actualUser.["piSex"], expectedUser.["piSex"])
+        Assert.Equal(actualUser.["piSexAtBirth"], expectedUser.["piSexAtBirth"])
         Assert.Equal(actualUser.["diRoadmapStatus"], expectedUser.["diRoadmapStatus"])
         Assert.Equal(actualUser.["piDateOfBirth"], expectedUser.["piDateOfBirth"])
         Assert.Equal(actualUser.["diLastMod"], expectedUser.["diLastMod"])

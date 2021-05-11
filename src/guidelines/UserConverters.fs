@@ -142,7 +142,7 @@ module UserConverters =
                 convertedUser.Add("hiScores", this.tc.convertToScores user.Scores)
                 convertedUser.Add("hiWeight", this.tc.convertToBiometricMeasure user.Weight)
                 convertedUser.Add("piDateOfBirth", this.tc.convertToTimestamp (DateTimeOffset(user.DateBirth).ToUnixTimeSeconds()))
-                convertedUser.Add("piSex", user.Sex.ToString())
+                convertedUser.Add("piSexAtBirth", user.Sex.ToString())
                 convertedUser.Add("piCountry", user.Country)
                 convertedUser.Add("uid", user.Id)
                 convertedUser
@@ -163,7 +163,7 @@ module UserConverters =
                     
                     let id = dict.["uid"] :?> string;
                     let country = dict.["piCountry"] :?> string;
-                    let sex = SexMeasure.FromString(dict.["piSex"] :?> string);
+                    let sex = SexMeasure.FromString(dict.["piSexAtBirth"] :?> string);
                     let weight = this.fc.convertFromBiometricMeasure weight
                     let height = this.fc.convertFromBiometricMeasure height
                     let roadmapStatus = RoadmapStatus.FromString(dict.["diRoadmapStatus"] :?> string);
