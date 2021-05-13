@@ -1,5 +1,0 @@
-{
-    "Multistage": true,
-    "Stages": [ "anti-HCV antibody testing", "polymerase chain reaction testing for HCV RNA" ],
-    "GuidelineInfo": "Screening with anti-HCV antibody testing followed by polymerase chain reaction testing for HCV RNA is accurate for identifying patients with chronic HCV infection.9 Currently, diagnostic evaluations are often performed with various noninvasive tests that have lower risk for harm than liver biopsy for diagnosing fibrosis stage or cirrhosis in persons who screen positive. Among patients with abnormal results on liver function tests (measurement of aspartate aminotransferase, alanine aminotransferase, or bilirubin levels) who were tested for reasons other than HCV screening, finding the cause of the abnormality often includes testing for HCV infection and is considered case finding rather than screening; therefore, it is outside the scope of this recommendation."
-}

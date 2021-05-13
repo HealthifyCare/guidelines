@@ -9,13 +9,10 @@ module FileUtils =
     let DATADIR = __SOURCE_DIRECTORY__ + @"/data/"
 
     [<Literal>]
-    let GuidelineTemplatePath = DATADIR + "Rh(D) incompatibility (v2).csv"
-    
-    [<Literal>]
-    let MultiSelectQuestionsTemplatePath = DATADIR + "MSQ_back.tsv"
+    let GuidelineTemplatePath = DATADIR + "Guideline Template - Schema.csv"
 
     [<Literal>]
-    let GuidelineMetaPath = DATADIR + "meta.json"
+    let GuidelineMetaPath = DATADIR + "Guideline Template - Meta.json"
 
     type GuidelineMetaDataProvider = FSharp.Data.JsonProvider<GuidelineMetaPath>
 

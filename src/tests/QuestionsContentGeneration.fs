@@ -1,4 +1,4 @@
-﻿module tests.QuestionsContentGeneration
+﻿module Tests.QuestionsContentGeneration
 
 open System
 open Guidelines.Questions
@@ -10,7 +10,6 @@ open MultipleQuestionContent
 open SingleQuestionContent
 
 [<Trait("Category", "UnitTest")>]
-
 type MSQContentGeneratorTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
@@ -43,6 +42,7 @@ type MSQContentGeneratorTests(output: ITestOutputHelper) =
                                                  "Cerebrovascular disease, unspecified"; "Atherosclerosis";
                                                  "Pure hypercholesterolemia, unspecified"; "Essential (primary) hypertension"]))
 
+[<Trait("Category", "UnitTest")>]
 type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     

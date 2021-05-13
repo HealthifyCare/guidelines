@@ -9,7 +9,15 @@ open Guidelines.Types
 (* TO Converters: Convert from Types TO Firestore
 FROM Converters: Convert FROM Firestore to Types *)
 
-module BaseConverters =    
+module BaseConverters =
+    
+    let K_UoM = "UoM"
+    let K_Value = "Value"
+    let K_BiometricMeasure = "BiometricMeasure"
+    let K_BiometricType = "BiometricType"
+    let K_LastMod = "LastMod"
+    let K_Id = "Id"
+    
 
     [<Interface>]
     type IFirestoreConverter<'T> =
@@ -21,10 +29,10 @@ module BaseConverters =
             let extractedBiometric = Dictionary<string, Object>()
             
             match biometricMeasure.UoM with
-            | Some value -> extractedBiometric.Add("UoM", value)
-            | None -> extractedBiometric.Add("UoM", None)
+            | Some value -> extractedBiometric.Add(K_UoM, value)
+            | None -> extractedBiometric.Add(K_UoM, None)
             
-            extractedBiometric.Add("Value", biometricMeasure.Value |> float)
+            extractedBiometric.Add(K_Value, biometricMeasure.Value |> float)
             
             extractedBiometric
             
@@ -35,9 +43,9 @@ module BaseConverters =
         member this.convertToBiometrics (biometrics: BiometricStore list) =
             let convertToBiometric (biometric: BiometricStore) =
                 let extractedBiometric = Dictionary<string, Object>( )
-                extractedBiometric.Add("BiometricMeasure", this.convertToBiometricMeasure biometric.BiometricMeasure)
-                extractedBiometric.Add("BiometricType", biometric.BiometricType.ToString())
-                extractedBiometric.Add("LastMod", this.convertToTimestamp biometric.LastMod)
+                extractedBiometric.Add(K_BiometricMeasure, this.convertToBiometricMeasure biometric.BiometricMeasure)
+                extractedBiometric.Add(K_BiometricType, biometric.BiometricType.ToString())
+                extractedBiometric.Add(K_LastMod, this.convertToTimestamp biometric.LastMod)
                 
                 extractedBiometric
                 
@@ -59,11 +67,11 @@ module BaseConverters =
                 Decimal (-infinity)
                 
         member  this.convertFromBiometricMeasure (dict: Dictionary<string,Object>) =
-            let value = this.convertFromNumber dict.["Value"] 
+            let value = this.convertFromNumber dict.[K_Value] 
             let uoM = 
-                match dict.["UoM"] with
+                match dict.[K_UoM] with
                 | null -> None
-                | _ -> Some (dict.["UoM"] :?> string)
+                | _ -> Some (dict.[K_UoM] :?> string)
                 
             {Value = value; UoM = uoM}
             
@@ -92,9 +100,9 @@ module BaseConverters =
                 
                 let biometricDict = biometricObject :?> Dictionary<string, Object>
                 
-                let biometricMeasure = this.convertFromBiometricMeasure (biometricDict.["BiometricMeasure"] :?> Dictionary<string, Object>) 
-                let biometricType = biometricDict.["BiometricType"] :?> string
-                let biometricLastMod = this.convertFromTimestamp biometricDict.["LastMod"]
+                let biometricMeasure = this.convertFromBiometricMeasure (biometricDict.[K_BiometricMeasure] :?> Dictionary<string, Object>) 
+                let biometricType = biometricDict.[K_BiometricType] :?> string
+                let biometricLastMod = this.convertFromTimestamp biometricDict.[K_LastMod]
                 
                 let extractedBiometric =
                     {

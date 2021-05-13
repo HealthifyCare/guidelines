@@ -86,8 +86,7 @@ module GuidelinesGlobal =
         |> List.collect extractMedicalConditions
     
     [<Literal>]
-    let QuestionsTemplate = DATADIR + "Questions Formulation - qs.tsv"
-
+    let QuestionsTemplate = DATADIR + "Questions Formulation - Single Select.tsv"
     type QuestionsData = FSharp.Data.CsvProvider<QuestionsTemplate, "\t">
     let questionsMap = 
         QuestionsData.GetSample()
@@ -112,11 +111,11 @@ module GuidelinesGlobal =
         Array.map2 makeGuidelineData GUIDELINES GUIDELINES_INFO    
 
     [<Literal>]
-    let MultiSelectQuestionsTemplatePath = DATADIR + "MSQ_back.tsv"
+    let MultiSelectQuestionsTemplatePath = DATADIR + "Questions Formulation - MultiSelect - Backend.tsv"
     type MultiSelectQuestionShapeDataProvider = FSharp.Data.CsvProvider<MultiSelectQuestionsTemplatePath,"\t">
     let extractMSQRows (path: string) =
         let rows = MultiSelectQuestionShapeDataProvider.Load path |> fun x -> x.Rows
         rows |> Seq.toArray
         
-    let MSQ_FRONT = extractMSQRows (DATADIR + "MSQ_front.tsv")
-    let MSQ_BACK = extractMSQRows (DATADIR + "MSQ_back.tsv")
+    let MultiSelectQuestions_Frontend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Frontend.tsv")
+    let MultiSelectQuestions_Backend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Backend.tsv")

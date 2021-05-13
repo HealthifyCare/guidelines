@@ -13,16 +13,16 @@ module MultipleQuestionContent =
     let biometricRuleToMultipleQuestion questionId (biometricRules: BiometricRules list) = 
         match biometricRules with
         | [m1; m2] -> 
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -33,17 +33,17 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``; MSQ_FRONT.[idx].``Option 3``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -54,19 +54,19 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``
-                                 MSQ_FRONT.[idx].``Option 3``; MSQ_FRONT.[idx].``Option 4``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -77,21 +77,21 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4; m5]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()) &&
-                                                           (row.``Option 5`` = m5.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()) &&
+                                                           (row.``Option 5``.Trim() = m5.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``
-                                 MSQ_FRONT.[idx].``Option 3``; MSQ_FRONT.[idx].``Option 4``
-                                 MSQ_FRONT.[idx].``Option 5``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -102,22 +102,22 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4; m5; m6]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()) &&
-                                                           (row.``Option 5`` = m5.ToString()) &&
-                                                           (row.``Option 6`` = m6.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()) &&
+                                                           (row.``Option 5``.Trim() = m5.ToString()) &&
+                                                           (row.``Option 6``.Trim() = m6.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``
-                                 MSQ_FRONT.[idx].``Option 3``; MSQ_FRONT.[idx].``Option 4``
-                                 MSQ_FRONT.[idx].``Option 5``; MSQ_FRONT.[idx].``Option 6``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -128,24 +128,24 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4; m5; m6; m7]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()) &&
-                                                           (row.``Option 5`` = m5.ToString()) &&
-                                                           (row.``Option 6`` = m6.ToString()) &&
-                                                           (row.``Option 7`` = m7.ToString()))
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()) &&
+                                                           (row.``Option 5``.Trim() = m5.ToString()) &&
+                                                           (row.``Option 6``.Trim() = m6.ToString()) &&
+                                                           (row.``Option 7``.Trim() = m7.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``
-                                 MSQ_FRONT.[idx].``Option 3``; MSQ_FRONT.[idx].``Option 4``
-                                 MSQ_FRONT.[idx].``Option 5``; MSQ_FRONT.[idx].``Option 6``
-                                 MSQ_FRONT.[idx].``Option 7``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 7``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string
@@ -156,25 +156,27 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4; m5; m6; m7; m8]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()) &&
-                                                           (row.``Option 5`` = m5.ToString()) &&
-                                                           (row.``Option 6`` = m6.ToString()) &&
-                                                           (row.``Option 7`` = m7.ToString()) &&
-                                                           (row.``Option 8`` = m8.ToString()))
+            
+            
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()) &&
+                                                           (row.``Option 5``.Trim() = m5.ToString()) &&
+                                                           (row.``Option 6``.Trim() = m6.ToString()) &&
+                                                           (row.``Option 7``.Trim() = m7.ToString()) &&
+                                                           (row.``Option 8``.Trim() = m8.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MSQ_FRONT.[idx].``Question formulation``
+                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
-                SelectOptions = [MSQ_FRONT.[idx].``Option 1``; MSQ_FRONT.[idx].``Option 2``
-                                 MSQ_FRONT.[idx].``Option 3``; MSQ_FRONT.[idx].``Option 4``
-                                 MSQ_FRONT.[idx].``Option 5``; MSQ_FRONT.[idx].``Option 6``
-                                 MSQ_FRONT.[idx].``Option 7``; MSQ_FRONT.[idx].``Option 8``]
+                SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()
+                                 MultiSelectQuestions_Frontend.[idx].``Option 7``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 8``.Trim()]
                 AnswerRecipient = 
                     {
                         Id = generateRandomID() |> string

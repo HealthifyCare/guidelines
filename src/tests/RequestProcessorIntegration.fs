@@ -29,7 +29,7 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
         | Some userId -> 
             userConnector.deleteUser userId |> ignore
             
-    [<Fact>]        
+    [<Fact(Skip = "Iterating Question - Answer Flow")>]    
     let ``RequestProcessor Integration Testing - William Oanta`` () =
         
         // User After Sign Up

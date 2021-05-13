@@ -274,39 +274,45 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}
                                                 }
-                                            }
-""" 
+                                            }"""
+                                            
         let secondExpected = cleanSpace """{"Raw":{"Grade":"NA","Text":"Some Text"}}"""
+                                                  
         let thirdExpected = cleanSpace """{"Multiple":
-                                                [{"Id":"",
-                                                   "Type":"Screening",
-                                                   "Grade":"GradeA",
-                                                   "Description":"",
-                                                   "Periodicity":"OneTime",
-                                                   "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                   "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}},
-                                                 {"Id":"",
-                                                  "Type":"Behavior",
-                                                  "Grade":"GradeC",
-                                                  "Description":"",
-                                                  "Periodicity":"Every 2 Years",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}]}"""
+                                            [{"Recommendation":
+                                                {"Id":"",
+                                                 "Type":"Screening",
+                                                 "Grade":"GradeA",
+                                                 "Description":"",
+                                                 "Periodicity":"OneTime",
+                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
+                                             {"Recommendation":
+                                                {"Id":"",
+                                                "Type":"Behavior",
+                                                "Grade":"GradeC",
+                                                "Description":"",
+                                                "Periodicity":"Every 2 Years",
+                                                "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
+                                                  
         let fourthExpected = cleanSpace """{"Single":
-                                                [{"Id":"",
-                                                  "Type":"Screening",
-                                                  "Grade":"GradeA",
-                                                  "Description":"",
-                                                  "Periodicity":"OneTime",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}},
-                                                 {"Id":"",
-                                                  "Type":"Behavior",
-                                                  "Grade":"GradeC",
-                                                  "Description":"",
-                                                  "Periodicity":"Every 2 Years",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}]}"""
+                                                [{"Recommendation":
+                                                    {"Id":"",
+                                                     "Type":"Screening",
+                                                     "Grade":"GradeA",
+                                                     "Description":"",
+                                                     "Periodicity":"OneTime",
+                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
+                                                {"Recommendation":
+                                                    {"Id":"",
+                                                     "Type":"Behavior",
+                                                     "Grade":"GradeC",
+                                                     "Description":"",
+                                                     "Periodicity":"Every 2 Years",
+                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""                                                  
         
         let firstActual = cleanSpace ((toJson firstInput).ToString())
         let secondActual = cleanSpace ((toJson secondInput).ToString())
@@ -319,10 +325,10 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         writeExpected secondExpected
         writeActual secondActual
         
-        writeExpected firstExpected
+        writeExpected thirdExpected
         writeActual thirdActual
         
-        writeExpected secondExpected
+        writeExpected fourthExpected
         writeActual fourthActual
         
         Assert.Equal(firstExpected, firstActual)
@@ -391,35 +397,40 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
 """ 
         let secondInput = cleanSpace """{"Raw":{"Grade":"NA","Text":"Some Text"}}"""
         let thirdInput = cleanSpace """{"Multiple":
-                                                [{"Id":"",
-                                                   "Type":"Screening",
-                                                   "Grade":"GradeA",
-                                                   "Description":"",
-                                                   "Periodicity":"OneTime",
-                                                   "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                   "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}},
-                                                 {"Id":"",
-                                                  "Type":"Behavior",
-                                                  "Grade":"GradeC",
-                                                  "Description":"",
-                                                  "Periodicity":"Every 2 Years",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}]}"""
+                                            [{"Recommendation":
+                                                {"Id":"",
+                                                 "Type":"Screening",
+                                                 "Grade":"GradeA",
+                                                 "Description":"",
+                                                 "Periodicity":"OneTime",
+                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
+                                             {"Recommendation":
+                                                {"Id":"",
+                                                "Type":"Behavior",
+                                                "Grade":"GradeC",
+                                                "Description":"",
+                                                "Periodicity":"Every 2 Years",
+                                                "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
+                                                  
         let fourthInput = cleanSpace """{"Single":
-                                                [{"Id":"",
-                                                  "Type":"Screening",
-                                                  "Grade":"GradeA",
-                                                  "Description":"",
-                                                  "Periodicity":"OneTime",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}},
-                                                 {"Id":"",
-                                                  "Type":"Behavior",
-                                                  "Grade":"GradeC",
-                                                  "Description":"",
-                                                  "Periodicity":"Every 2 Years",
-                                                  "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                  "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}]}"""
+                                                [{"Recommendation":
+                                                    {"Id":"",
+                                                     "Type":"Screening",
+                                                     "Grade":"GradeA",
+                                                     "Description":"",
+                                                     "Periodicity":"OneTime",
+                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
+                                                {"Recommendation":
+                                                    {"Id":"",
+                                                     "Type":"Behavior",
+                                                     "Grade":"GradeC",
+                                                     "Description":"",
+                                                     "Periodicity":"Every 2 Years",
+                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
+                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
         
         let firstActual = getType firstInput
         let secondActual = getType secondInput

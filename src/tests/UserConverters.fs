@@ -12,6 +12,7 @@ open Xunit.Abstractions
 open Guidelines
 open UserConverters
 open TypesUtils
+open BaseConverters
 
 [<Trait("Category", "UnitTest")>]
 type UserToConverterTests(output: ITestOutputHelper) =
@@ -39,16 +40,16 @@ type UserToConverterTests(output: ITestOutputHelper) =
                                         LastMod = lastSeedMod};]
                
         let firstExpected = Dictionary<string, Object>( )
-        firstExpected.Add("LastMod", medicalConditionsInput.[0].LastMod)
-        firstExpected.Add("MedicalCondition", medicalConditionsInput.[0].MedicalCondition.ToString())
+        firstExpected.Add(K_LastMod, medicalConditionsInput.[0].LastMod)
+        firstExpected.Add(K_MedicalCondition, medicalConditionsInput.[0].MedicalCondition.ToString())
         
         let secondExpected = Dictionary<string, Object>( )
-        secondExpected.Add("LastMod", medicalConditionsInput.[1].LastMod)
-        secondExpected.Add("MedicalCondition", medicalConditionsInput.[1].MedicalCondition.ToString())
+        secondExpected.Add(K_LastMod, medicalConditionsInput.[1].LastMod)
+        secondExpected.Add(K_MedicalCondition, medicalConditionsInput.[1].MedicalCondition.ToString())
         
         let thirdExpected = Dictionary<string, Object>( )
-        thirdExpected.Add("LastMod", medicalConditionsInput.[2].LastMod)
-        thirdExpected.Add("MedicalCondition", medicalConditionsInput.[2].MedicalCondition.ToString())
+        thirdExpected.Add(K_LastMod, medicalConditionsInput.[2].LastMod)
+        thirdExpected.Add(K_MedicalCondition, medicalConditionsInput.[2].MedicalCondition.ToString())
         
         let firstExpectedMap = firstExpected |> dictToMap
         let secondExpectedMap= secondExpected |> dictToMap
@@ -88,16 +89,16 @@ type UserToConverterTests(output: ITestOutputHelper) =
                                                 LastMod = lastSeedMod};]
                
         let firstExpected = Dictionary<string, Object>( )
-        firstExpected.Add("LastMod", rejectedMedicalConditionsInput.[0].LastMod)
-        firstExpected.Add("RejectedMedicalCondition", rejectedMedicalConditionsInput.[0].RejectedMedicalCondition.ToString())
+        firstExpected.Add(K_LastMod, rejectedMedicalConditionsInput.[0].LastMod)
+        firstExpected.Add(K_RejectedMedicalCondition, rejectedMedicalConditionsInput.[0].RejectedMedicalCondition.ToString())
         
         let secondExpected = Dictionary<string, Object>( )
-        secondExpected.Add("LastMod", rejectedMedicalConditionsInput.[1].LastMod)
-        secondExpected.Add("RejectedMedicalCondition", rejectedMedicalConditionsInput.[1].RejectedMedicalCondition.ToString())
+        secondExpected.Add(K_LastMod, rejectedMedicalConditionsInput.[1].LastMod)
+        secondExpected.Add(K_RejectedMedicalCondition, rejectedMedicalConditionsInput.[1].RejectedMedicalCondition.ToString())
         
         let thirdExpected = Dictionary<string, Object>( )
-        thirdExpected.Add("LastMod", rejectedMedicalConditionsInput.[2].LastMod)
-        thirdExpected.Add("RejectedMedicalCondition", rejectedMedicalConditionsInput.[2].RejectedMedicalCondition.ToString())
+        thirdExpected.Add(K_LastMod, rejectedMedicalConditionsInput.[2].LastMod)
+        thirdExpected.Add(K_RejectedMedicalCondition, rejectedMedicalConditionsInput.[2].RejectedMedicalCondition.ToString())
         
         let firstExpectedMap = firstExpected |> dictToMap
         let secondExpectedMap= secondExpected |> dictToMap
@@ -132,14 +133,14 @@ type UserToConverterTests(output: ITestOutputHelper) =
                            {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastSeedMod; }]
                
         let firstExpected = Dictionary<string, Object>( )
-        firstExpected.Add("LastMod", scoresInput.[0].LastMod)
-        firstExpected.Add("ScoreMeasure", scoresInput.[0].ScoreMeasure |> float)
-        firstExpected.Add("ScoreType", scoresInput.[0].ScoreType.ToString())
+        firstExpected.Add(K_LastMod, scoresInput.[0].LastMod)
+        firstExpected.Add(K_ScoreMeasure, scoresInput.[0].ScoreMeasure |> float)
+        firstExpected.Add(K_ScoreType, scoresInput.[0].ScoreType.ToString())
         
         let secondExpected = Dictionary<string, Object>( )
-        secondExpected.Add("LastMod", scoresInput.[1].LastMod)
-        secondExpected.Add("ScoreMeasure", scoresInput.[1].ScoreMeasure |> float)
-        secondExpected.Add("ScoreType", scoresInput.[1].ScoreType.ToString())
+        secondExpected.Add(K_LastMod, scoresInput.[1].LastMod)
+        secondExpected.Add(K_ScoreMeasure, scoresInput.[1].ScoreMeasure |> float)
+        secondExpected.Add(K_ScoreType, scoresInput.[1].ScoreType.ToString())
         
         let firstExpectedMap = firstExpected |> dictToMap
         let secondExpectedMap= secondExpected |> dictToMap
@@ -181,16 +182,16 @@ type UserFromConverterTests(output: ITestOutputHelper) =
                                 LastMod = lastSeedMod};]
         
         let firstInput = Dictionary<string, Object>( )
-        firstInput.Add("LastMod", expectedOutput.[0].LastMod)
-        firstInput.Add("MedicalCondition", expectedOutput.[0].MedicalCondition.ToString())
+        firstInput.Add(K_LastMod, expectedOutput.[0].LastMod)
+        firstInput.Add(K_MedicalCondition, expectedOutput.[0].MedicalCondition.ToString())
         
         let secondInput = Dictionary<string, Object>( )
-        secondInput.Add("LastMod", expectedOutput.[1].LastMod)
-        secondInput.Add("MedicalCondition", expectedOutput.[1].MedicalCondition.ToString())
+        secondInput.Add(K_LastMod, expectedOutput.[1].LastMod)
+        secondInput.Add(K_MedicalCondition, expectedOutput.[1].MedicalCondition.ToString())
         
         let thirdInput = Dictionary<string, Object>( )
-        thirdInput.Add("LastMod", expectedOutput.[2].LastMod)
-        thirdInput.Add("MedicalCondition", expectedOutput.[2].MedicalCondition.ToString())
+        thirdInput.Add(K_LastMod, expectedOutput.[2].LastMod)
+        thirdInput.Add(K_MedicalCondition, expectedOutput.[2].MedicalCondition.ToString())
         
         let actualOutput = userFromConverter.convertFromMedicalConditions [firstInput :> Object; secondInput :> Object; thirdInput :> Object;]
         
@@ -223,16 +224,16 @@ type UserFromConverterTests(output: ITestOutputHelper) =
                                                 LastMod = lastSeedMod};]
                
         let firstInput = Dictionary<string, Object>( )
-        firstInput.Add("LastMod", expectedOutput.[0].LastMod)
-        firstInput.Add("RejectedMedicalCondition", expectedOutput.[0].RejectedMedicalCondition.ToString())
+        firstInput.Add(K_LastMod, expectedOutput.[0].LastMod)
+        firstInput.Add(K_RejectedMedicalCondition, expectedOutput.[0].RejectedMedicalCondition.ToString())
         
         let secondInput = Dictionary<string, Object>( )
-        secondInput.Add("LastMod", expectedOutput.[1].LastMod)
-        secondInput.Add("RejectedMedicalCondition", expectedOutput.[1].RejectedMedicalCondition.ToString())
+        secondInput.Add(K_LastMod, expectedOutput.[1].LastMod)
+        secondInput.Add(K_RejectedMedicalCondition, expectedOutput.[1].RejectedMedicalCondition.ToString())
         
         let thirdInput = Dictionary<string, Object>( )
-        thirdInput.Add("LastMod", expectedOutput.[2].LastMod)
-        thirdInput.Add("RejectedMedicalCondition", expectedOutput.[2].RejectedMedicalCondition.ToString())
+        thirdInput.Add(K_LastMod, expectedOutput.[2].LastMod)
+        thirdInput.Add(K_RejectedMedicalCondition, expectedOutput.[2].RejectedMedicalCondition.ToString())
         
         let actualOutput = userFromConverter.convertFromRejectedMedicalConditions [firstInput :> Object; secondInput :> Object; thirdInput :> Object;]
         
@@ -259,14 +260,14 @@ type UserFromConverterTests(output: ITestOutputHelper) =
                            {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastSeedMod; }]
                
         let firstInput = Dictionary<string, Object>( )
-        firstInput.Add("LastMod", expectedOutput.[0].LastMod)
-        firstInput.Add("ScoreMeasure", expectedOutput.[0].ScoreMeasure |> float)
-        firstInput.Add("ScoreType", expectedOutput.[0].ScoreType.ToString())
+        firstInput.Add(K_LastMod, expectedOutput.[0].LastMod)
+        firstInput.Add(K_ScoreMeasure, expectedOutput.[0].ScoreMeasure |> float)
+        firstInput.Add(K_ScoreType, expectedOutput.[0].ScoreType.ToString())
         
         let secondInput = Dictionary<string, Object>( )
-        secondInput.Add("LastMod", expectedOutput.[1].LastMod)
-        secondInput.Add("ScoreMeasure", expectedOutput.[1].ScoreMeasure |> float)
-        secondInput.Add("ScoreType", expectedOutput.[1].ScoreType.ToString())
+        secondInput.Add(K_LastMod, expectedOutput.[1].LastMod)
+        secondInput.Add(K_ScoreMeasure, expectedOutput.[1].ScoreMeasure |> float)
+        secondInput.Add(K_ScoreType, expectedOutput.[1].ScoreType.ToString())
 
         let actualOutput = userFromConverter.convertFromScores [firstInput :> Object; secondInput :> Object; ]
 
@@ -349,19 +350,19 @@ type UserConverterTests(output: ITestOutputHelper) =
     
     let buildTestUserDict() =
         let userDict = Dictionary<string, Object>( )
-        userDict.Add("diLastProcessedGuidelineId",  int64(testUser.LastProcessedGuidelineId))
-        userDict.Add("diLastMod", tc.convertToTimestamp testUser.LastMod)
-        userDict.Add("diRoadmapStatus", testUser.RoadmapStatus.ToString())
-        userDict.Add("hiBiometrics", tc.convertToBiometrics testUser.Biometrics)
-        userDict.Add("hiHeight", tc.convertToBiometricMeasure testUser.Height)
-        userDict.Add("hiMedicalConditions", tc.convertToMedicalConditions testUser.MedicalConditions)
-        userDict.Add("hiRejectedMedicalConditions", tc.convertToRejectedMedicalConditions testUser.RejectedMedicalConditions)
-        userDict.Add("hiScores", tc.convertToScores testUser.Scores)
-        userDict.Add("hiWeight", tc.convertToBiometricMeasure testUser.Weight)
-        userDict.Add("piDateOfBirth", tc.convertToTimestamp (DateTimeOffset(testUser.DateBirth).ToUnixTimeSeconds()))
-        userDict.Add("piSexAtBirth", testUser.Sex.ToString())
-        userDict.Add("piCountry", testUser.Country)
-        userDict.Add("uid", testUser.Id)
+        userDict.Add(K_LastProcessedGuidelineId,  int64(testUser.LastProcessedGuidelineId))
+        userDict.Add(K_LastMod, tc.convertToTimestamp testUser.LastMod)
+        userDict.Add(K_RoadmapStatus, testUser.RoadmapStatus.ToString())
+        userDict.Add(K_Biometrics, tc.convertToBiometrics testUser.Biometrics)
+        userDict.Add(K_Height, tc.convertToBiometricMeasure testUser.Height)
+        userDict.Add(K_MedicalConditions, tc.convertToMedicalConditions testUser.MedicalConditions)
+        userDict.Add(K_RejectedMedicalConditions, tc.convertToRejectedMedicalConditions testUser.RejectedMedicalConditions)
+        userDict.Add(K_Scores, tc.convertToScores testUser.Scores)
+        userDict.Add(K_Weight, tc.convertToBiometricMeasure testUser.Weight)
+        userDict.Add(K_DateOfBirth, tc.convertToTimestamp (DateTimeOffset(testUser.DateBirth).ToUnixTimeSeconds()))
+        userDict.Add(K_SexAtBirth, testUser.Sex.ToString())
+        userDict.Add(K_Country, testUser.Country)
+        userDict.Add(K_Id, testUser.Id)
         
         userDict
     
@@ -370,18 +371,18 @@ type UserConverterTests(output: ITestOutputHelper) =
         
         // 0. HELPER FUNCTIONS
         let prepareUserForAssertion (userDict:Dictionary<string, Object>) =
-            let weightMap = userDict.["hiWeight"] :?> Dictionary<string, Object> |> dictToMap
-            let heightMap = userDict.["hiHeight"] :?> Dictionary<string, Object> |> dictToMap
-            let medicalConditions = userDict.["hiMedicalConditions"] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
-            let rejectedMedicalConditions = userDict.["hiRejectedMedicalConditions"] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
-            let scores = userDict.["hiScores"] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
-            let biometrics = userDict.["hiBiometrics"] :?> Dictionary<string, Object> list |> Seq.toList
+            let weightMap = userDict.[K_Weight] :?> Dictionary<string, Object> |> dictToMap
+            let heightMap = userDict.[K_Height] :?> Dictionary<string, Object> |> dictToMap
+            let medicalConditions = userDict.[K_MedicalConditions] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
+            let rejectedMedicalConditions = userDict.[K_RejectedMedicalConditions] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
+            let scores = userDict.[K_Scores] :?> Dictionary<string, Object> list |> Seq.toList |> List.map dictToMap
+            let biometrics = userDict.[K_Biometrics] :?> Dictionary<string, Object> list |> Seq.toList
             
             weightMap, heightMap, medicalConditions, rejectedMedicalConditions, scores, biometrics
             
         let prepareBiometricForAssertion (biometric:Dictionary<string, Object>) =
-            let expectedBiometricMeasure = biometric.["BiometricMeasure"] :?> Dictionary<string, Object> 
-            biometric.["BiometricMeasure"] <- "BiometricMeasureTestValue"
+            let expectedBiometricMeasure = biometric.[K_BiometricMeasure] :?> Dictionary<string, Object> 
+            biometric.[K_BiometricMeasure] <- "BiometricMeasureTestValue"
             
             biometric |> dictToMap, expectedBiometricMeasure |> dictToMap
             
@@ -429,14 +430,14 @@ type UserConverterTests(output: ITestOutputHelper) =
         writeActual actualBiometrics
         
         // 5. ASSERTS: Question, Validations, and Answered Recipient
-        Assert.Equal(actualUser.["diLastProcessedGuidelineId"], expectedUser.["diLastProcessedGuidelineId"])
-        Assert.Equal(actualUser.["uid"], expectedUser.["uid"])
-        Assert.Equal(actualUser.["piCountry"], expectedUser.["piCountry"])
-        Assert.Equal(actualUser.["piSexAtBirth"], expectedUser.["piSexAtBirth"])
-        Assert.Equal(actualUser.["diRoadmapStatus"], expectedUser.["diRoadmapStatus"])
-        Assert.Equal(actualUser.["piDateOfBirth"], expectedUser.["piDateOfBirth"])
-        Assert.Equal(actualUser.["diLastMod"], expectedUser.["diLastMod"])
-        Assert.Equal(actualUser.["piDateOfBirth"], expectedUser.["piDateOfBirth"])
+        Assert.Equal(actualUser.[K_LastProcessedGuidelineId], expectedUser.[K_LastProcessedGuidelineId])
+        Assert.Equal(actualUser.[K_Id], expectedUser.[K_Id])
+        Assert.Equal(actualUser.[K_Country], expectedUser.[K_Country])
+        Assert.Equal(actualUser.[K_SexAtBirth], expectedUser.[K_SexAtBirth])
+        Assert.Equal(actualUser.[K_RoadmapStatus], expectedUser.[K_RoadmapStatus])
+        Assert.Equal(actualUser.[K_DateOfBirth], expectedUser.[K_DateOfBirth])
+        Assert.Equal(actualUser.[K_LastMod], expectedUser.[K_LastMod])
+        Assert.Equal(actualUser.[K_DateOfBirth], expectedUser.[K_DateOfBirth])
         
         Assert.Equal(actualWeightMap, expectedWeightMap, MapComparator())
         Assert.Equal(actualHeightMap, expectedHeightMap, MapComparator())
@@ -471,10 +472,10 @@ type UserConverterTests(output: ITestOutputHelper) =
 
         let inputUser = buildTestUserDict()
         
-        inputUser.["hiMedicalConditions"] <-  List (inputUser.["hiMedicalConditions"] :?> List<Dictionary<string, Object>>  |> List.map (fun d -> d :> Object)) 
-        inputUser.["hiRejectedMedicalConditions"] <- List (inputUser.["hiRejectedMedicalConditions"] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
-        inputUser.["hiScores"] <- List (inputUser.["hiScores"] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
-        inputUser.["hiBiometrics"] <- List (inputUser.["hiBiometrics"] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
+        inputUser.[K_MedicalConditions] <-  List (inputUser.[K_MedicalConditions] :?> List<Dictionary<string, Object>>  |> List.map (fun d -> d :> Object)) 
+        inputUser.[K_RejectedMedicalConditions] <- List (inputUser.[K_RejectedMedicalConditions] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
+        inputUser.[K_Scores] <- List (inputUser.[K_Scores] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
+        inputUser.[K_Biometrics] <- List (inputUser.[K_Biometrics] :?> List<Dictionary<string, Object>>   |> List.map (fun d -> d :> Object))
         
         let actualUser = userConverter.fromFirestore inputUser
             
