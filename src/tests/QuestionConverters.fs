@@ -152,7 +152,8 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - SimpleQuestionToConverter.convertToAnswerRecipient`` () =
         
-        let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
+        let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj"
+                               QuestionTitle = "QuestionTitle"
                                QuestionType = YesNo;
                                QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""}
                                AnswerType = AnswerType.Bool;
@@ -304,6 +305,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         dict |> Seq.map (|KeyValue|) |> Map.ofSeq
         
     let testQuestion = { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
+                        QuestionTitle = "QuestionTitle";
                        QuestionType = YesNo;
                        QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
                        AnswerType = AnswerType.Bool;
@@ -341,6 +343,7 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         
         let testQuestionDict = Dictionary<string, Object>( )
         testQuestionDict.Add(K_Id, testQuestion.Id)
+        testQuestionDict.Add(K_QuestionTitle, testQuestion.QuestionTitle)
         testQuestionDict.Add(K_QuestionType, testQuestion.QuestionType.ToString())
         testQuestionDict.Add(K_QuestionContent, testQuestionContent)
         testQuestionDict.Add(K_AnswerType, testQuestion.AnswerType.ToString())

@@ -92,7 +92,7 @@ module GuidelinesGlobal =
         QuestionsData.GetSample()
         |> fun x -> x.Rows
         |> Seq.toList
-        |> List.map (fun row -> row.Content, (row.Question, row.Explanation))
+        |> List.map (fun row -> row.Content, (row.Title, row.Question, row.Explanation))
         |> Map.ofList
     
     let QUESTIONS = 

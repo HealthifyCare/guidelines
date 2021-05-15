@@ -17,6 +17,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 2``.Trim() = m2.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""};
                 AnswerType = AnswerType.Count
@@ -38,6 +39,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 3``.Trim() = m3.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
@@ -60,6 +62,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 4``.Trim() = m4.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
@@ -84,6 +87,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 5``.Trim() = m5.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
@@ -110,6 +114,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 6``.Trim() = m6.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
@@ -137,6 +142,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 7``.Trim() = m7.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
@@ -168,6 +174,7 @@ module MultipleQuestionContent =
                                                            (row.``Option 8``.Trim() = m8.ToString()))
             {
                 Id = questionId
+                QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count

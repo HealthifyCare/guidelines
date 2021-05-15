@@ -906,7 +906,8 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
     let ``Testing - SimpleQuestion.ToJson`` () =
         
         let firstQuestion = {
-          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM"
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -924,6 +925,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -941,6 +943,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let inputs = [firstQuestion; secondQuestion]
         let expected = ["""{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                            "QuestionTitle":"QuestionTitle",
                             "QuestionType":"YesNo",
                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"Bool",
@@ -953,6 +956,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "Content":{"NA":""},
                                                "UoM":"kg"}}""";
                         """{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                            "QuestionTitle":"QuestionTitle",
                             "QuestionType":"MultipleSelect",
                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"MultipleSelect",
@@ -981,6 +985,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Error e -> failwith (e.ToString())
         
         let inputs = ["""{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                            "QuestionTitle":"QuestionTitle",
                             "QuestionType":"YesNo",
                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"Bool",
@@ -993,6 +998,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "Content":{"NA":""},
                                                "UoM":"kg"}}""";
                         """{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                            "QuestionTitle":"QuestionTitle",
                             "QuestionType":"MultipleSelect",
                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"MultipleSelect",
@@ -1007,6 +1013,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1024,6 +1031,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1053,7 +1061,8 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
     let ``Testing - ComplexQuestion.ToJson`` () =
         
         let firstQuestion = {
-          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM"
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1070,7 +1079,8 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         }
         
         let secondQuestion = {
-          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM"
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1087,6 +1097,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         }
         
         let input = { Id = "ComplexId";
+                      QuestionTitle = "QuestionTitle";
                        DecisionId = "DecisionId";
                        QuestionType = QuestionType.Count;
                        Content = "Content";
@@ -1094,11 +1105,13 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                      }
         
         let expected = cleanSpace """{"Id":"ComplexId",
+                                       "QuestionTitle":"QuestionTitle",
                                        "DecisionId":"DecisionId",
                                        "QuestionType":"Count",
                                        "Content":"Content",
                                        "SubQuestions":[
                                            {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                           "QuestionTitle":"QuestionTitle",
                                             "QuestionType":"YesNo",
                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"Bool",
@@ -1110,6 +1123,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                 "Content":{"NA":""},
                                                                 "UoM":"kg"}},
                                             {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                            "QuestionTitle":"QuestionTitle",
                                             "QuestionType":"MultipleSelect",
                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"MultipleSelect",
@@ -1138,11 +1152,13 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Error e -> failwith (e.ToString())
         
         let input = cleanSpace """{"Id":"ComplexId",
+                                       "QuestionTitle":"QuestionTitle",
                                        "DecisionId":"DecisionId",
                                        "QuestionType":"Count",
                                        "Content":"Content",
                                        "SubQuestions":[
                                            {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                           "QuestionTitle":"QuestionTitle",
                                             "QuestionType":"YesNo",
                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"Bool",
@@ -1154,6 +1170,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                 "Content":{"NA":""},
                                                                 "UoM":"kg"}},
                                             {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                            "QuestionTitle":"QuestionTitle",
                                             "QuestionType":"MultipleSelect",
                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"MultipleSelect",
@@ -1168,6 +1185,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1185,6 +1203,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1201,6 +1220,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         }        
         
         let expected = { Id = "ComplexId";
+                         QuestionTitle = "QuestionTitle"
                          DecisionId = "DecisionId";
                          QuestionType = QuestionType.Count;
                          Content = "Content";
@@ -1219,6 +1239,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1236,6 +1257,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1252,6 +1274,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         }
         
         let complexQuestion = { Id = "ComplexId";
+                       QuestionTitle = "QuestionTitle";
                        DecisionId = "DecisionId";
                        QuestionType = QuestionType.Count;
                        Content = "Content";
@@ -1263,6 +1286,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let expected = ["""{"SimpleQuestion":
                                {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                               "QuestionTitle":"QuestionTitle",
                                 "QuestionType":"YesNo",
                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"Bool",
@@ -1277,6 +1301,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                     }""";
                         """{"SimpleQuestion":
                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                "QuestionTitle":"QuestionTitle",
                                 "QuestionType":"MultipleSelect",
                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"MultipleSelect",
@@ -1290,10 +1315,12 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                     "UoM":"NA"}}}""";
                         """{"ComplexQuestion":
                                 {"Id":"ComplexId",
+                                "QuestionTitle":"QuestionTitle",
                                 "DecisionId":"DecisionId",
                                 "QuestionType":"Count",
                                 "Content":"Content",
                                 "SubQuestions":[{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                "QuestionTitle":"QuestionTitle",
                                                  "QuestionType":"YesNo",
                                                  "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                  "AnswerType":"Bool",
@@ -1306,6 +1333,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                     "Content":{"NA":""},
                                                                     "UoM":"kg"}},
                                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                "QuestionTitle":"QuestionTitle",
                                                 "QuestionType":"MultipleSelect",
                                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                 "AnswerType":"MultipleSelect",
@@ -1334,6 +1362,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let inputs = ["""{"SimpleQuestion":
                                {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                "QuestionTitle":"QuestionTitle",
                                 "QuestionType":"YesNo",
                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"Bool",
@@ -1348,6 +1377,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                     }""";
                         """{"SimpleQuestion":
                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                "QuestionTitle":"QuestionTitle",
                                 "QuestionType":"MultipleSelect",
                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"MultipleSelect",
@@ -1361,10 +1391,12 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                     "UoM":"NA"}}}""";
                         """{"ComplexQuestion":
                                 {"Id":"ComplexId",
+                                "QuestionTitle":"QuestionTitle",
                                 "DecisionId":"DecisionId",
                                 "QuestionType":"Count",
                                 "Content":"Content",
                                 "SubQuestions":[{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                 "QuestionTitle":"QuestionTitle",
                                                  "QuestionType":"YesNo",
                                                  "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                  "AnswerType":"Bool",
@@ -1377,6 +1409,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                     "Content":{"NA":""},
                                                                     "UoM":"kg"}},
                                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                "QuestionTitle":"QuestionTitle",
                                                 "QuestionType":"MultipleSelect",
                                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                 "AnswerType":"MultipleSelect",
@@ -1390,6 +1423,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1407,6 +1441,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1424,6 +1459,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let complexQuestion = { Id = "ComplexId";
                DecisionId = "DecisionId";
+               QuestionTitle = "QuestionTitle";
                QuestionType = QuestionType.Count;
                Content = "Content";
                SubQuestions = [firstQuestion; secondQuestion]
@@ -1443,6 +1479,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1460,6 +1497,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1496,6 +1534,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let expected = cleanSpace """{"QuestionId":"ComplexId",
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                       "QuestionTitle":"QuestionTitle",
                                        "QuestionType":"YesNo",
                                        "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
@@ -1536,6 +1575,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let input = cleanSpace """{"QuestionId":"ComplexId",
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                       "QuestionTitle":"QuestionTitle",
                                        "QuestionType":"YesNo",
                                        "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
@@ -1560,6 +1600,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1577,6 +1618,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1783,6 +1825,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -1800,6 +1843,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.MultipleSelect;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
@@ -1875,6 +1919,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                             "QuestionsStore":[{"QuestionId":"ComplexId",
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                            "QuestionTitle":"QuestionTitle",
                                                             "QuestionType":"YesNo",
                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
@@ -1898,6 +1943,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                 {"QuestionId":"ComplexId",
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                             "QuestionTitle":"QuestionTitle",
                                                              "QuestionType":"YesNo",
                                                              "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
@@ -1956,6 +2002,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                             "QuestionsStore":[{"QuestionId":"ComplexId",
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                            "QuestionTitle":"QuestionTitle",
                                                             "QuestionType":"YesNo",
                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
@@ -1979,6 +2026,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                 {"QuestionId":"ComplexId",
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                             "QuestionTitle":"QuestionTitle",
                                                              "QuestionType":"YesNo",
                                                              "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
@@ -2011,6 +2059,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -2603,7 +2652,8 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
     let ``Testing - NextQuestionPayload.ToJson`` () =
         
         let firstQuestion = {
-          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM"
+          QuestionTitle = "QuestionTitle"
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
@@ -2691,6 +2741,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let expected = cleanSpace """{"NextQuestionStore":{"QuestionId":"ComplexId",
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                       "QuestionTitle":"QuestionTitle",
                                        "QuestionType":"YesNo",
                                        "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
@@ -2725,6 +2776,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                             "QuestionsStore":[{"QuestionId":"ComplexId",
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                            "QuestionTitle":"QuestionTitle",
                                                             "QuestionType":"YesNo",
                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
@@ -2748,6 +2800,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                 {"QuestionId":"ComplexId",
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                             "QuestionTitle":"QuestionTitle",
                                                              "QuestionType":"YesNo",
                                                              "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
@@ -2796,6 +2849,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let input = cleanSpace """{"NextQuestionStore":{"QuestionId":"ComplexId",
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                       "QuestionTitle":"QuestionTitle",
                                        "QuestionType":"YesNo",
                                        "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
@@ -2830,6 +2884,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                             "QuestionsStore":[{"QuestionId":"ComplexId",
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                            "QuestionTitle":"QuestionTitle",
                                                             "QuestionType":"YesNo",
                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
@@ -2853,6 +2908,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                 {"QuestionId":"ComplexId",
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
+                                                             "QuestionTitle":"QuestionTitle",
                                                              "QuestionType":"YesNo",
                                                              "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
@@ -2885,6 +2941,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
+          QuestionTitle = "QuestionTitle";
           QuestionType = QuestionType.YesNo;
           QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;

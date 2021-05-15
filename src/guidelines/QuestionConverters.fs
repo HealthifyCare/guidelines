@@ -15,6 +15,7 @@ module QuestionConverters =
     
     let K_Min = "Min"
     let K_Max = "Max"
+    let K_QuestionTitle = "QuestionTitle"
     let K_QuestionContent = "QuestionContent"
     let K_Content = "Content"
     let K_Explanation = "Explanation"
@@ -169,6 +170,7 @@ module QuestionConverters =
                 
                 let convertedQuestion = Dictionary<string, Object>( )
                 convertedQuestion.Add(K_Id, simpleQuestion.Id)
+                convertedQuestion.Add(K_QuestionTitle, simpleQuestion.QuestionTitle)
                 convertedQuestion.Add(K_QuestionType, simpleQuestion.QuestionType.ToString())
                 convertedQuestion.Add(K_QuestionContent, (this.tc.convertToQuestionContent simpleQuestion.QuestionContent))
                 convertedQuestion.Add(K_AnswerType, simpleQuestion.AnswerType.ToString())
@@ -191,6 +193,7 @@ module QuestionConverters =
                     let questionContentDict = dict.[K_QuestionContent] :?> Dictionary<string, Object>
                     
                     let id = dict.[K_Id] :?> string
+                    let questionTitle = dict.[K_QuestionTitle] :?> string
                     let questionType = QuestionType.FromString(dict.[K_QuestionType] :?> string)
                     let questionContent = this.fc.convertFromQuestionContent(questionContentDict)
                     let answerType = AnswerType.FromString(dict.[K_AnswerType] :?> string)
@@ -202,6 +205,7 @@ module QuestionConverters =
                     
                     {
                         Id = id
+                        QuestionTitle = questionTitle
                         QuestionType = questionType
                         QuestionContent = questionContent
                         AnswerType = answerType

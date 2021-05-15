@@ -51,7 +51,7 @@ type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
         let inputICD = ["E10"; "Z80.3"]
         let inputDecription = ["bambam"; "Family history of malignant neoplasm of breast"]
         
-        let actualResult = List. map2 contentMedicalConditionICD inputICD inputDecription
+        let actualResult = List. map2 getContentMedicalConditionICD inputICD inputDecription
 
         let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
                               {Content = "Has any of your first-degree relatives been diagnosed with breast cancer?"; Explanation = "First-degree relatives include parent, child, or sibling."}]
@@ -65,7 +65,7 @@ type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
         
         let inputDecription = ["bambam"; "family history of peritoneal cancer"]
         
-        let actualResult = List.map contentMedicalConditionOther inputDecription
+        let actualResult = List.map getContentMedicalConditionOther inputDecription
 
         let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
                               {Content = "Has any of your first-degree relatives suffered from peritoneal cancer?"; Explanation = ""}]

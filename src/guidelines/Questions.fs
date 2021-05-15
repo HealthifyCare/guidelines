@@ -158,6 +158,7 @@ module Questions =
     
     type SimpleQuestion = {        
         Id: string
+        QuestionTitle: string
         QuestionType: QuestionType
         QuestionContent: QuestionContent
         AnswerType: AnswerType
@@ -167,9 +168,10 @@ module Questions =
         AnswerRecipient: Answer
     } with
         static member JsonObjCodec =
-            fun id qt qc at vi uom so ans -> { 
-                Id = id                 
-                QuestionType = qt |> QuestionType.FromString
+            fun id qt qty qc at vi uom so ans -> { 
+                Id = id
+                QuestionTitle = qt
+                QuestionType = qty |> QuestionType.FromString
                 QuestionContent = qc 
                 AnswerType = at |> AnswerType.FromString
                 Validation = vi 
@@ -178,6 +180,7 @@ module Questions =
                 AnswerRecipient = ans
             }
             <!> jreq "Id" (Some << fun x -> x.Id)          
+            <*> jreq "QuestionTitle"  (Some << fun x -> string x.QuestionTitle)
             <*> jreq "QuestionType"  (Some << fun x -> string x.QuestionType)
             <*> jreq "QuestionContent" (Some << fun x -> x.QuestionContent)
             <*> jreq "AnswerType" (Some << fun x -> string x.AnswerType)
@@ -188,20 +191,23 @@ module Questions =
 
     type ComplexQuestion = {
         Id: string
+        QuestionTitle: string
         DecisionId: string
         QuestionType: QuestionType
         Content: string
         SubQuestions: SimpleQuestion list
     } with
         static member JsonObjCodec =
-            fun id di qt co sq -> {
+            fun id qt di qty co sq -> {
                 Id = id
+                QuestionTitle = qt
                 DecisionId = di
-                QuestionType = qt |> QuestionType.FromString
+                QuestionType = qty |> QuestionType.FromString
                 Content = co
                 SubQuestions = sq
             }
             <!> jreq "Id" (Some << fun x -> x.Id)
+            <*> jreq "QuestionTitle" (Some << fun x -> x.QuestionTitle)
             <*> jreq "DecisionId" (Some << fun x -> x.DecisionId)
             <*> jreq "QuestionType" (Some << fun x -> x.QuestionType |> string)
             <*> jreq "Content" (Some << fun x -> x.Content)
