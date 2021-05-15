@@ -15,7 +15,9 @@ module QuestionConverters =
     
     let K_Min = "Min"
     let K_Max = "Max"
+    let K_QuestionContent = "QuestionContent"
     let K_Content = "Content"
+    let K_Explanation = "Explanation"
     let K_SourceQuestionId = "SourceQuestionId"
     let K_SourceGuidelineId = "SourceGuidelineId"
     let K_BiometricRules = "BiometricRules"
@@ -69,6 +71,14 @@ module QuestionConverters =
             convertedAnswer.Add(K_UoM, rawUoM)
             
             convertedAnswer
+            
+        member this.convertToQuestionContent (questionContent: QuestionContent) =
+            
+            let convertedQuestionContent = Dictionary<string, Object>( )
+            convertedQuestionContent.Add(K_Content, questionContent.Content)
+            convertedQuestionContent.Add(K_Explanation, questionContent.Explanation)
+            
+            convertedQuestionContent
         
     type SimpleQuestionFromConverter() =
         inherit BaseFromConverter()
@@ -115,7 +125,13 @@ module QuestionConverters =
         member this.convertFromAnswerUoM(uomRaw: Object) =   
             match uomRaw with
             | null -> None
-            | _ -> Some (uomRaw :?> string)  
+            | _ -> Some (uomRaw :?> string)
+            
+        member this.convertFromQuestionContent (dict:Dictionary<string, Object>) =
+            let content = dict.[K_Content] :?> string
+            let explanation = dict.[K_Explanation] :?> string
+            
+            {Content = content; Explanation = explanation}
 
     type SimpleQuestionConverter() =
         
@@ -154,7 +170,7 @@ module QuestionConverters =
                 let convertedQuestion = Dictionary<string, Object>( )
                 convertedQuestion.Add(K_Id, simpleQuestion.Id)
                 convertedQuestion.Add(K_QuestionType, simpleQuestion.QuestionType.ToString())
-                convertedQuestion.Add(K_Content, simpleQuestion.Content)
+                convertedQuestion.Add(K_QuestionContent, (this.tc.convertToQuestionContent simpleQuestion.QuestionContent))
                 convertedQuestion.Add(K_AnswerType, simpleQuestion.AnswerType.ToString())
                 convertedQuestion.Add(K_UoMs, simpleQuestion.UoMs)
                 convertedQuestion.Add(K_SelectOptions, simpleQuestion.SelectOptions)
@@ -172,10 +188,11 @@ module QuestionConverters =
                     let uoms = dict.[K_UoMs] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
                     let selectOptions = dict.[K_SelectOptions] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> m :?> string)
                     let answerRecipient = dict.[K_AnswerRecipient] :?> Dictionary<string, Object>
+                    let questionContentDict = dict.[K_QuestionContent] :?> Dictionary<string, Object>
                     
                     let id = dict.[K_Id] :?> string
                     let questionType = QuestionType.FromString(dict.[K_QuestionType] :?> string)
-                    let content = dict.[K_Content] :?> string
+                    let questionContent = this.fc.convertFromQuestionContent(questionContentDict)
                     let answerType = AnswerType.FromString(dict.[K_AnswerType] :?> string)
                     let validation = this.fc.convertFromValidation validations
                     let answerId = answerRecipient.[K_Id] :?> string
@@ -186,7 +203,7 @@ module QuestionConverters =
                     {
                         Id = id
                         QuestionType = questionType
-                        Content = content
+                        QuestionContent = questionContent
                         AnswerType = answerType
                         Validation = validation
                         UoMs = uoms

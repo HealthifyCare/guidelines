@@ -144,11 +144,22 @@ module Questions =
             <*> jreq "Content" (Some << fun x -> x.Content)
             <*> jreq "UoM" (Some << fun x -> if x.UoM.IsNone then "NA" else x.UoM.Value)
 
+    type QuestionContent = {
+        Content: string
+        Explanation: string
+    } with
+        static member JsonObjCodec =
+            fun content explanation -> {
+                Content = content
+                Explanation = explanation
+            }
+            <!> jreq "Content" (Some << fun x -> x.Content)
+            <*> jreq "Explanation" (Some << fun x -> x.Explanation)
     
     type SimpleQuestion = {        
         Id: string
         QuestionType: QuestionType
-        Content: string
+        QuestionContent: QuestionContent
         AnswerType: AnswerType
         Validation: Interval list
         UoMs: string list
@@ -156,10 +167,10 @@ module Questions =
         AnswerRecipient: Answer
     } with
         static member JsonObjCodec =
-            fun id qt co at vi uom so ans -> { 
+            fun id qt qc at vi uom so ans -> { 
                 Id = id                 
                 QuestionType = qt |> QuestionType.FromString
-                Content = co 
+                QuestionContent = qc 
                 AnswerType = at |> AnswerType.FromString
                 Validation = vi 
                 UoMs = uom
@@ -168,7 +179,7 @@ module Questions =
             }
             <!> jreq "Id" (Some << fun x -> x.Id)          
             <*> jreq "QuestionType"  (Some << fun x -> string x.QuestionType)
-            <*> jreq "Content" (Some << fun x -> x.Content)
+            <*> jreq "QuestionContent" (Some << fun x -> x.QuestionContent)
             <*> jreq "AnswerType" (Some << fun x -> string x.AnswerType)
             <*> jreq "Validation" (Some << fun x -> x.Validation)
             <*> jreq "UoMs" (Some << fun v -> v.UoMs)

@@ -18,7 +18,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""};
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -39,7 +39,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -61,7 +61,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -85,7 +85,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -111,7 +111,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -138,7 +138,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []
@@ -169,7 +169,7 @@ module MultipleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect
-                Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``
+                QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
                 AnswerType = AnswerType.Count
                 Validation = []
                 UoMs = []

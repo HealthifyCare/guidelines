@@ -63,7 +63,7 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
                     None
             
             let answerString =
-                match questionStore.Question.Content with
+                match questionStore.Question.QuestionContent.Content with
                 | ConditionPhrase "Ever smoker" content -> "Bool true"
                 | ConditionPhrase "Pregnant state, incidental" content -> "Bool false"
                 | ConditionPhrase "Essential (primary ) hypertension" content-> "Bool true"

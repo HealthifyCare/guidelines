@@ -908,7 +908,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition: Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -925,7 +925,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -942,7 +942,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let inputs = [firstQuestion; secondQuestion]
         let expected = ["""{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                             "QuestionType":"YesNo",
-                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"Bool",
                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                             "UoMs":["kg","lbs"],
@@ -954,7 +954,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "UoM":"kg"}}""";
                         """{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                             "QuestionType":"MultipleSelect",
-                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"MultipleSelect",
                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                             "UoMs":["kg","lbs"],
@@ -982,7 +982,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let inputs = ["""{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                             "QuestionType":"YesNo",
-                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"Bool",
                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                             "UoMs":["kg","lbs"],
@@ -994,7 +994,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "UoM":"kg"}}""";
                         """{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                             "QuestionType":"MultipleSelect",
-                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                             "AnswerType":"MultipleSelect",
                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                             "UoMs":["kg","lbs"],
@@ -1008,7 +1008,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1025,7 +1025,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1055,7 +1055,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition: Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1072,7 +1072,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1100,7 +1100,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                        "SubQuestions":[
                                            {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                             "QuestionType":"YesNo",
-                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"Bool",
                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                             "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -1111,7 +1111,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                 "UoM":"kg"}},
                                             {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                             "QuestionType":"MultipleSelect",
-                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"MultipleSelect",
                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                             "UoMs":["kg","lbs"],
@@ -1144,7 +1144,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                        "SubQuestions":[
                                            {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                             "QuestionType":"YesNo",
-                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"Bool",
                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                             "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -1155,7 +1155,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                 "UoM":"kg"}},
                                             {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                             "QuestionType":"MultipleSelect",
-                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                             "AnswerType":"MultipleSelect",
                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                             "UoMs":["kg","lbs"],
@@ -1169,7 +1169,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1186,7 +1186,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1220,7 +1220,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition: Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1237,7 +1237,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1264,7 +1264,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let expected = ["""{"SimpleQuestion":
                                {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                 "QuestionType":"YesNo",
-                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"Bool",
                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                 "UoMs":["kg","lbs"],
@@ -1278,7 +1278,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                         """{"SimpleQuestion":
                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                 "QuestionType":"MultipleSelect",
-                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"MultipleSelect",
                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                 "UoMs":["kg","lbs"],
@@ -1295,7 +1295,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                 "Content":"Content",
                                 "SubQuestions":[{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                  "QuestionType":"YesNo",
-                                                 "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                  "AnswerType":"Bool",
                                                  "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                  "UoMs":["kg","lbs"],
@@ -1307,7 +1307,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                     "UoM":"kg"}},
                                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                 "QuestionType":"MultipleSelect",
-                                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                 "AnswerType":"MultipleSelect",
                                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                 "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -1335,7 +1335,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let inputs = ["""{"SimpleQuestion":
                                {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                 "QuestionType":"YesNo",
-                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"Bool",
                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                 "UoMs":["kg","lbs"],
@@ -1349,7 +1349,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                         """{"SimpleQuestion":
                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                 "QuestionType":"MultipleSelect",
-                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                 "AnswerType":"MultipleSelect",
                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                 "UoMs":["kg","lbs"],
@@ -1366,7 +1366,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                 "Content":"Content",
                                 "SubQuestions":[{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                  "QuestionType":"YesNo",
-                                                 "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                 "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                  "AnswerType":"Bool",
                                                  "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                  "UoMs":["kg","lbs"],
@@ -1378,7 +1378,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                     "UoM":"kg"}},
                                                 {"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                 "QuestionType":"MultipleSelect",
-                                                "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                 "AnswerType":"MultipleSelect",
                                                 "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                 "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -1391,7 +1391,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1408,7 +1408,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1444,7 +1444,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition: Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1461,7 +1461,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1497,7 +1497,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                        "QuestionType":"YesNo",
-                                       "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                       "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
                                        "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                        "UoMs":["kg","lbs"],
@@ -1537,7 +1537,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                        "QuestionType":"YesNo",
-                                       "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                       "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
                                        "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                        "UoMs":["kg","lbs"],
@@ -1561,7 +1561,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1578,7 +1578,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1784,7 +1784,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1801,7 +1801,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let secondQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.MultipleSelect;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.MultipleSelect;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -1876,7 +1876,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                             "QuestionType":"YesNo",
-                                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
                                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                             "UoMs":["kg","lbs"],
@@ -1899,7 +1899,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                              "QuestionType":"YesNo",
-                                                             "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
                                                              "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                              "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -1957,7 +1957,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                             "QuestionType":"YesNo",
-                                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
                                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                             "UoMs":["kg","lbs"],
@@ -1980,7 +1980,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                              "QuestionType":"YesNo",
-                                                             "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
                                                              "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                              "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -2012,7 +2012,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -2605,7 +2605,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition: Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];
@@ -2692,7 +2692,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                        "QuestionType":"YesNo",
-                                       "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                       "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
                                        "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                        "UoMs":["kg","lbs"],
@@ -2726,7 +2726,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                             "QuestionType":"YesNo",
-                                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
                                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                             "UoMs":["kg","lbs"],
@@ -2749,7 +2749,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                              "QuestionType":"YesNo",
-                                                             "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
                                                              "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                              "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -2797,7 +2797,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                            "SourceGuidelineId":0,
                            "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                        "QuestionType":"YesNo",
-                                       "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                       "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                        "AnswerType":"Bool",
                                        "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                        "UoMs":["kg","lbs"],
@@ -2831,7 +2831,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                "SourceGuidelineId":0,
                                                "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                             "QuestionType":"YesNo",
-                                                            "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                            "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                             "AnswerType":"Bool",
                                                             "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                             "UoMs":["kg","lbs"],
@@ -2854,7 +2854,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                  "SourceGuidelineId":0,
                                                  "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
                                                              "QuestionType":"YesNo",
-                                                             "Content":"Is the following condition true in your case? Condition:Ever smoker",
+                                                             "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
                                                              "AnswerType":"Bool",
                                                              "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
                                                              "UoMs":["kg","lbs"],"Selections":["FirstOption","SecondOption"],
@@ -2886,7 +2886,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let firstQuestion = {
           Id = "jQuSJiZHOCLvXM55nCMmdQ5jXSOM";
           QuestionType = QuestionType.YesNo;
-          Content = "Is the following condition true in your case? Condition:Ever smoker";
+          QuestionContent = {Content = "Is the following condition true in your case? Condition:Ever smoker"; Explanation = ""};
           AnswerType = AnswerType.Bool;
           Validation = [{UoM = "Unit"; Min = 35.0; Max = 60.0;}];
           UoMs = ["kg"; "lbs"];

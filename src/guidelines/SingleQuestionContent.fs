@@ -11,14 +11,14 @@ module SingleQuestionContent =
     let contentMedicalConditionICD icd description =
         let found = questionsMap.TryFind (icd + " " + description)
         match found with
-        | Some x -> questionsMap.[icd + " " + description]
-        | None -> "Does the following apply to you: " + description
+        | Some (content, explanation) -> {Content = content; Explanation = explanation}
+        | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
     
     let contentMedicalConditionOther description =
         let found = questionsMap.TryFind (description)
         match found with
-        | Some x -> questionsMap.[description]
-        | None -> "Does the following apply to you: " + description
+        | Some (content, explanation) -> {Content = content; Explanation = explanation}
+        | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
         
     let biometricRuleToSingleQuestion questionId (biometricRules: BiometricRules) =
         match biometricRules with
@@ -26,7 +26,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.Count
-                Content = "How old are you?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "How old are you?"; Explanation = ""} //QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Count
                 Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]
                 UoMs = [ "years" ]
@@ -44,7 +44,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "What is your blood glucose level?"; Explanation = ""}//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
                 Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
                 UoMs = ["mg/dL"; "mmol/L"]
@@ -62,7 +62,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.SingleSelect
-                Content = "What was your sex at birth?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "What was your sex at birth?"; Explanation = ""}//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.SingleSelect
                 Validation = [ ]
                 UoMs = []
@@ -80,7 +80,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent value for systolic blood pressure readings."
+                QuestionContent = {Content = "Please indicate your most recent value for systolic blood pressure readings."; Explanation = ""}
                 AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
@@ -98,7 +98,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent value for diastolic blood pressure readings."
+                QuestionContent = {Content = "Please indicate your most recent value for diastolic blood pressure readings."; Explanation = ""}
                 AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
@@ -116,7 +116,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.Numerical
-                Content = sprintf "Please indicate your most recent value for %s." s
+                QuestionContent = {Content = sprintf "Please indicate your most recent value for %s." s; Explanation = ""}
                 AnswerType = AnswerType.Float
                 UoMs = if biometricMeasure.UoM.IsSome then [biometricMeasure.UoM.Value] else []
                 Validation = [ ]
@@ -134,7 +134,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.YesNo
-                Content = contentMedicalConditionICD code desc
+                QuestionContent = contentMedicalConditionICD code desc
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -152,7 +152,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.YesNo
-                Content = contentMedicalConditionOther description
+                QuestionContent = contentMedicalConditionOther description
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -170,7 +170,7 @@ module SingleQuestionContent =
             {
                 Id = questionId
                 QuestionType = QuestionType.AutoSolve
-                Content = "This question is solved by the algorithm!"
+                QuestionContent = {Content = "This question is solved by the algorithm!"; Explanation = ""}
                 AnswerType = AnswerType.Score
                 Validation = []
                 UoMs = []
