@@ -2,16 +2,13 @@ namespace Guidelines
 
 open System
 open System.Collections.Generic
+open GuidelinesGlobal
 
 module UserUpdater =
     
     open Types
     open Questions
     open TypesUtils
-    
-    let UserAnswerToMedicalConditionList = ["One", ""; "Two", ""]
-    let UserAnswerToMedicalCondition = Dictionary<string, MedicalCondition>()
-    UserAnswerToMedicalConditionList |> Seq.iter (fun (key, value) -> UserAnswerToMedicalCondition.Add(key, MedicalCondition.FromString ("Other " + value)))
     
     let retrieveDecimalFromAnswer (answer: Answer) =
         match answer.Content with
@@ -22,6 +19,26 @@ module UserUpdater =
         match answer.Content with
         | Bool value -> Some value
         | _ -> None
+        
+    let transformOptionsToMedicalConditions newQuestionStore = 
+        
+        let questionIndex = array.FindIndex(MultiSelectQuestions_Frontend, fun row -> (row.``Question formulation``.Trim() = newQuestionStore.Question.QuestionContent.Content))
+        let frontEndQuestionRow = MultiSelectQuestions_Frontend.[questionIndex]
+        let backEndQuestionRow = MultiSelectQuestions_Backend.[questionIndex]
+
+        let UserAnswerToMedicalConditionList = [frontEndQuestionRow.``Option 1``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 1``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 2``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 2``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 3``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 3``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 4``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 4``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 5``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 5``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 6``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 6``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 7``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 7``.Replace("MedicalCondition ", "");
+                                                 frontEndQuestionRow.``Option 8``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 8``.Replace("MedicalCondition ", "");] |> List.filter (fun (frontOption, backOption) -> not (frontOption = "")) 
+
+        let UserAnswerToMedicalCondition = Dictionary<string, MedicalCondition>()
+        UserAnswerToMedicalConditionList |> Seq.iter (fun (frontendValue, backendValue) -> UserAnswerToMedicalCondition.Add(frontendValue, MedicalCondition.FromString backendValue))
+        
+        UserAnswerToMedicalCondition
     
     let updateUserFromAnswer (user: User) (userQuestionsStore: QuestionStore list) (newQuestionStore: QuestionStore)=
         
@@ -50,7 +67,9 @@ module UserUpdater =
                      failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)
             
             | _ when newQuestionStore.Question.QuestionType = QuestionType.SingleSelect ->
+                
                 // 1. Transform all options in MedicalConditions
+                let UserAnswerToMedicalCondition = transformOptionsToMedicalConditions newQuestionStore
                 let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault
                 
                 // 2. Delete all medical conditions that were answer options from MedicalConditions and RejectedMedicalConditions
@@ -74,6 +93,7 @@ module UserUpdater =
             | _ when newQuestionStore.Question.QuestionType = QuestionType.MultipleSelect ->
                 
                 // 1. Transform all options in MedicalConditions
+                let UserAnswerToMedicalCondition = transformOptionsToMedicalConditions newQuestionStore
                 let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition.GetValueOrDefault
                 
                 // 2. Delete all medical conditions that were answer options from MedicalConditions and RejectedMedicalConditions

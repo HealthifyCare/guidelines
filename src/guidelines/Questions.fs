@@ -186,7 +186,7 @@ module Questions =
             <*> jreq "AnswerType" (Some << fun x -> string x.AnswerType)
             <*> jreq "Validation" (Some << fun x -> x.Validation)
             <*> jreq "UoMs" (Some << fun v -> v.UoMs)
-            <*> jreq "Selections" (Some << fun x -> x.SelectOptions)
+            <*> jreq "SelectOptions" (Some << fun x -> x.SelectOptions)
             <*> jreq "AnswerRecipient" (Some << fun x -> x.AnswerRecipient)
 
     type ComplexQuestion = {

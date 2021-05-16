@@ -20,7 +20,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""};
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()]
@@ -42,7 +42,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()]
@@ -65,7 +65,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
@@ -90,7 +90,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
@@ -117,7 +117,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
@@ -145,7 +145,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
@@ -177,7 +177,7 @@ module MultipleQuestionContent =
                 QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
                 QuestionType = QuestionType.MultipleSelect
                 QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""}
-                AnswerType = AnswerType.Count
+                AnswerType = AnswerType.MultipleSelect
                 Validation = []
                 UoMs = []
                 SelectOptions = [MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim(); MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
