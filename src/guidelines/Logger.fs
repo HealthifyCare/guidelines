@@ -1,0 +1,81 @@
+namespace Logger
+
+open System
+open System.Collections
+open System.Diagnostics
+open FSharpPlus
+open FSharpPlus.Control
+
+module Logger =
+    
+    type LogLevel =
+    | Error
+    | Debug
+    
+    type Logger(loggerContext) =
+        
+        member val private logLevel: LogLevel = LogLevel.Debug
+        
+        member val private loggerContext = loggerContext with get, set
+        
+        member val private consoleColor = ConsoleColor.Magenta with get, set
+       
+        member private this.lockObj = obj()
+        
+        member private this.printContext =
+                Console.ForegroundColor <- ConsoleColor.Magenta
+                printfn "\n\n ------------> %s <------------ " this.loggerContext
+                Console.ResetColor()
+                
+        member private this.printMethod message =
+                Console.ForegroundColor <- ConsoleColor.Yellow
+                printfn "\n --------> %s" message
+                Console.ResetColor()
+                
+        member private this.printMessage message =
+                Console.ForegroundColor <- ConsoleColor.DarkYellow
+                printfn "\n --------> %s" message
+                Console.ResetColor()                
+                
+        member private this.printParam (param:Object) =
+                Console.ForegroundColor <- this.consoleColor
+                
+                match param with
+                | :? string -> printfn "\n ----> %A" param
+                | :? IEnumerable as seq ->
+                        for sequenceElement in seq do
+                                this.printParam sequenceElement
+                                
+                | _ -> printfn "\n ----> %A" param
+                Console.ResetColor()
+            
+        member private this.writeContent method parameters message = 
+                lock this.lockObj (fun _ ->
+                    this.printContext
+                    this.printMethod  method
+                    match message with
+                    | Some m ->
+                            this.printMessage m
+                            match parameters with
+                            | Some parameterList -> 
+                                parameterList |> List.iter this.printParam
+                    | None ->
+                            match parameters with
+                            | Some parameterList -> 
+                                parameterList |> List.iter this.printParam
+                )
+                
+        member this.debug(method, ?parameters, ?message) =
+                this.consoleColor <- ConsoleColor.Blue
+                match this.logLevel with
+                | Debug -> this.writeContent method parameters message
+                
+        member this.error(method, ?parameters, ?message) = 
+                this.consoleColor <- ConsoleColor.Red;
+                match this.logLevel with
+                | Error | Debug -> this.writeContent method parameters message
+                
+        member this.info(method, ?parameters, ?message) = 
+                this.consoleColor <- ConsoleColor.Green;
+                match this.logLevel with
+                | Error | Debug -> this.writeContent method parameters message

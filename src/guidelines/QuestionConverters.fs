@@ -7,6 +7,7 @@ open FSharpPlus
 open FSharpPlus.Data
 open Guidelines.Types
 open BaseConverters
+open Logger
 
 (* TO Converters: Convert from Types TO Firestore
 FROM Converters: Convert FROM Firestore to Types *)
@@ -135,7 +136,7 @@ module QuestionConverters =
             {Content = content; Explanation = explanation}
 
     type SimpleQuestionConverter() =
-        
+        let logger = Logger.Logger("SimpleQuestionConverter")
         member private this.fc = SimpleQuestionFromConverter()
         member private this.tc = SimpleQuestionToConverter()
         
@@ -152,17 +153,22 @@ module QuestionConverters =
             convertedQuestion
           
         member this.fromFirestore dictionary:SimpleQuestion =
+            printf "fromFirestore() dictionary:SimpleQuestion %A \n \n" dictionary
             (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dictionary
             
         member this.questionStoreFromFirestore dict =
-
-            let simpleQuestion = (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dict
+            logger.debug("questionStoreFromFirestore()", [dict])
             
+            let simpleQuestion = (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dict
+            logger.debug("questionStoreFromFirestore()", [simpleQuestion], "simpleQuestion")
+            
+            logger.debug("questionStoreFromFirestore()", [dict.[K_BiometricRules]], "K_BiometricRules")
             // Don't have this saved - I need to save one first
             let biometricRules = dict.[K_BiometricRules] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> BiometricRules.FromString (m :?> string))
             let sourceGuidelineId = int(dict.[K_SourceGuidelineId] :?> int64)
             let lastMod = this.fc.convertFromTimestamp dict.[K_LastMod]
             
+            logger.debug("questionStoreFromFirestore()", [biometricRules, sourceGuidelineId, lastMod], "biometricRules, sourceGuidelineId, lastMod")
             { QuestionId = simpleQuestion.Id; SourceGuidelineId = sourceGuidelineId; Question = simpleQuestion; BiometricRules = biometricRules; LastMod = lastMod }
             
         interface IFirestoreConverter<SimpleQuestion> with
@@ -183,7 +189,7 @@ module QuestionConverters =
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
                 
-                printf "QuestionConverter From Firestore: User Id  %A \n \n" dict.[K_Id]
+                printf "QuestionConverter From Firestore: Question Id  %A \n \n" dict.[K_Id]
                 
                 try
                     let validations = dict.[K_Validation] :?> ResizeArray<Object> |> Seq.toList

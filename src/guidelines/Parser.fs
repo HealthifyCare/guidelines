@@ -33,11 +33,9 @@ module Parser =
             | biometricTypeRaw, biometricValue, biometricUoM ->
                 let biometricType =
                     match biometricTypeRaw with
-                    | "sbp" -> BiometricType.SBP
-                    | "systolic blood pressure" -> BiometricType.SBP
+                    | "sbp" | "systolic blood pressure" -> BiometricType.SBP 
                     | "dbp" -> BiometricType.DBP
-                    | "diastolic blood pressure" -> BiometricType.DBP
-                    | "glycemia" -> BiometricType.Glycemia
+                    | "diastolic blood pressure" | "glycemia" -> BiometricType.DBP
                     | other -> BiometricType.Specified other 
                 
                 Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some

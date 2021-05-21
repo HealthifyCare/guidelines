@@ -6,6 +6,7 @@ module Types =
     open Fleece.Newtonsoft
     open Fleece.Newtonsoft.Operators
     open Questions
+    open System.Text.RegularExpressions
 
     type WeightStatus = 
     | UnderWeight
@@ -428,21 +429,37 @@ module Types =
             | MedicalCondition (medicalCondition) -> "MedicalCondition " + medicalCondition.ToString()
             | Score (scoreType, comparator, scoreMeasure) -> "Score " + scoreType.ToString() + " " + comparator.ToString() + " " + scoreMeasure.ToString()
             
+        static member private comparatorInitialPossibleChar = ['<'; '>'; '='] |> List.toArray
+        
+        static member private extractComponents (biometricRuleString: string) typeAsString =
+            let typeRegex = Regex(Regex.Escape(typeAsString))
+            let noRuleTypeString = typeRegex.Replace(biometricRuleString, "", 1).Trim()
+            let comparatorIndex = noRuleTypeString.IndexOfAny(BiometricRules.comparatorInitialPossibleChar)
+            let componentType = noRuleTypeString.Substring(0, comparatorIndex).Trim()
+            let noRuleTypeAndComponentTypeString = noRuleTypeString.Replace(componentType, "").Trim()
+            let comparatorType = noRuleTypeAndComponentTypeString.Split(" ").[0]
+            let componentMeasureString = noRuleTypeAndComponentTypeString.Replace(comparatorType, "").Trim()
+            
+            componentType, comparatorType, componentMeasureString
+            
         static member FromString (s: string) =
             let tokens = s.Split(" ")
+
             match s with
             | _ when s.StartsWith("Age ") ->
                 Age(Comparator.FromString tokens.[1], AgeMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "") |> trim))
             | _ when s.StartsWith("Glycemia ") ->
                 Glycemia(Comparator.FromString tokens.[1], BiometricMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "") |> trim))
             | _ when s.StartsWith("Biometric ") ->
-                Biometric(BiometricType.FromString tokens.[1], Comparator.FromString tokens.[2], BiometricMeasure.FromString (s.Replace(tokens.[0], "").Replace(tokens.[1], "").Replace(tokens.[2], "") |> trim))
+                let biometricType, biometricComparator, biometricMeasure = BiometricRules.extractComponents s "Biometric "                
+                Biometric(BiometricType.FromString biometricType, Comparator.FromString biometricComparator, BiometricMeasure.FromString biometricMeasure)
             | _ when s.StartsWith("Sex ") ->
                 Sex(SexMeasure.FromString tokens.[1])
             | _ when s.StartsWith("MedicalCondition ") ->
                 MedicalCondition(MedicalCondition.FromString (s.Replace(tokens.[0], "")))
             | _ when s.StartsWith("Score ") ->
-                Score(ScoreType.FromString tokens.[1], Comparator.FromString tokens.[2], Decimal.Parse tokens.[3])
+                let scoreType, scoreComparator, scoreMeasure = BiometricRules.extractComponents s "Score "
+                Score(ScoreType.FromString scoreType, Comparator.FromString scoreComparator, Decimal.Parse scoreMeasure)
             | _ -> failwith (sprintf "Invalid BiometricRules: %s" s)
             
         static member JsonObjCodec =

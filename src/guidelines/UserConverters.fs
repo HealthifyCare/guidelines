@@ -136,9 +136,12 @@ module UserConverters =
             (this :> IFirestoreConverter<User>).ToFirestore simpleQuestion
             
         member this.fromFirestore (dictionary:Dictionary<string, Object>) =
+            printf "fromFirestore() dictionary: %A \n \n" dictionary
             (this :> IFirestoreConverter<User>).FromFirestore dictionary
             
-        member this.fromFirestore (dictionary: Result<Dictionary<string, Object>, string>) =            
+        member this.fromFirestore (dictionary: Result<Dictionary<string, Object>, string>) =
+            printf "fromFirestore() resultWithDictionary: %A \n \n" dictionary
+            
             match dictionary with
             | FlowTypes.Success dict -> 
                  (this :> IFirestoreConverter<User>).FromFirestore dict

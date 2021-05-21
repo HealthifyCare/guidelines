@@ -1,12 +1,12 @@
 namespace Guidelines
+
 module GuidelinesGlobal =
-    open System
-    open System.IO
     open Parser
     open Types
+    open Logger
 
+    let logger = Logger.Logger("GuidelinesGlobal")
     let filePaths = DATADIR |> loadPaths
-    
     
     let GUIDELINES = 
         filePaths
@@ -119,3 +119,139 @@ module GuidelinesGlobal =
         
     let MultiSelectQuestions_Frontend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Frontend.tsv")
     let MultiSelectQuestions_Backend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Backend.tsv")
+    
+    let getIndexAndQuestionOptions(biometricRules: BiometricRules list) =  
+        
+        match biometricRules with
+        | [m1; m2] ->
+            logger.debug("getIndexAndQuestionOptions()", [], "2 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("2 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 = MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            
+            idx, [option1; option2]
+            
+        | [m1; m2; m3]  ->
+            logger.debug("getIndexAndQuestionOptions()", [], "3 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("3 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+        
+            idx, [option1; option2; option3]
+            
+        | [m1; m2; m3; m4]  ->
+            logger.debug("getIndexAndQuestionOptions()", [], "4 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
+                                                           (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("4 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+            let option4 =  MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()            
+            
+            idx, [option1; option2; option3; option4]
+            
+        | [m1; m2; m3; m4; m5]  ->
+            logger.debug("getIndexAndQuestionOptions()", [], "5 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
+                                                           (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()) &&
+                                                           (row.``Option 5``.Trim().ToLower() = m5.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("5 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+            let option4 =  MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+            let option5 =  MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim()
+            
+            idx, [option1; option2; option3; option4; option5]
+            
+        | [m1; m2; m3; m4; m5; m6]  ->
+            
+            logger.debug("getIndexAndQuestionOptions()", [], "6 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
+                                                           (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()) &&
+                                                           (row.``Option 5``.Trim().ToLower() = m5.ToString().ToLower()) &&
+                                                           (row.``Option 6``.Trim().ToLower() = m6.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("6 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+            let option4 =  MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+            let option5 =  MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim()
+            let option6 =  MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()
+            
+            idx, [option1; option2; option3; option4; option5; option6]
+
+        | [m1; m2; m3; m4; m5; m6; m7]  ->
+            logger.debug("getIndexAndQuestionOptions()", [], "7 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
+                                                           (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()) &&
+                                                           (row.``Option 5``.Trim().ToLower() = m5.ToString().ToLower()) &&
+                                                           (row.``Option 6``.Trim().ToLower() = m6.ToString().ToLower()) &&
+                                                           (row.``Option 7``.Trim().ToLower() = m7.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("7 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+            let option4 =  MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+            let option5 =  MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim()
+            let option6 =  MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()
+            let option7 =  MultiSelectQuestions_Frontend.[idx].``Option 7``.Trim()
+            
+            idx, [option1; option2; option3; option4; option5; option6; option7]
+
+        | [m1; m2; m3; m4; m5; m6; m7; m8]  ->
+            
+            logger.debug("getIndexAndQuestionOptions()", [], "8 Biometric Rules")
+            let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
+                                                           (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
+                                                           (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
+                                                           (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()) &&
+                                                           (row.``Option 5``.Trim().ToLower() = m5.ToString().ToLower()) &&
+                                                           (row.``Option 6``.Trim().ToLower() = m6.ToString().ToLower()) &&
+                                                           (row.``Option 7``.Trim().ToLower() = m7.ToString().ToLower()) &&
+                                                           (row.``Option 8``.Trim().ToLower() = m8.ToString().ToLower()))
+            
+            if idx = -1 then failwith ("8 Biometric Rules not found in MultiSelectQuestions_Backend")
+            
+            let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()
+            let option2 =  MultiSelectQuestions_Frontend.[idx].``Option 2``.Trim()
+            let option3 =  MultiSelectQuestions_Frontend.[idx].``Option 3``.Trim()
+            let option4 =  MultiSelectQuestions_Frontend.[idx].``Option 4``.Trim()
+            let option5 =  MultiSelectQuestions_Frontend.[idx].``Option 5``.Trim()
+            let option6 =  MultiSelectQuestions_Frontend.[idx].``Option 6``.Trim()
+            let option7 =  MultiSelectQuestions_Frontend.[idx].``Option 7``.Trim()
+            let option8 =  MultiSelectQuestions_Frontend.[idx].``Option 8``.Trim()
+            
+            idx, [option1; option2; option3; option4; option5; option6; option7; option8]
+        | _ ->
+            logger.error("getIndexAndQuestionOptions()", [biometricRules], "Invalid Biometric Rules")
+            failwith (sprintf "Invalid Biometric Rule: %A" biometricRules)
+            
+            
