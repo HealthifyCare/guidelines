@@ -152,7 +152,7 @@ type JsonTests(output: ITestOutputHelper) =
                             "AnswerType": "Bool",
                             "Validation": [],
                             "UoMs": [],
-                            "Selections": [],
+                            "SelectOptions": [],
                             "AnswerRecipient": {
                               "Id": "4p0gGgHCoSe2hxluK6DeP7mK9x8V",
                               "SourceQuestionId": "vGJt6f3RmpsShB2L2AfjVCnpg6rS",

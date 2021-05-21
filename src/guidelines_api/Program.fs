@@ -117,7 +117,8 @@ let getUserId (handleUserState : string -> HttpHandler) =
                         return None
                     | :? Exception as e ->
                         
-                        logger.error("getUserId()", [token, e.Message], "Error!!")
+                        // TODO We need to send error to the frontend here
+                        logger.error("getUserId()", [e.Message], "Caught Error in Application!!")
                         return None
             | None ->
                 logger.error("getUserId()", [], "Authorization Field not present in Header")

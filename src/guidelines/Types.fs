@@ -283,17 +283,32 @@ module Types =
             <|> (Other <!> jreq "Other" (function Other v -> Some v | _ -> None))
  
     type ScoreType =
-        | BMI 
+        | BMI
+        | OST
+        | ORAI
+        | OSIRIS
+        | SCORE
+        | FRAX
         | Other of string //TODO: look what other types of scores we need, and what info we need to calculate them.
     with
         override this.ToString() =
             match this with
             | BMI -> "BMI"
+            | OST -> "OST"
+            | ORAI -> "ORAI"
+            | OSIRIS -> "OSIRS"
+            | SCORE -> "SCORE"
+            | FRAX -> "FRAX"
             | Other s -> s
             
         static member FromString s =
             match s with
             | "BMI" -> BMI
+            | "OST" -> OST
+            | "ORAI" -> ORAI
+            | "OSIRS" -> OSIRIS
+            | "SCORE" -> SCORE
+            | "FRAX" -> FRAX
             | _ -> Other s
 
         static member ToJson t =

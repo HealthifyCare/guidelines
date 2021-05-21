@@ -30,6 +30,11 @@ module Parser =
             | "age", age, Some uom when uom.Contains("month") -> Age(comparatorCaseIdentifier, Months age) |> Some
             | "age", age, Some uom when uom.Contains("year") -> Age(comparatorCaseIdentifier, Years age) |> Some
             | "bmi", score, None -> Score(BMI, comparatorCaseIdentifier, score) |> Some
+            | "ost score", score, None -> Score(OST, comparatorCaseIdentifier, score) |> Some
+            | "orai score", score, None -> Score(ORAI, comparatorCaseIdentifier, score) |> Some
+            | "osiris score", score, None -> Score(OSIRIS, comparatorCaseIdentifier, score) |> Some
+            | "score score", score, None -> Score(SCORE, comparatorCaseIdentifier, score) |> Some
+            | "frax", score, None -> Score(FRAX, comparatorCaseIdentifier, score) |> Some
             | biometricTypeRaw, biometricValue, biometricUoM ->
                 let biometricType =
                     match biometricTypeRaw with

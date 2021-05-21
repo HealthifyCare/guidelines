@@ -624,11 +624,11 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                         OR(Singlet(MedicalCondition(ICD { Code = "Z79.818"; Description = "Long term (current) use of other agents affecting estrogen receptors and estrogen levels" })),
                                            Singlet (MedicalCondition (MedicalCondition.Other "Personal history of low-trauma fractures"))))))))
 
-        let logicalRules2 = OR(Singlet(Biometric(Specified "ost score", LowerThan, { Value = 2M; UoM = None })),
-                              OR(Singlet(Biometric(Specified "orai score", GreaterThanOrEqual, { Value = 9M; UoM = None })),
-                                 OR(Singlet(Biometric(Specified "osiris score", LowerThan, { Value = 1M; UoM = None })),
-                                    OR(Singlet(Biometric(Specified "score score", GreaterThanOrEqual, { Value = 6M; UoM = None })),
-                                          Singlet(Biometric(Specified "frax", GreaterThanOrEqual, { Value = 9.3M; UoM = None }))))))
+        let logicalRules2 = OR(Singlet(Score(OST, LowerThan, 2M)),
+                              OR(Singlet(Score(ORAI, GreaterThanOrEqual, 9M)),
+                                 OR(Singlet(Score(OSIRIS, LowerThan, 1M)),
+                                    OR(Singlet(Score(SCORE, GreaterThanOrEqual, 6M)),
+                                          Singlet(Score(FRAX, GreaterThanOrEqual, 9.3M))))))
         
         let logicalRules3 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Parental history of hip fracture")),
                                 OR(Singlet(MedicalCondition(ICD { Code = "F10.10"; Description = "Alcohol abuse, uncomplicated" })),
