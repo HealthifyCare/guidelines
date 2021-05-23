@@ -24,7 +24,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                                                    Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"});
                                                    Biometric(DBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"});
                                                    Biometric(Specified "OTHER", LowerThan, {Value = Decimal 120; UoM = Some "mm"});
-                                                   MedicalCondition (ICD({ Code = "Z12.4"; Description = "Encounter for screening for malignant neoplasm of cervix"}));
+                                                   MedicalCondition (ICD({ Code = "K76.9"; Description = "Liver disease, unspecified"}));
                                                    MedicalCondition (MedicalCondition.Other("Encounter for screening for malignant neoplasm of cervix"));
                                                    BiometricRules.Score(BMI, LowerThan, Decimal 18)]
         
@@ -85,14 +85,14 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         let (BiometricRules.MedicalCondition(ICD{Code = code; Description = desc})) = inputBiometricRules.[6]
         Assert.True((actual.[6].Id = inputQid))
         Assert.True((actual.[6].QuestionType = QuestionType.YesNo))
-        Assert.True((actual.[6].Content = "Is the following condition true in your case? Condition: " + desc))
+        Assert.True((actual.[6].Content = "Have you been diagnosed with any liver disease?"))
         Assert.True((actual.[6].AnswerType = AnswerType.Bool))
         Assert.True((actual.[6].AnswerRecipient.SourceQuestionId = inputQid))
         
         let(BiometricRules.MedicalCondition(MedicalCondition.Other(desc7))) = inputBiometricRules.[7]
         Assert.True((actual.[7].Id = inputQid))
         Assert.True((actual.[7].QuestionType = QuestionType.YesNo))
-        Assert.True((actual.[7].Content = "Is the following condition true in your case? Condition: " + desc7))
+        Assert.True((actual.[7].Content = "Does the following apply to you: " + desc7))
         Assert.True((actual.[7].AnswerType = AnswerType.Bool))
         Assert.True((actual.[7].AnswerRecipient.SourceQuestionId = inputQid))
         
@@ -320,7 +320,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let(Some record) = actualAction.[3]
             Assert.True((record.BiometricRules = [MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })]))
             Assert.True((record.Question.QuestionType = YesNo))
-            Assert.True((record.Question.Content = "Is the following condition true in your case? Condition: Pregnant state, incidental"))
+            Assert.True((record.Question.Content = "Are you currently pregnant?"))
             Assert.True((record.Question.AnswerType = AnswerType.Bool))
             Assert.True((record.Question.Validation = []))
             Assert.True((record.Question.UoMs = []))
@@ -391,7 +391,6 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record.CurrentGuidelineId = inputIds.[1]))
             Assert.True((record.NextQuestionStore.BiometricRules =
                 [Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })]))
-            //This makes the program ask about systolic blod pressure even if it knows user's SBP
             Assert.True((record.NextQuestionStore.Question.QuestionType = Numerical))
             Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
             Assert.True((record.NextQuestionStore.Question.AnswerType = AnswerType.Float))
@@ -413,7 +412,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record2.NextQuestionStore.BiometricRules =
                 [MedicalCondition(ICD {Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease"})]))
             Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
-            Assert.True((record2.NextQuestionStore.Question.Content = "Is the following condition true in your case? Condition: Human immunodeficiency virus (HIV) disease"))
+            Assert.True((record2.NextQuestionStore.Question.Content = "Have you been diagnosed with HIV?"))
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
             Assert.True((record2.NextQuestionStore.Question.UoMs = []))
             Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))

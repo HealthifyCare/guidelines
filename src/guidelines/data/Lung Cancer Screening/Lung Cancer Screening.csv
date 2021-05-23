@@ -1,7 +1,7 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,Age >= 55 AND Age <= 80,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,Pack-year >=30,,,,,,
+2,Decision,Flowchart Shapes,1,,,,,,,Age >= 50 AND Age <= 80,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,Pack-year >=20,,,,,,
 4,Decision,Flowchart Shapes,1,,,,,,,"[F17.21: Nicotine dependence, cigarettes] OR ([F7.211: Nicotine dependence, cigarettes, in remission] AND duration of [F7.211: Nicotine dependence, cigarettes, in remission] <= 15 years)",,,,,,
 5,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
 6,Text,Standard,1,,,,,,,"Lung cancer is the third cancer responsible for mortality in the US and 85% of them are due to smoking. The critical element for lung cancer prevention is smoking cessation. Various helpful resources for quitting smoking are available at https://www.cdc.gov/tobacco/campaign/tips/.

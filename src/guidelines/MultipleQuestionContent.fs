@@ -156,14 +156,14 @@ module MultipleQuestionContent =
                     }
             }
         | [m1; m2; m3; m4; m5; m6; m7; m8]  ->
-            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = m1.ToString()) &&
-                                                           (row.``Option 2`` = m2.ToString()) &&
-                                                           (row.``Option 3`` = m3.ToString()) &&
-                                                           (row.``Option 4`` = m4.ToString()) &&
-                                                           (row.``Option 5`` = m5.ToString()) &&
-                                                           (row.``Option 6`` = m6.ToString()) &&
-                                                           (row.``Option 7`` = m7.ToString()) &&
-                                                           (row.``Option 8`` = m8.ToString()))
+            let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1``.Trim() = m1.ToString()) &&
+                                                           (row.``Option 2``.Trim() = m2.ToString()) &&
+                                                           (row.``Option 3``.Trim() = m3.ToString()) &&
+                                                           (row.``Option 4``.Trim() = m4.ToString()) &&
+                                                           (row.``Option 5``.Trim() = m5.ToString()) &&
+                                                           (row.``Option 6``.Trim() = m6.ToString()) &&
+                                                           (row.``Option 7``.Trim() = m7.ToString()) &&
+                                                           (row.``Option 8``.Trim() = m8.ToString()))
             {
                 Id = questionId
                 QuestionType = QuestionType.MultipleSelect

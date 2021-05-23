@@ -1,7 +1,7 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
 2,Decision,Flowchart Shapes,1,,,,,,,Age >= 65,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,[Z91.81: History of falling] OR [R26: Abnormalities of gait and mobility] OR [Z74.09: Other reduced mobility] OR TUG test >= 13.5,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,[Z91.81: History of falling] OR [R26: Abnormalities of gait and mobility] OR TUG test >= 13.5,,,,,,
 4,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
 5,Decision,Flowchart Shapes,1,,,,,,,"NOT [E55.9: Vitamin D deficiency, unspecified] AND NOT [M81.0: Age-related osteoporosis without current pathological fracture] AND [community-dwelling]",,,,,,
 6,Process,Flowchart Shapes,1,,,,,,,Interventions to Prevent Falls,,,,,,

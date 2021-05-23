@@ -2,7 +2,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 1,Page,,,,,,,,,Page 1,,,,,,
 2,Process,Flowchart Shapes,1,,,,,,,Select potental screening candidate,,,,,,
 3,Decision,Flowchart Shapes,1,,,,,,,Sex=F,,,,,,
-4,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR postpartum < 1 years",,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR (postpartum AND postpartum < 1 years)",,,,,,
 5,Decision,Flowchart Shapes,1,,,,,,,"[F33: Major depressive disorder, recurrent]",,,,,,
 6,Terminator,Flowchart Shapes,1,,,,,,,rejection,,,,,,
 7,Decision,Flowchart Shapes,1,,,,,,,"Age <= 19 OR [Z86.59: Personal history of other mental and behavioral disorders] OR [current depressive symptoms] OR [Z63.32: Other absence of family member] OR [Z91.410: Personal history of adult physical and sexual abuse] OR [F41.9: Anxiety disorder, unspecified] OR [Z63.7:Other stressful life events affecting family and household]",,,,,,

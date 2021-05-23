@@ -86,9 +86,9 @@ module GuidelinesGlobal =
         |> List.collect extractMedicalConditions
     
     [<Literal>]
-    let QuestionsTemplate = DATADIR + "Questions Formulation - qs.tsv"
+    let QuestionsTemplatePath = DATADIR + "Questions Formulation - qs.tsv"
 
-    type QuestionsData = FSharp.Data.CsvProvider<QuestionsTemplate, "\t">
+    type QuestionsData = FSharp.Data.CsvProvider<QuestionsTemplatePath,"\t">
     let questionsMap = 
         QuestionsData.GetSample()
         |> fun x -> x.Rows

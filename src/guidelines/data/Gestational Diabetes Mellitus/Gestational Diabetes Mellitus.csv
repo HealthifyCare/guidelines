@@ -20,7 +20,7 @@ Gestational diabetes mellitus is glucose intolerance discovered during pregnancy
 14,Decision,Flowchart Shapes,1,,,,,,,weeks of gestation < 28 weeks,,,,,,
 15,Process,Flowchart Shapes,1,,,,,,,2-step screening strategy,,,,,,
 16,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
-17,Decision,Flowchart Shapes,1,,,,,,,BMI > 30 OR Age > 35 OR [Z86.32: Personal history of Gestational Diabetes] OR [Z83.3: Family history of diabetes mellitus] OR {|MS| - 012 - Ethnic groups gestational diabetes high risk ~ [Hispanic] OR [Native American] OR [South or East Asian] OR [African American] OR [Pacific Islands descent]},,,,,,
+17,Decision,Flowchart Shapes,1,,,,,,,BMI > 30 OR Age > 35 OR [Z86.32: Personal history of Gestational Diabetes] OR [Z83.3: Family history of diabetes mellitus] OR {|MS| - 012 - Ethnic groups gestational diabetes high risk ~ [Hispanic] OR [American Indian] OR [South or East Asian] OR [Black] OR [Native Hawaiian or Pacific Islander]},,,,,,
 18,Terminator,Flowchart Shapes,1,,,,,,,[GR.00048: Oral glucose challenge test] ,,,,,,
 19,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
 20,Sticky Note,Standard,1,,,,,,,"obesity, increased maternal age, history of GDM, family history of diabetes, and belonging to an ethnic group with increased risk for type 2 diabetes mellitus (Hispanic, Native American, South or East Asian, African American, or Pacific Islands descent)",,,,,,

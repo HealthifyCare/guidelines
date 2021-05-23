@@ -2,10 +2,10 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 1,Page,,,,,,,,,Page 1,,,,,,
 2,MinimalTextBlock,Standard,1,,,,,,,Prevention of Dental Caries in Children From Birth Through Age 5 Years ,,,,,,
 3,Process,Flowchart Shapes,1,,,,,,,Select potential screening candidate,,,,,,
-4,Decision,Flowchart Shapes,1,,,,,,,[Have kids] AND Progeny age <=5 years,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,[Have kids] AND progeny age <=5 years,,,,,,
 5,Terminator,Flowchart Shapes,1,,,,,,,[GR.00020: topical fluoride varnish] periodical encounter,,,,,,
 6,Decision,Flowchart Shapes,1,,,,,,,water supply deficient in fluoride,,,,,,
-7,Decision,Flowchart Shapes,1,,,,,,,Progeny age > 6 months,,,,,,
+7,Decision,Flowchart Shapes,1,,,,,,,progeny age > 6 months,,,,,,
 8,Process,Flowchart Shapes,1,,,,,,,Grade B recommendation,,,,,,
 9,Terminator,Flowchart Shapes,1,,,,,,,[Z29.3: Encounter for prophylactic fluoride administration] AND [GR.00020: topical fluoride varnish] periodical encounter,,,,,,
 10,Decision,Flowchart Shapes,1,,,,,,,primary tooth eruption,,,,,,

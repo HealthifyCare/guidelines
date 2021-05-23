@@ -16,7 +16,7 @@ Blood pressure measurement represents a quick method of examination of blood pre
 11,Process,Flowchart Shapes,1,,,,,,, Blood pressure measurement,,,,,,
 12,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,
 13,Decision,Flowchart Shapes,1,,,,,,,age >= 40,,,,,,
-14,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 130 mmHg OR Diastolic blood pressure >= 85 mmHg OR BMI > 25 OR [African American],,,,,,
+14,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 130 mmHg OR Diastolic blood pressure >= 85 mmHg OR BMI > 25 OR [Black],,,,,,
 15,Process,Flowchart Shapes,1,,,,,,,[Screening for high blood pressure] every 3 to 5 years ,,,,,,
 16,Process,Flowchart Shapes,1,,,,,,,Grade A Recommendation,,,,,,
 17,Terminator,Flowchart Shapes,1,,,,,,,[GR.00026: Ambulatory blood pressure measurement] every 3 years OR [GR.00027: Home blood pressure measurement] every 3 years,,,,,,

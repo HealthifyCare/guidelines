@@ -5,9 +5,9 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 4,Decision,Flowchart Shapes,1,,,,,,,Age >= 65,,,,,,
 5,Decision,Flowchart Shapes,1,,,,,,,[N95.1: Menopausal and female climacteric states],,,,,,
 6,Decision,Flowchart Shapes,1,,,,,,,"Parental history of hip fracture OR [F10.10: Alcohol abuse, uncomplicated] OR [F17.200: Nicotine dependence, unspecified, uncomplicated] OR BMI <= 18.5",,,,,,
-7,Decision,Flowchart Shapes,1,,,,,,,OST score < 2 OR ORAI score >=9 OR OSIRIS score < 1 OR SCORE score >= 6 OR FRAX >= 9.3,,,,,,
+7,Decision,Flowchart Shapes,1,,,,,,,"(([Z79.890: Current estrogen use] OR NOT [Z79.890: Current estrogen use]) AND ORAI score >=9) OR (([prior low-impact fracture] OR NOT [prior low-impact fracture]) AND OSIRIS score < 1) OR (([Black] OR NOT [Black]) AND ([M06.9: Rheumatoid arthritis, unspecified] OR NOT [M06.9: Rheumatoid arthritis, unspecified]) AND ([Z79.890 Ever estrogen use] OR NOT [Z79.890 Ever estrogen use]) AND nontraumatic rib/wrist/hip fractures >= 0 AND SCORE score >= 6) OR OST score < 2 OR FRAX greater than or equal to 9.3",,,,,,
 8,Terminator,Flowchart Shapes,1,,,,,,,rejection,,,,,,
-9,Decision,Flowchart Shapes,1,,,,,,,NOT (metabolic bone disease OR untreated hyperthyroidism OR [Z79.5: Long term (current) use of steroids] OR [Z79.811: Long term (current) use of aromatase inhibitors] OR [Z79.818: Long term (current) use of other agents affecting estrogen receptors and estrogen levels] OR [Personal history of low-trauma fractures]),,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,metabolic bone disease OR untreated hyperthyroidism OR {|MS| - 018 - Medication that may cause secondary osteoporosis ~ [Z79.5: Long term (current) use of steroids] OR [Z79.811: Long term (current) use of aromatase inhibitors] OR [Z79.818: Long term (current) use of other agents affecting estrogen receptors and estrogen levels]} OR [Personal history of low-trauma fractures],,,,,,
 10,Text,Standard,1,,,,,,,"Osteoporosis is a condition decreasing the density of bone especially in women after menopause. It can also affect men, progressing with age and reaching significant levels at older ages. 
 The fragility of bones increases the risk of hip fractures which often have complications and increase risk of death. 1 in 3 men who experience a hip fracture will die within 1 year. 
 
@@ -56,7 +56,7 @@ Benefits: no radiation exposure;  the test is done with a portable device making
 26,Line,,1,,,6,8,None,Arrow,No,,,,,,
 27,Line,,1,,,7,9,None,Arrow,Yes,,,,,,
 28,Line,,1,,,7,8,None,Arrow,No,,,,,,
-29,Line,,1,,,9,11,None,Arrow,Yes,,,,,,
+29,Line,,1,,,9,11,None,Arrow,No,,,,,,
 30,Line,,1,,,13,12,None,Arrow,,,,,,,
 31,Line,,1,,,11,13,None,Arrow,,,,,,,
-32,Line,,1,,,9,8,None,Arrow,No,,,,,,
+32,Line,,1,,,9,8,None,Arrow,Yes,,,,,,

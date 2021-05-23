@@ -67,11 +67,11 @@ module GuidelineUtils =
     *)
     let simpleCalculatedOsteoporosisRiskEstimation (age:AgeMeasure)
                                                    (weight:BiometricMeasure)
-                                                   (isNotBlack:bool)
-                                                   (hasRheumatoidArthritis:bool)
-                                                   (neverReceivedEstrogen:bool)
-                                                   (numberOfNonTraumaticFracturesAfter45:int) =
-        
+                                                   (isNotBlack:bool) //Other "Black"
+                                                   (hasRheumatoidArthritis:bool) //M06.9: Rheumatoid arthritis, unspecified
+                                                   (neverReceivedEstrogen:bool) //Z79.890 Ever estrogen use
+                                                   (numberOfNonTraumaticFracturesAfter45:int) = //Biometric Specified "nontraumatic rib/wrist/hip fractures"
+            
         let notBlackScore = if isNotBlack then 5 else 0
         let rheumatoidArthritisScore = if hasRheumatoidArthritis then 4 else 0
         let historyOfFracturesScore = Math.Min(numberOfNonTraumaticFracturesAfter45 * 4, 12)
@@ -94,7 +94,7 @@ module GuidelineUtils =
     *)
     let osteoporosisRiskAssessmentInstrument (age:AgeMeasure)
                                              (weight:BiometricMeasure)
-                                             (noCurrentEstrogenUse:bool) = 
+                                             (noCurrentEstrogenUse:bool) = //Z79.890: Current estrogen use
         
         let ageInYears = ageToYears age
         let ageScore =
@@ -131,7 +131,7 @@ module GuidelineUtils =
     let osteoporosisIndexOfRisk (age:AgeMeasure)
                                 (weight:BiometricMeasure)
                                 (currentEstrogenUse:bool)
-                                (priorLowImpactFracture:bool)= 
+                                (priorLowImpactFracture:bool)= //Other "prior low-impact fracture"
         
         let ageInYears = ageToYears age
         let weightInKg = toKg weight

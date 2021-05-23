@@ -37,22 +37,21 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let roadmapStatus = Incomplete
         let lastProcessedGuidelineId = 0
         
-        let medicalConditions = [{ MedicalCondition = ICD({Code = "Z83.3";
-                                                           Description = "Family history of diabetes mellitus"});
+        let medicalConditions = [{ MedicalCondition = ICD({Code = "Z80.3";
+                                                           Description =  "Family history of malignant neoplasm of breast"});
                                                            LastMod = lastMod};
-                                { MedicalCondition = ICD({Code = "Z12.2";
-                                                           Description = "Existing Medical Condition 2"});
+                                { MedicalCondition = MedicalCondition.Other "family history of peritoneal cancer";
                                                            LastMod = lastMod};
-                                { MedicalCondition = MedicalCondition.Other "African Americans";
+                                { MedicalCondition = MedicalCondition.Other "family history of  BRCA 1/2 gene mutations";
+                                                           LastMod = lastMod}]
+        let rejectedMedicalConditions = [{ RejectedMedicalCondition = ICD({Code = "I10";
+                                                           Description = "Essential (primary) hypertension"});
+                                                           LastMod = lastMod};
+                                         { RejectedMedicalCondition = ICD ({ Code = "E78.5";
+                                                                     Description = "Hyperlipidemia, unspecified"});
+                                                                     LastMod = lastMod};
+                                         { RejectedMedicalCondition = MedicalCondition.Other "E08-E13 Diabetes mellitus";
                                                            LastMod = lastMod};]
-        let rejectedMedicalConditions = [{ RejectedMedicalCondition = ICD({Code = "Z13.1";
-                                                           Description = "Rejected Medical Condition 1"});
-                                                           LastMod = lastMod};
-                                         { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
-                                                           LastMod = lastMod};
-                                        { RejectedMedicalCondition = ICD ({ Code = "B20";
-                                                                     Description = "Human immunodeficiency virus HIV disease"});
-                                                                     LastMod = lastMod};]
         
         let scores = [{ScoreType = BMI; ScoreMeasure = Decimal 100; LastMod = lastMod; };
                       {ScoreType = ScoreType.Other "Other"; ScoreMeasure = Decimal 120; LastMod = lastMod; }]
@@ -180,7 +179,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         compareUsers actualUserRaw expectedUser
         
         // Post-Setup
-        clearDB(Some(inputUser.Id))             
+        clearDB(Some(inputUser.Id))
         
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =

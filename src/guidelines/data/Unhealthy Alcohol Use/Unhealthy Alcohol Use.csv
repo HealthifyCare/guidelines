@@ -42,7 +42,7 @@ But you are not alone in this:  An estimated 1 in 4 college stu- dents report ne
 12,Note,Flowchart Shapes,1,,,,,,,"These recommendations do not apply to
 persons who have a current diagnosis of or who are seeking evaluation
 or treatment for alcohol abuse or dependence.",,,,,,
-13,Decision,Flowchart Shapes,1,,,,,,,"[F10.10: Alcohol abuse, uncomplicated] OR [Z71.4 Alcohol abuse counseling and surveillance] OR [F10.12: Alcohol dependence, uncomplicated]",,,,,,
+13,Decision,Flowchart Shapes,1,,,,,,,"[F10.10: Alcohol abuse, diagnosis] OR [Z71.4: Alcohol abuse counseling and surveillance]",,,,,,
 14,Terminator,Flowchart Shapes,1,,,,,,,[GR.00062: AUDIT-C] OR [GR.00063: SASQ],,,,,,
 15,Line,,1,,,10,2,None,Arrow,,,,,,,
 16,Line,,1,,,2,13,None,Arrow,Yes,,,,,,
