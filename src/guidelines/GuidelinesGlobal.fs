@@ -124,7 +124,7 @@ module GuidelinesGlobal =
         
         match biometricRules with
         | [m1; m2] ->
-            logger.debug("getIndexAndQuestionOptions()", [], "2 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "2 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()))
             
@@ -136,7 +136,7 @@ module GuidelinesGlobal =
             idx, [option1; option2]
             
         | [m1; m2; m3]  ->
-            logger.debug("getIndexAndQuestionOptions()", [], "3 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "3 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()))
@@ -150,11 +150,13 @@ module GuidelinesGlobal =
             idx, [option1; option2; option3]
             
         | [m1; m2; m3; m4]  ->
-            logger.debug("getIndexAndQuestionOptions()", [], "4 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "4 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
                                                            (row.``Option 4``.Trim().ToLower() = m4.ToString().ToLower()))
+            
+            logger.debug("getIndexAndQuestionOptions()", [idx], "Found Index")
             
             if idx = -1 then failwith ("4 Biometric Rules not found in MultiSelectQuestions_Backend")
             
@@ -166,7 +168,7 @@ module GuidelinesGlobal =
             idx, [option1; option2; option3; option4]
             
         | [m1; m2; m3; m4; m5]  ->
-            logger.debug("getIndexAndQuestionOptions()", [], "5 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "5 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
@@ -185,7 +187,7 @@ module GuidelinesGlobal =
             
         | [m1; m2; m3; m4; m5; m6]  ->
             
-            logger.debug("getIndexAndQuestionOptions()", [], "6 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "6 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
@@ -205,7 +207,7 @@ module GuidelinesGlobal =
             idx, [option1; option2; option3; option4; option5; option6]
 
         | [m1; m2; m3; m4; m5; m6; m7]  ->
-            logger.debug("getIndexAndQuestionOptions()", [], "7 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "7 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&
@@ -228,7 +230,7 @@ module GuidelinesGlobal =
 
         | [m1; m2; m3; m4; m5; m6; m7; m8]  ->
             
-            logger.debug("getIndexAndQuestionOptions()", [], "8 Biometric Rules")
+            logger.debug("getIndexAndQuestionOptions()", [biometricRules], "8 Biometric Rules")
             let idx = array.FindIndex(MultiSelectQuestions_Backend, fun row -> (row.``Option 1``.Trim().ToLower() = m1.ToString().ToLower()) &&
                                                            (row.``Option 2``.Trim().ToLower() = m2.ToString().ToLower()) &&
                                                            (row.``Option 3``.Trim().ToLower() = m3.ToString().ToLower()) &&

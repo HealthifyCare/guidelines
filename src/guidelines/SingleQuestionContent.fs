@@ -50,7 +50,7 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "years"
                     }
             }
         | Glycemia _ ->            
@@ -107,7 +107,7 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "mmHg"
                     }
             } 
         | Biometric(biometricType, _, _) when biometricType = BiometricType.DBP ->             
@@ -126,7 +126,7 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "mmHg"
                     }
             }
         | Biometric(Specified s, _, biometricMeasure) ->             
@@ -145,7 +145,7 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = if biometricMeasure.UoM.IsSome then Some biometricMeasure.UoM.Value else None
                     }
             }    
         | MedicalCondition(ICD{Code = code; Description = desc}) ->            

@@ -21,7 +21,7 @@ module MultipleQuestionContent =
             Id = questionId
             QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
             QuestionType = QuestionType.MultipleSelect
-            QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = ""};
+            QuestionContent = {Content = MultiSelectQuestions_Frontend.[idx].``Question formulation``; Explanation = MultiSelectQuestions_Frontend.[idx].``Explanation``};
             AnswerType = AnswerType.MultipleSelect
             Validation = []
             UoMs = []

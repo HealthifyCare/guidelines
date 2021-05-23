@@ -41,7 +41,7 @@ module Parser =
                     | "sbp" | "systolic blood pressure" -> BiometricType.SBP 
                     | "dbp" -> BiometricType.DBP
                     | "diastolic blood pressure" | "glycemia" -> BiometricType.DBP
-                    | other -> BiometricType.Specified other 
+                    | other -> BiometricType.Specified (other.ToUpper()) 
                 
                 Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
 

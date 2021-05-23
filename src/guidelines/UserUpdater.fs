@@ -33,14 +33,14 @@ module UserUpdater =
         let backEndQuestionRow = MultiSelectQuestions_Backend.[questionIndex]
         logger.debug("transformOptionsToMedicalConditions()", [frontEndQuestionRow, backEndQuestionRow], "Frontend and Backend Question Rows")
 
-        let UserAnswerToMedicalConditionList = [frontEndQuestionRow.``Option 1``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 1``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 2``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 2``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 3``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 3``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 4``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 4``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 5``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 5``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 6``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 6``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 7``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 7``.Replace("MedicalCondition ", "");
-                                                 frontEndQuestionRow.``Option 8``.Replace("MedicalCondition ", ""), backEndQuestionRow.``Option 8``.Replace("MedicalCondition ", "");] |> List.filter (fun (frontOption, _) -> not (frontOption = "")) 
+        let UserAnswerToMedicalConditionList = [frontEndQuestionRow.``Option 1``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 1``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 2``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 2``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 3``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 3``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 4``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 4``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 5``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 5``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 6``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 6``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 7``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 7``.Replace("MedicalCondition ", "").Trim();
+                                                 frontEndQuestionRow.``Option 8``.Replace("MedicalCondition ", "").Trim(), backEndQuestionRow.``Option 8``.Replace("MedicalCondition ", "").Trim();] |> List.filter (fun (frontOption, _) -> not (frontOption = "")) 
 
         let UserAnswerToMedicalCondition = Dictionary<string, MedicalCondition>()
         UserAnswerToMedicalConditionList |> Seq.iter (fun (frontendValue, backendValue) -> UserAnswerToMedicalCondition.Add(frontendValue, MedicalCondition.FromString backendValue))

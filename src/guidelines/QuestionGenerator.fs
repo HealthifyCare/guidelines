@@ -85,7 +85,7 @@ module QuestionGenerator =
         match selectionRules with
         // TODO: Shouldn't we use Delay in the Processing ?.
         | Decision decision ->
-            logger.debug("getNextQuestionStore()", [decision], "Matched Decision")
+            logger.debug("getNextQuestionStore()", [decision], "Matched Decision in Current Guideline")
             let nextQuestionTopicOrAnswerOption = getNextQuestionTopicOrAnswer user decision.LogicalRules
             match nextQuestionTopicOrAnswerOption with
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value ->
@@ -121,14 +121,22 @@ module QuestionGenerator =
                             BiometricRules = biometricRules
                             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         }
-                    
         // Multiple Selection Rules: Returns the first questionStore generated using a selectionRule from the list.
         | Manifold selectionRulesList ->
-            logger.debug("getNextQuestionStore()", [selectionRulesList], "Matched Manifold")
+            logger.debug("getNextQuestionStore()", [selectionRulesList], "Matched Manifold in Current Guideline")
             selectionRulesList |> List.tryPick (getNextQuestionStore guidelineId user)
-        | _ ->
-            logger.debug("getNextQuestionStore()", [], "Matched Manifold")
+        | Rejection ->
+            logger.debug("getNextQuestionStore()", [], "Finished Current Guideline with Rejection")
             None
+        | RejectionWithGrade grade ->
+            logger.debug("getNextQuestionStore()", [grade], "Finished Current Guideline with RejectionWithGrade")
+            None
+        | Delay  ->
+            logger.debug("getNextQuestionStore()", [], "Finished Current Guideline with Delay")
+            None
+        | GuidelineProposal guidelineRecommendation  ->
+            logger.debug("getNextQuestionStore()", [guidelineId, guidelineRecommendation], "Finished Current Guideline with GuidelineProposal")
+            None               
 
     let rec getNextQuestionStoreContext (user: User) (guidelineId: int) =
         logger.debug("getNextQuestionStoreContext()", [user, guidelineId])
