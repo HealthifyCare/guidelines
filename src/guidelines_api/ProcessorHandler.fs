@@ -80,7 +80,8 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                 // Send Next Question and Updated User
                 | Some _ ->
                     match nextQuestionResponse.UserState with
-                        | Some _ ->                     
+                        | Some _ ->
+                            printf "\n \n ------> RESPONDING WITH <------ \n \n %A" nextQuestionResponse                     
                             return! json nextQuestionResponse next ctx
                         | None ->
                             return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx

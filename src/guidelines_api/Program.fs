@@ -18,6 +18,7 @@ open FirebaseAdmin.Auth
 open Google.Apis.Auth.OAuth2
 
 open ProcessorHandler
+open Logger
 
 // firbase auth
 // Solution Hint: https://googleapis.dev/dotnet/Google.Apis.Auth/1.44.1/api/Google.Apis.Auth.OAuth2.GoogleCredential.html#Google_Apis_Auth_OAuth2_GoogleCredential_GetApplicationDefaultAsync_System_Threading_CancellationToken_
@@ -65,6 +66,8 @@ module Views =
 
 let apiKey = Environment.GetEnvironmentVariable("X_API_KEY");
 
+let logger = Logger.Logger("Api")
+
 let validateApiKey (ctx : HttpContext) =
     match ctx.TryGetRequestHeader "X-API-Key" with
     | Some key -> apiKey.Equals key
@@ -109,12 +112,16 @@ let getUserId (handleUserState : string -> HttpHandler) =
                     let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
                     return! handleUserState decodedToken.Uid next ctx 
                 with 
-                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> return None
-                    | _ ->
-                        printf "Failed to decode UserId from Firestore: %s" token
+                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken ->
+                        logger.error("getUserId()", [token], "AuthErrorCode.RevokedIdToken")
+                        return None
+                    | :? Exception as e ->
+                        
+                        // TODO We need to send error to the frontend here
+                        logger.error("getUserId()", [e.Message], "Caught Error in Application!!")
                         return None
             | None ->
-                printf "getUserId - Authorization Field not present in Header!"
+                logger.error("getUserId()", [], "Authorization Field not present in Header")
                 return None
         }
 

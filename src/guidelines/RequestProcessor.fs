@@ -1,6 +1,8 @@
 namespace Guidelines
 
+open System
 open Guidelines.Questions
+open Logger
 
 module RequestProcessor =
     
@@ -21,36 +23,52 @@ module RequestProcessor =
         let questionConnector:QuestionsConnector = questionConnector
         let questionResponder:QuestionResponder = QuestionResponder()
         
+        let logger = Logger.Logger("RequestProcessor")
+        
         let agent = MailboxProcessor<RequestProcessorMessages>.Start(fun inbox ->
             
             let rec loop () = async {
                 let! msg = inbox.Receive()
                 match msg with                  
                 | RetrieveNextSimpleQuestion (userState, channel) ->
+                    
+                    logger.debug("RetrieveNextSimpleQuestion", [userState])
                     // Retrieve Next Question
-                    let nextQuestionStoreContextOption = getNextQuestionStoreContext userState userState.LastProcessedGuidelineId
+                    let nextQuestionStoreContextOption =
+                        try 
+                            getNextQuestionStoreContext userState userState.LastProcessedGuidelineId;
+                        with 
+                        | :? Exception as e ->
+                            failwith (sprintf "Failed to getNextQuestionStoreContext: %A. \n \n Error: \n %A" userState e)
+                    
+                    logger.debug("RetrieveNextSimpleQuestion", [nextQuestionStoreContextOption], "nextQuestionStoreContextOption")
+                    
                     match nextQuestionStoreContextOption with
                     (* 1. New Question Exists *)
                     | Some questionStoreContext ->
+                        logger.debug("RetrieveNextSimpleQuestion", [questionStoreContext], "Some questionStoreContext")
                         // Return QuestionStore and User
                         channel.Reply (Success({NextQuestionStore = Some(questionStoreContext.NextQuestionStore); UserState = Some(userState) }))                        
                         return! loop()
                     (* 1. No New Question *)
                     | None ->
-                        printf "Roadmap Completed for user:  %s" userState.Id
+                        logger.debug("RetrieveNextSimpleQuestion", [userState], "Roadmap Completed for user:")
                         // Update User Locally
                         let updatedUser = {userState with RoadmapStatus = Complete}
                         // Save Updated User
                         let writtenUser = userConnector.saveUser updatedUser
+                        logger.debug("RetrieveNextSimpleQuestion", [writtenUser], "Roadmap Complete: writtenUser")
                         // Return User
                         channel.Reply (Success({ NextQuestionStore = None; UserState = Some(writtenUser) }))
                         return! loop()
                     
                 | PostAnsweredSimpleQuestion (userState, newQuestionStore, channel) ->
                     // Update User Locally
+                    logger.debug("PostAnsweredSimpleQuestion", [userState, newQuestionStore], "Posting Answer")
                     let updatedUser = updateUserFromAnswer userState userState.QuestionsStore newQuestionStore
                     // Save Updated User
                     let writtenUser = userConnector.saveUser updatedUser
+                    logger.debug("PostAnsweredSimpleQuestion", [writtenUser], "Saved updated user")
                     channel.Reply (Success(writtenUser))         
                     return! loop()
                     
@@ -60,6 +78,7 @@ module RequestProcessor =
         )
 
         member this.ReadUser userId =
+            logger.debug("ReadUser()", [userId])
             userConnector.readUser userId
         
         member private this.tryAnswerQuestion (userState:User) (nextQuestionPayloadOptionResult:Result<NextQuestionPayload,string>): Result<NextQuestionPayload,string> =
@@ -84,31 +103,40 @@ module RequestProcessor =
             
         member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionPayload , string>=
             (* Retrieve User *)
+            logger.debug("NextSimpleQuestion()", [userId], "With userId")
             let userResult = userConnector.readUser userId
+            
+            logger.debug("NextSimpleQuestion()", [userResult], "userResult")
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
+                
+                logger.debug("NextSimpleQuestion()", [userState], "Successful userState")
+                
                 let nextQuestionPayloadOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
                 this.tryAnswerQuestion userState nextQuestionPayloadOptionResult
             (* Retrieve User Failure *)
             | Failure f ->
-                printf "Failure: %s" f
+                logger.error("NextSimpleQuestion()", [userId], "Failed to retrieve user with Id")
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
                 
         member this.NextSimpleQuestion (userState:User):Result<NextQuestionPayload , string>=
+            logger.debug("NextSimpleQuestion()", [userState], "With userState")
             let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
             this.tryAnswerQuestion userState nextQuestionOptionResult
 
         member this.PostAnsweredSimpleQuestion (userId:UserId, newQuestionStore:QuestionStore):Result<User, string> =
             (* Retrieve User *)
+            logger.debug("PostAnsweredSimpleQuestion()", [userId, newQuestionStore])
             let userResult = userConnector.readUser userId
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
+                logger.debug("PostAnsweredSimpleQuestion()", [userId, newQuestionStore])
                 agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))
             (* Retrieve User Failure *)
             | Failure f ->
-                printf "Failure: %s" f
+                logger.error("PostAnsweredSimpleQuestion()", [userId, f], "Failed to retrieve user with Id")
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
                 
         member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =

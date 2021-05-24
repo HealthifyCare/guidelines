@@ -13,7 +13,23 @@ open BaseConverters
 (* TO Converters: Convert from Types TO Firestore
 FROM Converters: Convert FROM Firestore to Types *)
 
-module UserConverters =    
+module UserConverters =
+    let K_MedicalCondition = "MedicalCondition"
+    let K_RejectedMedicalCondition = "RejectedMedicalCondition"
+    let K_ScoreMeasure = "ScoreMeasure"
+    let K_ScoreType = "ScoreType"
+    let K_LastProcessedGuidelineId = "LastProcessedGuidelineId"
+    let K_RoadmapStatus = "RoadmapStatus"
+    let K_Biometrics = "Biometrics"
+    let K_Height = "Height"
+    let K_Weight = "Weight"
+    let K_MedicalConditions = "MedicalConditions"
+    let K_RejectedMedicalConditions = "RejectedMedicalConditions"
+    let K_Scores = "Scores"
+    let K_DateOfBirth = "DateOfBirth"
+    let K_SexAtBirth = "SexAtBirth"
+    let K_Country = "Country"
+    
                 
     type UserToConverter() =
         inherit BaseToConverter()
@@ -22,8 +38,8 @@ module UserConverters =
             
             let convertToMedicalCondition (medicalCondition: MedicalConditionStore) =
                 let convertedMedicalCondition = Dictionary<string, Object>( )
-                convertedMedicalCondition.Add("LastMod", medicalCondition.LastMod)
-                convertedMedicalCondition.Add("MedicalCondition", medicalCondition.MedicalCondition.ToString())
+                convertedMedicalCondition.Add(K_LastMod, medicalCondition.LastMod)
+                convertedMedicalCondition.Add(K_MedicalCondition, medicalCondition.MedicalCondition.ToString())
                 
                 convertedMedicalCondition
                 
@@ -33,8 +49,8 @@ module UserConverters =
             
             let convertToRejectedMedicalCondition (medicalCondition: RejectedMedicalConditionStore) =
                 let convertedMedicalCondition = Dictionary<string, Object>( )
-                convertedMedicalCondition.Add("LastMod", medicalCondition.LastMod)
-                convertedMedicalCondition.Add("RejectedMedicalCondition", medicalCondition.RejectedMedicalCondition.ToString())
+                convertedMedicalCondition.Add(K_LastMod, medicalCondition.LastMod)
+                convertedMedicalCondition.Add(K_RejectedMedicalCondition, medicalCondition.RejectedMedicalCondition.ToString())
                 
                 convertedMedicalCondition
                 
@@ -44,9 +60,9 @@ module UserConverters =
             
             let convertToScore (score: ScoreStore ) =
                 let convertedScore = Dictionary<string, Object>( )
-                convertedScore.Add("LastMod", score.LastMod)
-                convertedScore.Add("ScoreMeasure", score.ScoreMeasure |> float)
-                convertedScore.Add("ScoreType", score.ScoreType.ToString())
+                convertedScore.Add(K_LastMod, score.LastMod)
+                convertedScore.Add(K_ScoreMeasure, score.ScoreMeasure |> float)
+                convertedScore.Add(K_ScoreType, score.ScoreType.ToString())
                 
                 convertedScore
                 
@@ -60,8 +76,8 @@ module UserConverters =
             let extractMedicalCondition (medicalConditionObject : Object) =
                 
                 let medicalConditionDict = medicalConditionObject :?> Dictionary<string, Object>
-                let medicalConditionDescription = MedicalCondition.FromString (medicalConditionDict.["MedicalCondition"] :?> string)
-                let medicalConditionTimeStamp = this.convertFromTimestamp medicalConditionDict.["LastMod"]
+                let medicalConditionDescription = MedicalCondition.FromString (medicalConditionDict.[K_MedicalCondition] :?> string)
+                let medicalConditionTimeStamp = this.convertFromTimestamp medicalConditionDict.[K_LastMod]
                 
                 let extractedMedicalCondition =
                     {
@@ -78,8 +94,8 @@ module UserConverters =
             let extractMedicalCondition (medicalConditionObject : Object) =
                 
                 let medicalConditionDict = medicalConditionObject :?> Dictionary<string, Object>
-                let medicalConditionDescription = MedicalCondition.FromString (medicalConditionDict.["RejectedMedicalCondition"] :?> string)
-                let medicalConditionTimeStamp = this.convertFromTimestamp medicalConditionDict.["LastMod"]
+                let medicalConditionDescription = MedicalCondition.FromString (medicalConditionDict.[K_RejectedMedicalCondition] :?> string)
+                let medicalConditionTimeStamp = this.convertFromTimestamp medicalConditionDict.[K_LastMod]
                 
                 let extractedMedicalCondition =
                     {
@@ -96,9 +112,9 @@ module UserConverters =
             let extractScore (scoreObject : Object) =
                 
                 let scoreDict = scoreObject :?> Dictionary<string, Object>
-                let scoreMeasure = scoreDict.["ScoreMeasure"] :?> double
-                let scoreType = scoreDict.["ScoreType"] :?> string
-                let scoreLastMod = this.convertFromTimestamp scoreDict.["LastMod"]
+                let scoreMeasure = scoreDict.[K_ScoreMeasure] :?> double
+                let scoreType = scoreDict.[K_ScoreType] :?> string
+                let scoreLastMod = this.convertFromTimestamp scoreDict.[K_LastMod]
                 
                 let extractedScore =
                     {
@@ -120,9 +136,12 @@ module UserConverters =
             (this :> IFirestoreConverter<User>).ToFirestore simpleQuestion
             
         member this.fromFirestore (dictionary:Dictionary<string, Object>) =
+            printf "fromFirestore() dictionary: %A \n \n" dictionary
             (this :> IFirestoreConverter<User>).FromFirestore dictionary
             
-        member this.fromFirestore (dictionary: Result<Dictionary<string, Object>, string>) =            
+        member this.fromFirestore (dictionary: Result<Dictionary<string, Object>, string>) =
+            printf "fromFirestore() resultWithDictionary: %A \n \n" dictionary
+            
             match dictionary with
             | FlowTypes.Success dict -> 
                  (this :> IFirestoreConverter<User>).FromFirestore dict
@@ -132,43 +151,43 @@ module UserConverters =
             member this.ToFirestore user =
                 
                 let convertedUser = Dictionary<string, Object>( )
-                convertedUser.Add("diLastProcessedGuidelineId", int64(user.LastProcessedGuidelineId))
-                convertedUser.Add("diLastMod", this.tc.convertToTimestamp user.LastMod)
-                convertedUser.Add("diRoadmapStatus", user.RoadmapStatus.ToString())
-                convertedUser.Add("hiBiometrics", this.tc.convertToBiometrics user.Biometrics)
-                convertedUser.Add("hiHeight", this.tc.convertToBiometricMeasure user.Height)
-                convertedUser.Add("hiMedicalConditions", this.tc.convertToMedicalConditions user.MedicalConditions)
-                convertedUser.Add("hiRejectedMedicalConditions", this.tc.convertToRejectedMedicalConditions user.RejectedMedicalConditions)
-                convertedUser.Add("hiScores", this.tc.convertToScores user.Scores)
-                convertedUser.Add("hiWeight", this.tc.convertToBiometricMeasure user.Weight)
-                convertedUser.Add("piDateOfBirth", this.tc.convertToTimestamp (DateTimeOffset(user.DateBirth).ToUnixTimeSeconds()))
-                convertedUser.Add("piSex", user.Sex.ToString())
-                convertedUser.Add("piCountry", user.Country)
-                convertedUser.Add("uid", user.Id)
+                convertedUser.Add(K_LastProcessedGuidelineId, int64(user.LastProcessedGuidelineId))
+                convertedUser.Add(K_LastMod, this.tc.convertToTimestamp user.LastMod)
+                convertedUser.Add(K_RoadmapStatus, user.RoadmapStatus.ToString())
+                convertedUser.Add(K_Biometrics, this.tc.convertToBiometrics user.Biometrics)
+                convertedUser.Add(K_Height, this.tc.convertToBiometricMeasure user.Height)
+                convertedUser.Add(K_MedicalConditions, this.tc.convertToMedicalConditions user.MedicalConditions)
+                convertedUser.Add(K_RejectedMedicalConditions, this.tc.convertToRejectedMedicalConditions user.RejectedMedicalConditions)
+                convertedUser.Add(K_Scores, this.tc.convertToScores user.Scores)
+                convertedUser.Add(K_Weight, this.tc.convertToBiometricMeasure user.Weight)
+                convertedUser.Add(K_DateOfBirth, this.tc.convertToTimestamp (DateTimeOffset(user.DateBirth).ToUnixTimeSeconds()))
+                convertedUser.Add(K_SexAtBirth, user.Sex.ToString())
+                convertedUser.Add(K_Country, user.Country)
+                convertedUser.Add(K_Id, user.Id)
                 convertedUser
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
                 
-                printf "UserConverter From Firestore: User Id %A \n \n" dict.["uid"]
+                printf "UserConverter From Firestore: User Id %A \n \n" dict.[K_Id]
                 
                 try     
-                    let dateOfBirthOffset = DateTimeOffset.FromUnixTimeSeconds (this.fc.convertFromTimestamp dict.["piDateOfBirth"])
+                    let dateOfBirthOffset = DateTimeOffset.FromUnixTimeSeconds (this.fc.convertFromTimestamp dict.[K_DateOfBirth])
                     let dateBirth = dateOfBirthOffset.DateTime
-                    let weight = dict.["hiWeight"] :?> Dictionary<string, Object>
-                    let height = dict.["hiHeight"] :?> Dictionary<string, Object>
-                    let medicalConditions = dict.["hiMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
-                    let rejectedMedicalConditions = dict.["hiRejectedMedicalConditions"] :?> ResizeArray<Object> |> Seq.toList
-                    let scores = dict.["hiScores"] :?> ResizeArray<Object> |> Seq.toList
-                    let biometrics = dict.["hiBiometrics"] :?> ResizeArray<Object> |> Seq.toList
+                    let weight = dict.[K_Weight] :?> Dictionary<string, Object>
+                    let height = dict.[K_Height] :?> Dictionary<string, Object>
+                    let medicalConditions = dict.[K_MedicalConditions] :?> ResizeArray<Object> |> Seq.toList
+                    let rejectedMedicalConditions = dict.[K_RejectedMedicalConditions] :?> ResizeArray<Object> |> Seq.toList
+                    let scores = dict.[K_Scores] :?> ResizeArray<Object> |> Seq.toList
+                    let biometrics = dict.[K_Biometrics] :?> ResizeArray<Object> |> Seq.toList
                     
-                    let id = dict.["uid"] :?> string;
-                    let country = dict.["piCountry"] :?> string;
-                    let sex = SexMeasure.FromString(dict.["piSex"] :?> string);
+                    let id = dict.[K_Id] :?> string;
+                    let country = dict.[K_Country] :?> string;
+                    let sex = SexMeasure.FromString(dict.[K_SexAtBirth] :?> string);
                     let weight = this.fc.convertFromBiometricMeasure weight
                     let height = this.fc.convertFromBiometricMeasure height
-                    let roadmapStatus = RoadmapStatus.FromString(dict.["diRoadmapStatus"] :?> string);
-                    let lastProcessedGuidelineId = int (dict.["diLastProcessedGuidelineId"] :?> int64);
-                    let lastMod = this.fc.convertFromTimestamp dict.["diLastMod"]
+                    let roadmapStatus = RoadmapStatus.FromString(dict.[K_RoadmapStatus] :?> string);
+                    let lastProcessedGuidelineId = int (dict.[K_LastProcessedGuidelineId] :?> int64);
+                    let lastMod = this.fc.convertFromTimestamp dict.[K_LastMod]
                     let age = getAge dateBirth;
                     let medicalConditions = this.fc.convertFromMedicalConditions medicalConditions;
                     let rejectedMedicalConditions = this.fc.convertFromRejectedMedicalConditions rejectedMedicalConditions;

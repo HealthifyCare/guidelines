@@ -5,6 +5,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Logger.fs" />
     <Compile Include="ShapeDataHelper.fs" />
     <Compile Include="FileUtils.fs" />
     <Compile Include="Utils.fs" />

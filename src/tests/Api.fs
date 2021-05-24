@@ -83,7 +83,7 @@ type JsonTests(output: ITestOutputHelper) =
         Environment.SetEnvironmentVariable("FIREBASE_API_KEY", "AIzaSyBFlsyr3qp9O_aqH7Hti0QSNGtobQiOdxw")
         Environment.SetEnvironmentVariable("X_API_KEY", "some-secret-key-1234")
         Environment.SetEnvironmentVariable("EMAIL", "oantawilliam@gmail.com")
-        Environment.SetEnvironmentVariable("PASSWORD", "Tie1ma2predau!")
+        Environment.SetEnvironmentVariable("PASSWORD", "FadmaiDliadp1sf!")
     
     let _ = createEnvironmentVariables
     let firebaseApiKey = Environment.GetEnvironmentVariable("FIREBASE_API_KEY")
@@ -152,7 +152,7 @@ type JsonTests(output: ITestOutputHelper) =
                             "AnswerType": "Bool",
                             "Validation": [],
                             "UoMs": [],
-                            "Selections": [],
+                            "SelectOptions": [],
                             "AnswerRecipient": {
                               "Id": "4p0gGgHCoSe2hxluK6DeP7mK9x8V",
                               "SourceQuestionId": "vGJt6f3RmpsShB2L2AfjVCnpg6rS",

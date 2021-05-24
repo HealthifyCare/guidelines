@@ -402,11 +402,15 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let biometricSecondInput = Biometric(DBP, LowerThan, {Value = Decimal(330); UoM = Some "mmHg"})
         let biometricThirdInput = Biometric(BiometricType.Glycemia, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
         let biometricFourthInput = Biometric(BiometricType.Specified("SPECIFIED"), LowerThan, {Value = Decimal(127); UoM = None})
+        let biometricFifthInput = Biometric(BiometricType.Specified("TWO WORDS"), LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
+        let biometricSixthInput = Biometric(BiometricType.Specified("THREE NAME WORDS"), LowerThan, {Value = Decimal(127); UoM = None})
         let sexInput = BiometricRules.Sex(Female)
         let medicalConditionFirstInput = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
         let medicalConditionSecondInput = MedicalCondition(MedicalCondition.Other "Medical Condition")
         let scoreRuleFirstInput = BiometricRules.Score(BMI, GreaterThanOrEqual, Decimal 2.3)
         let scoreRuleSecondInput = BiometricRules.Score(ScoreType.Other("OtherScoreType"), EqualTo, Decimal 2.3)
+        let scoreRuleThirdInput = BiometricRules.Score(ScoreType.Other("Other Score Type"), EqualTo, Decimal 2.3)
+        let scoreRuleFourthInput = BiometricRules.Score(ScoreType.Other("Other Score Type Second"), EqualTo, Decimal 2.3)
         
         let expectedAge = "Age > 5 Years"
         let expectedGlycemiaFirst = "Glycemia >= 10 mmHg"
@@ -415,11 +419,15 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let expectedBiometricSecond = "Biometric DBP < 330 mmHg"
         let expectedBiometricThird = "Biometric GLYCEMIA < 127 mmHg"
         let expectedBiometricFourth = "Biometric SPECIFIED < 127"
+        let expectedBiometricFifth = "Biometric TWO WORDS < 127 mmHg"
+        let expectedBiometricSixth = "Biometric THREE NAME WORDS < 127"
         let expectedSex = "Sex Female"
         let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let expectedMedicalConditionSecond = "MedicalCondition Other Medical Condition"
         let expectedScoreRuleFirst = "Score BMI >= 2.3"
         let expectedScoreRuleSecond = "Score OtherScoreType = 2.3"
+        let expectedScoreRuleThird = "Score Other Score Type = 2.3"
+        let expectedScoreRuleFourth = "Score Other Score Type Second = 2.3"
         
         let actualAge = ageInput.ToString()
         let actualGlycemiaFirst = glycemiaFirstInput.ToString()
@@ -428,17 +436,21 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let actualBiometricSecond = biometricSecondInput.ToString()
         let actualBiometricThird = biometricThirdInput.ToString()
         let actualBiometricFourth = biometricFourthInput.ToString()
+        let actualBiometricFifth = biometricFifthInput.ToString()
+        let actualBiometricSixth = biometricSixthInput.ToString()
         let actualSex = sexInput.ToString()
         let actualMedicalConditionFirst = medicalConditionFirstInput.ToString()
         let actualMedicalConditionSecond = medicalConditionSecondInput.ToString()
         let actualScoreRuleFirst = scoreRuleFirstInput.ToString()
         let actualScoreRuleSecond = scoreRuleSecondInput.ToString()
+        let actualScoreRuleThird = scoreRuleThirdInput.ToString()
+        let actualScoreRuleFourth = scoreRuleFourthInput.ToString()
         
         let expected = [expectedAge; expectedGlycemiaFirst; expectedGlycemiaSecond; expectedBiometricFirst; expectedBiometricSecond;expectedBiometricThird
-                        expectedBiometricFourth; expectedSex; expectedMedicalConditionFirst; expectedMedicalConditionSecond; expectedScoreRuleFirst; expectedScoreRuleSecond]
+                        expectedBiometricFourth; expectedBiometricFifth; expectedBiometricSixth; expectedSex; expectedMedicalConditionFirst; expectedMedicalConditionSecond; expectedScoreRuleFirst; expectedScoreRuleSecond; expectedScoreRuleThird; expectedScoreRuleFourth]
           
         let actuals = [actualAge; actualGlycemiaFirst; actualGlycemiaSecond; actualBiometricFirst; actualBiometricSecond;actualBiometricThird;
-                        actualBiometricFourth; actualSex; actualMedicalConditionFirst; actualMedicalConditionSecond; actualScoreRuleFirst; actualScoreRuleSecond]
+                        actualBiometricFourth; actualBiometricFifth; actualBiometricSixth; actualSex; actualMedicalConditionFirst; actualMedicalConditionSecond; actualScoreRuleFirst; actualScoreRuleSecond; actualScoreRuleThird; actualScoreRuleFourth]
 
         expected |> List.iter writeExpected
         actuals |> List.iter writeActual
@@ -456,11 +468,15 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let expectedBiometricSecond = Biometric(DBP, LowerThan, {Value = Decimal(330); UoM = Some "mmHg"})
         let expectedBiometricThird = Biometric(BiometricType.Glycemia, LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
         let expectedBiometricFourth = Biometric(BiometricType.Specified("SPECIFIED"), LowerThan, {Value = Decimal(127); UoM = None})
+        let expectedBiometricFifth = Biometric(BiometricType.Specified("TWO WORDS"), LowerThan, {Value = Decimal(127); UoM = Some "mmHg"})
+        let expectedBiometricSixth = Biometric(BiometricType.Specified("THREE NAME WORDS"), LowerThan, {Value = Decimal(127); UoM = None})
         let expectedSex = BiometricRules.Sex(Female)
         let expectedMedicalConditionFirst = MedicalCondition(ICD({Code = "Z10"; Description = "description"}))
         let expectedMedicalConditionSecond = MedicalCondition(MedicalCondition.Other "Medical Condition")
         let expectedScoreRuleFirst = BiometricRules.Score(BMI, GreaterThanOrEqual, Decimal 2.3)
         let expectedScoreRuleSecond = BiometricRules.Score(ScoreType.Other("OtherScoreType"), EqualTo, Decimal 2.3)
+        let expectedScoreRuleThird = BiometricRules.Score(ScoreType.Other("Other Score Type"), EqualTo, Decimal 2.3)
+        let expectedScoreRuleFourth = BiometricRules.Score(ScoreType.Other("Other Score Type Second"), EqualTo, Decimal 2.3)
         
         let inputAge = "Age > 5 Years"
         let inputGlycemiaFirst = "Glycemia >= 10 mmHg"
@@ -469,11 +485,15 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let inputBiometricSecond = "Biometric DBP < 330 mmHg"
         let inputBiometricThird = "Biometric Glycemia < 127 mmHg"
         let inputBiometricFourth = "Biometric SPECIFIED < 127"
+        let inputBiometricFifth = "Biometric TWO WORDS < 127 mmHg"
+        let inputBiometricSixth = "Biometric THREE NAME WORDS < 127"
         let inputSex = "Sex Female"
         let inputMedicalConditionFirst = "MedicalCondition ICD Z10 description"
         let inputMedicalConditionSecond = "MedicalCondition Other Medical Condition"
         let inputScoreRuleFirst = "Score BMI >= 2.3"
         let inputScoreRuleSecond = "Score OtherScoreType = 2.3"
+        let inputScoreRuleThird = "Score Other Score Type = 2.3"
+        let inputScoreRuleFourth = "Score Other Score Type Second = 2.3"
         
         let actualAge = BiometricRules.FromString inputAge
         let actualGlycemiaFirst = BiometricRules.FromString inputGlycemiaFirst
@@ -482,17 +502,21 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let actualBiometricSecond = BiometricRules.FromString inputBiometricSecond
         let actualBiometricThird = BiometricRules.FromString inputBiometricThird
         let actualBiometricFourth = BiometricRules.FromString inputBiometricFourth
+        let actualBiometricFifth = BiometricRules.FromString inputBiometricFifth
+        let actualBiometricSixth = BiometricRules.FromString inputBiometricSixth
         let actualSex = BiometricRules.FromString inputSex
         let actualMedicalConditionFirst = BiometricRules.FromString inputMedicalConditionFirst
         let actualMedicalConditionSecond =  BiometricRules.FromString inputMedicalConditionSecond
         let actualScoreRuleFirst = BiometricRules.FromString inputScoreRuleFirst
         let actualScoreRuleSecond = BiometricRules.FromString inputScoreRuleSecond
+        let actualScoreRuleThird = BiometricRules.FromString inputScoreRuleThird
+        let actualScoreRuleFourth = BiometricRules.FromString inputScoreRuleFourth
         
         let expected = [expectedAge; expectedGlycemiaFirst; expectedGlycemiaSecond; expectedBiometricFirst; expectedBiometricSecond;expectedBiometricThird
-                        expectedBiometricFourth; expectedSex; expectedMedicalConditionFirst; expectedMedicalConditionSecond; expectedScoreRuleFirst; expectedScoreRuleSecond]
+                        expectedBiometricFourth; expectedBiometricFifth; expectedBiometricSixth; expectedSex; expectedMedicalConditionFirst; expectedMedicalConditionSecond; expectedScoreRuleFirst; expectedScoreRuleSecond; expectedScoreRuleThird; expectedScoreRuleFourth]
           
         let actuals = [actualAge; actualGlycemiaFirst; actualGlycemiaSecond; actualBiometricFirst; actualBiometricSecond;actualBiometricThird;
-                        actualBiometricFourth; actualSex; actualMedicalConditionFirst; actualMedicalConditionSecond; actualScoreRuleFirst; actualScoreRuleSecond]
+                        actualBiometricFourth; actualBiometricFifth; actualBiometricSixth; actualSex; actualMedicalConditionFirst; actualMedicalConditionSecond; actualScoreRuleFirst; actualScoreRuleSecond; actualScoreRuleThird; actualScoreRuleFourth]
 
         expected |> List.iter writeExpected
         actuals |> List.iter writeActual

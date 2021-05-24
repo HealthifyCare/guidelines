@@ -8,23 +8,36 @@ module SingleQuestionContent =
     open RandomEntityGenerator
     open GuidelinesGlobal
     
-    let contentMedicalConditionICD icd description =
+    let getQuestionTitleICD icd description =
         let found = questionsMap.TryFind (icd + " " + description)
         match found with
-        | Some x -> questionsMap.[icd + " " + description]
-        | None -> "Does the following apply to you: " + description
+        | Some (title, _, _) -> toTitleCase title
+        | None -> toTitleCase description
     
-    let contentMedicalConditionOther description =
+    let getQuestionTitleOther description =
         let found = questionsMap.TryFind (description)
         match found with
-        | Some x -> questionsMap.[description]
-        | None -> "Does the following apply to you: " + description
+        | Some (title, _, _) -> toTitleCase title
+        | None -> toTitleCase description
+        
+    let getContentMedicalConditionICD icd description =
+        let found = questionsMap.TryFind (icd + " " + description)
+        match found with
+        | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
+        | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
+    
+    let getContentMedicalConditionOther description =
+        let found = questionsMap.TryFind (description)
+        match found with
+        | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
+        | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
         
     let generateSpecifiedBiometricQuestionContent (Biometric(Specified biometric, comparator, measure)) content qID =
         {
             Id = qID
+            QuestionTitle = toTitleCase (biometric)
             QuestionType = QuestionType.Numerical
-            Content = content
+            QuestionContent = {Content = content; Explanation = ""}
             AnswerType = AnswerType.Float
             UoMs = if measure.UoM.IsSome then [measure.UoM.Value] else []
             Validation = [ ]
@@ -35,7 +48,7 @@ module SingleQuestionContent =
                     SourceQuestionId = qID
                     LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                     Content = NA ""
-                    UoM = None
+                    UoM = if measure.UoM.IsSome then Some measure.UoM.Value else None
                 }
         }
         
@@ -45,8 +58,9 @@ module SingleQuestionContent =
         | Age _ ->             
             {
                 Id = questionId
+                QuestionTitle = "Current Age"
                 QuestionType = QuestionType.Count
-                Content = "How old are you?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "How old are you?"; Explanation = ""} //QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Count
                 Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]
                 UoMs = [ "years" ]
@@ -57,14 +71,15 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "years"
                     }
             }
         | Glycemia _ ->            
             {
                 Id = questionId
+                QuestionTitle = "Blood Glucose Level"
                 QuestionType = QuestionType.Numerical
-                Content = "What is your blood glucose level?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "What is your blood glucose level?"; Explanation = ""}//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.Float
                 Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
                 UoMs = ["mg/dL"; "mmol/L"]
@@ -81,8 +96,9 @@ module SingleQuestionContent =
         | Sex _ ->             
             {
                 Id = questionId
+                QuestionTitle = "Sex At Birth"
                 QuestionType = QuestionType.SingleSelect
-                Content = "What was your sex at birth?"//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
+                QuestionContent = {Content = "What was your sex at birth?"; Explanation = ""}//QUESTIONS.[rnd.Next(QUESTIONS.Length)]
                 AnswerType = AnswerType.SingleSelect
                 Validation = [ ]
                 UoMs = []
@@ -99,8 +115,9 @@ module SingleQuestionContent =
         | Biometric(biometricType, _, _) when biometricType = BiometricType.SBP ->             
             {
                 Id = questionId
+                QuestionTitle = "Systolic Blood Pressure"
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent value for systolic blood pressure readings."
+                QuestionContent = {Content = "Please indicate your most recent value for systolic blood pressure readings."; Explanation = ""}
                 AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
@@ -111,14 +128,15 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "mmHg"
                     }
             } 
         | Biometric(biometricType, _, _) when biometricType = BiometricType.DBP ->             
             {
                 Id = questionId
+                QuestionTitle = "Diastolic Blood Pressure"
                 QuestionType = QuestionType.Numerical
-                Content = "Please indicate your most recent value for diastolic blood pressure readings."
+                QuestionContent = {Content = "Please indicate your most recent value for diastolic blood pressure readings."; Explanation = ""}
                 AnswerType = AnswerType.Float
                 Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 }]
                 UoMs = ["mmHg"]
@@ -129,7 +147,7 @@ module SingleQuestionContent =
                         SourceQuestionId = questionId
                         LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         Content = NA ""
-                        UoM = None
+                        UoM = Some "mmHg"
                     }
             }
         | Biometric(Specified s, comparator, biometricMeasure) ->             
@@ -171,8 +189,9 @@ module SingleQuestionContent =
         | MedicalCondition(ICD{Code = code; Description = desc}) ->            
             {
                 Id = questionId
+                QuestionTitle = getQuestionTitleICD code desc
                 QuestionType = QuestionType.YesNo
-                Content = contentMedicalConditionICD code desc
+                QuestionContent = getContentMedicalConditionICD code desc
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -189,8 +208,9 @@ module SingleQuestionContent =
         | MedicalCondition(MedicalCondition.Other description) ->             
             {
                 Id = questionId
+                QuestionTitle = getQuestionTitleOther description
                 QuestionType = QuestionType.YesNo
-                Content = contentMedicalConditionOther description
+                QuestionContent = getContentMedicalConditionOther description
                 AnswerType = AnswerType.Bool
                 Validation = []
                 UoMs = []
@@ -207,8 +227,9 @@ module SingleQuestionContent =
         | BiometricRules.Score _ ->            
             {
                 Id = questionId
+                QuestionTitle = "Auto Solve Question"
                 QuestionType = QuestionType.AutoSolve
-                Content = "This question is solved by the algorithm!"
+                QuestionContent = {Content = "This question is solved by the algorithm!"; Explanation = ""}
                 AnswerType = AnswerType.Score
                 Validation = []
                 UoMs = []

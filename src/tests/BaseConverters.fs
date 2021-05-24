@@ -30,14 +30,14 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         let secondInputBiometricMeasure: BiometricMeasure = {Value = Decimal(127); UoM = None}
         
         let firstExpectedOutput = Dictionary<string, Object>( )
-        firstExpectedOutput.Add("UoM", "kg")
-        firstExpectedOutput.Add("Value", 5.0)
+        firstExpectedOutput.Add(K_UoM, "kg")
+        firstExpectedOutput.Add(K_Value, 5.0)
         
         let firstExpectedMap = firstExpectedOutput |> dictToMap
         
         let secondExpectedOutput = Dictionary<string, Object>( )
-        secondExpectedOutput.Add("UoM", None)
-        secondExpectedOutput.Add("Value", 127.0)
+        secondExpectedOutput.Add(K_UoM, None)
+        secondExpectedOutput.Add(K_Value, 127.0)
         
         let secondExpectedMap = secondExpectedOutput |> dictToMap
         
@@ -59,7 +59,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - BaseToConverter.convertToTimestamp`` () =
         
-        let dateTime = DateTime.Parse("04/22/1990").ToUniversalTime()
+        let dateTime = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
         
         let inputTimestamp = DateTimeOffset(dateTime).ToUnixTimeSeconds()
         let expectedTimestamp = Google.Cloud.Firestore.Timestamp.FromDateTime(dateTime)
@@ -80,31 +80,31 @@ type BaseToConverterTests(output: ITestOutputHelper) =
                   {BiometricType = BiometricType.Specified "SPECIFIED"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit"}; LastMod = lastSeedMod}]
         
         let firstExpectedBiometric = Dictionary<string, Object>( )
-        firstExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[0].BiometricMeasure)
-        firstExpectedBiometric.Add("BiometricType", "SBP")
-        firstExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[0].LastMod)
+        firstExpectedBiometric.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure inputBiometrics.[0].BiometricMeasure)
+        firstExpectedBiometric.Add(K_BiometricType, "SBP")
+        firstExpectedBiometric.Add(K_LastMod, baseToConverter.convertToTimestamp inputBiometrics.[0].LastMod)
         
         let secondExpectedBiometric = Dictionary<string, Object>( )
-        secondExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[1].BiometricMeasure)
-        secondExpectedBiometric.Add("BiometricType", "DBP")
-        secondExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[1].LastMod)
+        secondExpectedBiometric.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure inputBiometrics.[1].BiometricMeasure)
+        secondExpectedBiometric.Add(K_BiometricType, "DBP")
+        secondExpectedBiometric.Add(K_LastMod, baseToConverter.convertToTimestamp inputBiometrics.[1].LastMod)
         
         let thirdExpectedBiometric = Dictionary<string, Object>( )
-        thirdExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[2].BiometricMeasure)
-        thirdExpectedBiometric.Add("BiometricType", "GLYCEMIA")
-        thirdExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[2].LastMod)
+        thirdExpectedBiometric.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure inputBiometrics.[2].BiometricMeasure)
+        thirdExpectedBiometric.Add(K_BiometricType, "GLYCEMIA")
+        thirdExpectedBiometric.Add(K_LastMod, baseToConverter.convertToTimestamp inputBiometrics.[2].LastMod)
         
         let fourthExpectedBiometric = Dictionary<string, Object>( )
-        fourthExpectedBiometric.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure inputBiometrics.[3].BiometricMeasure)
-        fourthExpectedBiometric.Add("BiometricType", "SPECIFIED")
-        fourthExpectedBiometric.Add("LastMod", baseToConverter.convertToTimestamp inputBiometrics.[3].LastMod)
+        fourthExpectedBiometric.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure inputBiometrics.[3].BiometricMeasure)
+        fourthExpectedBiometric.Add(K_BiometricType, "SPECIFIED")
+        fourthExpectedBiometric.Add(K_LastMod, baseToConverter.convertToTimestamp inputBiometrics.[3].LastMod)
         
         let convertToMap (biometricDict:Dictionary<string, Object>) =
             
             let newBiometricDict = Dictionary<string, Object>()
-            newBiometricDict.Add("BiometricMeasure", (biometricDict.["BiometricMeasure"] :?> Dictionary<string, Object>) |> dictToMap)
-            newBiometricDict.Add("BiometricType", biometricDict.["BiometricType"])
-            newBiometricDict.Add("LastMod", biometricDict.["LastMod"])
+            newBiometricDict.Add(K_BiometricMeasure, (biometricDict.[K_BiometricMeasure] :?> Dictionary<string, Object>) |> dictToMap)
+            newBiometricDict.Add(K_BiometricType, biometricDict.[K_BiometricType])
+            newBiometricDict.Add(K_LastMod, biometricDict.[K_LastMod])
             
             dictToMap newBiometricDict
             
@@ -173,12 +173,12 @@ type BaseFromConverterTests(output: ITestOutputHelper) =
     let ``Testing - BaseFromConverter.convertFromBiometricMeasure`` () =
         
         let firstInput = Dictionary<string, Object>( )
-        firstInput.Add("UoM", "kg")
-        firstInput.Add("Value", 5.0)
+        firstInput.Add(K_UoM, "kg")
+        firstInput.Add(K_Value, 5.0)
         
         let secondInput = Dictionary<string, Object>( )
-        secondInput.Add("UoM", None)
-        secondInput.Add("Value", 127.0)
+        secondInput.Add(K_UoM, None)
+        secondInput.Add(K_Value, 127.0)
         
         let firstExpected: BiometricMeasure = {Value = Decimal(5.0); UoM = Some "kg"}
         let secondExpected: BiometricMeasure = {Value = Decimal(127); UoM = None}
@@ -198,7 +198,7 @@ type BaseFromConverterTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - BaseFromConverter.convertFromTimestamp`` () =
         
-        let timestamp = DateTimeOffset.Parse("04/22/1990")
+        let timestamp = DateTimeOffset.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
 
         let timestampInput = timestamp.ToUnixTimeSeconds() :> Object
         let googleTimestampInput = (Google.Cloud.Firestore.Timestamp.FromDateTimeOffset timestamp) :> Object
@@ -209,12 +209,13 @@ type BaseFromConverterTests(output: ITestOutputHelper) =
         let expectedTimestamp = timestamp.ToUnixTimeSeconds()
         let expectedErrorTimestamp = DateTimeOffset.MinValue.ToUnixTimeSeconds()
         
-
         let actualTimestamp = baseFromConverter.convertFromTimestamp timestampInput
         let actualGoogleTimestamp = baseFromConverter.convertFromTimestamp googleTimestampInput
         let actualGoogleProtobufTimestamp = baseFromConverter.convertFromTimestamp googleProtobufTimestampInput
         let actualStringTimestamp = baseFromConverter.convertFromTimestamp stringInput
         let actualErrorTimestamp = baseFromConverter.convertFromTimestamp errorInput
+        
+        
 
         Assert.Equal(expectedTimestamp, actualTimestamp)
         Assert.Equal(expectedTimestamp, actualGoogleTimestamp)
@@ -236,24 +237,24 @@ type BaseFromConverterTests(output: ITestOutputHelper) =
                   {BiometricType = BiometricType.Specified "Specified"; BiometricMeasure = {Value = Decimal 100; UoM = Some "SpecifiedUnit"}; LastMod = lastSeedMod}]
         
         let firstInput = Dictionary<string, Object>( )
-        firstInput.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[0].BiometricMeasure)
-        firstInput.Add("BiometricType", "SBP")
-        firstInput.Add("LastMod", baseToConverter.convertToTimestamp expectedOutputBiometrics.[0].LastMod)
+        firstInput.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[0].BiometricMeasure)
+        firstInput.Add(K_BiometricType, "SBP")
+        firstInput.Add(K_LastMod, baseToConverter.convertToTimestamp expectedOutputBiometrics.[0].LastMod)
         
         let secondInput = Dictionary<string, Object>( )
-        secondInput.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[1].BiometricMeasure)
-        secondInput.Add("BiometricType", "DBP")
-        secondInput.Add("LastMod", baseToConverter.convertToTimestamp expectedOutputBiometrics.[1].LastMod)
+        secondInput.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[1].BiometricMeasure)
+        secondInput.Add(K_BiometricType, "DBP")
+        secondInput.Add(K_LastMod, baseToConverter.convertToTimestamp expectedOutputBiometrics.[1].LastMod)
         
         let thirdInput = Dictionary<string, Object>( )
-        thirdInput.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[2].BiometricMeasure)
-        thirdInput.Add("BiometricType", "Glycemia")
-        thirdInput.Add("LastMod", baseToConverter.convertToTimestamp expectedOutputBiometrics.[2].LastMod)
+        thirdInput.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[2].BiometricMeasure)
+        thirdInput.Add(K_BiometricType, "Glycemia")
+        thirdInput.Add(K_LastMod, baseToConverter.convertToTimestamp expectedOutputBiometrics.[2].LastMod)
         
         let fourthInput = Dictionary<string, Object>( )
-        fourthInput.Add("BiometricMeasure", baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[3].BiometricMeasure)
-        fourthInput.Add("BiometricType", "Specified")
-        fourthInput.Add("LastMod", baseToConverter.convertToTimestamp expectedOutputBiometrics.[3].LastMod)
+        fourthInput.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure expectedOutputBiometrics.[3].BiometricMeasure)
+        fourthInput.Add(K_BiometricType, "Specified")
+        fourthInput.Add(K_LastMod, baseToConverter.convertToTimestamp expectedOutputBiometrics.[3].LastMod)
             
         let actualOutput = baseFromConverter.convertFromBiometrics [firstInput :> Object; secondInput :> Object; thirdInput :> Object; fourthInput :> Object]
         

@@ -193,7 +193,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         let currentQuestionStore = inputUser.QuestionsStore.[0]
         let currentQuestion = currentQuestionStore.Question
-        let updatedQuestion = {currentQuestion with Content = "Updated Content"}
+        let updatedQuestion = {currentQuestion with QuestionContent = {Content = "Updated Content"; Explanation = "Explanation"}}
         let updatedQuestionStore = {currentQuestionStore with Question = updatedQuestion; BiometricRules = [Age(GreaterThanOrEqual, Years(Decimal 30))]}
         
         questionConnector.saveUserQuestion inputUser.Id updatedQuestionStore |> ignore

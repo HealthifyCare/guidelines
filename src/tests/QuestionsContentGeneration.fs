@@ -1,4 +1,4 @@
-﻿module tests.QuestionsContentGeneration
+﻿module Tests.QuestionsContentGeneration
 
 open System
 open Guidelines.Questions
@@ -11,7 +11,6 @@ open SingleQuestionContent
 open GuidelinesGlobal
 
 [<Trait("Category", "UnitTest")>]
-
 type MSQContentGeneratorTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
@@ -33,7 +32,7 @@ type MSQContentGeneratorTests(output: ITestOutputHelper) =
                                        MedicalCondition(ICD { Code = "D12"; Description = "Benign neoplasm of colon, rectum, anus and anal canal" })
                                        MedicalCondition(ICD { Code = "Z85.03"; Description = "Personal history of malignant neoplasm of large intestine" })
                                        MedicalCondition(ICD { Code = "Z85.04"; Description = "Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus" })
-                                       MedicalCondition(ICD { Code = "C18 "; Description = "Malignant neoplasm of colon" })
+                                       MedicalCondition(ICD { Code = "C18"; Description = "Malignant neoplasm of colon" })
                                        MedicalCondition(ICD { Code = "C19"; Description = "Malignant neoplasm of rectosigmoid junction" })
                                        MedicalCondition(ICD { Code = "C20"; Description = "Malignant neoplasm of rectum" })
                                        MedicalCondition(ICD { Code = "C21"; Description = "Malignant neoplasm of anus and anal canal" })]]
@@ -46,21 +45,21 @@ type MSQContentGeneratorTests(output: ITestOutputHelper) =
         
         writeActual (output)
 
-        Assert.True((output.[0].SelectOptions = ["Crohn's disease"; "Ulcerative colitis"]))
-        Assert.True((output.[1].SelectOptions = ["Lynch Syndrome or Familial adenomatous polyposis"; "colorectal cancer"]))
-        Assert.True((output.[2].SelectOptions = ["Gestational diabetes"; "Polycystic ovarian syndrome"]))
-        Assert.True((output.[3].SelectOptions = ["vascular aneurysms"
-                                                 "Atherosclerotic heart disease of native coronary artery without angina pectoris";
-                                                 "Cerebrovascular disease, unspecified"; "Atherosclerosis";
-                                                 "Pure hypercholesterolemia, unspecified"; "Essential (primary) hypertension"]))
-        Assert.True((output.[4].SelectOptions = ["Lynch Syndrome"
-                                                 "Benign neoplasm of colon, rectum, anus and anal canal"
-                                                 "malignant neoplasm of large intestine"
-                                                 "malignant neoplasm of rectum, rectosigmoid junction, and anus"
-                                                 "Malignant neoplasm of colon"
-                                                 "Malignant neoplasm of rectosigmoid junction"
-                                                 "Malignant neoplasm of rectum"
-                                                 "Malignant neoplasm of anus and anal canal"]))
+        Assert.True((output.[0].SelectOptions = ["Crohn's disease"; "ulcerative colitis"]))
+        Assert.True((output.[1].SelectOptions = ["Lynch syndrome or familial adenomatous polyposis"; "colorectal cancer"]))
+        Assert.True((output.[2].SelectOptions = ["gestational diabetes"; "polycystic ovarian syndrome"]))
+        Assert.True((output.[3].SelectOptions = ["vascular aneurysms"; "coronary atherosclerosis";
+                                                 "any disease involving your brain vessels"; "atherosclerosis";
+                                                 "high levels of cholesterol in your blood";
+                                                 "high blood pressure"]))
+        Assert.True((output.[4].SelectOptions = ["Lynch Syndrome";
+                                                 "benign neoplasm of colon, rectum, anus and anal canal";
+                                                 "malignant neoplasm of large intestine";
+                                                 "malignant neoplasm of rectum, rectosigmoid junction, and anus";
+                                                 "malignant neoplasm of colon";
+                                                 "malignant neoplasm of rectosigmoid junction";
+                                                 "malignant neoplasm of rectum";
+                                                 "malignant neoplasm of anus and anal canal"]))
         
 //        let idx = array.FindIndex(MSQ_BACK, fun row -> (row.``Option 1`` = inputMedicalConditions.[4].[0].ToString()) &&
 //                                                       (row.``Option 2`` = inputMedicalConditions.[4].[1].ToString()) &&
@@ -72,6 +71,7 @@ type MSQContentGeneratorTests(output: ITestOutputHelper) =
 //                                                       (row.``Option 8`` = inputMedicalConditions.[4].[7].ToString()))
 //        writeActual idx
         
+[<Trait("Category", "UnitTest")>]
 type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
@@ -80,10 +80,10 @@ type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
         let inputICD = ["E10"; "Z80.3"]
         let inputDecription = ["bambam"; "Family history of malignant neoplasm of breast"]
         
-        let actualResult = List. map2 contentMedicalConditionICD inputICD inputDecription
+        let actualResult = List. map2 getContentMedicalConditionICD inputICD inputDecription
 
-        let expectedResult = ["Does the following apply to you: bambam";
-                              "Has any of your first-degree relatives (parent, child, sibling) been diagnosed with breast cancer?"]
+        let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
+                              {Content = "Has any of your first-degree relatives been diagnosed with breast cancer?"; Explanation = "First-degree relatives include parent, child, or sibling."}]
         
         writeActual actualResult
         
@@ -94,10 +94,10 @@ type SimpleQuestionContentGeneratorTests(output: ITestOutputHelper) =
         
         let inputDecription = ["bambam"; "family history of peritoneal cancer"]
         
-        let actualResult = List.map contentMedicalConditionOther inputDecription
+        let actualResult = List.map getContentMedicalConditionOther inputDecription
 
-        let expectedResult = ["Does the following apply to you: bambam";
-                              "Has any of your first-degree relatives suffered from peritoneal cancer?"]
+        let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
+                              {Content = "Has any of your first-degree relatives suffered from peritoneal cancer?"; Explanation = ""}]
         
         writeActual actualResult
         

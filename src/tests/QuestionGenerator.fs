@@ -37,7 +37,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[0].Id = inputQid))
         Assert.True((actual.[0].QuestionType = QuestionType.Count))
-        Assert.True((actual.[0].Content = "How old are you?"))
+        Assert.True((actual.[0].QuestionContent = {Content = "How old are you?"; Explanation = ""}))
         Assert.True((actual.[0].AnswerType = AnswerType.Count))
         Assert.True((actual.[0].Validation = [ {UoM = "years"; Min = 0.0; Max = 130.0} ]))
         Assert.True((actual.[0].UoMs = [ "years" ]))
@@ -45,7 +45,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[1].Id = inputQid))
         Assert.True((actual.[1].QuestionType = QuestionType.Numerical))
-        Assert.True((actual.[1].Content = "What is your blood glucose level?"))
+        Assert.True((actual.[1].QuestionContent = {Content = "What is your blood glucose level?"; Explanation = ""}))
         Assert.True((actual.[1].AnswerType = AnswerType.Float))
         Assert.True((actual.[1].Validation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]))
         Assert.True((actual.[1].UoMs = ["mg/dL"; "mmol/L"]))
@@ -53,7 +53,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         
         Assert.True((actual.[2].Id = inputQid))
         Assert.True((actual.[2].QuestionType = QuestionType.SingleSelect))
-        Assert.True((actual.[2].Content = "What was your sex at birth?"))
+        Assert.True((actual.[2].QuestionContent = {Content = "What was your sex at birth?"; Explanation = ""}))
         Assert.True((actual.[2].AnswerType = AnswerType.SingleSelect))
         Assert.True((actual.[2].SelectOptions = [ "Female"; "Male" ]))
         Assert.True((actual.[2].AnswerRecipient.SourceQuestionId = inputQid))
@@ -61,14 +61,14 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         Assert.True((actual.[3].Id = inputQid))
         Assert.True((actual.[3].QuestionType = QuestionType.Numerical))
         Assert.True((actual.[3].AnswerType = AnswerType.Float))
-        Assert.True((actual.[3].Content = "Please indicate your most recent value for systolic blood pressure readings."))
+        Assert.True((actual.[3].QuestionContent = {Content = "Please indicate your most recent value for systolic blood pressure readings."; Explanation = ""}))
         Assert.True((actual.[3].Validation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]))
         Assert.True((actual.[3].UoMs = ["mmHg"]))
         Assert.True((actual.[3].AnswerRecipient.SourceQuestionId = inputQid))
         
         Assert.True((actual.[4].Id = inputQid))
         Assert.True((actual.[4].QuestionType = QuestionType.Numerical))
-        Assert.True((actual.[4].Content = "Please indicate your most recent value for diastolic blood pressure readings."))
+        Assert.True((actual.[4].QuestionContent = {Content = "Please indicate your most recent value for diastolic blood pressure readings."; Explanation = ""}))
         Assert.True((actual.[4].AnswerType = AnswerType.Float))
         Assert.True((actual.[4].Validation = [ { UoM = "mmHg"; Min = 30.0; Max = 370.0 } ]))
         Assert.True((actual.[4].UoMs = ["mmHg"]))
@@ -77,7 +77,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         let (Biometric (biometricType, _, _)) = inputBiometricRules.[5]
         Assert.True((actual.[5].Id = inputQid))
         Assert.True((actual.[5].QuestionType = QuestionType.Numerical))
-        Assert.True((actual.[5].Content = sprintf "Please indicate your most recent value for %s." (biometricType.ToString())))
+        Assert.True((actual.[5].QuestionContent = {Content = sprintf "Please indicate your most recent value for %s." (biometricType.ToString()); Explanation = ""}))
         Assert.True((actual.[5].AnswerType = AnswerType.Float))
         Assert.True((actual.[5].UoMs = ["mm"]))
         Assert.True((actual.[5].AnswerRecipient.SourceQuestionId = inputQid))
@@ -85,20 +85,20 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
         let (BiometricRules.MedicalCondition(ICD{Code = code; Description = desc})) = inputBiometricRules.[6]
         Assert.True((actual.[6].Id = inputQid))
         Assert.True((actual.[6].QuestionType = QuestionType.YesNo))
-        Assert.True((actual.[6].Content = "Have you been diagnosed with any liver disease?"))
+        Assert.True((actual.[6].QuestionContent = {Content = "Have you been diagnosed with any liver disease?"; Explanation = ""}))
         Assert.True((actual.[6].AnswerType = AnswerType.Bool))
         Assert.True((actual.[6].AnswerRecipient.SourceQuestionId = inputQid))
         
         let(BiometricRules.MedicalCondition(MedicalCondition.Other(desc7))) = inputBiometricRules.[7]
         Assert.True((actual.[7].Id = inputQid))
         Assert.True((actual.[7].QuestionType = QuestionType.YesNo))
-        Assert.True((actual.[7].Content = "Does the following apply to you: " + desc7))
+        Assert.True((actual.[7].QuestionContent = {Content = "Does the following apply to you: " + desc7; Explanation = ""}))
         Assert.True((actual.[7].AnswerType = AnswerType.Bool))
         Assert.True((actual.[7].AnswerRecipient.SourceQuestionId = inputQid))
         
         Assert.True((actual.[8].Id = inputQid))
         Assert.True((actual.[8].QuestionType = QuestionType.AutoSolve))
-        Assert.True((actual.[8].Content = "This question is solved by the algorithm!"))
+        Assert.True((actual.[8].QuestionContent = {Content = "This question is solved by the algorithm!"; Explanation = ""}))
         Assert.True((actual.[8].AnswerType = AnswerType.Score))
         Assert.True((actual.[8].AnswerRecipient.SourceQuestionId = inputQid))
     
@@ -311,7 +311,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let(Some record) = actualAction.[2]
             Assert.True((record.BiometricRules = [Biometric (SBP, LowerThan, { Value = 120M; UoM = Some "mmHg" })]))
             Assert.True((record.Question.QuestionType = Numerical))
-            Assert.True((record.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
+            Assert.True((record.Question.QuestionContent = {Content = "Please indicate your most recent value for systolic blood pressure readings."; Explanation = ""}))
             Assert.True((record.Question.AnswerType = AnswerType.Float))
             Assert.True((record.Question.Validation = [{ UoM = "mmHg"; Min = 58.0; Max = 370.0 }]))
             Assert.True((record.Question.UoMs = ["mmHg"]))
@@ -320,7 +320,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             let(Some record) = actualAction.[3]
             Assert.True((record.BiometricRules = [MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })]))
             Assert.True((record.Question.QuestionType = YesNo))
-            Assert.True((record.Question.Content = "Are you currently pregnant?"))
+            Assert.True((record.Question.QuestionContent = { Content = "Are you currently pregnant?"; Explanation = ""}))
             Assert.True((record.Question.AnswerType = AnswerType.Bool))
             Assert.True((record.Question.Validation = []))
             Assert.True((record.Question.UoMs = []))
@@ -392,7 +392,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record.NextQuestionStore.BiometricRules =
                 [Biometric(SBP, GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })]))
             Assert.True((record.NextQuestionStore.Question.QuestionType = Numerical))
-            Assert.True((record.NextQuestionStore.Question.Content = "Please indicate your most recent value for systolic blood pressure readings."))
+            Assert.True((record.NextQuestionStore.Question.QuestionContent = {Content = "Please indicate your most recent value for systolic blood pressure readings."; Explanation = ""}))
             Assert.True((record.NextQuestionStore.Question.AnswerType = AnswerType.Float))
             Assert.True((record.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record.NextQuestionStore.Question.Id))
@@ -402,7 +402,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record1.NextQuestionStore.BiometricRules =
                 [Biometric(DBP, GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })]))
             Assert.True((record1.NextQuestionStore.Question.QuestionType = Numerical))
-            Assert.True((record1.NextQuestionStore.Question.Content = "Please indicate your most recent value for diastolic blood pressure readings."))
+            Assert.True((record1.NextQuestionStore.Question.QuestionContent = {Content = "Please indicate your most recent value for diastolic blood pressure readings."; Explanation = ""}))
             Assert.True((record1.NextQuestionStore.Question.AnswerType = AnswerType.Float))
             Assert.True((record1.NextQuestionStore.Question.UoMs = ["mmHg"]))
             Assert.True((record1.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record1.NextQuestionStore.Question.Id))
@@ -412,7 +412,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record2.NextQuestionStore.BiometricRules =
                 [MedicalCondition(ICD {Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease"})]))
             Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
-            Assert.True((record2.NextQuestionStore.Question.Content = "Have you been diagnosed with HIV?"))
+            Assert.True((record2.NextQuestionStore.Question.QuestionContent = { Content = "Have you been diagnosed with HIV?"; Explanation = ""}))
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
             Assert.True((record2.NextQuestionStore.Question.UoMs = []))
             Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))

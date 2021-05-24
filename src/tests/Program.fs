@@ -52,7 +52,7 @@ module Program =
         
         let respondToQuestion (questionStore:QuestionStore): QuestionStore =
             // Respond to each user
-            match questionStore.Question.Content with
+            match questionStore.Question.QuestionContent.Content with
             | "Is the following condition true in your case? Condition: Ever smoker" ->
                 let answer = {questionStore.Question.AnswerRecipient with Content = AnswerContent.FromString "Bool true"}
                 {questionStore with Question = {questionStore.Question with AnswerRecipient = answer} }

@@ -12,6 +12,7 @@ open Xunit.Abstractions
 open Guidelines
 open Questions
 open QuestionConverters
+open BaseConverters
 
 [<Trait("Category", "UnitTest")>]
 type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
@@ -41,9 +42,9 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
         let inputValidation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]
        
         let firstExpectedValidation = Dictionary<string, Object>( )
-        firstExpectedValidation.Add("UoM", "mmHg")
-        firstExpectedValidation.Add("Min", 58.0)
-        firstExpectedValidation.Add("Max", 370.0)
+        firstExpectedValidation.Add(K_UoM, "mmHg")
+        firstExpectedValidation.Add(K_Min, 58.0)
+        firstExpectedValidation.Add(K_Max, 370.0)
         
         let firstExpectedMap = firstExpectedValidation |> dictToMap
         
@@ -62,14 +63,14 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
         let inputValidation = [ {UoM = "mg/dL"; Min = 5.0; Max = 2700.0}; {UoM = "mmol/L"; Min = 0.3; Max = 150.0} ]
                
         let firstExpectedValidation = Dictionary<string, Object>( )
-        firstExpectedValidation.Add("UoM", "mg/dL")
-        firstExpectedValidation.Add("Min", 5.0)
-        firstExpectedValidation.Add("Max", 2700.0)
+        firstExpectedValidation.Add(K_UoM, "mg/dL")
+        firstExpectedValidation.Add(K_Min, 5.0)
+        firstExpectedValidation.Add(K_Max, 2700.0)
         
         let secondExpectedValidation = Dictionary<string, Object>( )
-        secondExpectedValidation.Add("UoM", "mmol/L")
-        secondExpectedValidation.Add("Min", 0.3)
-        secondExpectedValidation.Add("Max", 150.0)
+        secondExpectedValidation.Add(K_UoM, "mmol/L")
+        secondExpectedValidation.Add(K_Min, 0.3)
+        secondExpectedValidation.Add(K_Max, 150.0)
         
         let firstExpectedMap = firstExpectedValidation |> dictToMap
         let secondExpectedMap= secondExpectedValidation |> dictToMap
@@ -97,36 +98,34 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
         let inputSingleSelect = SingleSelect "SomeValue"
         let inputMultipleSelect = MultipleSelect ["Value1, Value2"]
         
-        let contentKey = "Content"
-        
         let inputDictionaryNA = Dictionary<string, Object>()
         let expectedNA = Dictionary<string, Object>()
-        expectedNA.Add(contentKey, "")
+        expectedNA.Add(K_Content, "")
         let expectedNA_Map = expectedNA |> dictToMap
         
         let inputDictionaryBool = Dictionary<string, Object>()
         let expectedBool = Dictionary<string, Object>()
-        expectedBool.Add(contentKey, true)
+        expectedBool.Add(K_Content, true)
         let expectedBool_Map = expectedBool |> dictToMap
         
         let inputDictionaryFloat = Dictionary<string, Object>()
         let expectedFloat = Dictionary<string, Object>()
-        expectedFloat.Add(contentKey, 2.3)
+        expectedFloat.Add(K_Content, 2.3)
         let expectedFloat_Map = expectedFloat |> dictToMap
         
         let inputDictionaryCount = Dictionary<string, Object>()
         let expectedCount = Dictionary<string, Object>()
-        expectedCount.Add(contentKey, 3)
+        expectedCount.Add(K_Content, 3)
         let expectedCount_Map = expectedCount |> dictToMap
         
         let inputDictionarySingleSelect = Dictionary<string, Object>()
         let expectedSingleSelect = Dictionary<string, Object>()
-        expectedSingleSelect.Add(contentKey, "SomeValue")
+        expectedSingleSelect.Add(K_Content, "SomeValue")
         let expectedSingleSelect_Map = expectedSingleSelect |> dictToMap
         
         let inputDictionaryMultipleSelect = Dictionary<string, Object>()
         let expectedMultipleSelect = Dictionary<string, Object>()
-        expectedMultipleSelect.Add(contentKey, ["Value1, Value2"])
+        expectedMultipleSelect.Add(K_Content, ["Value1, Value2"])
         let expectedMultipleSelect_Map = expectedMultipleSelect |> dictToMap
         
         questionToConverter.addConvertedAnswerContent inputDictionaryNA inputNA
@@ -153,9 +152,10 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - SimpleQuestionToConverter.convertToAnswerRecipient`` () =
         
-        let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
+        let inputQuestion =  { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj"
+                               QuestionTitle = "QuestionTitle"
                                QuestionType = YesNo;
-                               Content = "Is the following condition true in your case? Condition: Ever smoker";
+                               QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""}
                                AnswerType = AnswerType.Bool;
                                Validation = [{ UoM = "mmHg"; Min = 30.0; Max = 370.0 }];
                                UoMs = ["mg/dL"; "mmol/L"];
@@ -168,11 +168,11 @@ type SimpleQuestionToConverterTests(output: ITestOutputHelper) =
                              }
         
         let expectedOutput = Dictionary<string, Object>( )
-        expectedOutput.Add("Id", "wJfxpiIzDZuHZzJ4oe4j231H7tOQ")
-        expectedOutput.Add("SourceQuestionId", "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj")
-        expectedOutput.Add("LastMod", 637419013747937610L)
-        expectedOutput.Add("Content", "")
-        expectedOutput.Add("UoM", "")
+        expectedOutput.Add(K_Id, "wJfxpiIzDZuHZzJ4oe4j231H7tOQ")
+        expectedOutput.Add(K_SourceQuestionId, "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj")
+        expectedOutput.Add(K_LastMod, 637419013747937610L)
+        expectedOutput.Add(K_Content, "")
+        expectedOutput.Add(K_UoM, "")
         
         let expectedMap = expectedOutput |> dictToMap
         
@@ -208,9 +208,9 @@ type SimpleQuestionFromConverterTests(output: ITestOutputHelper) =
     let ``Testing - SimpleQuestionFromConverter.convertFromValidation: One`` () =
         
         let firstInputValidation = Dictionary<string, Object>( )
-        firstInputValidation.Add("UoM", "mmHg")
-        firstInputValidation.Add("Min", 58.0)
-        firstInputValidation.Add("Max", 370.0)
+        firstInputValidation.Add(K_UoM, "mmHg")
+        firstInputValidation.Add(K_Min, 58.0)
+        firstInputValidation.Add(K_Max, 370.0)
         let firstInputValidationObjectList: Object list = [firstInputValidation]
         
         let expectedValidation = [ { UoM = "mmHg"; Min = 58.0; Max = 370.0 } ]
@@ -227,14 +227,14 @@ type SimpleQuestionFromConverterTests(output: ITestOutputHelper) =
     let ``Testing - SimpleQuestionFromConverter.convertFromValidation: Multiple`` () =
 
         let firstInputValidation = Dictionary<string, Object>( )
-        firstInputValidation.Add("UoM", "mg/dL")
-        firstInputValidation.Add("Min", 5.0)
-        firstInputValidation.Add("Max", 2700.0)
+        firstInputValidation.Add(K_UoM, "mg/dL")
+        firstInputValidation.Add(K_Min, 5.0)
+        firstInputValidation.Add(K_Max, 2700.0)
         
         let secondInputValidation = Dictionary<string, Object>( )
-        secondInputValidation.Add("UoM", "mmol/L")
-        secondInputValidation.Add("Min", 0.3)
-        secondInputValidation.Add("Max", 150.0)
+        secondInputValidation.Add(K_UoM, "mmol/L")
+        secondInputValidation.Add(K_Min, 0.3)
+        secondInputValidation.Add(K_Max, 150.0)
         
         let inputsValidationObjectList: Object list = [firstInputValidation; secondInputValidation]
         
@@ -305,8 +305,9 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         dict |> Seq.map (|KeyValue|) |> Map.ofSeq
         
     let testQuestion = { Id = "w5ZgMB7TxX7KLA4VJrFBW0tQe1Kj";
+                        QuestionTitle = "QuestionTitle";
                        QuestionType = YesNo;
-                       Content = "Is the following condition true in your case? Condition: Ever smoker";
+                       QuestionContent = {Content = "Is the following condition true in your case? Condition: Ever smoker"; Explanation = ""};
                        AnswerType = AnswerType.Bool;
                        Validation = [{ UoM = "mmHg"; Min = 30.0; Max = 370.0 }];
                        UoMs = ["mg/dL"; "mmol/L"];
@@ -322,43 +323,50 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         let answerRecipientContentNA = ""
         
         let testValidationDict = Dictionary<string, Object>( )
-        testValidationDict.Add("UoM", testQuestion.Validation.[0].UoM)
-        testValidationDict.Add("Min", testQuestion.Validation.[0].Min)
-        testValidationDict.Add("Max", testQuestion.Validation.[0].Max)
+        testValidationDict.Add(K_UoM, testQuestion.Validation.[0].UoM)
+        testValidationDict.Add(K_Min, testQuestion.Validation.[0].Min)
+        testValidationDict.Add(K_Max, testQuestion.Validation.[0].Max)
         
         let testValidationList = List<Object>()
         testValidationList.Add(testValidationDict)
         
         let testAnswerRecipientDict = Dictionary<string, Object>( )
-        testAnswerRecipientDict.Add("Id", testQuestion.AnswerRecipient.Id)
-        testAnswerRecipientDict.Add("SourceQuestionId", testQuestion.Id)
-        testAnswerRecipientDict.Add("LastMod", testQuestion.AnswerRecipient.LastMod)
-        testAnswerRecipientDict.Add("Content", answerRecipientContentNA)
-        testAnswerRecipientDict.Add("UoM", testQuestion.AnswerRecipient.UoM.Value)           
+        testAnswerRecipientDict.Add(K_Id, testQuestion.AnswerRecipient.Id)
+        testAnswerRecipientDict.Add(K_SourceQuestionId, testQuestion.Id)
+        testAnswerRecipientDict.Add(K_LastMod, testQuestion.AnswerRecipient.LastMod)
+        testAnswerRecipientDict.Add(K_Content, answerRecipientContentNA)
+        testAnswerRecipientDict.Add(K_UoM, testQuestion.AnswerRecipient.UoM.Value)           
+        
+        let testQuestionContent = Dictionary<string, Object>( )
+        testQuestionContent.Add(K_Content, testQuestion.QuestionContent.Content)
+        testQuestionContent.Add(K_Explanation, testQuestion.QuestionContent.Explanation)
         
         let testQuestionDict = Dictionary<string, Object>( )
-        testQuestionDict.Add("Id", testQuestion.Id)
-        testQuestionDict.Add("QuestionType", testQuestion.QuestionType.ToString())
-        testQuestionDict.Add("Content", testQuestion.Content)
-        testQuestionDict.Add("AnswerType", testQuestion.AnswerType.ToString())
-        testQuestionDict.Add("Validation", testValidationList)
-        testQuestionDict.Add("UoMs", testQuestion.UoMs) 
-        testQuestionDict.Add("SelectOptions", testQuestion.SelectOptions)
-        testQuestionDict.Add("AnswerRecipient", testAnswerRecipientDict)
+        testQuestionDict.Add(K_Id, testQuestion.Id)
+        testQuestionDict.Add(K_QuestionTitle, testQuestion.QuestionTitle)
+        testQuestionDict.Add(K_QuestionType, testQuestion.QuestionType.ToString())
+        testQuestionDict.Add(K_QuestionContent, testQuestionContent)
+        testQuestionDict.Add(K_AnswerType, testQuestion.AnswerType.ToString())
+        testQuestionDict.Add(K_Validation, testValidationList)
+        testQuestionDict.Add(K_UoMs, testQuestion.UoMs) 
+        testQuestionDict.Add(K_SelectOptions, testQuestion.SelectOptions)
+        testQuestionDict.Add(K_AnswerRecipient, testAnswerRecipientDict)
         
-        testValidationDict, testAnswerRecipientDict, testQuestionDict 
+        testValidationDict, testAnswerRecipientDict, testQuestionDict , testQuestionContent
         
     let processActualQuestion (actualQuestion:Dictionary<string,Object>) =
         
-        let actualValidations = actualQuestion.["Validation"] :?> Dictionary<string, Object> list
+        let actualValidations = actualQuestion.[K_Validation] :?> Dictionary<string, Object> list
         let actualFirstValidation = actualValidations.[0]
-        let actualAnsweredRecipient = actualQuestion.["AnswerRecipient"] :?> Dictionary<string, Object>
+        let actualAnsweredRecipient = actualQuestion.[K_AnswerRecipient] :?> Dictionary<string, Object>
+        let actualQuestionContent = actualQuestion.[K_QuestionContent] :?> Dictionary<string, Object>
         
         // Build Actual: Convert to Map for comparison: Replace Dictionaries with simple values
-        actualQuestion.["Validation"] <- "ValidationTestValue"
-        actualQuestion.["AnswerRecipient"] <- "AnswerRecipientTestValue"
+        actualQuestion.[K_Validation] <- "ValidationTestValue"
+        actualQuestion.[K_AnswerRecipient] <- "AnswerRecipientTestValue"
+        actualQuestion.[K_QuestionContent] <- "QuestionContentTestValue"
         
-        actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient
+        actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient, actualQuestionContent
         
         
     [<Fact>]
@@ -371,32 +379,35 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         let inputQuestionStore = {QuestionId = testQuestion.Id; SourceGuidelineId = 5; Question = testQuestion; BiometricRules = biometricRule; LastMod = lastMod}
         
         // 2. BUILD EXPECTED
-        let expectedValidation, expectedAnswerRecipient, expectedQuestion = buildTestQuestionDicts()
+        let expectedValidation, expectedAnswerRecipient, expectedQuestion, expectedQuestionContent = buildTestQuestionDicts()
         
         // 2.1 Build Expected: Replace Dictionaries with simple values
-        expectedQuestion.["Validation"] <- "ValidationTestValue"
-        expectedQuestion.["AnswerRecipient"] <- "AnswerRecipientTestValue"
+        expectedQuestion.[K_Validation] <- "ValidationTestValue"
+        expectedQuestion.[K_AnswerRecipient] <- "AnswerRecipientTestValue"
+        expectedQuestion.[K_QuestionContent] <- "QuestionContentTestValue"
         
         // 2.2 Build Expected: Add Biometric Rule
-        expectedQuestion.["BiometricRules"] <- biometricRule.ToString()
-        expectedQuestion.["SourceGuidelineId"] <- 5
-        expectedQuestion.["LastMod"] <- lastMod
+        expectedQuestion.[K_BiometricRules] <- biometricRule.ToString()
+        expectedQuestion.[K_SourceGuidelineId] <- 5
+        expectedQuestion.[K_LastMod] <- lastMod
         
         // 2.3 Build Expected: Convert to Map for comparison
         let expectedValidationMap = expectedValidation  |> dictToMap
         let expectedAnsweredRecipientMap = expectedAnswerRecipient |> dictToMap
         let expectedQuestionMap = expectedQuestion |> dictToMap
+        let expectedQuestionContentMap = expectedQuestionContent |> dictToMap
         
         // 3. BUILD ACTUAL
         let actualQuestionRaw = simpleQuestionConverter.questionStoreToFirestore inputQuestionStore
         
-        let actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient = processActualQuestion actualQuestionRaw
+        let actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient, actualQuestionContent = processActualQuestion actualQuestionRaw
         
         // 3.1 Build Actual: Convert to Map for comparison
-        actualQuestion.["BiometricRules"] <- biometricRule.ToString()
+        actualQuestion.[K_BiometricRules] <- biometricRule.ToString()
         let actualFirstValidationMap = actualFirstValidation |> dictToMap
         let actualAnsweredRecipientMap = actualAnsweredRecipient |> dictToMap
         let actualQuestionMap = actualQuestion |> dictToMap
+        let actualQuestionContentMap = actualQuestionContent |> dictToMap
 
         // 4. WRITE OUTPUTS
         writeExpected expectedQuestionMap
@@ -408,36 +419,43 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         writeExpected expectedAnsweredRecipientMap
         writeActual actualAnsweredRecipientMap
         
+        writeExpected expectedQuestionContentMap
+        writeActual actualQuestionContentMap
+        
         // 5. ASSERTS: Question, Validations, and Answered Recipient
         Assert.Equal(expectedQuestionMap, actualQuestionMap, MapComparator())
         Assert.Equal(actualValidations.Length, 1)
         Assert.Equal(expectedValidationMap, actualFirstValidationMap, MapComparator())
         Assert.Equal(expectedAnsweredRecipientMap, actualAnsweredRecipientMap, MapComparator())
+        Assert.Equal(expectedQuestionContentMap, actualQuestionContentMap, MapComparator())
     
     [<Fact>]
     let ``Testing - SimpleQuestionConverter.toFirestore`` () =
 
         // 1. BUILD EXPECTED
-        let expectedValidation, expectedAnswerRecipient, expectedQuestion = buildTestQuestionDicts()
+        let expectedValidation, expectedAnswerRecipient, expectedQuestion, expectedQuestionContent = buildTestQuestionDicts()
         
         // 1.1 Build Expected: Replace Dictionaries with simple values
-        expectedQuestion.["Validation"] <- "ValidationTestValue"
-        expectedQuestion.["AnswerRecipient"] <- "AnswerRecipientTestValue"
+        expectedQuestion.[K_Validation] <- "ValidationTestValue"
+        expectedQuestion.[K_AnswerRecipient] <- "AnswerRecipientTestValue"
+        expectedQuestion.[K_QuestionContent] <- "QuestionContentTestValue"
         
         // 1.2 Build Expected: Convert to Map for comparison
         let expectedValidationMap = expectedValidation |> dictToMap
         let expectedAnsweredRecipientMap = expectedAnswerRecipient |> dictToMap
         let expectedQuestionMap = expectedQuestion |> dictToMap
+        let expectedQuestionContentMap = expectedQuestionContent |> dictToMap
 
         // 2. BUILD ACTUAL
         let actualQuestionRaw = simpleQuestionConverter.toFirestore testQuestion 
         
-        let actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient = processActualQuestion actualQuestionRaw
+        let actualQuestion, actualValidations, actualFirstValidation, actualAnsweredRecipient, actualQuestionContent = processActualQuestion actualQuestionRaw
         
         // 2.1 Build Actual: Convert to Map for comparison
         let actualFirstValidationMap = actualFirstValidation |> dictToMap
         let actualAnsweredRecipientMap = actualAnsweredRecipient |> dictToMap
         let actualQuestionMap = actualQuestion |> dictToMap
+        let actualQuestionContentMap = actualQuestionContent |> dictToMap
 
         // 4. WRITE OUTPUTS
         writeExpected expectedQuestionMap
@@ -449,20 +467,24 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
         writeExpected expectedAnsweredRecipientMap
         writeActual actualAnsweredRecipientMap
         
+        writeExpected expectedQuestionContentMap
+        writeActual actualQuestionContentMap
+        
         // 5. ASSERTS: Question, Validations, and Answered Recipient
         Assert.Equal(expectedQuestionMap, actualQuestionMap, MapComparator())
         Assert.Equal(actualValidations.Length, 1)
         Assert.Equal(expectedValidationMap, actualFirstValidationMap, MapComparator())
         Assert.Equal(expectedAnsweredRecipientMap, actualAnsweredRecipientMap, MapComparator())
+        Assert.Equal(expectedQuestionContentMap, actualQuestionContentMap, MapComparator())
         
     [<Fact>]
     let ``Testing - SimpleQuestionFromConverter.fromFirestore`` () =
         
         // 1. BUILD INPUT
-        let _, _, inputQuestionDict = buildTestQuestionDicts()
+        let _, _, inputQuestionDict, _ = buildTestQuestionDicts()
 
-        inputQuestionDict.["UoMs"] <-  List (inputQuestionDict.["UoMs"] :?> List<String>  |> List.map (fun s -> s :> Object)) 
-        inputQuestionDict.["SelectOptions"] <- List (inputQuestionDict.["SelectOptions"] :?> List<String>   |> List.map (fun s -> s :> Object))
+        inputQuestionDict.[K_UoMs] <-  List (inputQuestionDict.[K_UoMs] :?> List<String>  |> List.map (fun s -> s :> Object)) 
+        inputQuestionDict.[K_SelectOptions] <- List (inputQuestionDict.[K_SelectOptions] :?> List<String>   |> List.map (fun s -> s :> Object))
         
         // 2. BUILD ACTUAL
         let actualQuestion = simpleQuestionConverter.fromFirestore inputQuestionDict
@@ -476,17 +498,17 @@ type SimpleQuestionConverterTests(output: ITestOutputHelper) =
     let ``Testing - SimpleQuestionFromConverter.questionStoreFromFirestore`` () =
         
         // 1. BUILD INPUT
-        let _, _, inputQuestionDict = buildTestQuestionDicts()
+        let _, _, inputQuestionDict, _ = buildTestQuestionDicts()
         
-        inputQuestionDict.["UoMs"] <-  List (inputQuestionDict.["UoMs"] :?> List<String>  |> List.map (fun s -> s :> Object)) 
-        inputQuestionDict.["SelectOptions"] <- List (inputQuestionDict.["SelectOptions"] :?> List<String>   |> List.map (fun s -> s :> Object))            
+        inputQuestionDict.[K_UoMs] <-  List (inputQuestionDict.[K_UoMs] :?> List<String>  |> List.map (fun s -> s :> Object)) 
+        inputQuestionDict.[K_SelectOptions] <- List (inputQuestionDict.[K_SelectOptions] :?> List<String>   |> List.map (fun s -> s :> Object))            
         
         let lastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         // "MedicalCondition Ever smoker" -> Ever is treated as ICD10_PCS. We need to solve this!!!
-        // inputQuestionDict.["BiometricRules"] <- "MedicalCondition Ever smoker"
-        inputQuestionDict.["BiometricRules"] <- List (["MedicalCondition ICD Z83.3 Family history of diabetes mellitus"]   |> List.map (fun s -> s :> Object))  
-        inputQuestionDict.["SourceGuidelineId"] <- int64(2)
-        inputQuestionDict.["LastMod"] <- lastMod
+        // inputQuestionDict.[K_BiometricRules] <- "MedicalCondition Ever smoker"
+        inputQuestionDict.[K_BiometricRules] <- List (["MedicalCondition ICD Z83.3 Family history of diabetes mellitus"]   |> List.map (fun s -> s :> Object))  
+        inputQuestionDict.[K_SourceGuidelineId] <- int64(2)
+        inputQuestionDict.[K_LastMod] <- lastMod
         
         // 2. BUILD ACTUAL
         let actualQuestionStore = simpleQuestionConverter.questionStoreFromFirestore inputQuestionDict

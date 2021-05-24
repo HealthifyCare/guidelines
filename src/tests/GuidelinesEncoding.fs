@@ -24,9 +24,9 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let logicalRules3 = OR(
                                 Singlet (MedicalCondition (ICD { Code = "F17.21"; Description = "Nicotine dependence, cigarettes" })),
                                    AND (Singlet (MedicalCondition (ICD { Code = "F7.211"; Description = "Nicotine dependence, cigarettes, in remission" })),
-                                      Singlet (Biometric (Specified "duration of [f7.211: nicotine dependence, cigarettes, in remission]", LowerThanOrEqual, { Value = 15M; UoM = Some "years" })))
+                                      Singlet (Biometric (Specified "DURATION OF [F7.211: NICOTINE DEPENDENCE, CIGARETTES, IN REMISSION]", LowerThanOrEqual, { Value = 15M; UoM = Some "years" })))
                             )
-        let logicalRules2 = Singlet(Biometric(Specified("pack-year"), GreaterThanOrEqual, { Value = 20M; UoM = None }))
+        let logicalRules2 = Singlet(Biometric(Specified("PACK-YEAR"), GreaterThanOrEqual, { Value = 20M; UoM = None }))
         
         let logicalRules1 = AND(Singlet (Age (GreaterThanOrEqual, Years 50M)), Singlet (Age (LowerThanOrEqual, Years 80M)))
         let guidelineRecommendation = GuidelineProposal(
@@ -129,14 +129,14 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("primary tooth eruption")))
                                                                 |})
                                                         |};
-                                                    LogicalRules = Singlet(Biometric (Specified "progeny age", GreaterThan, { Value = 6M; UoM = Some "months" }))
+                                                    LogicalRules = Singlet(Biometric (Specified "PROGENY AGE", GreaterThan, { Value = 6M; UoM = Some "months" }))
                                                 |})
                                             |};
                                             LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("water supply deficient in fluoride")))
                                         |})
                         |};
             LogicalRules = AND (Singlet (MedicalCondition (MedicalCondition.Other "Have kids")),
-                                Singlet (Biometric (Specified "progeny age", LowerThanOrEqual, { Value = 5M; UoM = Some "years" })))
+                                Singlet (Biometric (Specified "PROGENY AGE", LowerThanOrEqual, { Value = 5M; UoM = Some "years" })))
             |})
             
         let guidelinePath = guidelinesLoader 24
@@ -524,7 +524,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                       Periodicity = Nothing; ICD = None
                                                                                       Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]
                                                 |};
-                                    LogicalRules = Singlet (Biometric (Specified "weeks of gestation", LowerThan, { Value = 28M; UoM = Some "weeks" }))
+                                    LogicalRules = Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThan, { Value = 28M; UoM = Some "weeks" }))
                                  |}
                                  
         let logicalRules1 = Any[Singlet(MedicalCondition(ICD { Code = "E10"; Description = "Type 1 diabetes mellitus" }));
@@ -551,7 +551,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                         LogicalRules = logicalRules2
                                                                                                                     |}
                                                                                                     |};
-                                                                                        LogicalRules = Singlet(Biometric(Specified "weeks of gestation", GreaterThan, { Value = 24M; UoM = Some "weeks" }))
+                                                                                        LogicalRules = Singlet(Biometric(Specified "WEEKS OF GESTATION", GreaterThan, { Value = 24M; UoM = Some "weeks" }))
                                                                         |};
                                                                         Yes = RejectionWithGrade NoGrade
                                                                       |};
@@ -614,19 +614,19 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules2 = OR(AND(OR(Singlet(MedicalCondition(ICD{ Code = "Z79.890"; Description = "Current estrogen use" })),
                                      Not(Singlet(MedicalCondition(ICD{ Code = "Z79.890"; Description = "Current estrogen use" })))),
-                                  Singlet(Biometric(Specified "orai score", GreaterThanOrEqual, { Value = 9M; UoM = None }))),
+                                  Singlet(Score(ORAI, GreaterThanOrEqual, 9M))),
                               OR(AND(OR(Singlet(MedicalCondition(MedicalCondition.Other "prior low-impact fracture")),
                                         Not(Singlet(MedicalCondition(MedicalCondition.Other "prior low-impact fracture")))),
-                                     Singlet(Biometric(Specified "osiris score", LowerThan, { Value = 1M; UoM = None }))),
+                                     Singlet(Score(OSIRIS, LowerThan, 1M))),
                                  OR(AND(OR(Singlet(MedicalCondition(MedicalCondition.Other "Black")),
                                            Not(Singlet(MedicalCondition(MedicalCondition.Other "Black")))),
                                     AND(OR(Singlet(MedicalCondition(ICD{ Code = "M06.9"; Description = "Rheumatoid arthritis, unspecified" })),
                                            Not(Singlet(MedicalCondition(ICD{ Code = "M06.9"; Description = "Rheumatoid arthritis, unspecified" })))),
                                         AND(OR(Singlet(MedicalCondition(MedicalCondition.Other "Z79.890 Ever estrogen use")),
                                                Not(Singlet(MedicalCondition(MedicalCondition.Other "Z79.890 Ever estrogen use")))),
-                                            AND(Singlet(Biometric(Specified "nontraumatic rib/wrist/hip fractures", GreaterThanOrEqual, { Value = 0M; UoM = None })),
-                                                Singlet(Biometric(Specified "score score", GreaterThanOrEqual, { Value = 6M; UoM = None })))))),
-                                    OR(Singlet(Biometric (Specified "ost score", LowerThan, { Value = 2M; UoM = None })),
+                                            AND(Singlet(Biometric(Specified "NONTRAUMATIC RIB/WRIST/HIP FRACTURES", GreaterThanOrEqual, { Value = 0M; UoM = None })),
+                                                Singlet(Score(SCORE, GreaterThanOrEqual, 6M)))))),
+                                    OR(Singlet(Score (OST, LowerThan, 2M)),
                                        Singlet(MedicalCondition(MedicalCondition.Other "FRAX greater than or equal to 9.3"))))))
         
         let logicalRules3 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Parental history of hip fracture")),
@@ -1373,7 +1373,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z91.81"; Description = "History of falling" })),
                                 OR(Singlet(MedicalCondition(ICD { Code = "R26"; Description = "Abnormalities of gait and mobility" })),
-                                      Singlet(Biometric(Specified "tug test", GreaterThanOrEqual, { Value = 13.5M; UoM = None }))))
+                                      Singlet(Biometric(Specified "TUG TEST", GreaterThanOrEqual, { Value = 13.5M; UoM = None }))))
         
         let logicalRules2 = AND(Not(Singlet(MedicalCondition(ICD { Code = "E55.9"; Description = "Vitamin D deficiency, unspecified" }))),
                              AND(Not(Singlet(MedicalCondition(ICD { Code = "M81.0"; Description = "Age-related osteoporosis without current pathological fracture" }))),
@@ -1418,14 +1418,14 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                           Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                                                                                                           Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                                                                                                                                         Yes = Delay |};
-                                                                                                                                                                                                          LogicalRules = Singlet (Biometric (Specified "weeks of gestation", LowerThan, { Value = 24M; UoM = Some "weeks" })) |}
+                                                                                                                                                                                                          LogicalRules = Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThan, { Value = 24M; UoM = Some "weeks" })) |}
                                                                                                                                                                                          Yes = GuidelineProposal (Recommendation
                                                                                                                                                                                                    { ID = "O36.01"; Type = Screening; Grade = NoGrade
                                                                                                                                                                                                      Description = "Maternal care for anti-D Rh antibodies"; Periodicity = Nothing
                                                                                                                                                                                                      ICD = Some { Code = "O36.01"; Description = "Maternal care for anti-D Rh antibodies" }
                                                                                                                                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }) |}
-                                                                                                                                                                           LogicalRules = AND(Singlet (Biometric (Specified "weeks of gestation", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
-                                                                                                                                                                                            Singlet (Biometric (Specified "weeks of gestation", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" }))) |}
+                                                                                                                                                                           LogicalRules = AND(Singlet (Biometric (Specified "WEEKS OF GESTATION", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
+                                                                                                                                                                                            Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" }))) |}
                                                                                                                                                           Yes = RejectionWithGrade NoGrade |}
                                                                                                                                             LogicalRules = Singlet (MedicalCondition (MedicalCondition.Other "Rh(D) negative biological father")) |} |}
                                                                                                             LogicalRules = AND (Singlet (MedicalCondition (ICD { Code = "Z67.91"; Description = "Unspecified blood type, Rh negative" })),
@@ -2083,7 +2083,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
                                                                    })
         
-        let logicalRules1 = Singlet(Biometric(Specified "time passed from last z12.5 screening", GreaterThanOrEqual, { Value = 2M; UoM = Some "years" }))
+        let logicalRules1 = Singlet(Biometric(Specified "TIME PASSED FROM LAST Z12.5 SCREENING", GreaterThanOrEqual, { Value = 2M; UoM = Some "years" }))
                 
         let decision1 = Decision {| Branches = {| No = Delay;
                                                   Yes = guidelineProposal1
@@ -2362,7 +2362,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules3 = OR(Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
                                AND(Singlet(MedicalCondition (MedicalCondition.Other "postpartum")),
-                                   Singlet(Biometric(Specified "postpartum", LowerThan, { Value = 1M; UoM = Some "years" }))))
+                                   Singlet(Biometric(Specified "POSTPARTUM", LowerThan, { Value = 1M; UoM = Some "years" }))))
         
         let decision1 = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                  Yes = guidelineProposal1

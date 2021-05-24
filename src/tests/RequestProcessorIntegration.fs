@@ -29,7 +29,7 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
         | Some userId -> 
             userConnector.deleteUser userId |> ignore
             
-    [<Fact>]        
+    [<Fact(Skip = "Iterating Question - Answer Flow")>]    
     let ``RequestProcessor Integration Testing - William Oanta`` () =
         
         // User After Sign Up
@@ -63,7 +63,7 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
                     None
             
             let answerString =
-                match questionStore.Question.Content with
+                match questionStore.Question.QuestionContent.Content with
                 | ConditionPhrase "Ever smoker" content -> "Bool true"
                 | ConditionPhrase "Pregnant state, incidental" content -> "Bool false"
                 | ConditionPhrase "Essential (primary ) hypertension" content-> "Bool true"
