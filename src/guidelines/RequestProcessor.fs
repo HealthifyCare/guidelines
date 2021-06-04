@@ -12,10 +12,12 @@ module RequestProcessor =
     open QuestionResponder
     open Firestore
     open FlowTypes
+    open RecommendationGenerator
     
     type RequestProcessorMessages =
         | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
         | PostAnsweredSimpleQuestion of User * QuestionStore * AsyncReplyChannel<Result<User, string>>
+        | RetrieveRoadmap of User * AsyncReplyChannel<Result<Roadmap, string>>
         | KillRequestProcessor
     
     type RequestProcessor(userConnector, questionConnector) =
@@ -70,6 +72,16 @@ module RequestProcessor =
                     let writtenUser = userConnector.saveUser updatedUser
                     logger.debug("PostAnsweredSimpleQuestion", [writtenUser], "Saved updated user")
                     channel.Reply (Success(writtenUser))         
+                    return! loop()
+                
+                | RetrieveRoadmap (userState, channel) ->
+                    logger.debug("RetrieveRoadmap", [userState], "Retrieving Roadmap")
+                    // Retrieve User Roadmap
+                    let userRoadmap = retrieveRoadmap userState userState.RoadmapStatus
+                    logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
+                    // TODO Save Roadmap if wanted
+//                    let writtenUser = userConnector.saveRoadmap userRoadmap
+                    channel.Reply (Success(userRoadmap))         
                     return! loop()
                     
                 | KillRequestProcessor -> return () 
@@ -142,6 +154,22 @@ module RequestProcessor =
         member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =
             agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))    
         
+        member this.RetrieveRoadmap (userId:UserId):Result<Roadmap,string>=
+            (* Retrieve User *)
+            logger.debug("RetrieveRoadmap()", [userId], "With userId")
+            let userResult = userConnector.readUser userId
+            
+            logger.debug("RetrieveRoadmap()", [userResult], "userResult")
+            match userResult with
+            (* Continue Only If User Exists *)
+            | Success userState ->
+                logger.debug("RetrieveRoadmap()", [userState], "Successful userState")
+                agent.PostAndReply (fun channel -> RetrieveRoadmap(userState, channel))
+            (* Retrieve User Failure *)
+            | Failure f ->
+                logger.error("RetrieveRoadmap()", [userId], "Failed to retrieve user with Id")
+                Failure(sprintf "Failed to retrieve user with Id: %s" userId)
+                
         member this.Kill() = agent.Post KillRequestProcessor
 
     type ProcessorPool(factorySize: int) =

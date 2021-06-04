@@ -125,11 +125,13 @@ let getUserId (handleUserState : string -> HttpHandler) =
                 return None
         }
 
+// TODO: Get token only once
 let webApp =
     choose [       
         requiresApiKey >=> requiresValidToken >=> choose [
                 GET >=> choose [route "/isUp" >=> isUpHandler]
                 POST >=> choose [route "/nextQuestion" >=> getUserId handleNextQuestion]
+                GET >=> choose [route "/roadmap" >=> getUserId handleRoadmap]
         ]
         RequestErrors.NOT_FOUND "Not Found" ]
 
