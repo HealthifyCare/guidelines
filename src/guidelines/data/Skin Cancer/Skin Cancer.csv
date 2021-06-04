@@ -1,7 +1,7 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
 1,Page,,,,,,,,,Page 1,,,,,,
 2,Text,Standard,1,,,,,,,Skin Cancer,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,age >= 6 months,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,age >= 0.5 years,,,,,,
 4,Decision,Flowchart Shapes,1,,,,,,,Fair skin type OR history of sunburns OR [W89.1: Exposure to tanning bed] OR [Z85.828: Personal history of other malignant neoplasm of skin] OR increased number of nevi OR [D22: Melanocytic nevi],,,,,,
 5,Decision,Flowchart Shapes,1,,,,,,,age > 24 ,,,,,,
 6,Terminator,Flowchart Shapes,1,,,,,,,[GR.00001: Recommended counseling about minimizing exposure to ultraviolet radiation],,,,,,

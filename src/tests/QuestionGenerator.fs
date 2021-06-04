@@ -416,3 +416,4 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
             Assert.True((record2.NextQuestionStore.Question.UoMs = []))
             Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))
+            

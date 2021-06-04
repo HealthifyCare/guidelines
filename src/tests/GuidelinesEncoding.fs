@@ -129,7 +129,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                     LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("primary tooth eruption")))
                                                                 |})
                                                         |};
-                                                    LogicalRules = Singlet(Biometric (Specified "PROGENY AGE", GreaterThan, { Value = 6M; UoM = Some "months" }))
+                                                    LogicalRules = Singlet(Biometric (Specified "PROGENY AGE", GreaterThan, { Value = 0.5M; UoM = Some "years" }))
                                                 |})
                                             |};
                                             LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other("water supply deficient in fluoride")))
@@ -264,20 +264,20 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
                                 }})
         
-        let logicalRules1 = OR(Singlet(Score(BMI, GreaterThanOrEqual, 25M)),
-                                 Any[Singlet(MedicalCondition(ICD({ Code = "I10"; Description = "Essential (primary) hypertension" })));
+        let logicalRules1 = Any[Singlet(MedicalCondition(ICD({ Code = "I10"; Description = "Essential (primary) hypertension" })));
                                      Singlet(MedicalCondition(ICD({ Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })));
                                      Singlet(MedicalCondition(ICD({ Code = "R73.09"; Description ="Other abnormal glucose" })));
                                      Singlet(MedicalCondition(ICD({ Code = "E08-E13"; Description ="Diabetes mellitus" })))]
-                                       )
 
         let expectedGuideline =
             Decision({| Branches = {| No = RejectionWithGrade NoGrade;
-                                      Yes = Decision({| Branches = {| No = RejectionWithGrade NoGrade; Yes = GuidelineProposal(Multiple ([multiple1; multiple2])) |};
+                                      Yes = Decision({| Branches = {| No = GuidelineProposal(Multiple ([multiple1; multiple2])) 
+                                                                      Yes = RejectionWithGrade NoGrade|};
                                                         LogicalRules = logicalRules1 |})|};
-                        LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M)) |})
+                        LogicalRules = AND(Singlet (Age (GreaterThanOrEqual, Years 18M)),
+                                           AND(Singlet(Score(BMI, GreaterThanOrEqual, 18.5M)),
+                                               Singlet(Score(BMI, LowerThanOrEqual, 30M)))) |})
                      
-            
         let guidelinePath = guidelinesLoader 12
         let actualGuideline = guidelineParser guidelinePath
         
@@ -1931,21 +1931,21 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })])]
 
         let manifold2 = Manifold [GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00017"; Type = Screening; Grade = GradeA
-                                                                Description = "FTA-ABS test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                             GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00018"; Type = Screening; Grade = GradeA
-                                                                Description = "TP-PA test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]);
-                                  GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
                                                               { ID = "GR.00060"; Type = Screening; Grade = GradeA
                                                                 Description = "VDRL test"; Periodicity = EveryXMonths 3; ICD = None
                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
                                                              GuidelineRecommendation.Recommendation(
                                                                { ID = "GR.00061"; Type = Screening; Grade = GradeA
                                                                  Description = "RPR test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })])]
+                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })])
+                                  GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
+                                                              { ID = "GR.00017"; Type = Screening; Grade = GradeA
+                                                                Description = "FTA-ABS test"; Periodicity = EveryXMonths 3; ICD = None
+                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
+                                                             GuidelineRecommendation.Recommendation(
+                                                              { ID = "GR.00018"; Type = Screening; Grade = GradeA
+                                                                Description = "TP-PA test"; Periodicity = EveryXMonths 3; ICD = None
+                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]);]
         
         let decision3 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = Decision {| Branches = {| No = manifold1;
@@ -2213,7 +2213,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let expectedGuideline = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                          Yes = guidelineProposal1
                                                                                       |};
-                                                                            LogicalRules = Singlet(Age(GreaterThanOrEqual, Months 6M))
+                                                                            LogicalRules = Singlet(Age(GreaterThanOrEqual, Years 0.5M))
                                                                          |};
                                                          Yes = Decision {| Branches = {| No = RejectionWithGrade GradeI;
                                                                                          Yes = guidelineProposal2
