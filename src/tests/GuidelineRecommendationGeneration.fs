@@ -1,9 +1,8 @@
-﻿module Tests.GuidelineRecommendationGeneration
+﻿module GuidelineRecommendationGenerationTests.Test
 
 open Guidelines.Types
 open Xunit
 open Xunit.Abstractions
-open Types
 open Guidelines
 open GuidelinesGlobal
 open GuidelineUtils
@@ -11,11 +10,6 @@ open System
 open Parser
 open RecommendationGenerator
 
-[<Trait("Category", "UnitTest")>]
-type AbdominalAorticAneurysm(output: ITestOutputHelper) =
-    let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
     let userSeed1: User = {
                              Id = "user1"
                              DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
@@ -39,6 +33,11 @@ type AbdominalAorticAneurysm(output: ITestOutputHelper) =
                              Scores = []
                              Biometrics = []
                             }
+    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
+type AbdominalAorticAneurysm(output: ITestOutputHelper) =
+    let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
     
     let guidelinePath = DATADIR + "/Abdominal Aortic Aneurysm/Abdominal Aortic Aneurysm.csv"
     let encodedGuideline = guidelineParser guidelinePath
@@ -84,35 +83,9 @@ type AbdominalAorticAneurysm(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = []))
         Assert.True((actualRecomms.Length = 2))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type AdultDepressionScreening(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Adult Depression Screening/Adult Depression Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -196,35 +169,9 @@ type AdultDepressionScreening(output: ITestOutputHelper) =
         Assert.True((actualRecomms = [expectedIDs]))
         Assert.True((actualRecomms.Length = 1))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type AsymptomaticBacteriuria(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Asymptomatic Bacteriuria/Asymptomatic Bacteriuria.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -260,35 +207,9 @@ type AsymptomaticBacteriuria(output: ITestOutputHelper) =
         Assert.True((actualRecomms = [expectedID]))
         Assert.True((actualRecomms.Length = 1))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type BehavioralWeightLossInterventions(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults/Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -358,35 +279,9 @@ type BehavioralWeightLossInterventions(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = expectedID))
         Assert.True((actualRecomms.Length = 2))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type BreastCancer(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Breast Cancer/Breast Cancer.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -452,35 +347,9 @@ type BreastCancer(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = expectedID))
         Assert.True((actualRecomms.Length = 2))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type BreastfeedingSupportingIntervention(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Breastfeeding Supporting Intervention/Breastfeeding Supporting Intervention.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -524,35 +393,9 @@ type BreastfeedingSupportingIntervention(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[2] = expectedID))
         Assert.True((actualRecomms.Length = 3))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type CancerGeneticTesting(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Cancer (Genetic testing)/Cancer (Genetic testing).csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -588,35 +431,9 @@ type CancerGeneticTesting(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[0] = expectedID))
         Assert.True((actualRecomms.Length = 1))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type CancerTobaccoUsePrevention(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Cancer (Tobacco use prevention)/Cancer (Tobacco use prevention).csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -654,35 +471,9 @@ type CancerTobaccoUsePrevention(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = expectedID))
         Assert.True((actualRecomms.Length = 2))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type CervicalCancer(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Cervical Cancer/Cervical Cancer.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -769,35 +560,9 @@ type CervicalCancer(output: ITestOutputHelper) =
         Assert.True((recom4.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ChlamydiaGonorheeaScreening(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Chlamydia and Gonorheea Screening/Chlamydia and Gonorheea Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -849,35 +614,9 @@ type ChlamydiaGonorheeaScreening(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = expectedID))
         Assert.True((actualRecomms.[2] = expectedID))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ColorectalCancerScreening(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Colorectal Cancer/Colorectal Cancer Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -945,35 +684,9 @@ type ColorectalCancerScreening(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[0] = expectedID))
         Assert.True((actualRecomms.[1] = expectedID))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type Diabetes(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Diabetes/Diabetes.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1031,35 +744,9 @@ type Diabetes(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[0] = expectedIDs))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type DietPhysicalActivityAdultsRiskFactors(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Diet and Physical Activity for Adults with Risk Factors/Diet and Physical Activity for Adults with Risk Factors.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1101,35 +788,9 @@ type DietPhysicalActivityAdultsRiskFactors(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[2] = expectedID))
         Assert.True((actualRecomms.Length = 3))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type DietPhysicalActivityAdultsWithoutRiskFactors(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Diet and Physical Activity for Adults Without Known Risk Factors/Diet and Physical Activity for Adults Without Known Risk Factors.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1171,35 +832,9 @@ type DietPhysicalActivityAdultsWithoutRiskFactors(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1] = expectedID))
         Assert.True((actualRecomms.Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type GestationalDiabetesMellitus(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Gestational Diabetes Mellitus/Gestational Diabetes Mellitus.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1281,35 +916,9 @@ type GestationalDiabetesMellitus(output: ITestOutputHelper) =
         Assert.True((actualRecomms.Length = 1))
         Assert.True((actualRecomms.[0].Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type HBP(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/HBP/HBP.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1375,35 +984,9 @@ type HBP(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[2] = expectedIDs))
         Assert.True((actualRecomms.Length = 3))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type HepatitisB(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Hepatitis B Screening/Hepatitis B Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1466,35 +1049,9 @@ type HepatitisB(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[1].Length = 2))
         Assert.True((actualRecomms.[2].Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type HIV(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/HIV/HIV.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1558,35 +1115,9 @@ type HIV(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[0] = expectedIDs))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type IntimatePartnerViolence(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Intimate Partner Violence, Elder Abuse, and Abuse of Vulnerable Adults/Intimate Partner Violence, Elder Abuse, and Abuse of Vulnerable Adults.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1637,35 +1168,9 @@ type IntimatePartnerViolence(output: ITestOutputHelper) =
         Assert.True((actualRecomms.[2] = expectedIDs))
         Assert.True((actualRecomms.Length = 3))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type LungCancerScreening(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Lung Cancer Screening/Lung Cancer Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1712,35 +1217,9 @@ type LungCancerScreening(output: ITestOutputHelper) =
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ObesityYouth(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Obesity in Children and Adolescents/Obesity in Children and Adolescents.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1781,35 +1260,9 @@ type ObesityYouth(output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type OsteoporosisScreening (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Osteoporosis Screening/Osteoporosis Screening .csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1862,35 +1315,9 @@ type OsteoporosisScreening (output: ITestOutputHelper) =
         Assert.True((recom3.ID = expectedIDs.[2]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type PerinatalDepression (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Perinatal Depression/Perinatal Depression.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -1943,35 +1370,9 @@ type PerinatalDepression (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
 
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type Preeclampsia (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Preeclampsia/Preeclampsia.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2011,35 +1412,9 @@ type Preeclampsia (output: ITestOutputHelper) =
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type PreventionDentalCaries (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Prevention of Dental Caries/Prevention of Dental Caries.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2125,35 +1500,9 @@ type PreventionDentalCaries (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type PreventionFallsCommunityDwellingOlderAdults (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Prevention of Falls in Community-dwelling Older Adults/Prevention of Falls in Community-dwelling Older Adults.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2204,35 +1553,9 @@ type PreventionFallsCommunityDwellingOlderAdults (output: ITestOutputHelper) =
         Assert.True((recom3.ID = expectedIDs.[2]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ProstateCancer (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Prostate Cancer/Prostate Cancer.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2272,35 +1595,9 @@ type ProstateCancer (output: ITestOutputHelper) =
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type RhDIncompatibility (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Rh(D) Incompatibility/Rh(D) incompatibility (v2).csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2384,35 +1681,9 @@ type RhDIncompatibility (output: ITestOutputHelper) =
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ScreeningDepressionChildrenAdolescents (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Screening for Depression in Children and Adolescents/Screening for Depression in Children and Adolescents.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2456,35 +1727,9 @@ type ScreeningDepressionChildrenAdolescents (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type ScreeningHepatitisCAdolescentsAdults (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Screening for Hepatitis C Virus Infection in Adolescents and Adults/Screening for Hepatitis C Virus Infection in Adolescents and Adults.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2544,35 +1789,9 @@ type ScreeningHepatitisCAdolescentsAdults (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type STD (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Sexually Transmited Disease/Sexually Transmited Disease.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2615,35 +1834,9 @@ type STD (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type SkinCancer (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Skin Cancer/Skin Cancer.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2685,35 +1878,9 @@ type SkinCancer (output: ITestOutputHelper) =
         Assert.True((recom2.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type Syphilis (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Syphilis/Syphilis.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2782,35 +1949,9 @@ type Syphilis (output: ITestOutputHelper) =
         Assert.True((actualRecomms.Length = 1))
         Assert.True((actualRecomms.[0].Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type TobaccoSmokingCessation (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Tobacco Smoking Cessation/Tobacco Smoking Cessation (Unique).csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2885,35 +2026,9 @@ type TobaccoSmokingCessation (output: ITestOutputHelper) =
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((actualRecomms.Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type TuberculosisScreening (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Tuberculosis Screening/Tuberculosis Screening.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -2957,35 +2072,9 @@ type TuberculosisScreening (output: ITestOutputHelper) =
         Assert.True((recom4.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 2))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type UnhealthyAlcoholUse (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Unhealthy Alcohol Use/Unhealthy Alcohol Use.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
@@ -3026,35 +2115,9 @@ type UnhealthyAlcoholUse (output: ITestOutputHelper) =
         Assert.True((actualRecomms.Length = 1))
         Assert.True((actualRecomms.[0].Length = 1))
         
-[<Trait("Category", "UnitTest")>]
+[<Trait("Category", "GuidelineRecommendationGenerationTest")>]
 type VisionChildrenAges6MonthsTo5Years (output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was: %A \n" result)
-    let writeExpected result = output.WriteLine (sprintf "Expected was: %A \n" result)
-    let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-    let userSeed1: User = {
-                             Id = "user1"
-                             DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
-                             Country = "Romania"
-                             Age = Years 34M
-                             Sex = Male
-                             Weight = {
-                                 Value = Decimal 100
-                                 UoM = Some "kg"
-                             }
-                             Height = {
-                                 Value = Decimal 1.93
-                                 UoM = Some "m"
-                             }
-                             LastMod = 600851475143L
-                             RoadmapStatus = Complete
-                             LastProcessedGuidelineId = 0
-                             QuestionsStore = []
-                             MedicalConditions = []
-                             RejectedMedicalConditions = []
-                             Scores = []
-                             Biometrics = []
-                            }
-    
     let guidelinePath = DATADIR + "/Vision in Children Ages 6 Months to 5 Years/Vision in Children Ages 6 Months to 5 Years.csv"
     let encodedGuideline = guidelineParser guidelinePath
     
