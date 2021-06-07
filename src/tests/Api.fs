@@ -219,3 +219,15 @@ type JsonTests(output: ITestOutputHelper) =
         writeActual actual
         
         Assert.Equal(expected, actual)        
+
+    [<Fact>]
+    let ``Testing - /roadmap`` () =
+        let request = new HttpRequestMessage(Http.HttpMethod.Get, "/roadmap")
+        request.Headers.Add("X-API-KEY", applicationApiKey)
+        request.Headers.Add("Authorization", "Bearer " + getFirestoreToken)
+        
+        let response = testRequest request
+        let content = cleanSpace (response.Content.ReadAsStringAsync().Result)
+        let expected = cleanSpace """{"status":"Healthify API is up and running!"}"""
+        Assert.Equal(response.StatusCode, HttpStatusCode.OK)
+        Assert.Equal(expected, content)
