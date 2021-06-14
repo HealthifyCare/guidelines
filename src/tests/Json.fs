@@ -2170,6 +2170,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             RecommendationId = "RecommendationId"
             Importance = "LifeSaving"
             Category = "Category Name"
+            Periodicity = EveryXYears 1
             Type = "ReccType"
             Name = "ReccName"
             Why = "Why"
@@ -2185,6 +2186,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                       "RecommendationId":"RecommendationId",
                                       "Importance":"LifeSaving",
                                       "Category":"Category Name",
+                                      "Periodicity":"Every 1 Years",
                                       "Type":"ReccType",
                                       "Name":"ReccName",
                                       "Why":"Why",
@@ -2213,6 +2215,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                       "RecommendationId":"RecommendationId",
                                       "Importance":"LifeSaving",
                                       "Category":"Category Name",
+                                      "Periodicity":"Every 1 Years",
                                       "Type":"ReccType",
                                       "Name":"ReccName",
                                       "Why":"Why",
@@ -2227,6 +2230,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             RecommendationId = "RecommendationId"
             Importance = "LifeSaving"
             Category = "Category Name"
+            Periodicity = EveryXYears 1
             Type = "ReccType"
             Name = "ReccName"
             Why = "Why"
@@ -2310,6 +2314,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             Importance = "LifeSaving"
             Type = "ReccType"
             Category = "ReccCategory"
+            Periodicity = EveryXYears 1
             Name = "ReccName"
             Why = "Why"
             What = "What"
@@ -2340,6 +2345,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                    "RecommendationId":"RecommendationId",
                                                                    "Importance":"LifeSaving",
                                                                    "Category":"ReccCategory",
+                                                                   "Periodicity":"Every 1 Years",
                                                                    "Type":"ReccType",
                                                                    "Name":"ReccName",
                                                                    "Why":"Why",
@@ -2387,6 +2393,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                            "RecommendationId":"RecommendationId",
                                                            "Importance":"LifeSaving",
                                                            "Category":"ReccCategory",
+                                                           "Periodicity":"Every 1 Years",
                                                            "Type":"ReccType",
                                                            "Name":"ReccName",
                                                            "Why":"Why",
@@ -2399,6 +2406,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                             "RecommendationId":"RecommendationId",
                                                             "Importance":"LifeSaving",
                                                             "Category":"ReccCategory",
+                                                            "Periodicity":"Every 1 Years",
                                                             "Type":"ReccType",
                                                             "Name":"ReccName",
                                                             "Why":"Why",
@@ -2414,6 +2422,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             Importance = "LifeSaving"
             Type = "ReccType"
             Category = "ReccCategory"
+            Periodicity = EveryXYears 1
             Name = "ReccName"
             Why = "Why"
             What = "What"
@@ -2451,6 +2460,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             Importance = "LifeSaving"
             Type = "ReccType"
             Category = "ReccCategory"
+            Periodicity = EveryXYears 1
             Name = "ReccName"
             Why = "Why"
             What = "What"
@@ -2485,6 +2495,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "RecommendationId":"RecommendationId",
                                                                                "Importance":"LifeSaving",
                                                                                "Category":"ReccCategory",
+                                                                               "Periodicity":"Every 1 Years",
                                                                                "Type":"ReccType",
                                                                                "Name":"ReccName",
                                                                                "Why":"Why",
@@ -2497,6 +2508,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "RecommendationId":"RecommendationId",
                                                                                "Importance":"LifeSaving",
                                                                                "Category":"ReccCategory",
+                                                                               "Periodicity":"Every 1 Years",
                                                                                "Type":"ReccType",
                                                                                "Name":"ReccName",
                                                                                "Why":"Why",
@@ -2515,6 +2527,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                               "RecommendationId":"RecommendationId",
                                                                                               "Importance":"LifeSaving",
                                                                                               "Category":"ReccCategory",
+                                                                                              "Periodicity":"Every 1 Years",
                                                                                               "Type":"ReccType",
                                                                                               "Name":"ReccName",
                                                                                               "Why":"Why",
@@ -2527,6 +2540,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                               "RecommendationId":"RecommendationId",
                                                                                               "Importance":"LifeSaving",
                                                                                               "Category":"ReccCategory",
+                                                                                              "Periodicity":"Every 1 Years",
                                                                                               "Type":"ReccType",
                                                                                               "Name":"ReccName",
                                                                                               "Why":"Why",
@@ -2619,6 +2633,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             Importance = "LifeSaving"
             Type = "ReccType"
             Category = "ReccCategory"
+            Periodicity = EveryXYears 1
             Name = "ReccName"
             Why = "Why"
             What = "What"

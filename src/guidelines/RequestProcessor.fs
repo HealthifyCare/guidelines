@@ -76,12 +76,17 @@ module RequestProcessor =
                 
                 | RetrieveRoadmap (userState, channel) ->
                     logger.debug("RetrieveRoadmap", [userState], "Retrieving Roadmap")
-                    // Retrieve User Roadmap
-                    let userRoadmap = retrieveRoadmap userState userState.RoadmapStatus
-                    logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
-                    // TODO Save Roadmap if wanted
-//                    let writtenUser = userConnector.saveRoadmap userRoadmap
-                    channel.Reply (Success(userRoadmap))         
+                    match userState.RoadmapStatus with
+                    | Complete ->
+                        // Retrieve User Roadmap
+                        let userRoadmap = retrieveRoadmap userState userState.RoadmapStatus
+                        logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
+                        // TODO Save Roadmap if wanted
+    //                    let writtenUser = userConnector.saveRoadmap userRoadmap
+                        channel.Reply (Success(userRoadmap))
+                    | Incomplete ->
+                        logger.debug("RetrieveRoadmap", [userState.Id], "Roadmap Status Incomplete")
+                        channel.Reply (Failure("User Roadmap Status is Incomplete"))
                     return! loop()
                     
                 | KillRequestProcessor -> return () 

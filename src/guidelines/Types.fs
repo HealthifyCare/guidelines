@@ -219,7 +219,7 @@ module Types =
         | Recommendation of Recommendation
         | Multiple of GuidelineRecommendation list
         | Single of GuidelineRecommendation list
-        | Raw of RawRecommendation  
+        | Raw of RawRecommendation
     with
         static member JsonObjCodec =
             Recommendation <!> jreq "Recommendation" (function Recommendation(v) -> Some v | _ -> None)            
@@ -623,7 +623,8 @@ module Types =
         ScreeningId: string        
         RecommendationId: string
         Importance: string
-        Category: string 
+        Category: string
+        Periodicity: Periodicity
         Type: string
         Name: string
         Why: string
@@ -634,12 +635,13 @@ module Types =
         Risks: string list
     } with
         static member JsonObjCodec =
-            (fun id rid imp cat tp nm why what whe where desc risks -> {
+            (fun id rid imp cat per tp nm why what whe where desc risks -> {
                 ScreeningId = id
                 RecommendationId = rid
                 Importance = imp
                 Category = cat
-                Type = tp
+                Periodicity = per |> Periodicity.FromString
+                Type = tp 
                 Name = nm
                 Why = why
                 What = what
@@ -652,6 +654,7 @@ module Types =
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
             <*> jreq "Importance" (Some << fun x -> x.Importance)
             <*> jreq "Category" (Some << fun x -> x.Category)
+            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
             <*> jreq "Type" (Some << fun x -> x.Type)
             <*> jreq "Name" (Some << fun x -> x.Name)
             <*> jreq "Why" (Some << fun x -> x.Why)

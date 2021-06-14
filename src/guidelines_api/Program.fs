@@ -108,6 +108,7 @@ let getUserId (handleUserState : string -> HttpHandler) =
             match ctx.TryGetRequestHeader "Authorization" with
             | Some token -> 
                 try
+                    logger.debug("getUserId()", [token], "Retrieved token.")
                     let tokenCode = (token.Split ' ').[1]
                     let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
                     return! handleUserState decodedToken.Uid next ctx 

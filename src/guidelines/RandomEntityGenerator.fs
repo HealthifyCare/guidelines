@@ -23,42 +23,42 @@ module RandomEntityGenerator =
         let rnd = Random()
         (rnd.NextDouble() * (futureTick - iniTick)) + iniTick |> int64 |> DateTime
 
-    let generateRandomRecommendation () =
-        let rnd = Random()
-        let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
-        let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
-        let testType = [| "screening"; "test"; "genetic"; "behavior" |]
-        let screeningDate = generateFutureScreeningDate()
-        {
-            ScreeningId = Guid.NewGuid() |> string
-            RecommendationId = Guid.NewGuid() |> string
-            Importance = importance.[rnd.Next(importance.Length)]
-            Category = "Category Name"
-            Type = testType.[rnd.Next(testType.Length)]
-            Name = "Screening Name"
-            Why = "TBD"
-            What = "TBD"
-            When = screeningDate
-            Where = { Longitude = -74.006058; Latitude = 40.712772 }
-            Description = "Long Description - the text user will see" 
-            Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
-    }
+//    let generateRandomRecommendation () =
+//        let rnd = Random()
+//        let risks = [| "bleeding"; "death"; "local pain"; "nosocomial infection"; "skin rash"; "internal bleeding" |]
+//        let importance = [| "life-saving"; "well-being"; "personal-choice"  |]
+//        let testType = [| "screening"; "test"; "genetic"; "behavior" |]
+//        let screeningDate = generateFutureScreeningDate()
+//        {
+//            ScreeningId = Guid.NewGuid() |> string
+//            RecommendationId = Guid.NewGuid() |> string
+//            Importance = importance.[rnd.Next(importance.Length)]
+//            Category = "Category Name"
+//            Type = testType.[rnd.Next(testType.Length)]
+//            Name = "Screening Name"
+//            Why = "TBD"
+//            What = "TBD"
+//            When = screeningDate
+//            Where = { Longitude = -74.006058; Latitude = 40.712772 }
+//            Description = "Long Description - the text user will see" 
+//            Risks = [ risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)]; risks.[rnd.Next(risks.Length)] ] |> List.distinct
+//    }
 
-    let recommendationToUserRecommendation screeningId screeningDate risks (recomm: Recommendation) =        
-        {
-            ScreeningId = screeningId
-            RecommendationId = Guid.NewGuid() |> string
-            Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
-            Category = "Category Name"
-            Type = recomm.Type |> string //testType.[rnd.Next(testType.Length)]
-            Name = recomm.Description
-            Why = "TBD"
-            What = "TBD"
-            When = screeningDate
-            Where = { Longitude = -74.006058; Latitude = 40.712772 }
-            Description = "Long Description - the text user will see" 
-            Risks = risks
-        }
+//    let recommendationToUserRecommendation screeningId screeningDate risks (recomm: Recommendation) =        
+//        {
+//            ScreeningId = screeningId
+//            RecommendationId = Guid.NewGuid() |> string
+//            Importance = "life-saving"//importance.[rnd.Next(importance.Length)]
+//            Category = "Category Name"
+//            Type = recomm.Type |> string //testType.[rnd.Next(testType.Length)]
+//            Name = recomm.Description
+//            Why = "TBD"
+//            What = "TBD"
+//            When = screeningDate
+//            Where = { Longitude = -74.006058; Latitude = 40.712772 }
+//            Description = "Long Description - the text user will see" 
+//            Risks = risks
+//        }
     
     
     // let generateRealisticRecommendation offset =

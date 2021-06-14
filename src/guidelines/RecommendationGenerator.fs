@@ -41,6 +41,7 @@ module RecommendationGenerator =
             RecommendationId = recommendation.ID
             Importance = recommendation.Details.Importance
             Category = "Category Name"
+            Periodicity = recommendation.Periodicity
             Type = recommendation.Type |> string
             Name = recommendation.Description
             Why = recommendation.Details.Why
