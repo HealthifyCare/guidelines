@@ -275,7 +275,8 @@ module Types =
             | _ when ts.StartsWith("ICD") ->
                 MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "")))
             | _ when ts.StartsWith("Other") ->
-                MedicalCondition.Other (ts.Replace("Other ", ""))
+                let otherRegex = Regex(Regex.Escape("Other "));
+                MedicalCondition.Other (otherRegex.Replace(ts, "", 1))
             | _ -> failwith (sprintf "Invalid MedicalCondition: %s" ts)
             
         static member JsonObjCodec =

@@ -195,6 +195,7 @@ module GuidelinesGlobal =
                                                            (row.``Option 5``.Trim().ToLower() = m5.ToString().ToLower()) &&
                                                            (row.``Option 6``.Trim().ToLower() = m6.ToString().ToLower()))
             
+            logger.debug("getIndexAndQuestionOptions()", [idx], "idx")
             if idx = -1 then failwith ("6 Biometric Rules not found in MultiSelectQuestions_Backend")
             
             let option1 = MultiSelectQuestions_Frontend.[idx].``Option 1``.Trim()

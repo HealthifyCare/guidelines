@@ -81,26 +81,26 @@ module QuestionGenerator =
                 | false -> { NextQuestionTopic = Some biometricRules; NextQuestionAnswer = None }
          
     let rec getNextQuestionStore (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
-        logger.debug("getNextQuestionStore()", [user, guidelineId])
+        logger.debug("getNextQuestionStore()", [user, guidelineId], "user, guidelineId")
         match selectionRules with
         // TODO: Shouldn't we use Delay in the Processing ?.
         | Decision decision ->
-            logger.debug("getNextQuestionStore()", [decision], "Matched Decision in Current Guideline")
+            logger.debug("getNextQuestionStore()", [guidelineId, decision], "Matched Decision in Current Guideline")
             let nextQuestionTopicOrAnswerOption = getNextQuestionTopicOrAnswer user decision.LogicalRules
             match nextQuestionTopicOrAnswerOption with
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value ->
-                logger.debug("getNextQuestionStore()", [topicOrAnswer], "Going Branch Yes")
+                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Going Branch Yes")
                 getNextQuestionStore guidelineId user decision.Branches.Yes 
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value ->
-                logger.debug("getNextQuestionStore()", [topicOrAnswer], "Going Branch No")
+                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Going Branch No")
                 getNextQuestionStore guidelineId user decision.Branches.No 
             | topicOrAnswer ->
                 
-                logger.debug("getNextQuestionStore()", [topicOrAnswer], "Generating Question")
+                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Generating Question")
                 match topicOrAnswer.NextQuestionTopic.Value with
                 | [biometricRule] ->
                     
-                    logger.debug("getNextQuestionStore()", [biometricRule], "Matched Single Biometric Rule")
+                    logger.debug("getNextQuestionStore()", [guidelineId, biometricRule], "Matched Single Biometric Rule")
                     // TODO: Where do we generate these?
                     let qid = generateRandomID() |> string
                     Some 
@@ -111,7 +111,7 @@ module QuestionGenerator =
                             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         }
                 | biometricRules ->
-                    logger.debug("getNextQuestionStore()", [biometricRules], "Matched List of Biometric Rules")
+                    logger.debug("getNextQuestionStore()", [guidelineId, biometricRules], "Matched List of Biometric Rules")
                     // TODO: Where do we generate these?
                     let qid = generateRandomID() |> string
                     Some 

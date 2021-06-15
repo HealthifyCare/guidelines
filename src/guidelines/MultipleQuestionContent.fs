@@ -17,6 +17,7 @@ module MultipleQuestionContent =
         
         let idx, options = getIndexAndQuestionOptions biometricRules
         
+        logger.debug("biometricRuleToMultipleQuestion()", [idx, options], "idx, options")
         {
             Id = questionId
             QuestionTitle = toTitleCase MultiSelectQuestions_Backend.[idx].``Question formulation``
