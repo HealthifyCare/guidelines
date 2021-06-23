@@ -1,25 +1,28 @@
-Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7
-1,Page,,,,,,,,,Page 1,,,,,,
-2,Text,Standard,1,,,,,,,Cancer (Tobacco use prevention),,,,,,
-3,Sticky Note,Standard,1,,,,,,,"Benefits and Harms of Screening
-Adequate evidence that behavioral counseling interventions can have a moderate effect in preventing initiation of tobacco use in school-aged children and adolescents.",,,,,,
-4,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
-All youth are considered at risk of initiating tobacco use. The following risk factors may increase the risk of tobacco use in youth: being male, white race, not college-bound, from a rural area, having parents with lower levels of education, parental smoking, having childhood friends who smoke, being an older adolescent, experiencing highly stressful events, and perceiving tobacco use as low risk.",,,,,,
-5,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
-Various behavioral counseling intervention types are effective in preventing tobacco initiation in children, including face-to-face counseling, telephone counseling, and computer-based and print-based interventions.",,,,,,
-6,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
-Tobacco use is the leading cause of preventable death in the US. Tobacco use via electronic cigarettes (e-cigarettes) is quickly rising and is now more common among youth than cigarette smoking. e-Cigarette products usually contain nicotine, which is addictive, raising concerns about e-cigarette use and nicotine addiction in children. Ever use of e-cigarettes is associated with increased risk of ever use of combustible tobacco products. In addition, as the degree of e-cigarette use increases, frequency and intensity of smoking cigarettes also increases. Exposure to nicotine during adolescence can harm the developing brain, which may affect brain function and cognition, attention, and mood; thus, minimizing nicotine exposure from any tobacco product in youth is important.",,,,,,
-7,Decision,Flowchart Shapes,1,,,,,,,ever smoker,,,,,,
-8,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation,,,,,,
-9,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,
-10,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,
-11,Decision,Flowchart Shapes,1,,,,,,,age < 18 ,,,,,,
-12,Terminator,Flowchart Shapes,1,,,,,,,[GR.00015: Encounter for behavioral counseling interventions to prevent tobacco use],,,,,,
-13,Sticky Note,Standard,1,,,,,,,Ever smoker= someone who has smoked 100 or more cigarettes.,,,,,,
-14,Table,Tables,1,,,,,,,GR.00026,Importance: something something GR.00026,Type: something else GR.00026,Why: some text GR.00026,What: some short description GR.00026,Explanation: I don't know how this is different from What GR.00026,Risks: some text diging a list of risks GR.00026
-15,Line,,1,,,7,9,None,Arrow,No,,,,,,
-16,Line,,1,,,7,8,None,Arrow,Yes,,,,,,
-17,Line,,1,,,9,12,None,Arrow,,,,,,,
-18,Line,,1,,,8,10,None,Arrow,,,,,,,
-19,Line,,1,,,11,7,None,Arrow,Yes,,,,,,
-20,Line,,1,,,11,10,None,Arrow,No,,,,,,
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
+1,Page,,,,,,,,,Page 1,,,,,,,,,
+2,MinimalTextBlock,Standard,1,,,,,,,"CDC
+https://www.cdc.gov/tobacco/data_statistics/fact_sheets/youth_data/tobacco_use/index.htm",,,,,,,,,
+3,MinimalTextBlock,Standard,1,,,,,,,CDC,,,,,,,,,
+4,Text,Standard,1,,,,,,,Cancer (Tobacco use prevention),,,,,,,,,
+5,Sticky Note,Standard,1,,,,,,,"Benefits and Harms of Screening
+Adequate evidence that behavioral counseling interventions can have a moderate effect in preventing initiation of tobacco use in school-aged children and adolescents.",,,,,,,,,
+6,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+All youth are considered at risk of initiating tobacco use. The following risk factors may increase the risk of tobacco use in youth: being male, white race, not college-bound, from a rural area, having parents with lower levels of education, parental smoking, having childhood friends who smoke, being an older adolescent, experiencing highly stressful events, and perceiving tobacco use as low risk.",,,,,,,,,
+7,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+Various behavioral counseling intervention types are effective in preventing tobacco initiation in children, including face-to-face counseling, telephone counseling, and computer-based and print-based interventions.",,,,,,,,,
+8,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
+Tobacco use is the leading cause of preventable death in the US. Tobacco use via electronic cigarettes (e-cigarettes) is quickly rising and is now more common among youth than cigarette smoking. e-Cigarette products usually contain nicotine, which is addictive, raising concerns about e-cigarette use and nicotine addiction in children. Ever use of e-cigarettes is associated with increased risk of ever use of combustible tobacco products. In addition, as the degree of e-cigarette use increases, frequency and intensity of smoking cigarettes also increases. Exposure to nicotine during adolescence can harm the developing brain, which may affect brain function and cognition, attention, and mood; thus, minimizing nicotine exposure from any tobacco product in youth is important.",,,,,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,ever smoker,,,,,,,,,
+10,Process,Flowchart Shapes,1,,,,,,,Grade I Recommendation,,,,,,,,,
+11,Process,Flowchart Shapes,1,,,,,,,Grade B Recommendation,,,,,,,,,
+12,Terminator,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
+13,Decision,Flowchart Shapes,1,,,,,,,age < 18 ,,,,,,,,,
+14,Terminator,Flowchart Shapes,1,,,,,,,[GR.00015: Encounter for behavioral counseling interventions to prevent tobacco use],,,,,,,,,
+15,Sticky Note,Standard,1,,,,,,,Ever smoker= someone who has smoked 100 or more cigarettes.,,,,,,,,,
+16,Table,Tables,1,,,,,,,GR.00015,Title: Tobacco Prevention,"OneLiner: If smoking continues at current rates, 5.6 million - or 1 out of every 13 - of today’s children will ultimately die prematurely from a smoking-related illness.",Importance: Wellbeing,Type: Behavior,Why: School-aged children and adolescents who have not started to use tobacco. Nearly 9 out of 10 adults who smoke cigarettes daily first try smoking by age 18.,"What: There are different interventions for tobacco use prevention. Interventions for children aged 7 to 10 years tend to be print-based materials, whereas face-toface counseling and telephone- and computer- based interventions typically target children older than 10 years. Interventions targeting parents tend to be print- or telephone- based.","ScreeningBenefits: National, state, and local program activities have been shown to reduce and prevent youth tobacco product use when implemented together.",ScreeningRisks: ,"Description: Tobacco use is the leading cause of preventable death in the US. An estimated annual 480.000 deaths are attributable to tobacco use in adults, including secondhand smoke. It is estimated that every day about 1600 youth aged 12 to 17 years smoke their first cigarette and that about 5.6 million adolescents alive today will die prematurely of a smoking-related illness. Although conventional cigarette use has gradually declined among children in the US since the late 1990s, tobacco use via electronic cigarettes (e-cigarettes) is quickly rising and is now more common among youth than cigarette smoking. e-Cigarette products usually contain nicotine, which is addictive, raising concerns about e-cigarette use and nicotine addiction in children. More <a href=""https://www.cdc.gov/tobacco/data_statistics/fact_sheets/youth_data/tobacco_use/index.htm"" target=""_blank"">info</a>."
+17,Line,,1,,,9,11,None,Arrow,No,,,,,,,,,
+18,Line,,1,,,9,10,None,Arrow,Yes,,,,,,,,,
+19,Line,,1,,,11,14,None,Arrow,,,,,,,,,,
+20,Line,,1,,,10,12,None,Arrow,,,,,,,,,,
+21,Line,,1,,,13,9,None,Arrow,Yes,,,,,,,,,
+22,Line,,1,,,13,12,None,Arrow,No,,,,,,,,,
