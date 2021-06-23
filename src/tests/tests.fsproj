@@ -18,8 +18,9 @@
         <Compile Include="Parser.fs" />
         <Compile Include="GeneratorsUtils.fs" />
         <Compile Include="QuestionGenerator.fs" />
-        <Compile Include="QuestionsContentGeneration.fs" />
-        <Compile Include="GuidelineRecommendationGeneration.fs" />
+        <Compile Include="MultipleQuestionContent.fs" />
+        <Compile Include="SingleQuestionContent.fs" />
+        <Compile Include="RecommendationGenerator.fs" />
         <Compile Include="GuidelinesEncoding.fs" />
         <Compile Include="Tokenizer.fs" />
         <Compile Include="Json.fs" />
