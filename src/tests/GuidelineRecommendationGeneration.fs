@@ -98,13 +98,12 @@ type AdultDepressionScreening(output: ITestOutputHelper) =
         let guidelineList = [encodedGuideline]
         
         let actualRecomms = List.map2 retrieveRecommendations userList guidelineList
-        let expectedIDs = ["GR.00052"; "Z13.31"]
+        let expectedIDs = ["GR.00052"]
         
         writeActual actualRecomms
         
-        let (GuidelineRecommendation.Single[Recommendation(recom1); Recommendation(recom2)]) = actualRecomms.[0].[0]
+        let (Recommendation(recom1)) = actualRecomms.[0].[0]
         Assert.True((recom1.ID = expectedIDs.[0]))
-        Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
         
     [<Fact>]
@@ -119,13 +118,12 @@ type AdultDepressionScreening(output: ITestOutputHelper) =
         let guidelineList = [encodedGuideline]
         
         let actualRecomms = List.map2 retrieveRecommendations userList guidelineList
-        let expectedIDs = ["GR.00053"; "Z13.31"]
+        let expectedIDs = ["GR.00053"]
         
         writeActual actualRecomms
         
-        let (GuidelineRecommendation.Single[Recommendation(recom1); Recommendation(recom2)]) = actualRecomms.[0].[0]
+        let (Recommendation(recom1)) = actualRecomms.[0].[0]
         Assert.True((recom1.ID = expectedIDs.[0]))
-        Assert.True((recom2.ID = expectedIDs.[1]))
         Assert.True((actualRecomms.Length = 1))
     
     [<Fact>]
@@ -139,18 +137,16 @@ type AdultDepressionScreening(output: ITestOutputHelper) =
         let guidelineList = [encodedGuideline; encodedGuideline]
         
         let actualRecomms = List.map2 retrieveRecommendations userList guidelineList
-        let expectedIDs = ["GR.00054"; "GR.00055"; "Z13.31"]
+        let expectedIDs = ["GR.00054"; "GR.00055"]
         
         writeActual actualRecomms
         
-        let (GuidelineRecommendation.Single[Recommendation(recom1); GuidelineRecommendation.Single[Recommendation(recom2); Recommendation(recom3)]]) = actualRecomms.[0].[0]
+        let (GuidelineRecommendation.Single[Recommendation(recom1); Recommendation(recom2)]) = actualRecomms.[0].[0]
         Assert.True((recom1.ID = expectedIDs.[0]))
         Assert.True((recom2.ID = expectedIDs.[1]))
-        Assert.True((recom3.ID = expectedIDs.[2]))
-        let (GuidelineRecommendation.Single[Recommendation(recom21); GuidelineRecommendation.Single[Recommendation(recom22); Recommendation(recom23)]]) = actualRecomms.[1].[0]
+        let (GuidelineRecommendation.Single[Recommendation(recom21); Recommendation(recom22)]) = actualRecomms.[1].[0]
         Assert.True((recom21.ID = expectedIDs.[0]))
         Assert.True((recom22.ID = expectedIDs.[1]))
-        Assert.True((recom23.ID = expectedIDs.[2]))
         Assert.True((actualRecomms.Length = 2))
     
     [<Fact>]

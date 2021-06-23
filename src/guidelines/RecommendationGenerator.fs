@@ -39,17 +39,18 @@ module RecommendationGenerator =
          {
             ScreeningId = gi.ID
             RecommendationId = recommendation.ID
-            Importance = recommendation.Details.Importance
-            Category = "Category Name"
-            Periodicity = recommendation.Periodicity
-            Type = recommendation.Type |> string
-            Name = recommendation.Description
-            Why = recommendation.Details.Why
-            What = recommendation.Details.What
+            Title = recommendation.Description
+            OneLiner = recommendation.OneLiner
+            Type = recommendation.Type
+            Importance = recommendation.Importance
+            Description = recommendation.OneLiner
+            Why = recommendation.Why
+            What = recommendation.What
             When = DateTime.Now
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
-            Description = recommendation.Details.Explanation
-            Risks = [recommendation.Details.Risks]
+            ScreeningRisks = recommendation.ScreeningRisks
+            ScreeningBenefits = recommendation.ScreeningBenefits
+            Periodicity = recommendation.Periodicity
         }
          
     //TODO make unit test for the below function

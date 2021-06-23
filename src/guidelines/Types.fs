@@ -55,7 +55,9 @@ module Types =
         | Behavior
         | Treatment
         | Test
-        | Genetic 
+        | Genetic
+        | Intervention
+        | NoType
     with
         override this.ToString() =  
             match this with
@@ -64,6 +66,8 @@ module Types =
             | Treatment -> "Treatment"
             | Test -> "Test"
             | Genetic -> "Genetic"
+            | Intervention -> "Intervention"
+            | NoType -> "NoType"
             
         static member FromString s =
             match toTitleCase s with
@@ -72,28 +76,30 @@ module Types =
             | "Treatment" -> Treatment
             | "Test" -> Test
             | "Genetic" -> Genetic
+            | "Intervention" -> Intervention
+            | "NoType" -> NoType
             | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
             
-    type RecommendationCategory =
+    type RecommendationImportance =
         | LifeSaving
         | PersonalChoice
-        | GoodHabit
-        | NoCategory
+        | WellBeing
+        | NoImportance
     with
         override this.ToString() =  
             match this with
             | LifeSaving -> "LifeSaving"
             | PersonalChoice -> "PersonalChoice"
-            | GoodHabit -> "GoodHabit"
-            | NoCategory -> ""
+            | WellBeing -> "WellBeing"
+            | NoImportance -> ""
             
         static member FromString s =
-            match toTitleCase s with
+            match s with
             | "LifeSaving" -> LifeSaving
             | "PersonalChoice" -> PersonalChoice
-            | "GoodHabit" -> GoodHabit
-            | "" -> NoCategory
-            | _ -> failwith (sprintf "Invalid RecommendationCategory: %s" s)            
+            | "WellBeing" -> WellBeing
+            | "" -> NoImportance
+            | _ -> failwith (sprintf "Invalid RecommendationImportance: %s" s)            
             
     type Grade =
         | GradeA
@@ -150,58 +156,52 @@ module Types =
                 | false, _ -> failwith (sprintf "Invalid Periodicity[Years]: %s" s)
                 | true, v -> EveryXYears v 
             | _ -> failwith (sprintf "Invalid Periodicity: %s" s) 
-
-    type RecommendationDetails = {
-        Importance: string
-        Category: RecommendationCategory
-        Why: string
-        What: string
-        Explanation: string
-        Risks: string
-    } with
-        static member JsonObjCodec =
-            (fun imp cat why what exp rsk -> {
-                Importance= imp
-                Category = cat |> RecommendationCategory.FromString
-                Why =  why
-                What = what
-                Explanation = exp
-                Risks = rsk
-            })
-            <!> jreq "Importance" (Some << fun x -> x.Importance)
-            <*> jreq "Category" (Some << fun x -> x.Category.ToString())
-            <*> jreq "Why" (Some << fun x -> x.Why)
-            <*> jreq "What" (Some << fun x -> x.What)
-            <*> jreq "Explanation" (Some << fun x -> x.Explanation)
-            <*> jreq "Risks" (Some << fun x -> x.Risks)
     
     type Recommendation = {
         ID: string
+        Title: string
+        OneLiner: string
         Type: RecommendationType
-        Grade: Grade
+        Importance: RecommendationImportance
         Description: string
+        Why: string
+        What: string
+        ScreeningRisks: string
+        ScreeningBenefits: string
+        Grade: Grade
         Periodicity: Periodicity
         ICD: ICD option
-        Details: RecommendationDetails
     } with
         static member JsonObjCodec =
-            (fun id tp gr desc per icd det -> {
+            (fun id tt ol tp imp desc why what sr sb gr per icd -> {
                 ID = id
+                Title = tt
+                OneLiner = ol
                 Type = tp |> RecommendationType.FromString
-                Grade = gr |> Grade.FromString
+                Importance= imp |> RecommendationImportance.FromString
                 Description = desc
+                Why =  why
+                What = what
+                ScreeningRisks = sr
+                ScreeningBenefits = sb
+                Grade = gr |> Grade.FromString
                 Periodicity = per |> Periodicity.FromString
                 ICD = icd
-                Details = det
             })
             
             <!> jreq "Id" (Some << fun x -> x.ID)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Type" (Some << fun x -> x.Type.ToString())
-            <*> jreq "Grade" (Some << fun x -> x.Grade.ToString())
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Why" (Some << fun x -> x.Why)
+            <*> jreq "What" (Some << fun x -> x.What)
+            <*> jreq "ScreeningRisks" (Some << fun x -> x.ScreeningRisks)
+            <*> jreq "ScreeningBenefits" (Some << fun x -> x.ScreeningBenefits)
+            <*> jreq "Grade" (Some << fun x -> x.Grade.ToString())
             <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
-            <*> jopt "Icd" (fun x -> x.ICD)
-            <*> jreq "Details" (Some << fun x -> x.Details)
+            <*> jopt "ICD" (fun x -> x.ICD)
             
     type RawRecommendation = {
         Grade: Grade
@@ -619,51 +619,54 @@ module Types =
             })
             <!> jreq "Longitude" (Some << fun x -> x.Longitude)
             <*> jreq "Latitude" (Some << fun x -> x.Latitude)
-    
+        
     type UserRecommendation = {
         ScreeningId: string        
         RecommendationId: string
-        Importance: string
-        Category: string
-        Periodicity: Periodicity
-        Type: string
-        Name: string
+        Title: string
+        OneLiner: string
+        Type: RecommendationType
+        Importance: RecommendationImportance
+        Description: string
         Why: string
         What: string
         When: DateTime
         Where: Coordinates // How do we solve this?
-        Description: string
-        Risks: string list
+        ScreeningRisks: string
+        ScreeningBenefits: string
+        Periodicity: Periodicity
     } with
         static member JsonObjCodec =
-            (fun id rid imp cat per tp nm why what whe where desc risks -> {
+            (fun id rid tt  ol tp imp desc why what whe where sr sb per -> {
                 ScreeningId = id
-                RecommendationId = rid
-                Importance = imp
-                Category = cat
-                Periodicity = per |> Periodicity.FromString
-                Type = tp 
-                Name = nm
+                RecommendationId = rid 
+                Title = tt
+                OneLiner = ol
+                Type = tp |> RecommendationType.FromString
+                Importance = imp |> RecommendationImportance.FromString
+                Description = desc
                 Why = why
                 What = what
                 When = whe
                 Where = where
-                Description = desc
-                Risks = risks
+                ScreeningRisks = sr
+                ScreeningBenefits = sb
+                Periodicity = per |> Periodicity.FromString
             })
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
-            <*> jreq "Importance" (Some << fun x -> x.Importance)
-            <*> jreq "Category" (Some << fun x -> x.Category)
-            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
-            <*> jreq "Type" (Some << fun x -> x.Type)
-            <*> jreq "Name" (Some << fun x -> x.Name)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
+            <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Why" (Some << fun x -> x.Why)
             <*> jreq "What" (Some << fun x -> x.What)
             <*> jreq "When" (Some << fun x -> x.When)
             <*> jreq "Where" (Some << fun x -> x.Where)
-            <*> jreq "Description" (Some << fun x -> x.Description)
-            <*> jreq "Risks" (Some << fun x -> x.Risks)
+            <*> jreq "ScreeningRisks" (Some << fun x -> x.ScreeningRisks)
+            <*> jreq "ScreeningBenefits" (Some << fun x -> x.ScreeningBenefits)
+            <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
 
     type GuidelineInfo = {
         ID: string

@@ -258,41 +258,43 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
                             Biometrics = []
                           }
             
-            let recommendation1 = Recommendation ({ ID = ""; Type = Treatment
-                                                    Grade = NoGrade; Description = "topical fluoride varnish"
-                                                    Periodicity = Nothing; ICD = None
-                                                    Details = {
-                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                    }})
+            let recommendation1 = {
+                                    ID = ""
+                                    Title = ""
+                                    OneLiner = ""
+                                    Type = RecommendationType.Treatment
+                                    Importance = RecommendationImportance.NoImportance
+                                    Description = ""
+                                    Why = ""
+                                    What = ""
+                                    ScreeningRisks = ""
+                                    ScreeningBenefits = ""
+                                    Grade = NoGrade
+                                    Periodicity = Nothing
+                                    ICD = None
+                                  }
+            
             let selectionRule1 = Decision ({| LogicalRules = Singlet(Age (GreaterThanOrEqual, Years 5M));
                                               Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
+                                                            Yes = GuidelineProposal(Recommendation recommendation1)|}|})
             let selectionRule2 = Decision ({| LogicalRules = Singlet(Age (LowerThanOrEqual, Years 5M));
                                               Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
+                                                            Yes = GuidelineProposal(Recommendation recommendation1)|}|})
             let selectionRule3 = Decision ({| LogicalRules = Singlet(Biometric(SBP, LowerThan, {Value = Decimal 120; UoM = Some "mmHg"}));
                                               Branches = {| No = RejectionWithGrade(NoGrade);
-                                                            Yes = GuidelineProposal(recommendation1)|}|})
+                                                            Yes = GuidelineProposal(Recommendation recommendation1)|}|})
             let selectionRule4 = Manifold [
-                                         Decision {| Branches = {| No = GuidelineProposal(Recommendation { ID = ""; Type = Behavior;
-                                                                                                           Grade = NoGrade;
-                                                                                                           Description = "Nicotine Replacement";
-                                                                                                           Periodicity = Nothing;
-                                                                                                           ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
-                                                                                                           Details = {
-                                                                                                               Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                           }});
+                                         Decision {| Branches = {| No = GuidelineProposal(Recommendation { recommendation1 with Type = Behavior
+                                                                                                                                Description = "Nicotine Replacement"
+                                                                                                                                ICD = (Some { Code = "HZ80"; Description = "Nicotine Replacement" })
+                                                                                                                                Importance = LifeSaving});
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
                                                    |}
-                                         Decision {| Branches = {| No = GuidelineProposal(Recommendation { ID = ""; Type = Behavior;
-                                                                                                           Grade = NoGrade;
-                                                                                                           Description = "Nicotine Replacement";
-                                                                                                           Periodicity = Nothing;
-                                                                                                           ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" };
-                                                                                                           Details = {
-                                                                                                               Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                           }});
+                                         Decision {| Branches = {| No = GuidelineProposal(Recommendation { recommendation1 with Type = Behavior
+                                                                                                                                Description = "Nicotine Replacement"
+                                                                                                                                ICD = (Some { Code = "HZ80"; Description = "Nicotine Replacement" })
+                                                                                                                                Importance = PersonalChoice});
                                                                     Yes = RejectionWithGrade NoGrade |};
                                                      LogicalRules = Singlet(MedicalCondition(ICD { Code = "Z00.1"; Description = "Made up ICD for testing" }))
                                                    |}]
@@ -412,7 +414,7 @@ type QuestionGeneratorTests(output: ITestOutputHelper) =
             Assert.True((record2.NextQuestionStore.BiometricRules =
                 [MedicalCondition(ICD {Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease"})]))
             Assert.True((record2.NextQuestionStore.Question.QuestionType = YesNo))
-            Assert.True((record2.NextQuestionStore.Question.QuestionContent = { Content = "Have you been diagnosed with HIV?"; Explanation = ""}))
+            Assert.True((record2.NextQuestionStore.Question.QuestionContent = { Content = "Does the following apply to you: Human immunodeficiency virus (HIV) disease"; Explanation = ""}))
             Assert.True((record2.NextQuestionStore.Question.AnswerType = AnswerType.Bool))
             Assert.True((record2.NextQuestionStore.Question.UoMs = []))
             Assert.True((record2.NextQuestionStore.Question.AnswerRecipient.SourceQuestionId = record2.NextQuestionStore.Question.Id))

@@ -1,12 +1,12 @@
 module Tests.GuidelinesEncoding
 
+open System.Net.Http.Headers
 open Xunit
 open Xunit.Abstractions
 
 open Guidelines
 open Types
 open Parser
-open GuidelinesGlobal
 
 [<Trait("Category", "UnitTest")>]        
 type GuidelinesEncodingTests(output: ITestOutputHelper) =
@@ -29,16 +29,26 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         let logicalRules2 = Singlet(Biometric(Specified("PACK-YEAR"), GreaterThanOrEqual, { Value = 20M; UoM = None }))
         
         let logicalRules1 = AND(Singlet (Age (GreaterThanOrEqual, Years 50M)), Singlet (Age (LowerThanOrEqual, Years 80M)))
-        let guidelineRecommendation = GuidelineProposal(
-                                        Recommendation { ID = "GR.00035"; Type = Screening
-                                                         Grade = GradeB
-                                                         Description = "LDCT"
-                                                         Periodicity = EveryXYears 1
-                                                         ICD = None
-                                                         Details = {
-                                                                Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                            } }
-                                        )
+//        id tt ol tp imp desc why what sr sb gr per icd
+        
+        
+        let recommendation1 = {
+                                ID = "GR.00035"
+                                Title = ""
+                                OneLiner = ""
+                                Type = Screening
+                                Importance = NoImportance
+                                Description = "LDCT"
+                                Why = ""
+                                What = ""
+                                ScreeningRisks = ""
+                                ScreeningBenefits = ""
+                                Grade = GradeB
+                                Periodicity = EveryXYears 1
+                                ICD = None
+                             }
+        
+        let guidelineRecommendation = GuidelineProposal(Recommendation recommendation1)
         
         // TODO: "years]"
         let expectedGuideline = Decision ({|
@@ -70,47 +80,75 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Prevention of Dental Caries`` () =
         
-        let recommendation1 = GuidelineRecommendation.Recommendation(
-                                  { ID = "Z29.3"; Type = Treatment; Grade = GradeB;
-                                    Description = "Encounter for prophylactic fluoride administration"
-                                    Periodicity = Nothing
-                                    ICD = Some({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
-                                    Details = {
-                                                Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                            }})
-        let recommendation2 = GuidelineRecommendation.Recommendation(
-                              { ID = "GR.00020"
-                                Type = Treatment
-                                Grade = GradeB
-                                Description = "topical fluoride varnish"
-                                Periodicity = Nothing
-                                ICD = None
-                                Details = {
-                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                        }})
+        let recommendation1 = Recommendation({
+                ID = "GR.00020"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "topical fluoride varnish"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
         
-        let guidelineRecommendation3 = GuidelineProposal(GuidelineRecommendation.Multiple([recommendation1; recommendation2]))
-        let guidelineRecommendation2 = GuidelineProposal(Recommendation ({
-                                                                 ID = "Z29.3"
-                                                                 Type = Treatment
-                                                                 Grade = GradeB
-                                                                 Description = "Encounter for prophylactic fluoride administration"
-                                                                 Periodicity = Nothing
-                                                                 ICD = Some ({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
-                                                                 Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                    }}))
-       
-        let guidelineRecommendation1 = GuidelineProposal(Recommendation ({
-                                                               ID = "GR.00020"
-                                                               Type = Treatment
-                                                               Grade = GradeB
-                                                               Description = "topical fluoride varnish"
-                                                               Periodicity = Nothing
-                                                               ICD = None
-                                                               Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                    }}))
+        let recommendation2 = Recommendation({
+                ID = "Z29.3"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Encounter for prophylactic fluoride administration"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some ({ Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" })
+             })
+        
+        let recommendation3 = Recommendation({
+                ID = "Z29.3"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Encounter for prophylactic fluoride administratio"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z29.3"; Description = "Encounter for prophylactic fluoride administration" }
+             })
+        
+        let recommendation4 = Recommendation({
+                ID = "GR.00020"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "topical fluoride varnish"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        
+        let guidelineRecommendation1 = GuidelineProposal(recommendation1)
+        let guidelineRecommendation2 = GuidelineProposal(recommendation2)
+        let guidelineRecommendation3 = GuidelineProposal(GuidelineRecommendation.Multiple([recommendation3; recommendation4]))
+        
         
         let expectedGuideline =
             Decision ({|
@@ -150,28 +188,38 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Chlamydia and Gonorheea Screening`` () =
         
-        let multiple1 = GuidelineRecommendation.Recommendation(
-                        {ID = "GR.00041" 
-                         Type = Screening;
-                         Grade = GradeB;
-                         Description = "NAAT for Chlamydia";
-                         Periodicity = Nothing;
-                         ICD = None
-                         Details = {
-                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                }});
+        let multiple1 = Recommendation({
+                ID = "GR.00041"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "NAAT for Chlamydih"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
 
-        let multiple2 = GuidelineRecommendation.Recommendation(
-                        {    ID = "GR.00042"
-                             Type = Screening;
-                             Grade = GradeB;
-                             Description = "NAAT for Gonorheea";
-                             Periodicity = Nothing;
-                             ICD = None
-                             Details = {
-                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                }});
-        
+        let multiple2 = Recommendation({
+                ID = "GR.00042"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "NAAT for Gonorheea"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+                        
         let guidelineRecommendation1 = Manifold([GuidelineProposal(Multiple([multiple1; multiple2])); Delay])
         
         let logicalRules1 =
@@ -190,27 +238,37 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          )
                       )
                        
-        let multiple3 = GuidelineRecommendation.Recommendation(
-                        { ID = "GR.00041"
-                          Type = Screening;
-                          Grade = GradeB
-                          Description = "NAAT for Chlamydia"
-                          Periodicity = Nothing
-                          ICD = None
-                          Details = {
-                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                }});
-
-        let multiple4 = GuidelineRecommendation.Recommendation(
-                        {ID = "GR.00042"
-                         Type = Screening;
-                         Grade = GradeB;
-                         Description = "NAAT for Gonorheea";
-                         Periodicity = Nothing;
-                         ICD = None
-                         Details = {
-                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                }})
+        let multiple3 = Recommendation({
+                ID = "GR.00041"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "NAAT for Chlamydia"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+                        
+        let multiple4 = Recommendation({
+                ID = "GR.00042"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "NAAT for Gonorheea"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
 
         let guidelineRecommendation2 = Manifold([GuidelineProposal(Multiple([multiple3; multiple4])); Delay])
         
@@ -243,27 +301,38 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Diet and Physical Activity for Adults Without Known Risk Factors`` () =
 
-        let multiple1 = GuidelineRecommendation.Recommendation(
-                        { ID = "Z71.3"
-                          Type = Behavior;
-                          Grade = GradeC;
-                          Description = "Dietary counseling and surveillance";
-                          Periodicity = Nothing;
-                          ICD = Some({ Code = "Z71.3"; Description = "Dietary counseling and surveillance" })
-                          Details = {
-                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                    }})
-        let multiple2 = GuidelineRecommendation.Recommendation(
-                        { ID = "Z71.82"
-                          Type = Behavior;
-                          Grade = GradeC;
-                          Description = "Exercise counseling";
-                          Periodicity = Nothing;
-                          ICD = Some({ Code = "Z71.82"; Description = "Exercise counseling" })
-                          Details = {
-                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                }})
-        
+        let multiple1 = Recommendation({
+                ID = "Z71.3"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Dietary counseling and surveillanca"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some({ Code = "Z71.3"; Description = "Dietary counseling and surveillance" })
+             })
+                        
+        let multiple2 = Recommendation({
+                ID = "Z71.82"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Exercise counseling"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = Nothing
+                ICD = Some({ Code = "Z71.82"; Description = "Exercise counseling" })
+             })
+                       
         let logicalRules1 = Any[Singlet(MedicalCondition(ICD({ Code = "I10"; Description = "Essential (primary) hypertension" })));
                                      Singlet(MedicalCondition(ICD({ Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })));
                                      Singlet(MedicalCondition(ICD({ Code = "R73.09"; Description ="Other abnormal glucose" })));
@@ -288,41 +357,60 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - Vision in Children Ages 6 Months to 5 Years`` () =
+        
+        let recommendation1 = Recommendation({
+                ID = "GR.00009"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Visual acuity tests"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some({ Code = "Z71.82"; Description = "Exercise counseling" })
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00010"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Ocular alignment tests"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation3 = Recommendation({
+                ID = "GR.00011"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Steroacuity tests"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
 
         let expectedGuideline =
                     Decision {| Branches = {| No = RejectionWithGrade GradeI;
-                                  Yes = GuidelineProposal(Multiple[ GuidelineRecommendation.Recommendation(
-                                                                   {  ID = "GR.00009"
-                                                                      Type = Screening;
-                                                                      Grade = GradeB;
-                                                                      Description ="Visual acuity tests";
-                                                                      Periodicity = Nothing;
-                                                                      ICD = None
-                                                                      Details = {
-                                                                                    Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                }};)
-                                                                    Multiple[GuidelineRecommendation.Recommendation(
-                                                                                { ID = "GR.00010"
-                                                                                  Type = Screening;
-                                                                                  Grade = GradeB;
-                                                                                  Description = "Ocular alignment tests";
-                                                                                  Periodicity = Nothing;
-                                                                                  ICD = None
-                                                                                  Details = {
-                                                                                                Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                            }};)
-                                                                             GuidelineRecommendation.Recommendation(
-                                                                             { ID = "GR.00011"
-                                                                               Type = Screening;
-                                                                               Grade = GradeB;
-                                                                               Description = "Steroacuity tests";
-                                                                               Periodicity = Nothing;
-                                                                               ICD = None
-                                                                               Details = {
-                                                                                             Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                         }})
-                                                                    ]]
-                                                        )
+                                  Yes = GuidelineProposal(Multiple[ recommendation1
+                                                                    Multiple[recommendation2;
+                                                                             recommendation3]])
                                  |};
                    LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "Have children between 3 and 5"))
                    |}
@@ -337,59 +425,51 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - Tuberculosis Screening`` () =
+        
+        let recommendation1 = Recommendation({
+                ID = "GR.00030"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "TST"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00031"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "TST"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
 
         let expectedGuideline =
                  Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                            Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                           Yes = GuidelineProposal(GuidelineRecommendation.Single
-                                                                                                                                        [ GuidelineRecommendation.Recommendation(
-                                                                                                                                          { ID = "GR.00030"
-                                                                                                                                            Type = Screening;
-                                                                                                                                            Grade = GradeB;
-                                                                                                                                            Description = "TST";
-                                                                                                                                            Periodicity = Nothing;
-                                                                                                                                            ICD = None
-                                                                                                                                            Details = {
-                                                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                    }};)
-                                                                                                                                          GuidelineRecommendation.Recommendation(
-                                                                                                                                          { ID = "GR.00031"
-                                                                                                                                            Type = Screening;
-                                                                                                                                            Grade = GradeB;
-                                                                                                                                            Description = "IGRA";
-                                                                                                                                            Periodicity = Nothing;
-                                                                                                                                            ICD = None
-                                                                                                                                            Details = {
-                                                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                    }})
-                                                                                                                                          ]
-                                                                                                                                )
+                                                                                                                                        [ recommendation1;
+                                                                                                                                          recommendation2])
                                                                                                         |};
                                                                                             LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "has lived in high risk TB congregate settings"))
                                                                                            |};
                                                                          Yes = GuidelineProposal(GuidelineRecommendation.Single
-                                                                                                       [ GuidelineRecommendation.Recommendation(
-                                                                                                        { ID = "GR.00030"
-                                                                                                          Type = Screening;
-                                                                                                          Grade = GradeB;
-                                                                                                          Description = "TST";
-                                                                                                          Periodicity = Nothing;
-                                                                                                          ICD = None;
-                                                                                                          Details = {
-                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                    }};)
-                                                                                                         GuidelineRecommendation.Recommendation(
-                                                                                                        { ID = "GR.00031"
-                                                                                                          Type = Screening;
-                                                                                                          Grade = GradeB;
-                                                                                                          Description = "IGRA";
-                                                                                                          Periodicity = Nothing;
-                                                                                                          ICD = None
-                                                                                                          Details = {
-                                                                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                    }})
-                                                                                                        ]
-                                                                                                )
+                                                                                                       [ recommendation1;
+                                                                                                         recommendation2])
                                                                          |};
                                                             LogicalRules = Singlet (MedicalCondition ((MedicalCondition.Other "Born in country with increased TB prevalence or has lived in country with increased TB prevalence"))
                                                                              )
@@ -409,20 +489,27 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - Preeclampsia`` () =
+        
+        let recommendation1 = Recommendation({
+                ID = "GR.00016"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Blood pressure measurement"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
 
         let expectedGuideline =
                           Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                     Yes = Decision {| Branches = {| No = Delay;
-                                                                                    Yes = GuidelineProposal(Recommendation{  ID = "GR.00016"
-                                                                                                                             Type = Screening;
-                                                                                                                             Grade = GradeB;
-                                                                                                                             Description = "Blood pressure measurement";
-                                                                                                                             Periodicity = Nothing;
-                                                                                                                             ICD = None
-                                                                                                                             Details = {
-                                                                                                                                            Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                        }}
-                                                                                                            )
+                                                                                    Yes = GuidelineProposal(recommendation1)
                                                                                  |};
                                                                       LogicalRules = AND (Singlet (Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
                                                                                       AND (Singlet (Biometric (SBP, LowerThanOrEqual, { Value = 129M; UoM = Some "mmHg" })),
@@ -444,30 +531,39 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Diet and Physical Activity for Adults with Risk Factors`` () =
                                  
-        let guidelineProposal3 = GuidelineProposal(Multiple[GuidelineRecommendation.Recommendation(
-                                                            {ID = "Z71.3"
-                                                             Type = Behavior;
-                                                             Grade = GradeB;
-                                                             Description = "Dietary counseling and surveillance";
-                                                             Periodicity = Nothing;
-                                                             ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                             Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }
-                                                            });
-                                                           GuidelineRecommendation.Recommendation(
-                                                           { ID = "Z71.82"
-                                                             Type = Behavior
-                                                             Grade = GradeB
-                                                             Description = "Exercise counseling"
-                                                             Periodicity = Nothing
-                                                             ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                             Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }
-                                                            })
-                                                           ]
-                                                 )
+        let recommendation1 = Recommendation({
+                ID = "Z71.3"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Dietary counseling and surveillance"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "Z71.82"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Exercise counseling"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
+             })        
+        
+        let guidelineProposal3 = GuidelineProposal(Multiple[recommendation1; recommendation2])
         
         let logicalRules2 = Any[Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" }));
                                 Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }));
@@ -501,28 +597,41 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Gestational Diabetes Mellitus`` () =
         
-        let decision1 = Decision {| Branches = {| No = GuidelineProposal(Recommendation{ ID = "GR.00045"
-                                                                                         Type = Screening;
-                                                                                         Grade = GradeB;
-                                                                                         Description = "Oral glucose tolerance test";
-                                                                                         Periodicity = Nothing;
-                                                                                         ICD = None
-                                                                                         Details = {
-                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                    }
-                                                                                         }
-                                                                        );
-                                                  Yes = Manifold[GuidelineProposal(Recommendation
-                                                                                    { ID = "GR.00048"; Type = Screening; Grade = GradeB
-                                                                                      Description = "Oral glucose challenge test"
-                                                                                      Periodicity = Nothing; ICD = None
-                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                                               GuidelineProposal
-                                                                                 (Recommendation
-                                                                                    { ID = "GR.00045"; Type = Screening; Grade = GradeB
-                                                                                      Description = "Oral glucose tolerance test"
-                                                                                      Periodicity = Nothing; ICD = None
-                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]
+        let recommendation1 = Recommendation({
+                ID = "GR.00045"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Oral glucose tolerance test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00048"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Oral glucose challenge test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })          
+        
+        let decision1 = Decision {| Branches = {| No = GuidelineProposal recommendation1;
+                                                  Yes = Manifold[GuidelineProposal recommendation2;
+                                                                 GuidelineProposal recommendation1]
                                                 |};
                                     LogicalRules = Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThan, { Value = 28M; UoM = Some "weeks" }))
                                  |}
@@ -572,38 +681,57 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Osteoporosis Screening`` () =
         
+        let recommendation1 = Recommendation({
+                ID = "GR.00032"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Central DXA"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00033"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Peripheral DXA"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation3 = Recommendation({
+                ID = "GR.00034"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "QUS"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing
+                ICD = None
+             })  
+        
         let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single
-                                                           [GuidelineRecommendation.Recommendation(
-                                                           {ID = "GR.00032"
-                                                            Type = Screening;
-                                                            Grade = NoGrade;
-                                                            Description = "Central DXA";
-                                                            Periodicity = Nothing;
-                                                            ICD = None
-                                                            Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});
-                                                           GuidelineRecommendation.Single[
-                                                           GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00033"
-                                                             Type = Screening;
-                                                             Grade = NoGrade;
-                                                             Description = "Peripheral DXA";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});
-                                                           GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00034"
-                                                             Type = Screening;
-                                                             Grade = NoGrade;
-                                                             Description = "QUS";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }})]])
+                                                       [recommendation1;
+                                                        GuidelineRecommendation.Single[recommendation2; recommendation3]])
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "metabolic bone disease")),
                                OR(Singlet(MedicalCondition(MedicalCondition.Other "untreated hyperthyroidism")),
@@ -675,31 +803,43 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Obesity in Children and Adolescents`` () =
         
+        let recommendation1 = Recommendation({
+                ID = "Z71.82"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Exercise counseling"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "Z71.3"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Dietary counseling and surveillance"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
+             })        
+                
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                       Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                                      Yes = GuidelineProposal(Multiple [GuidelineRecommendation.Recommendation(
-                                                                                                        { ID = "Z71.82"
-                                                                                                          Type = Behavior
-                                                                                                          Grade = GradeB
-                                                                                                          Description = "Exercise counseling"
-                                                                                                          Periodicity = Nothing
-                                                                                                          ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                                                                          Details = {
-                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                    }});
-                                                                                                        GuidelineRecommendation.Recommendation(
-                                                                                                        { ID = "Z71.3"
-                                                                                                          Type = Behavior
-                                                                                                          Grade = GradeB
-                                                                                                          Description = "Dietary counseling and surveillance"
-                                                                                                          Periodicity = Nothing
-                                                                                                          ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                                                                          Details = {
-                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                    }})
-                                                                                                        ]
-                                                                                              )
+                                                                      Yes = GuidelineProposal(Multiple [recommendation1;
+                                                                                                        recommendation2;])
                                                                     |};
                                                          LogicalRules = Singlet(MedicalCondition(ICD { Code = "E66.9"; Description = "Obesity, unspecified" }))
                                                        |}
@@ -717,18 +857,26 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Cancer (Genetic testing)`` () =
         
+        let recommendation1 = Recommendation({
+                ID = "Z71.83"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Encounter for nonprocreative genetic counseling"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = Some { Code = "Z71.83"; Description = "Encounter for nonprocreative genetic counseling" }
+             })
+        
         let expectedGuideline =
              Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                        Yes = Decision {| Branches = {| No = RejectionWithGrade GradeD;
-                                                                       Yes = GuidelineProposal(Recommendation { ID = "Z71.83"
-                                                                                                                Type = Behavior
-                                                                                                                Grade = GradeB
-                                                                                                                Description = "Encounter for nonprocreative genetic counseling"
-                                                                                                                Periodicity = Nothing
-                                                                                                                ICD = Some { Code = "Z71.83"; Description = "Encounter for nonprocreative genetic counseling" }
-                                                                                                                Details = {
-                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                    }})
+                                                                       Yes = GuidelineProposal(recommendation1)
                                                                      |};
                                                         LogicalRules = OR(Any[Singlet(MedicalCondition(ICD { Code = "Z80.3"; Description = "Family history of malignant neoplasm of breast" }))
                                                                               Singlet(MedicalCondition(MedicalCondition.Other "Family history of peritoneal cancer"))
@@ -751,32 +899,43 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Screening for Depression in Children and Adolescents`` () =
         
+        let recommendation1 = Recommendation({
+                ID = "GR.00046"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "PHQ-A"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00047"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "BDI"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing
+                ICD = None
+             })
+        
         let expectedGuideline =
              Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                        Yes = Decision {| Branches = {| No = RejectionWithGrade GradeI
                                                                        Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade
-                                                                                                       Yes = GuidelineProposal(GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation
-                                                                                                                                         { ID = "GR.00046"
-                                                                                                                                           Type = Screening;
-                                                                                                                                           Grade = GradeB;
-                                                                                                                                           Description = "PHQ-A";
-                                                                                                                                           Periodicity = Nothing;
-                                                                                                                                           ICD = None
-                                                                                                                                           Details = {
-                                                                                                                                                     Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                    }};
-                                                                                                                                           GuidelineRecommendation.Recommendation
-                                                                                                                                           { ID = "GR.00047"
-                                                                                                                                             Type = Screening;
-                                                                                                                                             Grade = GradeB;
-                                                                                                                                             Description = "BDI";
-                                                                                                                                             Periodicity = Nothing;
-                                                                                                                                             ICD = None
-                                                                                                                                             Details = {
-                                                                                                                                                       Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                      }}
-                                                                                                                                           ]
-                                                                                                                                )
+                                                                                                       Yes = GuidelineProposal(GuidelineRecommendation.Single [recommendation1; recommendation2])
                                                                                                       |};
                                                                                            LogicalRules = OR (Singlet (Sex Female),
                                                                                                                OR (Singlet (Age (GreaterThan, Years 14M)),
@@ -813,16 +972,39 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Unhealthy Alcohol Use`` () =
         
-        let proposal1 = GuidelineProposal (GuidelineRecommendation.Single
-                                  [Recommendation
-                                     { ID = "GR.00062"; Type = Screening; Grade = NoGrade
-                                       Description = "AUDIT-C"; Periodicity = Nothing; ICD = None
-                                       Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} };
-                                   Recommendation
-                                     { ID = "GR.00063"; Type = Screening; Grade = NoGrade
-                                       Description = "SASQ"; Periodicity = Nothing; ICD = None
-                                       Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                       }])
+        let recommendation1 = Recommendation({
+                ID = "GR.00062"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "AUDIT-C"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing
+                ICD = None
+             })
+        
+        let recommendation2 = Recommendation({
+                ID = "GR.00063"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "SASQ"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing
+                ICD = None
+             })            
+        
+        let proposal1 = GuidelineProposal (GuidelineRecommendation.Single [recommendation1; recommendation2])
         
         let expectedGuideline =
               Decision {| Branches = {| No = Rejection;
@@ -847,59 +1029,92 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]      
     let ``Testing - HBP`` () =
         
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00026"
+                Title = ""
+                OneLiner = "I don't know how this is different from What GR.00026"
+                Type = Screening
+                Importance = NoImportance
+                Description = "Ambulatory blood pressure measurement";
+                Why = "some text GR.00026"
+                What = "some short description GR.00026"
+                ScreeningRisks = "some text diging a list of risks GR.00026"
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00027"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Home blood pressure measurement";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00026"
+                Title = ""
+                OneLiner = "I don't know how this is different from What GR.00026"
+                Type = Screening
+                Importance = NoImportance
+                Description = "Ambulatory blood pressure measurement";
+                Why = "some text GR.00026"
+                What = "some short description GR.00026"
+                ScreeningRisks = "some text diging a list of risks GR.00026"
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00027"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Home blood pressure measurement";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })
+        
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00027"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Home blood pressure measurement";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })           
+        
         let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single
-                                                          [ GuidelineRecommendation.Recommendation(
-                                                           {ID = "GR.00026"
-                                                            Type = Screening;
-                                                            Grade = GradeA;
-                                                            Description = "Ambulatory blood pressure measurement";
-                                                            Periodicity = EveryXYears 3;
-                                                            ICD = None
-                                                            Details = {
-                                                                         Importance = "something something GR.00026"
-                                                                         Category = RecommendationCategory.NoCategory
-                                                                         Why = "some text GR.00026"
-                                                                         What = "some short description GR.00026"
-                                                                         Explanation = "I don't know how this is different from What GR.00026"
-                                                                         Risks = "some text diging a list of risks GR.00026"
-                                                                        }});
-                                                           GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00027"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Home blood pressure measurement";
-                                                             Periodicity = EveryXYears 3;
-                                                             ICD = None
-                                                             Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }})])
+                                                          [ recommendation1;
+                                                            recommendation2])
         let guidelineProposal2 = GuidelineProposal(GuidelineRecommendation.Single
-                                                            [GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00026"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Ambulatory blood pressure measurement";
-                                                             Periodicity = EveryXYears 1;
-                                                             ICD = None
-                                                             Details = {
-                                                                         Importance = "something something GR.00026"
-                                                                         Category = RecommendationCategory.NoCategory
-                                                                         Why = "some text GR.00026"
-                                                                         What = "some short description GR.00026"
-                                                                         Explanation = "I don't know how this is different from What GR.00026"
-                                                                         Risks = "some text diging a list of risks GR.00026"
-                                                                         }});
-                                                             GuidelineRecommendation.Recommendation(
-                                                             { ID = "GR.00027"
-                                                               Type = Screening;
-                                                               Grade = GradeA;
-                                                               Description = "Home blood pressure measurement";
-                                                               Periodicity = EveryXYears 1;
-                                                               ICD = None
-                                                               Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }
-                                                               })])
+                                                            [recommendation3;
+                                                             recommendation4])
         let logicalRules1 = Singlet(MedicalCondition(ICD { Code = "R03.0"; Description = "Elevated blood-presure reading, without diagnosis of hypertension" }))
         
         let logicalRules2 = AND (Singlet (Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
@@ -912,26 +1127,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     Singlet(MedicalCondition(MedicalCondition.Other "Black")))))
         
         let guidelineProposal3 = GuidelineProposal(GuidelineRecommendation.Single
-                                                           [GuidelineRecommendation.Recommendation(
-                                                           {ID = "GR.00026"
-                                                            Type = Screening;
-                                                            Grade = GradeA;
-                                                            Description = "Ambulatory blood pressure measurement";
-                                                            Periodicity = EveryXYears 1;
-                                                            ICD = None
-                                                            Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});
-                                                            GuidelineRecommendation.Recommendation(
-                                                            { ID = "GR.00027"
-                                                              Type = Screening;
-                                                              Grade = NoGrade;
-                                                              Description = "Home blood pressure measurement";
-                                                              Periodicity = Nothing;
-                                                              ICD = None
-                                                              Details = {
-                                                                         Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }})])
+                                                           [recommendation3;
+                                                            recommendation5])
         
         let logicalRules4 = AND (Singlet (Biometric (SBP, GreaterThanOrEqual, { Value = 120M; UoM = Some "mmHg" })),
                               AND (Singlet (Biometric (SBP, LowerThanOrEqual, { Value = 129M; UoM = Some "mmHg" })),
@@ -975,66 +1172,129 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Colorectal Cancer Screening`` () =
         
-        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                           {ID = "GR.00002"
-                                                            Type = Screening;
-                                                            Grade = GradeA;
-                                                            Description = "Fecal occult blood test";
-                                                            Periodicity = Nothing;
-                                                            ICD = None
-                                                            Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }});
-                                                           GuidelineRecommendation.Single[GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00003"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Fecal immunochemical test";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }});
-                                                           GuidelineRecommendation.Single[GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00004"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Fecal DNA test";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }});
-                                                           GuidelineRecommendation.Single[GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00005"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Flexible sigmoidoscopy";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }});
-                                                           GuidelineRecommendation.Single[GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00006"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "Colonoscopy";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }});
-                                                           GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00007"
-                                                             Type = Screening;
-                                                             Grade = GradeA;
-                                                             Description = "CT Colonography";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }})]]]]])
+                
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00002"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Fecal occult blood test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00003"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Fecal immunochemical test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00004"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Fecal DNA test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00005"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Flexible sigmoidoscopy";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00006"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Colonoscopy";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation6 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00007"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "CT Colonography";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation7 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00008"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Individualized follow-up";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = Nothing;
+                ICD = None
+             })            
+        
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single[
+                                                           recommendation1; GuidelineRecommendation.Single[
+                                                               recommendation2; GuidelineRecommendation.Single[
+                                                                   recommendation3; GuidelineRecommendation.Single[
+                                                                       recommendation4; GuidelineRecommendation.Single[
+                                                                           recommendation5; recommendation6]
+                                                                       ]
+                                                                   ]
+                                                               ]
+                                                           ])
         
         let logicalRules1 = OR(Any[Singlet(MedicalCondition(MedicalCondition.Other "Lynch Syndrome"));
                                    Singlet(MedicalCondition(ICD { Code = "D12"; Description = "Benign neoplasm of colon, rectum, anus and anal canal" }));
@@ -1049,15 +1309,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                     Any[Singlet(MedicalCondition(ICD { Code = "K50"; Description = "Crohn's disease" }));
                                         Singlet(MedicalCondition(ICD { Code = "K51"; Description = "Ulcerative colitis" }))]))
         
-        let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00008"
-                                                                   Type = Screening;
-                                                                   Grade = GradeC;
-                                                                   Description = "Individualized follow-up";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = None
-                                                                   Details = {
-                                                                      Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                      }})
+        let guidelineProposal2 = GuidelineProposal(recommendation7)
         
         let expectedGuideline =
              Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
@@ -1086,43 +1338,84 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Tobacco Smoking Cessation (Unique)`` () =
         
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z71.6"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Behavioral Intervention - Tobacco abuse counseling";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z71.6"; Description = "Behavioral Intervention - Tobacco abuse counseling" }
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "HZ80"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Nicotine Replacement";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "HZ87"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Bupropion";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = Some { Code = "HZ87"; Description = "Bupropion" }
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00012"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Varenicline treatment";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = None
+             })            
+        
         let proposal1 = GuidelineProposal(Multiple
-                               [Recommendation
-                                  { ID = "Z71.6"; Type = Behavior; Grade = NoGrade
-                                    Description = "Behavioral Intervention - Tobacco abuse counseling"; Periodicity = Nothing
-                                    ICD = Some { Code = "Z71.6"; Description = "Behavioral Intervention - Tobacco abuse counseling" }
-                                    Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                               [recommendation1;
                                 GuidelineRecommendation.Single
-                                  [Recommendation
-                                     { ID = "HZ80"; Type = Behavior
-                                       Grade = NoGrade; Description = "Nicotine Replacement"; Periodicity = Nothing
-                                       ICD = Some { Code = "HZ80"; Description = "Nicotine Replacement" }
-                                       Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                  [recommendation2;
                                    GuidelineRecommendation.Single
-                                     [Recommendation
-                                        { ID = "HZ87"; Type = Treatment
-                                          Grade = NoGrade; Description = "Bupropion"; Periodicity = Nothing
-                                          ICD = Some { Code = "HZ87"; Description = "Bupropion" }
-                                          Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
-                                      Recommendation
-                                        { ID = "GR.00012"; Type = Treatment; Grade = NoGrade
-                                          Description = "Varenicline treatment"; Periodicity = Nothing; ICD = None
-                                          Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]]])
+                                     [recommendation3;
+                                      recommendation4]]])
         
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                       Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                       Yes = Decision {|Branches = {| No = proposal1
                                                                                                      Yes = Decision {|Branches = {|No = proposal1
-                                                                                                                                   Yes = GuidelineProposal(Recommendation { ID = "Z71.6"
-                                                                                                                                                                            Type = Behavior;
-                                                                                                                                                                            Grade = NoGrade;
-                                                                                                                                                                            Description = "Behavioral Intervention - Tobacco abuse counseling";
-                                                                                                                                                                            Periodicity = Nothing;
-                                                                                                                                                                            ICD = Some { Code = "Z71.6"; Description = "Behavioral Intervention - Tobacco abuse counseling" }
-                                                                                                                                                                            Details = {
-                                                                                                                                                                                       Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                                                       }})|}
+                                                                                                                                   Yes = GuidelineProposal(recommendation1)|}
                                                                                                                       LogicalRules = Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })) |}|}
                                                                                        LogicalRules = Singlet (Sex Female) |}
                                                                       |};
@@ -1143,92 +1436,69 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Behavioral Weight Loss Interventions to Prevent Obesity-Related Morbidity and Mortality in Adults`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Multiple [GuidelineRecommendation.Recommendation(
-                                                             { ID = "Z71.3"
-                                                               Type = Behavior;
-                                                               Grade = GradeB;
-                                                               Description = "Dietary counseling and surveillance";
-                                                               Periodicity = Nothing;
-                                                               ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                               Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }});
-                                                            GuidelineRecommendation.Recommendation(
-                                                            { ID = "Z71.82"
-                                                              Type = Behavior;
-                                                              Grade = GradeB;
-                                                              Description = "Exercise counseling";
-                                                              Periodicity = Nothing;
-                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                              Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }})])
-        let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00019"
-                                                                   Type = Screening;
-                                                                   Grade = NoGrade;
-                                                                   Description = "Individualized decision";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = None
-                                                                   Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }})
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z71.3"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Dietary counseling and surveillance";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
+             })
         
-        let guidelineProposal3 = GuidelineProposal(Multiple [GuidelineRecommendation.Recommendation(
-                                                             {ID = "Z71.3"
-                                                              Type = Behavior;
-                                                              Grade = NoGrade;
-                                                              Description = "Dietary counseling and surveillance";
-                                                              Periodicity = Nothing;
-                                                              ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                              Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }});
-                                                            GuidelineRecommendation.Recommendation(
-                                                            { ID = "Z71.82"
-                                                              Type = Behavior;
-                                                              Grade = NoGrade;
-                                                              Description = "Exercise counseling";
-                                                              Periodicity = Nothing;
-                                                              ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                              Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }})])
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "Z71.82"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Exercise counseling";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00019"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Individualized decision";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = None
+             })        
+                
+        let guidelineProposal1 = GuidelineProposal(Multiple [recommendation1; recommendation2])
+        let guidelineProposal2 = GuidelineProposal(recommendation3)
+        
+        let guidelineProposal3 = GuidelineProposal(Multiple [recommendation1;
+                                                            recommendation2])
         
         let logicalRules1 = Any[Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" }));
                               Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }));
                                  Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" }));
                                     Singlet(MedicalCondition(ICD {Code = "E08-E13"; Description = "Diabetes mellitus"}))]
         
-        let guidelineProposal4 = GuidelineProposal(Recommendation {ID = "GR.00019"
-                                                                   Type = Screening;
-                                                                   Grade = NoGrade;
-                                                                   Description = "Individualized decision";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = None
-                                                                   Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }})
+        let guidelineProposal4 = GuidelineProposal(recommendation3)
         
-        let guidelineProposal5 =  GuidelineProposal(Multiple [GuidelineRecommendation.Recommendation(
-                                                               { ID = "Z71.3"
-                                                                 Type = Behavior
-                                                                 Grade = NoGrade
-                                                                 Description = "Dietary counseling and surveillance"
-                                                                 Periodicity = Nothing
-                                                                 ICD = Some { Code = "Z71.3"; Description = "Dietary counseling and surveillance" }
-                                                                 Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }});
-                                                               GuidelineRecommendation.Recommendation(
-                                                               { ID = "Z71.82"
-                                                                 Type = Behavior
-                                                                 Grade = NoGrade
-                                                                 Description = "Exercise counseling"
-                                                                 Periodicity = Nothing
-                                                                 ICD = Some { Code = "Z71.82"; Description = "Exercise counseling" }
-                                                                 Details = {
-                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                          }})]) 
+        let guidelineProposal5 =  GuidelineProposal(Multiple [recommendation1;
+                                                               recommendation2]) 
 
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade
@@ -1247,15 +1517,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                                                      Yes = guidelineProposal5 |};
                                                                                                                          LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
                                                                                                                                           Singlet(MedicalCondition(ICD {Code = "E08-E13"; Description = "Diabetes mellitus"}))) |};
-                                                                                                        Yes = GuidelineProposal(Recommendation { ID = "GR.00019"
-                                                                                                                                                 Type = Screening;
-                                                                                                                                                 Grade = NoGrade;
-                                                                                                                                                 Description = "Individualized decision";
-                                                                                                                                                 Periodicity = Nothing;
-                                                                                                                                                 ICD = None
-                                                                                                                                                 Details = {
-                                                                                                                                                          Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                                                                          }}) |};
+                                                                                                        Yes = GuidelineProposal(recommendation3) |};
                                                                                        LogicalRules = OR(Singlet(MedicalCondition(ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
                                                                                                         Singlet(MedicalCondition(ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" }))) |} |};
                                                           LogicalRules = AND(Singlet(Score(BMI, GreaterThanOrEqual, 18.5M)), Singlet(Score (BMI, LowerThan, 25M))) |} |};
@@ -1272,55 +1534,93 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Intimate Partner Violence Elder Abuse and Abuse of Vulnerable Adults`` () =
         
-        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                           { ID = "GR.00021"
-                                                             Type = Screening;
-                                                             Grade = GradeB;
-                                                             Description = "HARK";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }}); 
-                    GuidelineRecommendation.Single[
-                    GuidelineRecommendation.Recommendation({ ID = "GR.00022"
-                                                             Type = Screening;
-                                                             Grade = GradeB;
-                                                             Description = "HITS";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});
-                    GuidelineRecommendation.Single[
-                    GuidelineRecommendation.Recommendation({ ID = "GR.00023"
-                                                             Type = Screening;
-                                                             Grade = GradeB;
-                                                             Description = "E-HITS";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});
-                    GuidelineRecommendation.Single[
-                    GuidelineRecommendation.Recommendation({ ID = "GR.00024"
-                                                             Type = Screening;
-                                                             Grade = GradeB;
-                                                             Description = "PVS";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }});                    
-                    GuidelineRecommendation.Recommendation({ ID = "GR.00025"
-                                                             Type = Screening;
-                                                             Grade = GradeB;
-                                                             Description = "WAST";
-                                                             Periodicity = Nothing;
-                                                             ICD = None
-                                                             Details = {
-                                                                        Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                        }})]]]])
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00021"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "HARK";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00022"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "HITS";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00023"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "E-HITS";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00024"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "PVS";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00025"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "WAST";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })             
+                
+        let guidelineProposal1 = GuidelineProposal(
+                    GuidelineRecommendation.Single [
+                        recommendation1; GuidelineRecommendation.Single [
+                            recommendation2; GuidelineRecommendation.Single [
+                                recommendation3; GuidelineRecommendation.Single [
+                                    recommendation4; recommendation5
+                                ]]]])
         
         let logicalRules1 = OR(Singlet(Age(GreaterThanOrEqual, Years 60M)), Singlet(MedicalCondition(ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" })))
         let logicalRules2 = OR(Singlet(Age(GreaterThanOrEqual, Years 60M)), Singlet(MedicalCondition(ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" })))
@@ -1352,24 +1652,57 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Prevention of Falls in Community-dwelling Older Adults`` () =
         
-        let manifold1 = GuidelineProposal(Multiple [Recommendation { ID = "GR.00037"; Type = Screening; Grade = GradeB;
-                                                                           Description = "NOT vitamin D supplementation";
-                                                                           Periodicity = Nothing; ICD = None;
-                                                                           Details = {
-                                                                              Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                              }};
-                                                          GuidelineRecommendation.Single[Recommendation { ID = "GR.00038"; Type = Behavior; Grade = GradeB;
-                                                                                                          Description = "multifactiorial interventions";
-                                                                                                          Periodicity = Nothing; ICD = None;
-                                                                                                          Details = {
-                                                                                                             Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                             }};
-                                                                                         Recommendation { ID = "GR.00036"; Type = Behavior; Grade = GradeB;
-                                                                                                          Description = "Exercise interventions";
-                                                                                                          Periodicity = Nothing; ICD = None;
-                                                                                                          Details = {
-                                                                                                           Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""
-                                                                                                           }}]])
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00037"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "NOT vitamin D supplementation";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00038"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "multifactiorial interventions";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00036"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Exercise interventions";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })        
+        
+        let manifold1 = GuidelineProposal(Multiple [recommendation1;
+                                                          GuidelineRecommendation.Single[recommendation2;
+                                                                                         recommendation3]])
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "Z91.81"; Description = "History of falling" })),
                                 OR(Singlet(MedicalCondition(ICD { Code = "R26"; Description = "Abnormalities of gait and mobility" })),
@@ -1403,27 +1736,48 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Rh(D) incompatibility (v2)`` () =
         
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z01.83"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for blood typing";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z01.83"; Description = "Encounter for blood typing" }
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "O36.01"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Maternal care for anti-D Rh antibodies";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = Some { Code = "O36.01"; Description = "Maternal care for anti-D Rh antibodies" }
+             })        
+        
+        
+        
         let expectedGuideline = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                          Yes = Decision {| Branches = {| No = GuidelineProposal (Multiple [Recommendation
-                                                                                                                             { ID = "Z01.83"; Type = Screening; Grade = NoGrade;
-                                                                                                                               Description = "Encounter for blood typing"; Periodicity = Nothing;
-                                                                                                                               ICD = Some { Code = "Z01.83"; Description = "Encounter for blood typing" }
-                                                                                                                               Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
-                                                                                                                            Recommendation
-                                                                                                                             { ID = "O36.01"; Type = Screening; Grade = NoGrade;
-                                                                                                                               Description = "Maternal care for anti-D Rh antibodies"
-                                                                                                                               Periodicity = Nothing
-                                                                                                                               ICD = Some { Code = "O36.01"; Description = "Maternal care for anti-D Rh antibodies" }
-                                                                                                                               Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }])
+                                                          Yes = Decision {| Branches = {| No = GuidelineProposal (Multiple [recommendation1;
+                                                                                                                            recommendation2])
                                                                                           Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                                                                                                           Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                                                                                                                                                                         Yes = Delay |};
                                                                                                                                                                                                           LogicalRules = Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThan, { Value = 24M; UoM = Some "weeks" })) |}
-                                                                                                                                                                                         Yes = GuidelineProposal (Recommendation
-                                                                                                                                                                                                   { ID = "O36.01"; Type = Screening; Grade = NoGrade
-                                                                                                                                                                                                     Description = "Maternal care for anti-D Rh antibodies"; Periodicity = Nothing
-                                                                                                                                                                                                     ICD = Some { Code = "O36.01"; Description = "Maternal care for anti-D Rh antibodies" }
-                                                                                                                                                                                                     Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }) |}
+                                                                                                                                                                                         Yes = GuidelineProposal (recommendation2) |}
                                                                                                                                                                            LogicalRules = AND(Singlet (Biometric (Specified "WEEKS OF GESTATION", GreaterThanOrEqual, { Value = 24M; UoM = Some "weeks" })),
                                                                                                                                                                                             Singlet (Biometric (Specified "WEEKS OF GESTATION", LowerThanOrEqual, { Value = 28M; UoM = Some "weeks" }))) |}
                                                                                                                                                           Yes = RejectionWithGrade NoGrade |}
@@ -1444,37 +1798,98 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     
     [<Fact>]   
     let ``Testing - Adult Depression Screening`` () =
+        
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00054"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Patient Health Questionnaire";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00055"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Hospital Anxiety and Depression Scale";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "Z13.31"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening for depression";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z13.31"; Description = "Encounter for screening for depression" }
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00053"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Edinburgh Postnatal Depression Scale";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00052"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Geriatric Depression Scale";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })        
+        
                               
         let proposal1 = GuidelineProposal(GuidelineRecommendation.Single
-                           [Recommendation
-                              { ID = "GR.00054"; Type = Screening; Grade = GradeB;
-                                Description = "Patient Health Questionnaire";
-                                Periodicity = Nothing; ICD = None;
-                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                           [recommendation1;
                             GuidelineRecommendation.Single
-                                [Recommendation
-                                   { ID = "GR.00055"; Type = Screening; Grade = GradeB;
-                                     Description = "Hospital Anxiety and Depression Scale";
-                                     Periodicity = Nothing; ICD = None;
-                                     Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
-                                 Recommendation
-                                   { ID = "Z13.31"; Type = Screening; Grade = GradeB
-                                     Description = "Encounter for screening for depression"
-                                     Periodicity = Nothing
-                                     ICD = Some { Code = "Z13.31"; Description = "Encounter for screening for depression" }
-                                     Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]])
+                                [recommendation2;
+                                 recommendation3]])
         
         let decision1 = Decision {| Branches = {| No = proposal1;
                                                   Yes = GuidelineProposal(GuidelineRecommendation.Single
-                                                                              [Recommendation
-                                                                                 { ID = "GR.00053"; Type = Screening; Grade = GradeB;
-                                                                                   Description = "Edinburgh Postnatal Depression Scale"; Periodicity = Nothing; ICD = None; 
-                                                                                   Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
-                                                                               Recommendation
-                                                                                 { ID = "Z13.31"; Type = Screening; Grade = GradeB;
-                                                                                   Description = "Encounter for screening for depression"
-                                                                                   Periodicity = Nothing; ICD = Some { Code = "Z13.31"; Description = "Encounter for screening for depression" }
-                                                                                   Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]) |};
+                                                                              [recommendation4;
+                                                                               recommendation3]) |};
                                       LogicalRules = OR(Singlet(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
                                                         Singlet(MedicalCondition (MedicalCondition.Other "Woman after birth")))
                                    |}
@@ -1486,13 +1901,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                                                   |};
                                                                                        LogicalRules = Singlet (Sex Female) |};
                                                                       Yes = GuidelineProposal (GuidelineRecommendation.Single
-                                                                                                       [Recommendation { ID = "GR.00052"; Type = Screening; Grade = GradeB;
-                                                                                                                        Description = "Geriatric Depression Scale"; Periodicity = Nothing; ICD = None;
-                                                                                                                        Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} };
-                                                                                                       Recommendation { ID = "Z13.31"; Type = Screening; Grade = GradeB
-                                                                                                                        Description = "Encounter for screening for depression"; Periodicity = Nothing
-                                                                                                                        ICD = Some { Code = "Z13.31"; Description = "Encounter for screening for depression" }
-                                                                                                                        Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} }]) |};
+                                                                                                       [recommendation5;
+                                                                                                       recommendation3]) |};
                                                         LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 65M)) |} |}
                         LogicalRules = Singlet (Age (GreaterThanOrEqual, Years 18M)) |}
 
@@ -1506,17 +1916,26 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
     [<Fact>]   
     let ``Testing - Cancer (Tobacco use prevention)`` () =
+        
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00015"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Encounter for behavioral counseling interventions to prevent tobacco use";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })   
 
         let expectedGuideline =
               Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                        Yes = Decision {| Branches = {| No = GuidelineProposal(Recommendation { ID = "GR.00015"
-                                                                                                                Type = Behavior;
-                                                                                                                Grade = GradeB;
-                                                                                                                Description = "Encounter for behavioral counseling interventions to prevent tobacco use";
-                                                                                                                Periodicity = Nothing;
-                                                                                                                ICD = None
-                                                                                                                Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                                                });
+                                        Yes = Decision {| Branches = {| No = GuidelineProposal(recommendation1);
                                                                         Yes = RejectionWithGrade GradeI |};
                                                          LogicalRules = Singlet(MedicalCondition(MedicalCondition.Other "ever smoker"))
                                                         |}
@@ -1538,27 +1957,76 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Diabetes`` () =
         
-        let proposal1 = GuidelineProposal (Recommendation
-                              { ID = "GR.00056"; Type = Screening; Grade = NoGrade
-                                Description = "Individualized decision - clinician may recommend screening earlier or at a lower BMI due to the presence of one of these conditions"
-                                Periodicity = Nothing; ICD = None
-                                Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00056"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Individualized decision - clinician may recommend screening earlier or at a lower BMI due to the presence of one of these conditions";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00057"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Hemoglobin A1c measurement"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00058"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Fasting plasma glucose measurement"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00059"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Oral glucose tolerance measurement"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })            
+        
+        let proposal1 = GuidelineProposal (recommendation1)
         
         let guidelineProposal2 = GuidelineProposal (GuidelineRecommendation.Single
-                          [Recommendation { ID = "GR.00057"; Type = Screening; Grade = GradeB
-                                            Description = "Hemoglobin A1c measurement"
-                                            Periodicity = EveryXYears 3; ICD = None
-                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} };
-                           GuidelineRecommendation.Single [Recommendation
-                                                            { ID = "GR.00058"; Type = Screening; Grade = GradeB
-                                                              Description = "Fasting plasma glucose measurement"
-                                                              Periodicity = EveryXYears 3; ICD = None
-                                                              Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} };
-                                                          Recommendation
-                                                            { ID = "GR.00059"; Type = Screening; Grade = GradeB
-                                                              Description = "Oral glucose tolerance measurement"
-                                                              Periodicity = EveryXYears 3; ICD = None
-                                                              Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""} }]])
+                          [recommendation2;
+                           GuidelineRecommendation.Single [recommendation3;
+                                                           recommendation4]])
 
         let logicalRules2 = AND(Singlet(Age (GreaterThanOrEqual, Years 40M)),
                               AND(Singlet(Age(LowerThanOrEqual, Years 70M)),
@@ -1595,23 +2063,40 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Hepatitis B Screening`` () =
         
-        let manifold1 =  Manifold [GuidelineProposal(Recommendation { ID = "GR.00049"
-                                                                      Type = Screening;
-                                                                      Grade = GradeB;
-                                                                      Description = "neutralizing confirmatory test for HBV";
-                                                                      Periodicity = Nothing;
-                                                                      ICD = None
-                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                      });
-                                   GuidelineProposal(Recommendation(
-                                                               { ID = "GR.00014"
-                                                                 Type = Screening;
-                                                                 Grade = GradeB;
-                                                                 Description = "screening for HBsAg";
-                                                                 Periodicity = Nothing;
-                                                                 ICD = None
-                                                                 Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                 }))]
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00049"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "neutralizing confirmatory test for HBV";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00014"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "screening for HBsAg";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let manifold1 =  Manifold [GuidelineProposal(recommendation1);
+                                   GuidelineProposal(recommendation2)]
                                    
         let singlet1 = Singlet (MedicalCondition (MedicalCondition.Other "born in country with hepatitis B prevalence greater than or equal to 2%"))
         
@@ -1683,39 +2168,43 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                                                         OR(Singlet(MedicalCondition (MedicalCondition.Other "sex partner at high-risk category of sexually transmitted infections")),
                                                                             Singlet(MedicalCondition (MedicalCondition.Other "Person who requests testing for sexually transmitted infections"))))))))))))
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {  ID = "GR.00029"
-                                                                     Type = Screening;
-                                                                     Grade = GradeA;
-                                                                     Description = "HIV-1 nucleic acid test";
-                                                                     Periodicity = Nothing;
-                                                                     ICD = None
-                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                     })
-        let guidelineProposal2 = GuidelineProposal(Recommendation {  ID = "GR.00029"
-                                                                     Type = Screening;
-                                                                     Grade = GradeA;
-                                                                     Description = "HIV-1 nucleic acid test";
-                                                                     Periodicity = Nothing;
-                                                                     ICD = None
-                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                     })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00029"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "HIV-1 nucleic acid test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00028"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Rapid HIV test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = Nothing;
+                ICD = None
+             })        
+                
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
+        let guidelineProposal2 = GuidelineProposal(recommendation1)
                          
-        let decision1 = Decision {| Branches = {| No = GuidelineProposal(Recommendation {ID = "GR.00029"
-                                                                                         Type = Screening;
-                                                                                         Grade = GradeA;
-                                                                                         Description = "HIV-1 nucleic acid test";
-                                                                                         Periodicity = Nothing;
-                                                                                         ICD = None
-                                                                                         Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                         });
-                                                  Yes = GuidelineProposal(Recommendation { ID = "GR.00028"
-                                                                                           Type = Screening;
-                                                                                           Grade = GradeA;
-                                                                                           Description = "Rapid HIV test";
-                                                                                           Periodicity = Nothing;
-                                                                                           ICD = None
-                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                           })
+        let decision1 = Decision {| Branches = {| No = GuidelineProposal(recommendation1);
+                                                  Yes = GuidelineProposal(recommendation2)
                                                  |};
                                    LogicalRules = Singlet(MedicalCondition(ICD { Code = "O80-O82"; Description = "Encounter for delivery" }))
                                  |}
@@ -1749,14 +2238,39 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]   
     let ``Testing - Abdominal Aortic Aneurysm`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {   ID = "BW40ZZZ"
-                                                                      Type = Screening;
-                                                                      Grade = GradeC;
-                                                                      Description = "Ultrasonography of Abdomen";
-                                                                      Periodicity = Nothing;
-                                                                      ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
-                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                      })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "BW40ZZZ"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Ultrasonography of Abdomen";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = Nothing;
+                ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "BW40ZZZ"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Ultrasonography of Abdomen";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
+             })                
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
         let logicalRules1 = OR(Any[Singlet(MedicalCondition(MedicalCondition.Other "History of vascular aneurysms"));
                                    Singlet(MedicalCondition(ICD { Code = "I25.10"; Description = "Atherosclerotic heart disease of native coronary artery without angina pectoris" }));
                                    Singlet(MedicalCondition(ICD { Code = "I67.9"; Description = "Cerebrovascular disease, unspecified" }));
@@ -1775,14 +2289,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                   |}
                                   
         let decision2 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                  Yes = GuidelineProposal(Recommendation { ID = "BW40ZZZ"
-                                                                                           Type = Screening
-                                                                                           Grade = GradeB
-                                                                                           Description = "Ultrasonography of Abdomen"
-                                                                                           Periodicity = Nothing
-                                                                                           ICD = Some { Code = "BW40ZZZ"; Description = "Ultrasonography of Abdomen" }
-                                                                                           Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                           })
+                                                  Yes = GuidelineProposal(recommendation2)
                                                |};
                                      LogicalRules = AND(Singlet(Age(GreaterThanOrEqual, Years 65M)),
                                                         Singlet(Age(LowerThanOrEqual, Years 75M)))
@@ -1825,41 +2332,45 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Screening for Hepatitis C Virus Infection in Adolescents and Adults`` () =                                            
-        let guidelineProposal1 = GuidelineProposal(Recommendation {  ID = "Z11.59"
-                                                                     Type = Screening;
-                                                                     Grade = NoGrade;
-                                                                     Description = "Encounter for screening for other viral diseases";
-                                                                     Periodicity = OneTime;
-                                                                     ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                     Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                     })
+    let ``Testing - Screening for Hepatitis C Virus Infection in Adolescents and Adults`` () =
         
-        let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "Z11.59"
-                                                                   Type = Screening;
-                                                                   Grade = NoGrade;
-                                                                   Description = "Encounter for screening for other viral diseases";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  })
-        let guidelineProposal3 = GuidelineProposal(Recommendation { ID = "Z11.59"
-                                                                    Type = Screening;
-                                                                    Grade = GradeB;
-                                                                    Description = "Encounter for screening for other viral diseases";
-                                                                    Periodicity = OneTime;
-                                                                    ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                    })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z11.59"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening for other viral diseases";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = OneTime;
+                ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
+             })
         
-        let guidelineProposal4 = GuidelineProposal(Recommendation { ID = "Z11.59"
-                                                                    Type = Screening;
-                                                                    Grade = GradeB;
-                                                                    Description = "Encounter for screening for other viral diseases";
-                                                                    Periodicity = Nothing;
-                                                                    ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
-                                                                    Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                    })
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "Z11.59"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening for other viral diseases";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = OneTime;
+                ICD = Some { Code = "Z11.59"; Description = "Encounter for screening for other viral diseases" }
+             })            
+                
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
+        let guidelineProposal2 = GuidelineProposal(recommendation1)
+        let guidelineProposal3 = GuidelineProposal(recommendation2)
+        let guidelineProposal4 = GuidelineProposal(recommendation2)
         
         let logicalRules1 = OR(Singlet(MedicalCondition(ICD { Code = "K76.9"; Description = "Liver disease, unspecified" })),
                                 Singlet(MedicalCondition(ICD { Code = "R94.5"; Description = "Abnormal results of liver function studies" })))
@@ -1899,6 +2410,8 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         Assert.True((expectedGuideline = actualGuideline))
         
+//        buget/achizitii productie marketing livrabile(estimari) patente 
+        
     [<Fact>]   
     let ``Testing - Syphilis`` () =
                                  
@@ -1913,39 +2426,140 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         
         let logicalRules3 = Singlet (Age (GreaterThanOrEqual, Years 10M))
         
-        let manifold1 = Manifold [GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00060"; Type = Screening; Grade = GradeA
-                                                                Description = "VDRL test"; Periodicity = EveryXYears 1; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                             GuidelineRecommendation.Recommendation(
-                                                               { ID = "GR.00061"; Type = Screening; Grade = GradeA
-                                                                 Description = "RPR test"; Periodicity = EveryXYears 1; ICD = None
-                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]);
-                                  GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00017"; Type = Screening; Grade = GradeA
-                                                                Description = "FTA-ABS test"; Periodicity = EveryXYears 1; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                             GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00018"; Type = Screening; Grade = GradeA
-                                                                Description = "TP-PA test"; Periodicity = EveryXYears 1; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })])]
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00060"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "VDRL test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })           
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00061"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "RPR test";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00017"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "FTA-ABS test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00018"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "TP-PA test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 1;
+                ICD = None
+             })
+        
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00060"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "VDRL test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXMonths 3;
+                ICD = None
+             })
+        
+        let recommendation6 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00061"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "RPR test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXMonths 3;
+                ICD = None
+             })
+        
+        let recommendation7 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00017"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "FTA-ABS test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXMonths 3;
+                ICD = None
+             })
+        
+        let recommendation8 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00018"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "TP-PA test"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXMonths 3;
+                ICD = None
+             })                    
+        
+        
+        let manifold1 = Manifold [GuidelineProposal (GuidelineRecommendation.Single [recommendation1; recommendation2]);
+                                  GuidelineProposal (GuidelineRecommendation.Single [recommendation3; recommendation4])]
 
-        let manifold2 = Manifold [GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00060"; Type = Screening; Grade = GradeA
-                                                                Description = "VDRL test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                             GuidelineRecommendation.Recommendation(
-                                                               { ID = "GR.00061"; Type = Screening; Grade = GradeA
-                                                                 Description = "RPR test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })])
-                                  GuidelineProposal (GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00017"; Type = Screening; Grade = GradeA
-                                                                Description = "FTA-ABS test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                             GuidelineRecommendation.Recommendation(
-                                                              { ID = "GR.00018"; Type = Screening; Grade = GradeA
-                                                                Description = "TP-PA test"; Periodicity = EveryXMonths 3; ICD = None
-                                                                Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } })]);]
+        let manifold2 = Manifold [GuidelineProposal (GuidelineRecommendation.Single [recommendation5; recommendation6])
+                                  GuidelineProposal (GuidelineRecommendation.Single [recommendation7; recommendation8])]
         
         let decision3 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = Decision {| Branches = {| No = manifold1;
@@ -1978,50 +2592,105 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
 
     [<Fact>]   
-    let ``Testing - Cervical Cancer`` () =                                                                              
+    let ``Testing - Cervical Cancer`` () =
+        
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00043"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Cervical cytology"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00044"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "High-risk human papillomavirus testing"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 5;
+                ICD = None
+             })
+        
+        let recommendation3 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00043"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Cervical cytology"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeA
+                Periodicity = EveryXYears 5;
+                ICD = None
+             })                       
+        
+        let recommendation4 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00008"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Individualized follow-up"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = EveryXYears 3;
+                ICD = None
+             })
+        
+        let recommendation5 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00008"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Individualized follow-up"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = NoGrade
+                Periodicity = Nothing;
+                ICD = None
+             })        
         
         let expectedGuideline = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = Decision {| Branches = {| No = Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade GradeD;
                                                                                                                                                Yes = Decision {| Branches = {| No = GuidelineProposal (GuidelineRecommendation.Single
-                                                                                                                                                                                         [Recommendation
-                                                                                                                                                                                            { ID = "GR.00043"; Type = Screening; Grade = GradeA
-                                                                                                                                                                                              Description = "Cervical cytology"
-                                                                                                                                                                                              Periodicity = EveryXYears 3; ICD = None
-                                                                                                                                                                                              Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                                                         [recommendation1;
                                                                                                                                                                                           GuidelineRecommendation.Single
-                                                                                                                                                                                            [Recommendation
-                                                                                                                                                                                               { ID = "GR.00044"; Type = Screening; Grade = GradeA
-                                                                                                                                                                                                 Description = "High-risk human papillomavirus testing"
-                                                                                                                                                                                                 Periodicity = EveryXYears 5; ICD = None
-                                                                                                                                                                                                 Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
+                                                                                                                                                                                            [recommendation2;
                                                                                                                                                                                              GuidelineRecommendation. Multiple
-                                                                                                                                                                                               [Recommendation
-                                                                                                                                                                                                  { ID = "GR.00044"; Type = Screening; Grade = GradeA
-                                                                                                                                                                                                    Description = "High-risk human papillomavirus testing"
-                                                                                                                                                                                                    Periodicity = EveryXYears 5; ICD = None
-                                                                                                                                                                                                    Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } };
-                                                                                                                                                                                                Recommendation
-                                                                                                                                                                                                  { ID = "GR.00043"; Type = Screening; Grade = GradeA
-                                                                                                                                                                                                    Description = "Cervical cytology"; Periodicity = EveryXYears 5; ICD = None
-                                                                                                                                                                                                    Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }]]]);
-                                                                                                                                                                                Yes = GuidelineProposal (Recommendation
-                                                                                                                                                                                          { ID = "GR.00008"; Type = Screening; Grade = NoGrade
-                                                                                                                                                                                            Description = "Individualized follow-up"; Periodicity = Nothing; ICD = None
-                                                                                                                                                                                            Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }) |}
+                                                                                                                                                                                               [recommendation2;
+                                                                                                                                                                                                recommendation3]]]);
+                                                                                                                                                                                Yes = GuidelineProposal (recommendation4) |}
                                                                                                                                                                  LogicalRules = OR (Singlet (MedicalCondition (ICD { Code = "D84.9"; Description = "Immunodeficiency, unspecified" })),
                                                                                                                                                                                     Singlet (MedicalCondition (MedicalCondition.Other "Diethylstilbestrol treatment"))) |} |}
                                                                                                                                  LogicalRules = AND (Singlet (Age (GreaterThanOrEqual, Years 30M)),
                                                                                                                                                      Singlet (Age (LowerThanOrEqual, Years 65M))) |};
                                                                                                                                    Yes = Decision {| Branches =
-                                                                                                                                                       {| No = GuidelineProposal (Recommendation
-                                                                                                                                                                   { ID = "GR.00043"; Type = Screening; Grade = GradeA
-                                                                                                                                                                     Description = "Cervical cytology"; Periodicity = EveryXYears 3; ICD = None
-                                                                                                                                                                     Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } });
-                                                                                                                                                          Yes = GuidelineProposal (Recommendation
-                                                                                                                                                                    { ID = "GR.00008"; Type = Screening; Grade = NoGrade
-                                                                                                                                                                      Description = "Individualized follow-up"
-                                                                                                                                                                      Periodicity = Nothing; ICD = None
-                                                                                                                                                                      Details = { Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = "" } }) |}
+                                                                                                                                                       {| No = GuidelineProposal (recommendation1);
+                                                                                                                                                          Yes = GuidelineProposal (recommendation5) |}
                                                                                                                                                      LogicalRules = OR (Singlet (MedicalCondition (ICD { Code = "D84.9"; Description = "Immunodeficiency, unspecified" })),
                                                                                                                                                                         Singlet (MedicalCondition (MedicalCondition.Other "Diethylstilbestrol treatment"))) |} |}
                                                                                                   LogicalRules = AND (Singlet (Age (GreaterThanOrEqual, Years 21M)),
@@ -2042,18 +2711,27 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]   
-    let ``Testing - Asymptomatic Bacteriuria`` () =                      
+    let ``Testing - Asymptomatic Bacteriuria`` () =
+        
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00050"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Urine culture for Asymptomatic Bacteriuria screening";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })        
 
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade GradeD;
-                                      Yes = GuidelineProposal(Recommendation { ID = "GR.00050"
-                                                                               Type = Screening;
-                                                                               Grade = GradeB;
-                                                                               Description = "Urine culture for Asymptomatic Bacteriuria screening";
-                                                                               Periodicity = Nothing;
-                                                                               ICD = None
-                                                                               Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                               })
+                                      Yes = GuidelineProposal(recommendation1)
                                    |};
                         LogicalRules = AND(Singlet (Sex Female), Singlet(MedicalCondition(ICD {Code = "Z33.1"; Description = "Pregnant state, incidental"})))
                      |} 
@@ -2074,14 +2752,23 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]       
     let ``Testing - Prostate Cancer`` () =                      
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z12.5"
-                                                                   Type = Screening;
-                                                                   Grade = GradeC;
-                                                                   Description = "Encounter for screening for malignant neoplasm of prostate";
-                                                                   Periodicity = EveryXYears 2;
-                                                                   ICD = Some { Code = "Z12.5"; Description = "Encounter for screening for malignant neoplasm of prostate" }
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                   })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z12.5"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening for malignant neoplasm of prostate";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = EveryXYears 2;
+                ICD = Some { Code = "Z12.5"; Description = "Encounter for screening for malignant neoplasm of prostate" }
+             })
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
         
         let logicalRules1 = Singlet(Biometric(Specified "TIME PASSED FROM LAST Z12.5 SCREENING", GreaterThanOrEqual, { Value = 2M; UoM = Some "years" }))
                 
@@ -2115,16 +2802,25 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
             
     [<Fact>]       
-    let ``Testing - Sexually Transmited Disease`` () = 
+    let ``Testing - Sexually Transmited Disease`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z70"
-                                                                   Type = Behavior;
-                                                                   Grade = GradeB;
-                                                                   Description = "Counseling related to sexual attitude, behavior and orientation";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = Some { Code = "Z70"; Description = "Counseling related to sexual attitude, behavior and orientation" }
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z70"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Counseling related to sexual attitude, behavior and orientation";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "Z70"; Description = "Counseling related to sexual attitude, behavior and orientation" }
+             })
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
         
         let logicalRules1 =
           OR(Singlet(MedicalCondition(MedicalCondition.Other "partner with concurrent partners")),
@@ -2148,14 +2844,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                          )
                       )
         
-        let guidelineProposal2 = GuidelineProposal(Recommendation {   ID = "Z70"
-                                                                      Type = Behavior;
-                                                                      Grade = GradeB;
-                                                                      Description = "Counseling related to sexual attitude, behavior and orientation";
-                                                                      Periodicity = Nothing;
-                                                                      ICD = Some { Code = "Z70"; Description = "Counseling related to sexual attitude, behavior and orientation" }
-                                                                      Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                      })
+        let guidelineProposal2 = GuidelineProposal(recommendation1)
         let expectedGuideline =
             Decision {| Branches = {| No = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                                      Yes = guidelineProposal1
@@ -2183,25 +2872,42 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
        
     [<Fact>]       
-    let ``Testing - Skin Cancer`` () =                      
+    let ``Testing - Skin Cancer`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "GR.00001"
-                                                                   Type = Behavior;
-                                                                   Grade = GradeB;
-                                                                   Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = None
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00001"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
         
-        let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "GR.00001"
-                                                                   Type = Behavior;
-                                                                   Grade = GradeC;
-                                                                   Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
-                                                                   Periodicity = Nothing;
-                                                                   ICD = None
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  })
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00001"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Recommended counseling about minimizing exposure to ultraviolet radiation";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = Nothing;
+                ICD = None
+             })                
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
+        let guidelineProposal2 = GuidelineProposal(recommendation2)
         
         let logicalRules1 = OR(Singlet(MedicalCondition(MedicalCondition.Other "Fair skin type")),
                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "history of sunburns")),
@@ -2236,17 +2942,41 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
         Assert.True((expectedGuideline = actualGuideline))
         
     [<Fact>]  
-    let ``Testing - Breast Cancer`` () =                      
+    let ``Testing - Breast Cancer`` () =
         
-        let guidelineProposal1 = GuidelineProposal(Recommendation {ID = "Z12.31"
-                                                                   Type = Screening;
-                                                                   Grade = GradeC;
-                                                                   Description = "Encounter for screening mammogram for malignant neoplasm of breast";
-                                                                   Periodicity = EveryXYears 2;
-                                                                   ICD = Some { Code = "Z12.31"
-                                                                                Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                  })
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "Z12.31"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening mammogram for malignant neoplasm of breast";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeC
+                Periodicity = EveryXYears 2;
+                ICD = Some { Code = "Z12.31"; Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "Z12.31"
+                Title = ""
+                OneLiner = ""
+                Type = Screening
+                Importance = NoImportance
+                Description = "Encounter for screening mammogram for malignant neoplasm of breast";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = EveryXYears 2;
+                ICD = Some { Code = "Z12.31"; Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
+             })                
+        
+        let guidelineProposal1 = GuidelineProposal(recommendation1)
         let decision1 = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
                                                  Yes = guidelineProposal1
                                               |};
@@ -2254,15 +2984,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                  |}
         let logicalRules1 = AND(Singlet(Age(GreaterThanOrEqual, Years 40M)), Singlet(Age(LowerThanOrEqual, Years 49M)))
         
-        let guidelineProposal2 = GuidelineProposal(Recommendation {ID = "Z12.31"
-                                                                   Type = Screening;
-                                                                   Grade = GradeB;
-                                                                   Description = "Encounter for screening mammogram for malignant neoplasm of breast";
-                                                                   Periodicity = EveryXYears 2;
-                                                                   ICD = Some { Code = "Z12.31"; 
-                                                                   Description = "Encounter for screening mammogram for malignant neoplasm of breast" }
-                                                                   Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                   })
+        let guidelineProposal2 = GuidelineProposal(recommendation2)
         
         let logicalRules2 = AND(Singlet(Age (GreaterThanOrEqual, Years 50M)), Singlet (Age (LowerThanOrEqual, Years 74M)))
         let expectedGuideline =
@@ -2299,15 +3021,26 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                OR(Singlet(MedicalCondition(MedicalCondition.Other "Child with Metabolic condition")),
                                   Singlet(MedicalCondition(ICD { Code = "P07.30"; Description = "Preterm newborn, unspecified weeks of gestation"}))))
         
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GR.00040"
+                Title = ""
+                OneLiner = ""
+                Type = Behavior
+                Importance = NoImportance
+                Description = "Breastfeeding supporting intervention"
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = None
+             })
+        
         let expectedGuideline =
             Decision {| Branches = {| No = RejectionWithGrade NoGrade
                                       Yes = Decision {| Branches = {| No = RejectionWithGrade NoGrade;
-                                                                      Yes = Decision {| Branches = {| No = GuidelineProposal(Recommendation { ID = "GR.00040";
-                                                                                                                                              Type = Behavior; Grade = GradeB;
-                                                                                                                                              Description = "Breastfeeding supporting intervention"
-                                                                                                                                              Periodicity = Nothing; ICD = None;
-                                                                                                                                              Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                                                                                                              })
+                                                                      Yes = Decision {| Branches = {| No = GuidelineProposal(recommendation1)
                                                                                                       Yes = RejectionWithGrade NoGrade |};
                                                                                         LogicalRules = logicalRules1; |}
                                                                     |};
@@ -2332,6 +3065,38 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
     [<Fact>]  
     let ``Testing - Perinatal Depression`` () =
         
+        let recommendation1 = GuidelineRecommendation.Recommendation({
+                ID = "GZ58ZZZ"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Individual Psychotherapy, Cognitive-Behavioral";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "GZ58ZZZ"; Description =  "Individual Psychotherapy, Cognitive-Behavioral" }
+             })
+        
+        let recommendation2 = GuidelineRecommendation.Recommendation({
+                ID = "GZ53ZZZ"
+                Title = ""
+                OneLiner = ""
+                Type = Treatment
+                Importance = NoImportance
+                Description = "Individual Psychotherapy, Interpersonal";
+                Why = ""
+                What = ""
+                ScreeningRisks = ""
+                ScreeningBenefits = ""
+                Grade = GradeB
+                Periodicity = Nothing;
+                ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" }
+             })        
+        
         let logicalRules1 = OR(Singlet (Age (LowerThanOrEqual, Years 19M)),
                               OR(Singlet(MedicalCondition(ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
                                 OR(Singlet(MedicalCondition(MedicalCondition.Other "current depressive symptoms")),
@@ -2340,23 +3105,7 @@ type GuidelinesEncodingTests(output: ITestOutputHelper) =
                                            OR(Singlet(MedicalCondition(ICD { Code = "F41.9"; Description = "Anxiety disorder, unspecified" })),
                                               Singlet(MedicalCondition(ICD { Code = "Z63.7"; Description = "Other stressful life events affecting family and household" }))))))))
         
-        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [GuidelineRecommendation.Recommendation(
-                                                           {ID = "GZ58ZZZ"
-                                                            Type = Treatment;
-                                                            Grade = GradeB;
-                                                            Description = "Individual Psychotherapy, Cognitive-Behavioral";
-                                                            Periodicity = Nothing;
-                                                            ICD = Some { Code = "GZ58ZZZ"; Description =  "Individual Psychotherapy, Cognitive-Behavioral" }
-                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                           });
-                   GuidelineRecommendation.Recommendation({ ID = "GZ53ZZZ"
-                                                            Type = Treatment;
-                                                            Grade = GradeB;
-                                                            Description = "Individual Psychotherapy, Interpersonal";
-                                                            Periodicity = Nothing;
-                                                            ICD = Some { Code = "GZ53ZZZ"; Description = "Individual Psychotherapy, Interpersonal" }
-                                                            Details = {Importance = ""; Category = RecommendationCategory.NoCategory; Why = ""; What = ""; Explanation = ""; Risks = ""}
-                                                            })])
+        let guidelineProposal1 = GuidelineProposal(GuidelineRecommendation.Single [recommendation1; recommendation2])
         
         let logicalRules2 = Singlet(MedicalCondition(ICD { Code = "F33"; Description = "Major depressive disorder, recurrent" }))
         

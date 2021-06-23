@@ -1,4 +1,9 @@
 namespace Guidelines
+
+open System.Collections.Generic
+open FSharpPlus
+open Microsoft.FSharp.Reflection
+
 module Parser =
     open Types
     open System
@@ -7,6 +12,13 @@ module Parser =
     open Utils
     open FileUtils
     open TypesUtils
+    
+    let RecommendationImportanceDictionary = Dictionary<string, string>()
+    let recommendationImportanceCases = FSharpType.GetUnionCases typeof<RecommendationImportance>
+    
+    for case in recommendationImportanceCases do
+        RecommendationImportanceDictionary.Add(case.Name.ToLower(), case.Name)
+
 
     let parseComparator (s: string) =    
         let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
@@ -176,38 +188,38 @@ module Parser =
 
     let parseRecommendationDetails (path: String) (id: String) =
         let rows = extractRows path
-        let noDetails = {
-                        Importance = ""
-                        Category = RecommendationCategory.NoCategory
+        let noDetails = {|
+                        Title = ""
+                        OneLiner = ""
+                        Type = RecommendationType.NoType
+                        Importance = RecommendationImportance.NoImportance
+                        Description = ""
                         Why = ""
                         What = ""
-                        Explanation = ""
-                        Risks = ""
-                        }
+                        ScreeningRisks = ""
+                        ScreeningBenefits = ""
+                        |}
+                        
         match id with
         | "" -> noDetails
         | code -> let detailsTable =
                       rows |> List.filter (fun x -> x.Name.Trim() = TABLE && x.``Text Area 1``.Trim() = code)
                   match detailsTable with
                   | [] -> noDetails
-                  | table -> {
-                             Importance = table.Head.``Text Area 2``.Replace("Importance:", "").Trim()
-                             Category = RecommendationCategory.FromString (table.Head.``Text Area 3``.Replace("Category:", "").Trim())
-                             Why = table.Head.``Text Area 4``.Replace("Why:", "").Trim()
-                             What = table.Head.``Text Area 5``.Replace("What:", "").Trim()
-                             Explanation = table.Head.``Text Area 6``.Replace("Explanation:", "").Trim()
-                             Risks = table.Head.``Text Area 7``.Replace("Risks:", "").Trim()
-                             }
+                  | table -> {|
+                             Title = table.Head.``Text Area 2``.Replace("Title:", "").Trim()
+                             OneLiner = table.Head.``Text Area 3``.Replace("OneLiner:", "").Trim()
+                             Type = RecommendationType.FromString(table.Head.``Text Area 5``.Replace("Type:", "").Trim())
+                             Importance = RecommendationImportance.FromString(RecommendationImportanceDictionary.[table.Head.``Text Area 4``.Replace("Importance:", "").Trim().Replace(" ", "").ToLower()])
+                             Description = table.Head.``Text Area 10``.Replace("Description:", "").Trim()
+                             Why = table.Head.``Text Area 6``.Replace("Why:", "").Trim()
+                             What = table.Head.``Text Area 7``.Replace("What:", "").Trim()
+                             ScreeningRisks = table.Head.``Text Area 8``.Replace("ScreeningBenefits:", "").Trim()
+                             ScreeningBenefits = table.Head.``Text Area 9``.Replace("ScreeningRisks:", "").Trim()
+                             |}
     
     let parseRecommendation (grade: Grade) (text: String) (periodicity: String) (path: String) =
         let icd = parseICD text
-        let description =
-            match icd with
-            | Some x -> x.Description
-            | _ -> if text.Contains(RECOMMENDATION_DELIMITER) then
-                       text.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(RECOMMENDATION_DELIMITER).[1].Trim()
-                   else
-                       text.WithoutSquareBrackets
             
         let id =
             match icd with
@@ -231,31 +243,22 @@ module Parser =
                 EveryXMonths y
             | _ -> Nothing
 
-        let recommendationType =
-            match description |> trimlow with
-            | x when x.Contains("counseling") -> Behavior
-            | x when x.Contains("intervention") -> Behavior
-            | x when x.Contains("screening") -> Screening
-            | x when x.Contains("psychotherapy") -> Treatment
-            | x when x.Contains("administration") -> Treatment
-            | x when x.Contains("topical fluoride varnish") -> Treatment
-            | x when x.Contains("pharmacotherapy") -> Treatment
-            | x when x.Contains("collaborative") && x.Contains("care") -> Treatment
-            | x when x.Contains("electronic nicotine delivery systems") -> Behavior
-            | x when x.Contains("treatment") -> Treatment
-            | x when x.Contains("bupropion") -> Treatment
-            | x when x.Contains("nicotine replacement") -> Behavior
-            | _ -> Screening
-
         let details = parseRecommendationDetails path id
+        
         {
             ID = id
-            Type = recommendationType
+            Title = details.Title
+            OneLiner = details.OneLiner
+            Type = details.Type
+            Importance = details.Importance
+            Description = details.Description
+            Why = details.Why
+            What = details.What
+            ScreeningRisks = details.ScreeningRisks
+            ScreeningBenefits = details.ScreeningBenefits
             Grade = grade
-            Description = description
             Periodicity = period
             ICD = icd
-            Details = details
         }
 
     let parseRawRecommendation (r: GuidelineRecommendation, path: String) =

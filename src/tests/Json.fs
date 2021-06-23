@@ -64,37 +64,40 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Recommendation.ToJson`` () =
         
-        let recommendationDetails = {
-            Importance = "";
-            Category = RecommendationCategory.NoCategory;
+        let firstInput = {
+            ID = ""
+            Title = ""
+            OneLiner = "";
+            Type = Screening
+            Importance = RecommendationImportance.LifeSaving
+            Description = "";
             Why = "";
             What = "";
-            Explanation = "";
-            Risks = "";
-        } 
-        
-        let firstInput = {
-            ID = "";
-            Type = Screening;
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
             Grade = GradeA;
-            Description = "";
             Periodicity = OneTime;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         }
         
         let secondInput = {
-            ID = "";
+            ID = ""
+            Title = ""
+            OneLiner = "";
             Type = Behavior;
-            Grade = GradeC;
+            Importance = RecommendationImportance.LifeSaving
             Description = "";
+            Why = "";
+            What = "";
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
+            Grade = GradeC;
             Periodicity = EveryXYears 2;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         }
         
-        let firstExpected = cleanSpace """{"Id":"","Type":"Screening","Grade":"GradeA","Description":"","Periodicity":"OneTime","Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},"Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}"""
-        let secondExpected = cleanSpace """{"Id":"","Type":"Behavior","Grade":"GradeC","Description":"","Periodicity":"Every 2 Years","Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},"Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}"""
+        let firstExpected = cleanSpace """{"Id":"","Title":"","OneLiner":"","Type":"Screening","Importance":"LifeSaving","Description":"","Why":"","What":"","ScreeningRisks":"","ScreeningBenefits":"","Grade":"GradeA","Periodicity":"OneTime","ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}"""
+        let secondExpected = cleanSpace """{"Id":"","Title":"","OneLiner":"","Type":"Behavior","Importance":"LifeSaving","Description":"","Why":"","What":"","ScreeningRisks":"","ScreeningBenefits":"","Grade":"GradeC","Periodicity":"Every 2 Years","ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}"""
         
         let firstActual = cleanSpace ((toJson firstInput).ToString())
         let secondActual = cleanSpace ((toJson secondInput).ToString())
@@ -116,36 +119,39 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Ok result -> result
             | Error e -> failwith (e.ToString())
             
-        let firstInput = cleanSpace """{"Id":"","Type":"Screening","Grade":"GradeA","Description":"","Periodicity":"OneTime","Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},"Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}"""
-        let secondInput = cleanSpace """{"Id":"","Type":"Behavior","Grade":"GradeC","Description":"","Periodicity":"Every 2 Years","Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},"Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}"""
-        
-        let recommendationDetails = {
-            Importance = "";
-            Category = RecommendationCategory.NoCategory;
-            Why = "";
-            What = "";
-            Explanation = "";
-            Risks = "";
-        } 
+        let firstInput = cleanSpace """{"Id":"","Title":"","OneLiner":"","Type":"Screening","Importance":"LifeSaving","Description":"","Why":"","What":"","ScreeningRisks":"","ScreeningBenefits":"","Grade":"GradeA","Periodicity":"OneTime","ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}"""
+        let secondInput = cleanSpace """{"Id":"","Title":"","OneLiner":"","Type":"Behavior","Importance":"LifeSaving","Description":"","Why":"","What":"","ScreeningRisks":"","ScreeningBenefits":"","Grade":"GradeC","Periodicity":"Every 2 Years","ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}"""
         
         let firstExpected = {
-            ID = "";
-            Type = Screening;
-            Grade = GradeA;
+            ID = ""
+            Title = ""
+            OneLiner = "";
+            Type = Screening
+            Importance = RecommendationImportance.LifeSaving
             Description = "";
+            Why = "";
+            What = "";
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
+            Grade = GradeA;
             Periodicity = OneTime;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         }
         
         let secondExpected = {
-            ID = "";
+            ID = ""
+            Title = ""
+            OneLiner = "";
             Type = Behavior;
-            Grade = GradeC;
+            Importance = RecommendationImportance.LifeSaving
             Description = "";
+            Why = "";
+            What = "";
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
+            Grade = GradeC;
             Periodicity = EveryXYears 2;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         }
         
         let firstActual = getType firstInput
@@ -225,23 +231,20 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - GuidelineRecommendation.ToJson`` () =
         
-        let recommendationDetails = {
-            Importance = "";
-            Category = RecommendationCategory.NoCategory;
-            Why = "";
-            What = "";
-            Explanation = "";
-            Risks = "";
-        }
-        
         let firstRecommendation = GuidelineRecommendation.Recommendation({
-            ID = "";
+            ID = ""
+            Title = ""
+            OneLiner = "";
             Type = Screening;
+            Importance = RecommendationImportance.PersonalChoice;
+            Description = ""
+            Why = "";
+            What = ""
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
             Grade = GradeA;
-            Description = "";
             Periodicity = OneTime;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         })
         
         let firstInput = firstRecommendation
@@ -253,12 +256,18 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let secondRecommendation = GuidelineRecommendation.Recommendation({
             ID = "";
+            Title = ""
+            OneLiner = "";
             Type = Behavior;
-            Grade = GradeC;
+            Importance = RecommendationImportance.PersonalChoice;
             Description = "";
+            Why = "";
+            What = ""
+            ScreeningRisks = "";
+            ScreeningBenefits = "";            
+            Grade = GradeC;
             Periodicity = EveryXYears 2;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         })
         
         let thirdInput = GuidelineRecommendation.Multiple [firstRecommendation; secondRecommendation]
@@ -267,52 +276,81 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstExpected = cleanSpace """{"Recommendation":
                                                 {"Id":"",
+                                                 "Title":"",
+                                                 "OneLiner":"",
                                                  "Type":"Screening",
-                                                 "Grade":"GradeA",
+                                                 "Importance":"PersonalChoice",
                                                  "Description":"",
+                                                 "Why":"",
+                                                 "What":"",
+                                                 "ScreeningRisks":"",
+                                                 "ScreeningBenefits":"",
+                                                 "Grade":"GradeA",
                                                  "Periodicity":"OneTime",
-                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}
-                                                }
-                                            }"""
+                                                 "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}"""                                            
+                                            
                                             
         let secondExpected = cleanSpace """{"Raw":{"Grade":"NA","Text":"Some Text"}}"""
-                                                  
+                                              
         let thirdExpected = cleanSpace """{"Multiple":
-                                            [{"Recommendation":
-                                                {"Id":"",
-                                                 "Type":"Screening",
-                                                 "Grade":"GradeA",
-                                                 "Description":"",
-                                                 "Periodicity":"OneTime",
-                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
-                                             {"Recommendation":
-                                                {"Id":"",
-                                                "Type":"Behavior",
-                                                "Grade":"GradeC",
-                                                "Description":"",
-                                                "Periodicity":"Every 2 Years",
-                                                "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
+                                                [{"Recommendation":
+                                                    {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
+                                                     "Type":"Screening",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
+                                                     "Grade":"GradeA",
+                                                     "Periodicity":"OneTime",
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
+                                                 {"Recommendation":
+                                                    {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
+                                                     "Type":"Behavior",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
+                                                     "Grade":"GradeC",
+                                                     "Periodicity":"Every 2 Years",
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}]}"""                                              
                                                   
         let fourthExpected = cleanSpace """{"Single":
                                                 [{"Recommendation":
                                                     {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
                                                      "Type":"Screening",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
                                                      "Grade":"GradeA",
-                                                     "Description":"",
                                                      "Periodicity":"OneTime",
-                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
-                                                {"Recommendation":
-                                                    {"Id":"",
-                                                     "Type":"Behavior",
-                                                     "Grade":"GradeC",
-                                                     "Description":"",
-                                                     "Periodicity":"Every 2 Years",
-                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""                                                  
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
+                                                  {"Recommendation":
+                                                     {"Id":"",
+                                                      "Title":"",
+                                                      "OneLiner":"",
+                                                      "Type":"Behavior",
+                                                      "Importance":"PersonalChoice",
+                                                      "Description":"",
+                                                      "Why":"",
+                                                      "What":"",
+                                                      "ScreeningRisks":"",
+                                                      "ScreeningBenefits":"",
+                                                      "Grade":"GradeC",
+                                                      "Periodicity":"Every 2 Years",
+                                                      "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}]}"""                                                  
         
         let firstActual = cleanSpace ((toJson firstInput).ToString())
         let secondActual = cleanSpace ((toJson secondInput).ToString())
@@ -343,34 +381,37 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             match parseJson json with
             | Ok result -> result
             | Error e -> failwith (e.ToString())
-            
-        let recommendationDetails = {
-            Importance = "";
-            Category = RecommendationCategory.NoCategory;
-            Why = "";
-            What = "";
-            Explanation = "";
-            Risks = "";
-        }
         
         let firstRecommendation = GuidelineRecommendation.Recommendation({
-            ID = "";
+            ID = ""
+            Title = ""
+            OneLiner = "";
             Type = Screening;
+            Importance = RecommendationImportance.PersonalChoice;
+            Description = ""
+            Why = "";
+            What = ""
+            ScreeningRisks = "";
+            ScreeningBenefits = "";
             Grade = GradeA;
-            Description = "";
             Periodicity = OneTime;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         })
         
         let secondRecommendation = GuidelineRecommendation.Recommendation({
             ID = "";
+            Title = ""
+            OneLiner = "";
             Type = Behavior;
-            Grade = GradeC;
+            Importance = RecommendationImportance.PersonalChoice;
             Description = "";
+            Why = "";
+            What = ""
+            ScreeningRisks = "";
+            ScreeningBenefits = "";            
+            Grade = GradeC;
             Periodicity = EveryXYears 2;
             ICD = Some ({Code = "Z12.2"; Description = "Existing Medical Condition 2"});
-            Details = recommendationDetails;
         })
         
         let firstExpected = firstRecommendation
@@ -386,51 +427,78 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let firstInput = cleanSpace """{"Recommendation":
                                                 {"Id":"",
+                                                 "Title":"",
+                                                 "OneLiner":"",
                                                  "Type":"Screening",
-                                                 "Grade":"GradeA",
+                                                 "Importance":"PersonalChoice",
                                                  "Description":"",
+                                                 "Why":"",
+                                                 "What":"",
+                                                 "ScreeningRisks":"",
+                                                 "ScreeningBenefits":"",
+                                                 "Grade":"GradeA",
                                                  "Periodicity":"OneTime",
-                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}
-                                                }
-                                            }
-""" 
+                                                 "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}""" 
         let secondInput = cleanSpace """{"Raw":{"Grade":"NA","Text":"Some Text"}}"""
         let thirdInput = cleanSpace """{"Multiple":
-                                            [{"Recommendation":
-                                                {"Id":"",
-                                                 "Type":"Screening",
-                                                 "Grade":"GradeA",
-                                                 "Description":"",
-                                                 "Periodicity":"OneTime",
-                                                 "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                 "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
-                                             {"Recommendation":
-                                                {"Id":"",
-                                                "Type":"Behavior",
-                                                "Grade":"GradeC",
-                                                "Description":"",
-                                                "Periodicity":"Every 2 Years",
-                                                "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
+                                                [{"Recommendation":
+                                                    {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
+                                                     "Type":"Screening",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
+                                                     "Grade":"GradeA",
+                                                     "Periodicity":"OneTime",
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
+                                                 {"Recommendation":
+                                                    {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
+                                                     "Type":"Behavior",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
+                                                     "Grade":"GradeC",
+                                                     "Periodicity":"Every 2 Years",
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}]}"""                                              
                                                   
         let fourthInput = cleanSpace """{"Single":
                                                 [{"Recommendation":
                                                     {"Id":"",
+                                                     "Title":"",
+                                                     "OneLiner":"",
                                                      "Type":"Screening",
+                                                     "Importance":"PersonalChoice",
+                                                     "Description":"",
+                                                     "Why":"",
+                                                     "What":"",
+                                                     "ScreeningRisks":"",
+                                                     "ScreeningBenefits":"",
                                                      "Grade":"GradeA",
-                                                     "Description":"",
                                                      "Periodicity":"OneTime",
-                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}},
-                                                {"Recommendation":
-                                                    {"Id":"",
-                                                     "Type":"Behavior",
-                                                     "Grade":"GradeC",
-                                                     "Description":"",
-                                                     "Periodicity":"Every 2 Years",
-                                                     "Icd":{"Code":"Z12.2","Description":"Existing Medical Condition 2"},
-                                                     "Details":{"Importance":"","Category":"","Why":"","What":"","Explanation":"","Risks":""}}}]}"""
+                                                     "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
+                                                  {"Recommendation":
+                                                     {"Id":"",
+                                                      "Title":"",
+                                                      "OneLiner":"",
+                                                      "Type":"Behavior",
+                                                      "Importance":"PersonalChoice",
+                                                      "Description":"",
+                                                      "Why":"",
+                                                      "What":"",
+                                                      "ScreeningRisks":"",
+                                                      "ScreeningBenefits":"",
+                                                      "Grade":"GradeC",
+                                                      "Periodicity":"Every 2 Years",
+                                                      "ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}}]}"""
         
         let firstActual = getType firstInput
         let secondActual = getType secondInput
@@ -2168,33 +2236,35 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let input = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Category = "Category Name"
-            Periodicity = EveryXYears 1
-            Type = "ReccType"
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Screening
+            Importance = RecommendationImportance.LifeSaving
+            Description = "Long Description - the text user will see" 
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
-            Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
       
         
         let expected = cleanSpace """{"ScreeningId":"ScreeningId",
                                       "RecommendationId":"RecommendationId",
+                                      "Title":"ReccName",
+                                      "OneLiner":"One Liner",
+                                      "Type":"Screening",
                                       "Importance":"LifeSaving",
-                                      "Category":"Category Name",
-                                      "Periodicity":"Every 1 Years",
-                                      "Type":"ReccType",
-                                      "Name":"ReccName",
+                                      "Description":"Long Description - the text user will see",
                                       "Why":"Why",
                                       "What":"What",
                                       "When":"2010-07-24T00:00:00.000Z",
                                       "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                      "Description":"Long Description - the text user will see",
-                                      "Risks":["firstRisk","secondRisk"]}"""
+                                      "ScreeningRisks":"firstRisk",
+                                      "ScreeningBenefits":"firstBenefit",
+                                      "Periodicity":"Every 1 Years"}"""
         
         let actual = cleanSpace ((toJson input).ToString())
         
@@ -2213,32 +2283,34 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let input = cleanSpace """{"ScreeningId":"ScreeningId",
                                       "RecommendationId":"RecommendationId",
+                                      "Title":"ReccName",
+                                      "OneLiner":"One Liner",
+                                      "Type":"Screening",
                                       "Importance":"LifeSaving",
-                                      "Category":"Category Name",
-                                      "Periodicity":"Every 1 Years",
-                                      "Type":"ReccType",
-                                      "Name":"ReccName",
+                                      "Description":"Long Description - the text user will see",
                                       "Why":"Why",
                                       "What":"What",
                                       "When":"2010-07-24T00:00:00.000Z",
                                       "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                      "Description":"Long Description - the text user will see",
-                                      "Risks":["firstRisk","secondRisk"]}"""
+                                      "ScreeningRisks":"firstRisk",
+                                      "ScreeningBenefits":"firstBenefit",
+                                      "Periodicity":"Every 1 Years"}"""
 
         let expected = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Category = "Category Name"
-            Periodicity = EveryXYears 1
-            Type = "ReccType"
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Screening
+            Importance = RecommendationImportance.LifeSaving
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
         
         let actual = getType input
@@ -2311,17 +2383,18 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let userRecommendation = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Type = "ReccType"
-            Category = "ReccCategory"
-            Periodicity = EveryXYears 1
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Genetic
+            Importance = RecommendationImportance.LifeSaving
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
         
         let guidelineInfo = {
@@ -2333,41 +2406,45 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             Stages = ["firstStage"; "secondStage"]
         }
         
-        let input = {GuidelineInfo = guidelineInfo; UserRecommendations = [userRecommendation; userRecommendation]};
+        let input = {GuidelineInfo = guidelineInfo; UserRecommendations = [userRecommendation; userRecommendation]}
         
-        let expected = cleanSpace """{"GuidelineInfo":{"ID":"id",
+        let expected = cleanSpace """{"GuidelineInfo":{
+                                            "ID":"id",
                                             "Name":"Name",
                                             "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
                                             "Description":"Description",
                                             "Multistage":true,
                                             "Stages":["firstStage","secondStage"]},
-                                            "UserRecommendations":[{"ScreeningId":"ScreeningId",
-                                                                   "RecommendationId":"RecommendationId",
-                                                                   "Importance":"LifeSaving",
-                                                                   "Category":"ReccCategory",
-                                                                   "Periodicity":"Every 1 Years",
-                                                                   "Type":"ReccType",
-                                                                   "Name":"ReccName",
-                                                                   "Why":"Why",
-                                                                   "What":"What",
-                                                                   "When":"2010-07-24T00:00:00.000Z",
-                                                                   "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                   "Description":"Long Description - the text user will see",
-                                                                   "Risks":["firstRisk","secondRisk"]},
-                                                                   {"ScreeningId":"ScreeningId",
-                                                                    "RecommendationId":"RecommendationId",
-                                                                    "Importance":"LifeSaving",
-                                                                    "Category":"ReccCategory",
-                                                                    "Type":"ReccType",
-                                                                    "Name":"ReccName",
-                                                                    "Why":"Why",
-                                                                    "What":"What",
-                                                                    "When":"2010-07-24T00:00:00.000Z",
-                                                                    "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                    "Description":"Long Description - the text user will see",
-                                                                    "Risks":["firstRisk","secondRisk"]}]}
-"""
-        
+                                            "UserRecommendations":[
+                                               {"ScreeningId":"ScreeningId",
+                                                "RecommendationId":"RecommendationId",
+                                                "Title":"ReccName",
+                                                "OneLiner":"One Liner",
+                                                "Type":"Genetic",
+                                                "Importance":"LifeSaving",
+                                                "Description":"Long Description - the text user will see",
+                                                "Why":"Why",
+                                                "What":"What",
+                                                "When":"2010-07-24T00:00:00.000Z",
+                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                "ScreeningRisks":"firstRisk",
+                                                "ScreeningBenefits":"firstBenefit",
+                                                "Periodicity":"Every 1 Years"},
+                                               {"ScreeningId":"ScreeningId",
+                                                "RecommendationId":"RecommendationId",
+                                                "Title":"ReccName",
+                                                "OneLiner":"One Liner",
+                                                "Type":"Genetic",
+                                                "Importance":"LifeSaving",
+                                                "Description":"Long Description - the text user will see",
+                                                "Why":"Why",
+                                                "What":"What",
+                                                "When":"2010-07-24T00:00:00.000Z",
+                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                "ScreeningRisks":"firstRisk",
+                                                "ScreeningBenefits":"firstBenefit",
+                                                "Periodicity":"Every 1 Years"}]}"""
+       
         let actual = cleanSpace ((toJson input).ToString())
         
         writeExpected expected
@@ -2383,53 +2460,58 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Ok result -> result
             | Error e -> failwith (e.ToString())
         
-        let input = cleanSpace """{"GuidelineInfo":{"ID":"id",
+        let input = cleanSpace """{"GuidelineInfo":{
+                                            "ID":"id",
                                             "Name":"Name",
                                             "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
                                             "Description":"Description",
                                             "Multistage":true,
                                             "Stages":["firstStage","secondStage"]},
-                                    "UserRecommendations":[{"ScreeningId":"ScreeningId",
-                                                           "RecommendationId":"RecommendationId",
-                                                           "Importance":"LifeSaving",
-                                                           "Category":"ReccCategory",
-                                                           "Periodicity":"Every 1 Years",
-                                                           "Type":"ReccType",
-                                                           "Name":"ReccName",
-                                                           "Why":"Why",
-                                                           "What":"What",
-                                                           "When":"2010-07-24T00:00:00.000Z",
-                                                           "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                           "Description":"Long Description - the text user will see",
-                                                           "Risks":["firstRisk","secondRisk"]},
-                                                           {"ScreeningId":"ScreeningId",
-                                                            "RecommendationId":"RecommendationId",
-                                                            "Importance":"LifeSaving",
-                                                            "Category":"ReccCategory",
-                                                            "Periodicity":"Every 1 Years",
-                                                            "Type":"ReccType",
-                                                            "Name":"ReccName",
-                                                            "Why":"Why",
-                                                            "What":"What",
-                                                            "When":"2010-07-24T00:00:00.000Z",
-                                                            "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                            "Description":"Long Description - the text user will see",
-                                                            "Risks":["firstRisk","secondRisk"]}]}"""
+                                            "UserRecommendations":[
+                                               {"ScreeningId":"ScreeningId",
+                                                "RecommendationId":"RecommendationId",
+                                                "Title":"ReccName",
+                                                "OneLiner":"One Liner",
+                                                "Type":"Genetic",
+                                                "Importance":"LifeSaving",
+                                                "Description":"Long Description - the text user will see",
+                                                "Why":"Why",
+                                                "What":"What",
+                                                "When":"2010-07-24T00:00:00.000Z",
+                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                "ScreeningRisks":"firstRisk",
+                                                "ScreeningBenefits":"firstBenefit",
+                                                "Periodicity":"Every 1 Years"},
+                                               {"ScreeningId":"ScreeningId",
+                                                "RecommendationId":"RecommendationId",
+                                                "Title":"ReccName",
+                                                "OneLiner":"One Liner",
+                                                "Type":"Genetic",
+                                                "Importance":"LifeSaving",
+                                                "Description":"Long Description - the text user will see",
+                                                "Why":"Why",
+                                                "What":"What",
+                                                "When":"2010-07-24T00:00:00.000Z",
+                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                "ScreeningRisks":"firstRisk",
+                                                "ScreeningBenefits":"firstBenefit",
+                                                "Periodicity":"Every 1 Years"}]}"""
         
         let userRecommendation = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Type = "ReccType"
-            Category = "ReccCategory"
-            Periodicity = EveryXYears 1
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Genetic
+            Importance = RecommendationImportance.LifeSaving
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
         
         let guidelineInfo = {
@@ -2457,18 +2539,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let userRecommendation = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Type = "ReccType"
-            Category = "ReccCategory"
-            Periodicity = EveryXYears 1
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Genetic
+            Importance = RecommendationImportance.LifeSaving
+            Description = "Long Description - the text user will see" 
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
-            Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
+        
+        
         
         let guidelineInfo = {
             ID = "id"
@@ -2493,62 +2578,68 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                        "Stages":["firstStage","secondStage"]},
                                                        "UserRecommendations":[{"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
                                                                                "Importance":"LifeSaving",
-                                                                               "Category":"ReccCategory",
-                                                                               "Periodicity":"Every 1 Years",
-                                                                               "Type":"ReccType",
-                                                                               "Name":"ReccName",
+                                                                               "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
                                                                                "What":"What",
                                                                                "When":"2010-07-24T00:00:00.000Z",
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                               "Description":"Long Description - the text user will see",
-                                                                               "Risks":["firstRisk","secondRisk"]},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"},
+                                                                               
                                                                                {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
                                                                                "Importance":"LifeSaving",
-                                                                               "Category":"ReccCategory",
-                                                                               "Periodicity":"Every 1 Years",
-                                                                               "Type":"ReccType",
-                                                                               "Name":"ReccName",
+                                                                               "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
                                                                                "What":"What",
                                                                                "When":"2010-07-24T00:00:00.000Z",
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                               "Description":"Long Description - the text user will see",
-                                                                               "Risks":["firstRisk","secondRisk"]}]},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"}]},
                                                     {"GuidelineInfo":{"ID":"id",
-                                                                      "Name":"Name",
-                                                                      "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
-                                                                      "Description":"Description",
-                                                                      "Multistage":true,
-                                                                      "Stages":["firstStage","secondStage"]},
-                                                                      "UserRecommendations":[{"ScreeningId":"ScreeningId",
-                                                                                              "RecommendationId":"RecommendationId",
-                                                                                              "Importance":"LifeSaving",
-                                                                                              "Category":"ReccCategory",
-                                                                                              "Periodicity":"Every 1 Years",
-                                                                                              "Type":"ReccType",
-                                                                                              "Name":"ReccName",
-                                                                                              "Why":"Why",
-                                                                                              "What":"What",
-                                                                                              "When":"2010-07-24T00:00:00.000Z",
-                                                                                              "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                                              "Description":"Long Description - the text user will see",
-                                                                                              "Risks":["firstRisk","secondRisk"]},
-                                                                                             {"ScreeningId":"ScreeningId",
-                                                                                              "RecommendationId":"RecommendationId",
-                                                                                              "Importance":"LifeSaving",
-                                                                                              "Category":"ReccCategory",
-                                                                                              "Periodicity":"Every 1 Years",
-                                                                                              "Type":"ReccType",
-                                                                                              "Name":"ReccName",
-                                                                                              "Why":"Why",
-                                                                                              "What":"What",
-                                                                                              "When":"2010-07-24T00:00:00.000Z",
-                                                                                              "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                                              "Description":"Long Description - the text user will see",
-                                                                                              "Risks":["firstRisk","secondRisk"]}]}]}"""
+                                                    "Name":"Name",
+                                                    "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+                                                    "Description":"Description",
+                                                    "Multistage":true,
+                                                    "Stages":["firstStage","secondStage"]},
+                                                    "UserRecommendations":[{"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"},
+                                                                               
+                                                                               {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"}]}]}"""
                                                                     
         let actual = cleanSpace ((toJson input).ToString())
         
@@ -2575,72 +2666,83 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                        "Stages":["firstStage","secondStage"]},
                                                        "UserRecommendations":[{"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
                                                                                "Importance":"LifeSaving",
-                                                                               "Category":"ReccCategory",
-                                                                               "Type":"ReccType",
-                                                                               "Name":"ReccName",
+                                                                               "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
                                                                                "What":"What",
                                                                                "When":"2010-07-24T00:00:00.000Z",
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                               "Description":"Long Description - the text user will see",
-                                                                               "Risks":["firstRisk","secondRisk"]},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"},
+                                                                               
                                                                                {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
                                                                                "Importance":"LifeSaving",
-                                                                               "Category":"ReccCategory",
-                                                                               "Type":"ReccType",
-                                                                               "Name":"ReccName",
+                                                                               "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
                                                                                "What":"What",
                                                                                "When":"2010-07-24T00:00:00.000Z",
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                               "Description":"Long Description - the text user will see",
-                                                                               "Risks":["firstRisk","secondRisk"]}]},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"}]},
                                                     {"GuidelineInfo":{"ID":"id",
-                                                                      "Name":"Name",
-                                                                      "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
-                                                                      "Description":"Description",
-                                                                      "Multistage":true,
-                                                                      "Stages":["firstStage","secondStage"]},
-                                                                      "UserRecommendations":[{"ScreeningId":"ScreeningId",
-                                                                                              "RecommendationId":"RecommendationId",
-                                                                                              "Importance":"LifeSaving",
-                                                                                              "Category":"ReccCategory",
-                                                                                              "Type":"ReccType",
-                                                                                              "Name":"ReccName",
-                                                                                              "Why":"Why",
-                                                                                              "What":"What",
-                                                                                              "When":"2010-07-24T00:00:00.000Z",
-                                                                                              "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                                              "Description":"Long Description - the text user will see",
-                                                                                              "Risks":["firstRisk","secondRisk"]},
-                                                                                             {"ScreeningId":"ScreeningId",
-                                                                                              "RecommendationId":"RecommendationId",
-                                                                                              "Importance":"LifeSaving",
-                                                                                              "Category":"ReccCategory",
-                                                                                              "Type":"ReccType",
-                                                                                              "Name":"ReccName",
-                                                                                              "Why":"Why",
-                                                                                              "What":"What",
-                                                                                              "When":"2010-07-24T00:00:00.000Z",
-                                                                                              "Where":{"Longitude":-74.006058,"Latitude":40.712772},
-                                                                                              "Description":"Long Description - the text user will see",
-                                                                                              "Risks":["firstRisk","secondRisk"]}]}]}"""
+                                                    "Name":"Name",
+                                                    "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+                                                    "Description":"Description",
+                                                    "Multistage":true,
+                                                    "Stages":["firstStage","secondStage"]},
+                                                    "UserRecommendations":[{"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"},
+                                                                               
+                                                                               {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Type":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Periodicity":"Every 1 Years"}]}]}"""
         let userRecommendation = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
-            Importance = "LifeSaving"
-            Type = "ReccType"
-            Category = "ReccCategory"
-            Periodicity = EveryXYears 1
-            Name = "ReccName"
+            Title = "ReccName"
+            OneLiner = "One Liner"
+            Type = RecommendationType.Genetic
+            Importance = RecommendationImportance.LifeSaving
             Why = "Why"
             What = "What"
             When = DateTime(2010, 07, 24)
             Where = { Longitude = -74.006058; Latitude = 40.712772 }
             Description = "Long Description - the text user will see" 
-            Risks = ["firstRisk"; "secondRisk"]
+            ScreeningRisks = "firstRisk"
+            ScreeningBenefits = "firstBenefit"
+            Periodicity = EveryXYears 1
         }
         
         let guidelineInfo = {

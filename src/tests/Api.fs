@@ -7,6 +7,7 @@ open System.Net.Http
 open System.IO
 open System.Text
 open Guidelines
+open Guidelines.Firestore
 open Guidelines.Types
 open Microsoft.AspNetCore.Builder
 open Microsoft.AspNetCore.Hosting
@@ -16,6 +17,7 @@ open FSharp.Control.Tasks.V2.ContextInsensitive
 open Xunit
 open Xunit.Abstractions
 open Fleece.Newtonsoft
+open TypesUtils
 
 type FirestoreTokenResponse = JsonProvider<""" {
   "kind": "identitytoolkit#VerifyPasswordResponse",
@@ -82,8 +84,8 @@ type JsonTests(output: ITestOutputHelper) =
     let createEnvironmentVariables =     
         Environment.SetEnvironmentVariable("FIREBASE_API_KEY", "AIzaSyBFlsyr3qp9O_aqH7Hti0QSNGtobQiOdxw")
         Environment.SetEnvironmentVariable("X_API_KEY", "some-secret-key-1234")
-        Environment.SetEnvironmentVariable("EMAIL", "oantawilliam@gmail.com")
-        Environment.SetEnvironmentVariable("PASSWORD", "FadmaiDliadp1sf!")
+        Environment.SetEnvironmentVariable("EMAIL", "ovidiusps@gmail.com")
+        Environment.SetEnvironmentVariable("PASSWORD", "Busbambim2080!")
     
     let _ = createEnvironmentVariables
     let firebaseApiKey = Environment.GetEnvironmentVariable("FIREBASE_API_KEY")
@@ -92,6 +94,9 @@ type JsonTests(output: ITestOutputHelper) =
     let password = Environment.GetEnvironmentVariable("PASSWORD")
     
     let url = sprintf "https://www.googleapis.com/identitytoolkit/v3/relyingparty/verifyPassword?key=%s" firebaseApiKey
+    
+    let firestoreConnector = FirestoreConnector()
+    let userConnector = UserConnector(firestoreConnector)
     
     let getFirestoreToken =
         let request = HttpWebRequest.Create(url) :?> HttpWebRequest
@@ -113,6 +118,24 @@ type JsonTests(output: ITestOutputHelper) =
         let jsonToken = FirestoreTokenResponse.Parse token
         
         jsonToken.IdToken.ToString()
+        
+    let userSeed = {
+                    Id = "yUViWZldgSMrSLHM5AK5wPaOVnS2";
+                    DateBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime();
+                    Country = "Romania";
+                    Age = getAge (DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime());
+                    Sex = Male;
+                    Weight = {Value = Decimal 100; UoM = Some "kg"};
+                    Height = {Value = Decimal 193; UoM = Some "cm"};
+                    LastMod = DateTimeOffset.Now.ToUnixTimeSeconds();
+                    RoadmapStatus = Incomplete;
+                    LastProcessedGuidelineId = 0;
+                    QuestionsStore = [];
+                    MedicalConditions = [];
+                    RejectedMedicalConditions = [];
+                    Scores = [];
+                    Biometrics = [];
+                   }        
         
     [<Fact>]
     let ``Testing - /isUp`` () =
@@ -221,13 +244,48 @@ type JsonTests(output: ITestOutputHelper) =
         Assert.Equal(expected, actual)        
 
     [<Fact>]
-    let ``Testing - /roadmap`` () =
+    let ``Testing - /roadmap - Status Incomplete`` () =
         let request = new HttpRequestMessage(Http.HttpMethod.Get, "/roadmap")
         request.Headers.Add("X-API-KEY", applicationApiKey)
         request.Headers.Add("Authorization", "Bearer " + getFirestoreToken)
         
+        userConnector.saveUser userSeed |> ignore
+        
         let response = testRequest request
         let content = cleanSpace (response.Content.ReadAsStringAsync().Result)
-        let expected = cleanSpace """{"status":"Healthify API is up and running!"}"""
-        Assert.Equal(response.StatusCode, HttpStatusCode.OK)
-        Assert.Equal(expected, content)
+        writeActual content
+        
+        Assert.True((content.Contains("Failed to Retrieve Roadmap for User")))
+        Assert.True((content.Contains("User Roadmap Status is Incomplete")))
+        
+    [<Fact>]
+    let ``Testing - /roadmap - Status Complete`` () =
+        let linesFromFile (filepath: string) =
+            seq { use reader = File.OpenText filepath
+                  while not reader.EndOfStream
+                    do yield reader.ReadLine() } |> Seq.toList
+            
+        let text2strip = "\"When\":"
+        let f = fun (x: string) -> not (x.Contains(text2strip))
+        
+        let request = new HttpRequestMessage(Http.HttpMethod.Get, "/roadmap")
+        request.Headers.Add("X-API-KEY", applicationApiKey)
+        request.Headers.Add("Authorization", "Bearer " + getFirestoreToken)
+        
+        let user1 = {userSeed with RoadmapStatus = Complete}
+        userConnector.saveUser user1 |> ignore
+        
+        let response = testRequest request
+        let content = response.Content.ReadAsStringAsync().Result
+        let contentList = content.Split("\r\n") |> Seq.toList
+        let actualResult = contentList |> List.filter f
+        
+        writeActual actualResult
+        
+        let pathToFile = DATADIR + "TestRoadmapAPIcallResult.txt"
+        let readLines = linesFromFile pathToFile
+        let expectedResult = readLines |> List.filter f
+        
+        writeExpected expectedResult
+        
+        Assert.True((actualResult = expectedResult))        
