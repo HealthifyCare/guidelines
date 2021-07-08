@@ -823,16 +823,18 @@ module Types =
         Title: string
         OneLiner: string
         Description: string
+        When: DateTime
         Relation: RecommendationRelation
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc rel rl -> {
+            (fun sid rid tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Title = tt
                 OneLiner = ol
                 Description = desc
+                When = whe
                 Relation = rel
                 RecommendationsList = rl
             })            
@@ -842,6 +844,7 @@ module Types =
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "When" (Some << fun x -> x.When)
             <*> jreq "Relation" (Some << fun x -> x.Relation)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
             
@@ -851,16 +854,18 @@ module Types =
         Title: string
         OneLiner: string
         Description: string
+        When: DateTime
         NestedRelations: NestedRecommendationRelation list
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc rel rl -> {
+            (fun sid rid tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Title = tt
                 OneLiner = ol
                 Description = desc
+                When = whe
                 NestedRelations = rel
                 RecommendationsList = rl
             })            
@@ -870,6 +875,7 @@ module Types =
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "When" (Some << fun x -> x.When)
             <*> jreq "NestedRelations" (Some << fun x -> x.NestedRelations)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
     
@@ -879,16 +885,18 @@ module Types =
         Title: string
         OneLiner: string
         Description: string
+        When: DateTime
         SequentialRelations: SequentialRecommendationRank list
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc rel rl -> {
+            (fun sid rid tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Title = tt
                 OneLiner = ol
                 Description = desc
+                When = whe
                 SequentialRelations = rel
                 RecommendationsList = rl
             })            
@@ -898,6 +906,7 @@ module Types =
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "When" (Some << fun x -> x.When)
             <*> jreq "SequentialRelations" (Some << fun x -> x.SequentialRelations)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
             

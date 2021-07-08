@@ -40,6 +40,7 @@ module RoadmapGenerator =
                                                 Title = composedRecommendation.Title
                                                 OneLiner = composedRecommendation.OneLiner
                                                 Description = composedRecommendation.Description
+                                                When = DateTime.Now
                                                 Relation = composedRecommendation.Relation
                                                 RecommendationsList = composedRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
                                             }
@@ -51,6 +52,7 @@ module RoadmapGenerator =
                                                 Title = nestedRecommendation.Title
                                                 OneLiner = nestedRecommendation.OneLiner
                                                 Description = nestedRecommendation.Description
+                                                When = DateTime.Now
                                                 NestedRelations = nestedRecommendation.NestedRelations
                                                 RecommendationsList = nestedRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
                                             }
@@ -62,6 +64,7 @@ module RoadmapGenerator =
                                                 Title = sequentialRecommendation.Title
                                                 OneLiner = sequentialRecommendation.OneLiner
                                                 Description = sequentialRecommendation.Description
+                                                When = DateTime.Now
                                                 SequentialRelations = sequentialRecommendation.SequentialRelations
                                                 RecommendationsList = sequentialRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
                                             }
