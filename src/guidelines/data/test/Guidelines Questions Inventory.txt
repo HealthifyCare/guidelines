@@ -1,0 +1,796 @@
+ID = "GL.00001"
+Name = "Abdominal Aortic Aneurysm: Screening"
+https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening
+
+Simple questions:
+
+$ MedicalCondition (Other "Ever smoker")
+
+$ MedicalCondition(Other "Family history abdominal aortic aneurysm in a first-degree relative")
+
+Multiple select questions:
+Have you ever been diagnosed with any of the following?
+MedicalCondition (Other "History of vascular aneurysms")
+MedicalCondition (ICD { Code = "I25.10"; Description = "Atherosclerotic heart disease of native coronary artery without angina pectoris" })),
+MedicalCondition (ICD { Code = "I67.9"; Description = "Cerebrovascular disease, unspecified" })),
+MedicalCondition (ICD { Code = "I70"; Description = "Atherosclerosis" })),
+MedicalCondition (ICD { Code = "E78.00"; Description = "Pure hypercholesterolemia, unspecified" })),
+MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" })
+
+Other questions:
+Sex
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00002"
+Name = "Depression in Adults: Screening"
+https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/depression-in-adults-screening
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+
+(MedicalCondition (Other "Woman after birth")))
+
+Multiple select questions:
+
+Other questions:
+Age
+Sex
+
+--------------------------------------------------------------------------------
+ID = "GL.00003"
+Name = "Asymptomatic Bacteriuria in Adults: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/asymptomatic-bacteriuria-in-adults-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+
+--------------------------------------------------------------------------------
+ID = "GL.00004"
+Name = "Weight Loss to Prevent Obesity-Related Morbidity and Mortality in Adults: Behavioral Interventions"
+Link = "https://uspreventiveservicestaskforce.org/uspstf/recommendation/obesity-in-adults-interventions"
+
+Simple questions:
+
+(MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
+
+(MedicalCondition (ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })))
+
+(MedicalCondition (ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
+
+(MedicalCondition (ICD { Code = "E08-E13"; Description = "Diabetes mellitus" })))
+
+Multiple select questions:
+
+|MS| - 002 - Obesity related conditions ~
+OR (Singlet (MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
+OR (Singlet (MedicalCondition (ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })),
+OR (Singlet (MedicalCondition (ICD { Code = "R73"; Description = "Elevated blood glucose level" })),
+Singlet (MedicalCondition (ICD { Code = "E08-E13"; Description = "Diabetes mellitus" })))))
+
+Other questions:
+BMI
+age
+
+--------------------------------------------------------------------------------
+ID = "GL.00005"
+Name = "Breast Cancer: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=breast-cancer-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z80.3"; Description = "Family history of malignant neoplasm of breast" }))
+
+Multiple select questions:
+
+Other questions:
+Sex
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00006"
+Name = "Breastfeeding: Primary Care Interventions"
+Link = "https://uspreventiveservicestaskforce.org/uspstf/recommendation/breastfeeding-primary-care-interventions"
+
+Simple questions:
+
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (Other "Woman after birth"))
+
+(MedicalCondition (Other "Breastfeeding contraindications")),
+
+(MedicalCondition (Other "Child with Metabolic condition")),
+
+(MedicalCondition (ICD {Code = "P07.30"; Description = "Preterm newborn, unspecified weeks of gestation"}))
+
+Multiple select questions:
+
+Other questions:
+
+--------------------------------------------------------------------------------
+ID = "GL.00007"
+Name = "BRCA-Related Cancer: Risk Assessment, Genetic Counseling, and Genetic Testing"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=brca-related-cancer-risk-assessment-genetic-counseling-and-genetic-testing"
+
+Simple questions:
+
+Multiple select questions:
+|MS| - 003 - Family history for Cancer Genetic Testing ~
+(MedicalCondition (ICD { Code = "Z80.3"; Description = "Family history of malignant neoplasm of breast" })),
+(MedicalCondition (Other "family history of peritoneal cancer")),
+(MedicalCondition (Other "family history of  BRCA 1/2 gene mutations"))
+
+|MS| - 016 - Personal history for Cancer Genetic Testing ~
+(MedicalCondition (ICD { Code = "Z85.43"; Description = "Personal history of malignant neoplasm of ovary" })),
+(MedicalCondition (ICD { Code = "Z85.44"; Description = "Personal history of malignant neoplasm of other female genital organs" })),
+
+Other questions:
+Sex
+--------------------------------------------------------------------------------
+ID = "GL.00008"
+Name = "Prevention and Cessation of Tobacco Use in Children and Adolescents: Primary Care Interventions"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-and-nicotine-use-prevention-in-children-and-adolescents-primary-care-interventions"
+
+Simple questions:
+(MedicalCondition (Other "ever smoker"))
+
+Multiple select questions:
+
+Other questions:
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00009"
+Name = "Cervical Cancer: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=cervical-cancer-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z90.710"; Description = "Acquired absence of both cervix and uterus" }))
+
+(MedicalCondition (ICD { Code = "D84.9"; Description = "Immunodeficiency, unspecified" })),
+
+(MedicalCondition (Other "Diethylstilbestrol treatment"))
+
+Multiple select questions:
+
+Other questions:
+Sex
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00010"
+Name = "Chlamydia and Gonorrhea: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/chlamydia-and-gonorrhea-screening"
+
+Simple questions:
+(MedicalCondition(MedicalCondition.Other "Sexually active"))
+
+(MedicalCondition(MedicalCondition.Other "partner with concurrent partners")),
+
+(MedicalCondition(MedicalCondition.Other "new sex partners")),
+
+(MedicalCondition(MedicalCondition.Other "multiple sex partners")),
+
+(MedicalCondition(ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
+
+(MedicalCondition(MedicalCondition.Other "history of sexually transmitted infections within the past year")),
+
+(MedicalCondition(MedicalCondition.Other "in mutually monogamous relationship"))),
+
+(MedicalCondition(MedicalCondition.Other "inconsistent condom use"))),
+
+(MedicalCondition(MedicalCondition.Other "transactional sex"))),
+
+Multiple select questions:
+
+Other questions:
+Sex, Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00011"
+Name = "Colorectal Cancer: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+
+
+Simple questions:
+
+Multiple select questions:
+
+Have you ever been diagnosed with any type of colorectal cancer? Select which ones apply:
+|MS| - 004 - Personal history colorectal cancer ~
+(MedicalCondition (Other "Lynch Syndrome")),
+(MedicalCondition (ICD { Code = "D12"; Description = "Benign neoplasm of colon, rectum, anus and anal canal" })),
+(MedicalCondition (ICD { Code = "Z85.03"; Description = "Personal history of malignant neoplasm of large intestine" })
+(MedicalCondition (ICD { Code = "Z85.04"; Description = "Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus" }))
+(MedicalCondition (ICD { Code = "C18"; Description = "Malignant neoplasm of colon" })),
+(MedicalCondition (ICD { Code = "C19"; Description = "Malignant neoplasm of rectosigmoid junction" })),
+(MedicalCondition (ICD { Code = "C20"; Description = "Malignant neoplasm of rectum" })),
+(MedicalCondition (ICD { Code = "C21"; Description = "Malignant neoplasm of anus and anal canal" })),
+
+|MS| - 005 - Personal history IBD ~
+Have you ever been diagnosed with any type of inflammatory bowel disease? Select which ones apply:
+(MedicalCondition (ICD { Code = "K50"; Description = "Crohn's disease" })),
+(MedicalCondition (ICD { Code = "K51"; Description = "Ulcerative colitis" }))))
+
+|MS| - 006 - Family history colorectal cancer ~
+Have any of your relatives been diagnosed with the following? Select which ones apply:
+(MedicalCondition (Other "Family history of Lynch Syndrome or Familial adenomatous polyposis")),
+(MedicalCondition (Other "Family history of colorectal cancer")),
+
+Other questions:
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00012"
+Name = "Diabetes: Screening"
+Link = "https://clinical.diabetesjournals.org/content/38/1/10?utm_source=TrendMD&utm_medium=cpc&utm_campaign=Clin_Diabetes_TrendMD_0"
+
+Simple questions:
+
+(MedicalCondition (ICD { Code = "Z83.3"; Description = "Family history of diabetes mellitus" })),
+
+Multiple select questions:
+|MS| - 007 - Personal history for Diabetes Screening ~
+Have you ever been diagnosed with any of the following?
+(MedicalCondition (ICD { Code = "Z86.32"; Description = "Personal history of gestational diabetes" })),
+(MedicalCondition (ICD { Code = "E28.2"; Description = "Polycystic ovarian syndrome" })),
+
+|MS| - 008 - Ethnic background for Diabetes Screening ~
+Do you belong to any of the following ethnic groups?
+(MedicalCondition (Other "African American")),
+(MedicalCondition (Other "American Indian")),
+(MedicalCondition (Other "Alaskan Native")),
+(MedicalCondition (Other "Asian American")),
+(MedicalCondition (Other "Hispanic or Latino")),
+(MedicalCondition (Other "Native Hawaiian or Pacific Islander"))))
+
+Other questions:
+
+--------------------------------------------------------------------------------
+ID = "GL.00014"
+Name = "Healthful Diet and Physical Activity for Cardiovascular Disease Prevention in Adults Without Known Risk Factors: Behavioral Counseling"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/healthful-diet-and-physical-activity-for-cardiovascular-disease-prevention-in-adults-without-known-risk-factors-behavioral-counseling"
+
+Simple questions:
+
+Multiple select questions:
+|MS| - 009 - Personal history for diet and exercise recommendation without CVD risk ~
+(MedicalCondition (ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })),
+(MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
+(MedicalCondition (ICD { Code = "R73.09"; Description = "Other abnormal glucose" })),
+(MedicalCondition (ICD { Code = "E08-E13"; Description = "Diabetes mellitus" }))
+
+Other questions:
+Age
+BMI
+--------------------------------------------------------------------------------
+ID = "GL.00013"
+Name = "Healthful Diet and Physical Activity for Cardiovascular Disease Prevention in Adults With Cardiovascular Risk Factors: Behavioral Counseling"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/healthy-diet-and-physical-activity-counseling-adults-with-high-risk-of-cvd"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "R73.09"; Description = "Other abnormal glucose" }))
+
+(MedicalCondition (ICD { Code = "Z72.0"; Description = "Tobacco use" }))
+
+Multiple select questions:
+|MS| - 010 - Personal history for diet and exercise recommendation with CVD risks ~
+(MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" })),
+(MedicalCondition (ICD { Code = "E78.5"; Description = "Hyperlipidemia, unspecified" })),
+(MedicalCondition (ICD { Code = "E88.81"; Description = "Metabolic syndrome" })),
+(MedicalCondition (Other "10-year CVD risk greater than or equal to 7.5%")),
+
+Other questions:
+Age
+BMI
+
+--------------------------------------------------------------------------------
+ID = "GL.00015"
+Name = "Gestational Diabetes Mellitus, Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/gestational-diabetes-mellitus-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }))
+
+Aici intrebam doar cate saptamani de sarcina are.
+(Biometric (Specified "weeks of gestation", GreaterThan, { Value = 24M; UoM = Some "weeks" })
+(Biometric (Specified "weeks of gestation", LowerThan, { Value = 28M; UoM = Some "weeks" })
+
+(MedicalCondition (ICD { Code = "Z83.3"; Description = "Family history of diabetes mellitus" }))
+
+(MedicalCondition (ICD { Code = "Z86.32"; Description = "Personal history of Gestational Diabetes" }))
+
+Multiple select questions:
+|MS| - 011 - Personal history for gestational diabetes screening ~
+(MedicalCondition (ICD { Code = "E10"; Description = "Type 1 diabetes mellitus" })),
+(MedicalCondition (ICD { Code = "E11"; Description =; "Type 2 diabetes mellitus" })))
+
+|MS| - 012 - Ethnic groups gestational diabetes high risk ~
+Other "Hispanic"
+Other "American Indian"
+Other "South or East Asian"
+Other "African American"
+Other "Native Hawaiian or Pacific Islander"
+
+Other questions:
+Sex
+BMI
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00016"
+Name = "High Blood Pressure in Adults: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/high-blood-pressure-in-adults-screening"
+
+Simple questions:
+(Singlet (Biometric (Specified "systolic blood pressure", GreaterThanOrEqual, { Value = 130M; UoM = Some "mmHg" })),
+
+(Singlet (Biometric (Specified "diastolic blood pressure", GreaterThanOrEqual, { Value = 85M; UoM = Some "mmHg" })),
+
+(MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" }))
+
+Multiple select questions:
+
+Other questions:
+BMI
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00018"
+Name = "Human Immunodeficiency Virus (HIV) Infection: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/human-immunodeficiency-virus-hiv-infection-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (ICD { Code = "O80-O82"; Description = "Encounter for delivery" })
+
+(MedicalCondition (Other "new sex partners")),
+
+(MedicalCondition (Other "man who has sex with men")),
+
+(MedicalCondition (ICD { Code = "F19.10"; Description = "Injection drug user" })),
+
+(MedicalCondition (Other "anal intercourse without a condom")),
+
+(MedicalCondition (Other "vaginal intercourse without a condom and with more than 1 partner whose HIV status is unknown")),
+
+(MedicalCondition (Other "transactional sex")),
+
+(MedicalCondition (ICD { Code = "A64"; Description = "Unspecified sexually transmitted disease" })),
+
+(MedicalCondition (ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
+
+(MedicalCondition (Other "sex partner who is living with HIV")),
+
+(MedicalCondition (Other "sex partner at high-risk category of sexually transmitted infections")),
+
+(MedicalCondition (Other "Person who request testing for sexually transmitted infections"))
+
+Multiple select questions:
+
+Other questions:
+Age
+Sex
+
+--------------------------------------------------------------------------------
+ID = "GL.00017"
+Name = "Hepatitis B Virus Infection: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-b-virus-infection-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (ICD { Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease" })),
+
+(MedicalCondition (Other "injection drug users")),
+
+(MedicalCondition (Other "man who has sex with men"))),
+
+(MedicalCondition (Other "household contact of person with HBV")),
+
+(MedicalCondition (Other "sexual partner of person with HBV")),
+
+(MedicalCondition (ICD { Code = "Z99.2"; Description = "Dependence on renal dialysis" })),
+
+(MedicalCondition (ICD { Code = "Z92.25"; Description = "Personal history of immunosuppression therapy" }))
+
+(MedicalCondition (Other "born in the USA")
+
+(MedicalCondition (Other "Hepatitis B vaccinated as infant"))),
+
+(MedicalCondition (Other "parents born in country with hepatitis B prevalence greater than or equal to 8%"))
+
+(MedicalCondition (Other "born in country with hepatitis B prevalence greater than or equal to 2%"))
+
+Multiple select questions:
+
+
+Other questions:
+Age
+Sex
+
+--------------------------------------------------------------------------------
+ID = "GL.00019"
+Name = "Intimate Partner Violence, Elder Abuse, and Abuse of Vulnerable Adults: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/intimate-partner-violence-and-abuse-of-elderly-and-vulnerable-adults-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z73.6"; Description = "Limitation of activities due to disability" }))
+
+Multiple select questions:
+
+Other questions:
+Sex
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00020"
+Name = "Lung Cancer: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=lung-cancer-screening"
+
+Simple questions:
+(Biometric(Specified "pack-year", GreaterThanOrEqual, { Value = 20M; UoM = None }))
+
+(MedicalCondition (ICD { Code = "F17.21"; Description = "Nicotine dependence, cigarettes" })),
+
+(Singlet (MedicalCondition (ICD { Code = "F7.211"; Description = "Nicotine dependence, cigarettes, in remission" })),
+
+(Biometric (Specified "duration of [f7.211: nicotine dependence, cigarettes, in remission]", LowerThanOrEqual, { Value = 15M UoM = Some "years" }))))
+
+Multiple select questions:
+
+Other questions:
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00021"
+Name = "Obesity in Children and Adolescents: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/obesity-in-children-and-adolescents-screening"
+- Obesity needs to be checked based on charts?? - am scos documentul de la CDC TODO: William
+
+Simple questions:
+
+Multiple select questions:
+
+Other questions:
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00022"
+Name = "Osteoporosis to Prevent Fractures: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening"
+- TODO William: 5 scores to be calculated
+
+Simple questions:
+(MedicalCondition (Other "Parental history of hip fracture")),
+
+(MedicalCondition (ICD { Code = "F10.10"; Description = "Alcohol abuse, uncomplicated" })),
+
+(MedicalCondition (ICD { Code = "F17.200"; Description = "Nicotine dependence, unspecified, uncomplicated" })),
+
+(MedicalCondition (ICD { Code = "N95.1"; Description = "Menopausal and female climacteric states" })) }
+
+(MedicalCondition (Other "metabolic bone disease")),
+
+(MedicalCondition (Other "untreated hyperthyroidism")),
+
+Multiple select questions:
+|MS| - 018 - Medication that may cause secondary osteoporosis ~
+(MedicalCondition (ICD { Code = "Z79.5"; Description = "Long term (current) use of steroids" })),
+(MedicalCondition (ICD { Code = "Z79.811"; Description = "Long term (current) use of aromatase inhibitors" })),
+(MedicalCondition (ICD { Code = "Z79.818"; Description = "Long term (current) use of other agents affecting estrogen receptors and estrogen levels" }))))))) } }
+
+Other questions:
+Sex
+Age
+BMI
+--------------------------------------------------------------------------------
+ID = "GL.00023"
+Name = "Perinatal Depression: Preventive Interventions"
+Link = "https://uspreventiveservicestaskforce.org/uspstf/recommendation/perinatal-depression-preventive-interventions"
+
+Simple questions:
+(MedicalCondition (Other "postpartum"))
+
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })),
+
+(Biometric (Specified "postpartum", LowerThan, { Value = 1M; UoM = Some "years" })
+
+(MedicalCondition (ICD { Code = "F33"; Description = "Major depressive disorder, recurrent" })
+
+(MedicalCondition (ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
+
+(MedicalCondition (Other "current depressive symptoms")),
+
+(MedicalCondition (ICD { Code = "Z63.32"; Description = "Other absence of family member" })),
+
+(MedicalCondition (ICD { Code = "F41.9"; Description = "Anxiety disorder, unspecified" })),
+
+(MedicalCondition (ICD { Code = "Z63.7"; Description = "Other stressful life events affecting family and household" }))
+
+(MedicalCondition(ICD { Code = "Z91.410"; Description = "Personal history of adult physical and sexual abuse" }))
+
+Multiple select questions:
+
+
+
+Other questions:
+Sex
+
+--------------------------------------------------------------------------------
+ID = "GL.00024"
+Name = "Preeclampsia: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/preeclampsia-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (ICD { Code = "I10"; Description = "Essential (primary) hypertension" }))
+
+Multiple select questions:
+
+Other questions:
+SBP, DBP
+--------------------------------------------------------------------------------
+ID = "GL.00025"
+Name = "Dental Caries in Children from Birth Through Age 5 Years: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/dental-caries-in-children-from-birth-through-age-5-years-screening"
+
+Simple questions:
+(Singlet (MedicalCondition (Other "Have kids"))
+
+(Biometric (Specified "progeny age", LowerThanOrEqual, { Value = 5M; UoM = Some "years" })))
+
+(MedicalCondition (Other "water supply deficient in fluoride"))
+
+(MedicalCondition (Other "primary tooth eruption"))
+
+Multiple select questions:
+
+Other questions:
+--------------------------------------------------------------------------------
+ID = "GL.00026"
+Name = "Falls Prevention in Community-Dwelling Older Adults: Interventions"
+Link = "https://uspreventiveservicestaskforce.org/uspstf/recommendation/falls-prevention-in-older-adults-interventions"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "E55.9"; Description = "Vitamin D deficiency, unspecified" }))),
+
+(MedicalCondition (ICD { Code = "M81.0"; Description = "Age-related osteoporosis without current pathological fracture" }))),
+
+(MedicalCondition (Other "community-dwelling")
+
+(MedicalCondition (ICD { Code = "Z91.81"; Description = "History of falling" })),
+
+(Biometric (Specified "tug test", GreaterThanOrEqual, { Value = 13.5M UoM = None })
+
+(MedicalCondition (ICD { Code = "R26"; Description = "Abnormalities of gait and mobility" })),
+
+TODO: TUG Test
+
+Multiple select questions:
+
+Other questions:
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00027"
+Name = "Prostate Cancer: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=prostate-cancer-screening"
+- TODO: 'time passed from last event' - punem intrebare inainte de fiecare recomandare cu periodicitate daca a facut
+
+Simple questions:
+(Biometric (Specified "time passed from last screening", GreaterThanOrEqual, { Value = 2M; UoM = Some "years" }))
+
+Multiple select questions:
+
+Other questions:
+Sex
+Age
+
+--------------------------------------------------------------------------------
+ID = "GL.00028"
+Name = "Rh(D) Incompatibility: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/rh-d-incompatibility-screening"
+- TODO: intreaba pe Ioana daca i se pare ca diagrama reflecta GL-ul
+- TODO: cred ca sunt unele lucruri pt care are sens sa re-generezi GL-ul si fara cererea user-ului.
+De exemplu maturitatea sarcinii: se recomanda refacerea testului de anticorpi Rh intre 24 si 28 saptamani.
+Daca mama isi face chestionarul in sapt 23, nu i se recomanda sa-si refaca testul. Si daca mama nu mai reface chestionarul
+inainte sa treaca de sapt 28, nu ii vom mai spune de recomandare.
+
+
+Simple questions:
+
+Multiple select questions:
+
+Other questions:
+
+--------------------------------------------------------------------------------
+ID = "GL.00029"
+Name = "Depression in Children and Adolescents: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/depression-in-children-and-adolescents-screening"
+
+Simple questions:
+MedicalCondition (MedicalCondition.Other "Hispanic") - TODO: make sure the ethnic backgrounds have the same terms across the GLs
+
+MedicalCondition (ICD { Code = "Z81.8"; Description = "Family history of depression" },
+
+Multiple select questions:
+
+|MS| - 013 - Medical History for Depression in Youth ~
+Have you ever been diagnosed with any of the following?
+MedicalCondition (ICD { Code = "Z86.59"; Description = "Prior episode of depression" })),
+MedicalCondition (ICD { Code = "Z86.59"; Description = "Personal history of other mental and behavioral disorders" })),
+MedicalCondition (MedicalCondition.Other "Chronic medical illness")),
+
+|MS| - 014 - Events for Depression in youth ~
+Have you been exposed to any of the following events?
+MedicalCondition (ICD { Code = "Z62.810"; Description = "Childhood abuse" })),
+MedicalCondition (ICD { Code = "Z62.812"; Description = "Childhood neglect" })),
+MedicalCondition (ICD { Code = "Z65.5"; Description = "Exposure to traumatic events (including natural disasters)" })),
+MedicalCondition (ICD { Code = "Z63.4"; Description = "Loss of a loved one" })),
+MedicalCondition (ICD { Code = "Z63.0"; Description = "Loss of romantic relationship" })),
+MedicalCondition (ICD { Code = "Z63.8"; Description = "Family conflict" })),
+
+|MS| - 015 - Status for Depression in youth ~
+Does any of the following apply to you?
+MedicalCondition (MedicalCondition.Other "Uncertainty about sexual orientation")),
+MedicalCondition (MedicalCondition.Other "Low socieoeconomic status")),
+MedicalCondition (MedicalCondition.Other "Poor academic performance")
+
+Other questions:
+Age
+Sex
+BMI
+--------------------------------------------------------------------------------
+ID = "GL.00030"
+Name = "Screening for Hepatitis C Virus Infection in Adolescents and Adults"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-c-screening"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "F19.10"; Description = "Other psychoactive substance abuse, uncomplicated" })
+
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (ICD { Code = "K76.9"; Description = "Liver disease, unspecified" })),
+
+(MedicalCondition (ICD { Code = "R94.5"; Description = "Abnormal results of liver function studies" })
+
+Multiple select questions:
+
+Other questions:
+Age
+Sex
+--------------------------------------------------------------------------------
+ID = "GL.00031"
+Name = "Sexually Transmitted Infections: Behavioral Counseling"
+Link = "https://uspreventiveservicestaskforce.org/uspstf/recommendation/sexually-transmitted-infections-behavioral-counseling"
+
+Simple questions:
+(MedicalCondition (Other "history of sexually transmitted infections within the past year")),
+
+(MedicalCondition (Other "multiple sex partners")),
+
+(MedicalCondition (Other "inconsistent condom use"))
+
+(MedicalCondition (Other "Sexually active"))
+
+(MedicalCondition (Other "partner with concurrent partners"))
+
+(MedicalCondition (Other "new sex partners"))
+
+(MedicalCondition (ICD { Code = "Z20.2"; Description = "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })
+
+(MedicalCondition (Other "in mutually monogamous relationship"))
+
+Multiple select questions:
+|MS| - 017 - High prevalence STDs groups ~
+(MedicalCondition (MedicalCondition.Other "persons who seek STD testing"))
+(MedicalCondition (MedicalCondition.Other "persons who attend STD clinics"))
+(MedicalCondition (ICD { Code = "B20"; Description = "Human immunodeficiency virus (HIV) disease" }))
+(MedicalCondition (ICD { Code = "F19.10"; Description = "Injection drug user" }))
+(MedicalCondition (MedicalCondition.Other "transactional sex"))
+(MedicalCondition (MedicalCondition.Other "entered correctional facilities"));
+(MedicalCondition (MedicalCondition.Other "Black or American Indian/Alaska Native or Native Hawaiians/Other Pacific Islanders"))
+
+Other questions:
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00032"
+Name = "Skin Cancer Prevention: Behavioral Counseling"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=skin-cancer-counseling"
+
+Simple questions:
+(MedicalCondition (Other "Fair skin type")),
+
+(MedicalCondition (Other "history of sunburns")),
+
+(MedicalCondition (ICD { Code = "W89.1"; Description = "Exposure to tanning bed" })),
+
+(MedicalCondition (ICD { Code = "Z85.828"; Description = "Personal history of other malignant neoplasm of skin" })),
+
+(MedicalCondition (Other "increased number of nevi")),
+
+(MedicalCondition (ICD { Code = "D22"; Description = "Melanocytic nevi" })
+
+Multiple select questions:
+
+Other questions:
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00033"
+Name = "Syphilis Infection in Nonpregnant Adults and Adolescents: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/syphilis-infection-in-nonpregnant-adults-and-adolescents"
+TODO: Fix parser for periodicity
+
+Simple questions:
+(MedicalCondition (Other "man who has sex with men")),
+
+(MedicalCondition (ICD { Code = "B20"; Description = "Human immunodeficiency virus HIV disease" })
+
+(MedicalCondition (ICD { Code = "Z65.1"; Description = "History of imprisonment and other incarceration" })),
+
+(MedicalCondition (Other "history of transactional sex")
+
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+Multiple select questions:
+
+Other questions:
+Sex
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00034"
+Name = "Tobacco Smoking Cessation in Adults, Including Pregnant Women: Behavioral and Pharmacotherapy Interventions"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation?TOPIC=tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" })
+
+(MedicalCondition (ICD { Code = "F17.21"; Description = "Nicotine dependence, cigarettes" })
+
+Multiple select questions:
+
+Other questions:
+Age
+Sex
+--------------------------------------------------------------------------------
+ID = "GL.00035"
+Name = "Latent Tuberculosis Infection: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/latent-tuberculosis-infection-screening"
+
+Simple questions:
+(MedicalCondition (Other "has lived in high risk TB congregate settings"))
+
+(MedicalCondition (Other "born in country with increased TB prevalence or has lived in country with increased TB prevalence")),
+
+(MedicalCondition (Other "Symptoms of tuberculosis"))
+
+Multiple select questions:
+
+Other questions:
+Age
+--------------------------------------------------------------------------------
+ID = "GL.00036"
+Name = "Unhealthy Alcohol Use in Adolescents and Adults: Screening and Behavioral Counseling Interventions"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/unhealthy-alcohol-use-in-adolescents-and-adults-screening-and-behavioral-counseling-interventions"
+
+Simple questions:
+(MedicalCondition (ICD { Code = "F10.10"; Description = "Alcohol abuse, diagnosed" })),
+(MedicalCondition (ICD { Code = "Z71.4"; Description = "Alcohol abuse counseling and surveillance"}))
+
+Multiple select questions:
+
+Other questions:
+Age
+Sex
+--------------------------------------------------------------------------------
+ID = "GL.00037"
+Name = "Vision in Children Ages 6 Months to 5 Years: Screening"
+Link = "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/vision-in-children-ages-6-months-to-5-years-screening"
+
+Simple questions:
+Have children between 3 and 5
+
+Multiple select questions:
+
+Other questions:

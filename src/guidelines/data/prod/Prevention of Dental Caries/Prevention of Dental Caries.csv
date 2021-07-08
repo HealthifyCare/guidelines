@@ -1,0 +1,36 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
+1,Page,,,,,,,,,Page 1,,,,,,,,,
+2,MinimalTextBlock,Standard,1,,,,,,,Prevention of Dental Caries in Children From Birth Through Age 5 Years ,,,,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,[Have kids] AND progeny age <=5 years,,,,,,,,,
+4,Terminator,Flowchart Shapes,1,,,,,,,"[R.00020: topical fluoride varnish] Repeated -  Periodically, according to the schedule recommended by your care provider.",,,,,,,,,
+5,Decision,Flowchart Shapes,1,,,,,,,water supply deficient in fluoride,,,,,,,,,
+6,Decision,Flowchart Shapes,1,,,,,,,progeny age > 0.5 years,,,,,,,,,
+7,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
+8,Preparation,Flowchart Shapes,1,,,,,,,"[AR.00007: Title] ([Z29.3: Encounter for prophylactic fluoride administration] AND [R.00020: topical fluoride varnish]  Repeated -  Periodically, according to the schedule recommended by your care provider.)",,,,,,,,,
+9,Decision,Flowchart Shapes,1,,,,,,,primary tooth eruption,,,,,,,,,
+10,Decision,Flowchart Shapes,1,,,,,,,primary tooth eruption,,,,,,,,,
+11,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
+12,Terminator,Flowchart Shapes,1,,,,,,,[Z29.3: Encounter for prophylactic fluoride administration],,,,,,,,,
+13,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
+14,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
+15,Delay,Flowchart Shapes,1,,,,,,,Delay,,,,,,,,,
+16,Process,Flowchart Shapes,1,,,,,,,[Z41.8: Encounter for other procedures for purposes other than remedying health state],,,,,,,,,
+17,Table,Tables,1,,,,,,,Z29.3,Title: Fluoride Supplementation,OneLiner: ,Importance: Wellbeing,Type: Treatment,"Why: It is recommended that primary care clinicians
+prescribe oral fluoride supplementation starting at age 6 months for children whose water supply is deficient in fluoride.",What: Oral fluoride supplementation.,"ScreeningBenefits: There is adequate evidence that oral fluoride supplementation, also known as dietary fluoride supplementation, in children who have low levels of fluoride in their water and application of fluoride varnish to the primary teeth of all children can each provide moderate benefit in preventing dental caries.",ScreeningRisks:,"Description: Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years."
+18,Table,Tables,1,,,,,,,R.00020,Title: Fluoride Varnish,OneLiner: ,Importance: Wellbeing,Type: Treatment,"Why: It is recommended that primary care clinicians
+apply fluoride varnish to the primary teeth of all infants and children starting at the age of primary tooth eruption.","What: Fluoride varnish. The techniques for application are simple and easy to learn, and fluoride varnish does not require specialized equipment or personnel and can be applied quickly.",ScreeningBenefits: Studies found that fluoride varnish was associated with a decreased risk for dental caries after 2 years.,"ScreeningRisks: There is adequate evidence of a link between early childhood exposure to systemic fluoride and enamel fluorosis, a visible change in the appearance of the enamel due to altered mineralization. No studies specifically reported on the risk for fluorosis with fluoride varnish; however, compared with other topical fluoride interventions, systematic exposure to fluoride is low after varnish application. It is important to consider a child’s overall systemic exposure to fluoride from multiple sources (eg, water fluoridation, toothpaste, supplements, and/or varnish), but in the United States, enamel fluorosis presents as mild cosmetic changes in 0.99% of cases. ","Description: Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years."
+19,Table,Tables,1,,,,,,,AR.00007,Title: Dental Caries,OneLiner: These recommendations apply to children age 5 years and younger.,"Description: Oral fluoride supplementation prevents dental caries in children with inadequate water fluoridation. All children with erupted primary teeth can benefit from the periodic application of fluoride varnish, regardless of the levels of fluoride in their water.",,,,,,
+20,Line,,1,,,3,5,None,Arrow,Yes,,,,,,,,,
+21,Line,,1,,,16,13,None,Arrow,,,,,,,,,,
+22,Line,,1,,,9,16,None,Arrow,Yes,,,,,,,,,
+23,Line,,1,,,5,6,None,Arrow,Yes,,,,,,,,,
+24,Line,,1,,,7,8,None,Arrow,,,,,,,,,,
+25,Line,,1,,,5,9,None,Arrow,No,,,,,,,,,
+26,Line,,1,,,6,10,None,Arrow,Yes,,,,,,,,,
+27,Line,,1,,,10,7,None,Arrow,Yes,,,,,,,,,
+28,Line,,1,,,10,11,None,Arrow,No,,,,,,,,,
+29,Line,,1,,,11,12,None,Arrow,,,,,,,,,,
+30,Line,,1,,,13,4,None,Arrow,Text,,,,,,,,,
+31,Line,,1,,,6,14,None,Arrow,No,,,,,,,,,
+32,Line,,1,,,3,14,None,Arrow,No,,,,,,,,,
+33,Line,,1,,,9,15,None,Arrow,No,,,,,,,,,

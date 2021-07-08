@@ -32,9 +32,9 @@ module GuidelineUtils =
             let dataPath =
                 match sex with
                 | Male ->    
-                    DATADIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Male.csv"
+                    DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Male.csv"
                 | Female ->
-                    DATADIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Female.csv"
+                    DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Female.csv"
                 | _ -> failwith "User Sex does not match."
                     
             let childrenPercentiles = Frame.ReadCsv(dataPath).IndexRows<decimal>("Age (in months)")

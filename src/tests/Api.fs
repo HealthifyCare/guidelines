@@ -282,7 +282,7 @@ type JsonTests(output: ITestOutputHelper) =
         
         writeActual actualResult
         
-        let pathToFile = DATADIR + "TestRoadmapAPIcallResult.txt"
+        let pathToFile = DATA_DIR + "TestRoadmapAPIcallResult.txt"
         let readLines = linesFromFile pathToFile
         let expectedResult = readLines |> List.filter f
         

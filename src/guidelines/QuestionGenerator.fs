@@ -121,14 +121,7 @@ module QuestionGenerator =
                             BiometricRules = biometricRules
                             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         }
-        // Multiple Selection Rules: Returns the first questionStore generated using a selectionRule from the list.
-        | Manifold selectionRulesList ->
-            logger.debug("getNextQuestionStore()", [selectionRulesList], "Matched Manifold in Current Guideline")
-            selectionRulesList |> List.tryPick (getNextQuestionStore guidelineId user)
-        | Rejection ->
-            logger.debug("getNextQuestionStore()", [], "Finished Current Guideline with Rejection")
-            None
-        | RejectionWithGrade grade ->
+        | Rejection grade ->
             logger.debug("getNextQuestionStore()", [grade], "Finished Current Guideline with RejectionWithGrade")
             None
         | Delay  ->

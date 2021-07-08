@@ -1,0 +1,109 @@
+namespace Guidelines
+
+open System.IO
+
+module RoadmapGenerator =
+    
+    open System
+    open Types
+    open GuidelinesGlobal
+    open GeneratorsUtils
+    open Fleece.Newtonsoft
+    
+    type RoadmapGenerator(user: User) =
+               
+        member this.makeUserRecommendationForGuideline (guidelineInfo: GuidelineInfo) (guidelineRecommendation: GuidelineRecommendation) = 
+            match guidelineRecommendation with
+            | GuidelineRecommendation.SimpleRecommendation simpleRecommendation ->
+                GuidelineUserRecommendation.SimpleUserRecommendation  {
+                                            ScreeningId = guidelineInfo.ID
+                                            RecommendationId = simpleRecommendation.ID
+                                            Title = simpleRecommendation.Title
+                                            OneLiner = simpleRecommendation.OneLiner
+                                            Type = simpleRecommendation.Type
+                                            Importance = simpleRecommendation.Importance
+                                            Description = simpleRecommendation.Description
+                                            Why = simpleRecommendation.Why
+                                            What = simpleRecommendation.What
+                                            When = DateTime.Now
+                                            Where = { Longitude = -74.006058; Latitude = 40.712772 }
+                                            ScreeningRisks = simpleRecommendation.ScreeningRisks
+                                            ScreeningBenefits = simpleRecommendation.ScreeningBenefits
+                                            Grade = simpleRecommendation.Grade
+                                            Periodicity = simpleRecommendation.Periodicity
+                                        }
+                
+            | GuidelineRecommendation.ComposedRecommendation composedRecommendation -> 
+                GuidelineUserRecommendation.ComposedUserRecommendation {
+                                                ScreeningId = guidelineInfo.ID
+                                                RecommendationId = composedRecommendation.ID
+                                                Title = composedRecommendation.Title
+                                                OneLiner = composedRecommendation.OneLiner
+                                                Description = composedRecommendation.Description
+                                                Relation = composedRecommendation.Relation
+                                                RecommendationsList = composedRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
+                                            }
+                
+            | GuidelineRecommendation.NestedRecommendation nestedRecommendation -> 
+                GuidelineUserRecommendation.NestedUserRecommendation {
+                                                ScreeningId = guidelineInfo.ID
+                                                RecommendationId = nestedRecommendation.ID
+                                                Title = nestedRecommendation.Title
+                                                OneLiner = nestedRecommendation.OneLiner
+                                                Description = nestedRecommendation.Description
+                                                NestedRelations = nestedRecommendation.NestedRelations
+                                                RecommendationsList = nestedRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
+                                            }
+                
+            | GuidelineRecommendation.SequentialRecommendation sequentialRecommendation -> 
+                GuidelineUserRecommendation.SequentialUserRecommendation {
+                                                ScreeningId = guidelineInfo.ID
+                                                RecommendationId = sequentialRecommendation.ID
+                                                Title = sequentialRecommendation.Title
+                                                OneLiner = sequentialRecommendation.OneLiner
+                                                Description = sequentialRecommendation.Description
+                                                SequentialRelations = sequentialRecommendation.SequentialRelations
+                                                RecommendationsList = sequentialRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
+                                            }
+                
+            | _ -> failwith ("Invalid GuidelineRecommendation")
+
+        member this.makeUserRecommendationsForGuideline (guidelineInfo: GuidelineInfo) (validGuidelineRecommendations: GuidelineRecommendation list) =
+            
+            let userRecommendations = validGuidelineRecommendations |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)
+            
+            { GuidelineInfo = guidelineInfo
+              UserRecommendations = userRecommendations }
+                
+        member this.getValidRecommendationsForGuideline (selectionRules: SelectionRules) =
+            match selectionRules with
+            | Decision decision -> 
+                match compareLogicalRule user decision.LogicalRules with
+                | true -> this.getValidRecommendationsForGuideline decision.Branches.Yes
+                | false -> this.getValidRecommendationsForGuideline decision.Branches.No
+            | Rejection _ -> []
+            | Delay -> []
+            | GuidelineProposal r -> [r]                
+        
+        member this.retrieveAllGuidelinesRecommendations =
+            GUIDELINES_DATA
+            |> Seq.map (fun guidelineData -> {| GuidelineInfo = guidelineData.Info; ValidRecommendations = this.getValidRecommendationsForGuideline guidelineData.Guideline |}) 
+            |> Seq.map (fun guidelineAndRecommendations -> this.makeUserRecommendationsForGuideline guidelineAndRecommendations.GuidelineInfo guidelineAndRecommendations.ValidRecommendations)
+            |> Seq.toList
+
+        member this.makeOutputPath fileName =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + sprintf @"\..\guidelines\data\output\%s" fileName 
+            | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/output/%s" fileName          
+        member this.retrieveRoadmap =
+            let roadmap = {
+                UserId = user.Id
+                Status = user.RoadmapStatus
+                Recommendations = this.retrieveAllGuidelinesRecommendations
+            }
+            
+            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
+            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
+            roadmap
+            
+            

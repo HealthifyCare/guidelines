@@ -13,309 +13,497 @@ module Parser =
     open FileUtils
     open TypesUtils
     
-    let RecommendationImportanceDictionary = Dictionary<string, string>()
-    let recommendationImportanceCases = FSharpType.GetUnionCases typeof<RecommendationImportance>
-    
-    for case in recommendationImportanceCases do
-        RecommendationImportanceDictionary.Add(case.Name.ToLower(), case.Name)
+    type Parser(path:String) =
+        let RecommendationImportanceDictionary = Dictionary<string, string>()
+        let RECOMMENDATION_IMPORTANCE_CASES = FSharpType.GetUnionCases typeof<RecommendationImportance>
 
-
-    let parseComparator (s: string) =    
-        let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
-        let foundComparator = availableComparators |> List.tryFind(fun (comparatorSymbol, _) -> s.Contains comparatorSymbol)
-        match foundComparator with
-        | None -> None
-        | Some (comparatorSymbol, comparatorCaseIdentifier) -> 
-            let [|leftVariable; rightVariable|] = s.Split(comparatorSymbol)
-            let withLetters = rightVariable |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
-            let numValue, uom = 
-                match withLetters with
-                | true -> 
-                    let numPart = rightVariable |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
-                    let uomPart = rightVariable |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
-                    numPart |> Decimal.Parse, Some (trim uomPart)
-                | false -> rightVariable |> Decimal.Parse, None
-
-            match (trimlow leftVariable, numValue, uom) with
-            | "age", age, None -> Age(comparatorCaseIdentifier, Years age) |> Some
-            | "age", age, Some uom when uom.Contains("week") -> Age(comparatorCaseIdentifier, Weeks age) |> Some
-            | "age", age, Some uom when uom.Contains("month") -> Age(comparatorCaseIdentifier, Months age) |> Some
-            | "age", age, Some uom when uom.Contains("year") -> Age(comparatorCaseIdentifier, Years age) |> Some
-            | "bmi", score, None -> Score(BMI, comparatorCaseIdentifier, score) |> Some
-            | "ost score", score, None -> Score(OST, comparatorCaseIdentifier, score) |> Some
-            | "orai score", score, None -> Score(ORAI, comparatorCaseIdentifier, score) |> Some
-            | "osiris score", score, None -> Score(OSIRIS, comparatorCaseIdentifier, score) |> Some
-            | "score score", score, None -> Score(SCORE, comparatorCaseIdentifier, score) |> Some
-            | "frax", score, None -> Score(FRAX, comparatorCaseIdentifier, score) |> Some
-            | biometricTypeRaw, biometricValue, biometricUoM ->
-                let biometricType =
-                    match biometricTypeRaw with
-                    | "sbp" | "systolic blood pressure" -> BiometricType.SBP 
-                    | "dbp" -> BiometricType.DBP
-                    | "diastolic blood pressure" | "glycemia" -> BiometricType.DBP
-                    | other -> BiometricType.Specified (other.ToUpper()) 
-                
-                Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
-
-    let parseSex (s: string) =
-        match s |> trimlow |> fun x -> x.StartsWith "sex" with
-        | true when s.Contains(EQUAL_SIGN) ->
-            let sex = s.Split(EQUAL_SIGN).[1] |> trimlow
-            match sex with
-            | "m" -> Sex Male |> Some
-            | "f" -> Sex Female |> Some
-            | x -> Sex (Other x) |> Some
-        | _ -> None
-    
-    let parseMedicalCondition (s: string) =
-        // printfn "%A" s
-        match s with
-        | x when x.Contains(LEFT_BRACKET) && x.Contains(RIGHT_BRACKET) && x.Contains(ICD_DELIMITER) ->
-            let [|code; description|] = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
-            MedicalCondition (ICD {Code = code; Description = description |> trim}) |> Some
-        | x ->
-            let description = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "") |> trim
-            MedicalCondition (MedicalCondition.Other description) |> Some
-
-    let parseBiometricRule (s: string) =
-        let parsers = seq { parseComparator; parseSex; parseMedicalCondition }
-        parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
+        do
+            for case in RECOMMENDATION_IMPORTANCE_CASES do
+                RecommendationImportanceDictionary.Add(case.Name.ToLower(), case.Name)        
+        let ROWS = extractRows path
         
-    let skeletonParser (xs: GuidelineShapeDataProvider.Row list) =
-        let nodesNames = NODE_NAMES
-        let nodesMap =
-            xs
-            |> List.filter (fun x -> nodesNames |> List.exists (fun node -> node = (x.Name.Trim())))
-            |> List.map (fun x -> x.Id, x.Name.Trim() |> NodeType.FromString)
-            |> Map.ofList
-        let lines =
-            xs
-            |> List.filter (fun x -> x.Name.Trim() = LINE)
-            |> List.map (fun x -> x.``Line Source`` |> int, x.``Line Destination`` |> int, x.``Text Area 1``)    
-        let linesMap =
-            lines
-            |> List.groupBy (fun (s,d,branch) -> s)
+        let ROWS_MAP = ROWS |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList 
+        
+        let NODES =
+            ROWS
+            |> List.filter (fun row -> NODE_NAMES |> List.exists (fun nodeName -> nodeName = (row.Name.Trim())))
+            |> List.map (fun row -> row.Id, row.Name.Trim() |> NodeType.FromString)
             |> Map.ofList
         
-        let rec makeSkeleton (node: int) =
-            //printfn "Node %A" node
-            let makeMultipleSkeleton xs = 
-                match xs with
-                | [(_,d,_)] -> makeSkeleton d
-                | xs' -> xs' |> List.map (fun (_,d,_) -> makeSkeleton d) |> Multiple
+        let CONNECTIONS =
+            ROWS
+            |> List.filter (fun row -> row.Name.Trim() = LINE)
+            |> List.map (fun row -> row.``Line Source`` |> int, row.``Line Destination`` |> int, row.``Text Area 1``)
             
-            if not (linesMap.ContainsKey node)
-            then 
-                match nodesMap.[node] with
-                | NodeType.Delay -> Delay (NodeIndex node)
-                | NodeType.Terminator -> Terminator (NodeIndex node)
-                | x -> failwith ("Should not happen " + x.ToString())
+        let DESTINATIONS =
+            CONNECTIONS
+            |> List.groupBy (fun (source, destination, connectionText) -> source)
+            |> Map.ofList
             
-            else
-                let currentNode =
-                    linesMap.[node]
-                    |> List.sortByDescending (fun (_,_,z) -> z)
-                // printfn "%A -- %A" nodesMap.[node] currentNode
-                match currentNode with
-                | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Decision -> Decision(NodeIndex node, makeSkeleton d, makeSkeleton d')
-                | xs when nodesMap.[node] = NodeType.Decision -> 
-                    let (yes, no) = xs |> List.partition (fun (_, _, x) -> x = "Yes")
-                    let yesSkeleton = makeMultipleSkeleton yes
-                    let noSkeleton = makeMultipleSkeleton no
-                    Decision(NodeIndex node, yesSkeleton, noSkeleton)
-                | [(_,d,_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, makeSkeleton d)
-                | [(_,d,_)] when nodesMap.[node] = NodeType.Delay -> Delay (NodeIndex node)
-                | [(_,d,_);(_,d',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'])
-                | [(_,d,_);(_,d',_); (_,d'',_)] when nodesMap.[node] = NodeType.Process -> Process (NodeIndex node, Multiple [makeSkeleton d; makeSkeleton d'; makeSkeleton d''])
-        
-        let sources = lines |> List.map (fun (s, _, _) -> s) |> List.distinct
-        let destinations = lines |> List.map (fun (_,d,_) -> d) |> List.distinct
-        let origin = sources |> List.find (fun x -> destinations |> List.contains x |> not)
-        makeSkeleton origin
-
-
-    let decisionParser (tokens: Token list) =
-        let rec rulesAnd (xs: LogicalRules list) =
-            match xs with
-            | [] -> failwith "Empty is not valid option"
-            | [x] -> x
-            | [x; y] -> AND(x, y)
-            | _ -> All xs
+        let SOURCES =
+            CONNECTIONS
+            |> List.groupBy (fun (source, destination, connectionText) -> destination)
+            |> Map.ofList            
             
-        let rec rulesOr (xs: LogicalRules list) =
-            match xs with
-            | [] -> failwith "Empty is not valid option"
-            | [x] -> x
-            | [x; y] -> OR(x, y)
-            | _ -> Any xs
-        
-        let detokenize token =
-            match token with
-            | SimpleToken tkn -> tkn
-            | _ -> failwith ("not a simple token")
-        
-        let rec hfun (tokens: Token list) =
-            match tokens with
-            | SimpleToken tkn::[] -> Singlet(parseBiometricRule tkn)
-            | ComposedToken tokens'::[] -> hfun tokens'
-            | tkn::Empty::[] -> hfun [tkn]        
-            | tkn::SimpleToken "AND"::xs -> AND(hfun [tkn], hfun xs)
-            | tkn::SimpleToken "OR"::xs -> OR(hfun [tkn], hfun xs)
-            | SimpleToken "NOT"::tkn::[] -> Not(hfun [tkn])
-            | SimpleToken "NOT"::tkn::Empty::[] -> Not(hfun [tkn])
-            | SimpleToken "NOT"::tkn::SimpleToken "AND"::xs -> AND(hfun [SimpleToken "NOT"; tkn], hfun xs)
-            | SimpleToken "NOT"::tkn::SimpleToken "OR"::xs -> OR(hfun [SimpleToken "NOT"; tkn], hfun xs)
-            | SimpleToken "|MS|"::tkn::SimpleToken "~"::xs ->
-                let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty)
-                                   |> List.map detokenize
-                Any(List.collect (fun token -> [Singlet(parseBiometricRule token)]) orRemoved)
-            | SimpleToken "|SS|"::tkn::SimpleToken "~"::xs ->
-                let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty)
-                                   |> List.map detokenize
-                LogicalRules.Single(List.collect (fun token -> [Singlet(parseBiometricRule token)]) orRemoved)
-            | _ -> failwith ("Unmatched token: " + (tokens |> string))
+        let findRecommendationDestination initialSource =
+            let mutable isDestinationGradeOrInformation = true       
+            let mutable currentSource = initialSource
             
-        hfun tokens
-    
-    let parseGrade (s: string) =
-        match toTitleCase s with
-        | "Grade A Recommendation" -> GradeA |> Some
-        | "Grade B Recommendation" -> GradeB |> Some
-        | "Grade C Recommendation" -> GradeC |> Some
-        | "Grade I Recommendation" -> GradeI |> Some
-        | "Grade D Recommendation" -> GradeD |> Some
-        | _ -> None
-
-    let parseRecommendationDetails (path: String) (id: String) =
-        let rows = extractRows path
-        let noDetails = {|
-                        Title = ""
-                        OneLiner = ""
-                        Type = RecommendationType.NoType
-                        Importance = RecommendationImportance.NoImportance
-                        Description = ""
-                        Why = ""
-                        What = ""
-                        ScreeningRisks = ""
-                        ScreeningBenefits = ""
-                        |}
-                        
-        match id with
-        | "" -> noDetails
-        | code -> let detailsTable =
-                      rows |> List.filter (fun x -> x.Name.Trim() = TABLE && x.``Text Area 1``.Trim() = code)
-                  match detailsTable with
-                  | [] -> noDetails
-                  | table -> {|
-                             Title = table.Head.``Text Area 2``.Replace("Title:", "").Trim()
-                             OneLiner = table.Head.``Text Area 3``.Replace("OneLiner:", "").Trim()
-                             Type = RecommendationType.FromString(table.Head.``Text Area 5``.Replace("Type:", "").Trim())
-                             Importance = RecommendationImportance.FromString(RecommendationImportanceDictionary.[table.Head.``Text Area 4``.Replace("Importance:", "").Trim().Replace(" ", "").ToLower()])
-                             Description = table.Head.``Text Area 10``.Replace("Description:", "").Trim()
-                             Why = table.Head.``Text Area 6``.Replace("Why:", "").Trim()
-                             What = table.Head.``Text Area 7``.Replace("What:", "").Trim()
-                             ScreeningRisks = table.Head.``Text Area 8``.Replace("ScreeningBenefits:", "").Trim()
-                             ScreeningBenefits = table.Head.``Text Area 9``.Replace("ScreeningRisks:", "").Trim()
-                             |}
-    
-    let parseRecommendation (grade: Grade) (text: String) (periodicity: String) (path: String) =
-        let icd = parseICD text
+            while isDestinationGradeOrInformation do
+                let _, nextDestination, _ = DESTINATIONS.[currentSource].Head
+                match NODES.[nextDestination] with
+                | InformationNode | GradeNode ->
+                    currentSource <- nextDestination
+                | _ ->
+                    currentSource <- nextDestination
+                    isDestinationGradeOrInformation <- false
+            currentSource
             
-        let id =
+        let findRecommendationSource initialDestination =
+            let mutable isSourceGradeOrInformation = true       
+            let mutable currentDestination= initialDestination
+            
+            while isSourceGradeOrInformation do
+                let sourcesForDestination = SOURCES.[currentDestination]
+                let nonRelationConnections = sourcesForDestination |> List.filter ((function (_, _, connectionText) -> connectionText <> "OR" && connectionText <> "AND"))
+                let previousSource, _, _ = nonRelationConnections.Head 
+                match NODES.[previousSource] with
+                | InformationNode | GradeNode ->
+                    currentDestination <- previousSource
+                | _ ->
+                    currentDestination <- previousSource
+                    isSourceGradeOrInformation <- false
+            currentDestination            
+            
+        let extractRecommendationId text =
+            let icd = parseICD text
+            
             match icd with
             | Some x -> x.Code
             | _ -> if text.Contains(RECOMMENDATION_DELIMITER) then
                        let extracted = extractSegment text LEFT_BRACKET RIGHT_BRACKET
                        extracted.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(RECOMMENDATION_DELIMITER).[0].Trim()
                    else
-                       ""
+                       ""            
+        let extractRecommendationIdFromNode currentNodeId =
+            let getTokenValue (SimpleToken tokenValue) = tokenValue
+            
+            let currentNodeText = ROWS_MAP.[NodeIndex currentNodeId].``Text Area 1``
+            let currentNodeTextTokenized = currentNodeText.Trim() |> tokenize
+            currentNodeTextTokenized.Head |> getTokenValue |> extractRecommendationId            
         
-        let period =
-            match periodicity |> trimlow with
-            | "1-time screening" -> OneTime
-            | "periodical screening" -> Periodical
-            | "repeated" -> Repeated
-            | x when x.StartsWith "every" && x.EndsWith "years" -> 
-                let y = x.Replace("every", "").Replace("years", "") |> int
-                EveryXYears y
-            | x when x.StartsWith "every" && x.EndsWith "months" -> 
-                let y = x.Replace("every", "").Replace("months", "") |> int
-                EveryXMonths y
-            | _ -> Nothing
+        let NESTED_RELATIONS =
+            CONNECTIONS
+            |> List.filter (fun (_, _, connectionText) -> connectionText = "OR" || connectionText = "AND")
+            |> List.map (fun (source, destination, connectionText) ->
+                    match NODES.[destination] with
+                    | InformationNode ->
+                        {ParentId = extractRecommendationIdFromNode (findRecommendationSource destination) 
+                         FirstId = extractRecommendationIdFromNode source
+                         SecondId = extractRecommendationIdFromNode (findRecommendationDestination destination)
+                         Relation = RecommendationRelation.FromString connectionText}
+                    | _ ->
+                        {ParentId = extractRecommendationIdFromNode (findRecommendationSource destination)
+                         FirstId = extractRecommendationIdFromNode source
+                         SecondId = extractRecommendationIdFromNode destination
+                         Relation = RecommendationRelation.FromString connectionText}
+                )
+            |> List.distinct 
+            |> List.groupBy (fun relation -> relation.ParentId)
+            |> Map.ofList
+            
+        let numberCheck = System.Text.RegularExpressions.Regex("^[0-9]+$")
+            
+        let SEQUENTIAL_RELATIONS =
+            CONNECTIONS
+            |> List.filter (fun (_, _, connectionText) -> numberCheck.IsMatch connectionText)
+            |> List.map (fun (source, destination, connectionText) ->
+                    match NODES.[destination] with
+                    | InformationNode | GradeNode ->
+                        {ParentId = extractRecommendationIdFromNode source
+                         RecommendationId = extractRecommendationIdFromNode (findRecommendationDestination destination)
+                         Rank = connectionText |> int}                        
+                    | _ ->
+                        {ParentId = extractRecommendationIdFromNode source
+                         RecommendationId = extractRecommendationIdFromNode destination
+                         Rank = connectionText |> int}
+                )            
+            |> List.groupBy (fun relation -> relation.ParentId)
+            |> Map.ofList             
+                       
+        member this.parseComparator (s: string) =    
+            let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
+            let foundComparator = availableComparators |> List.tryFind(fun (comparatorSymbol, _) -> s.Contains comparatorSymbol)
+            match foundComparator with
+            | None -> None
+            | Some (comparatorSymbol, comparatorCaseIdentifier) -> 
+                let [|leftVariable; rightVariable|] = s.Split(comparatorSymbol)
+                let withLetters = rightVariable |> String.exists(fun c -> c |> Char.IsLetter || c = '%')
+                let numValue, uom = 
+                    match withLetters with
+                    | true -> 
+                        let numPart = rightVariable |> trim |> Seq.toList |> Seq.takeWhile (fun c -> not (c = ' ' || c |> Char.IsLetter || c = '%')) |> (fun chars -> String.Join("", chars))
+                        let uomPart = rightVariable |> trim |> Seq.toList |> Seq.skipWhile ((fun c -> Char.IsLetter c || c = '%') >> not) |> (fun chars -> String.Join("", chars))
+                        numPart |> Decimal.Parse, Some (trim uomPart)
+                    | false -> rightVariable |> Decimal.Parse, None
 
-        let details = parseRecommendationDetails path id
+                match (trimlow leftVariable, numValue, uom) with
+                | "age", age, None -> Age(comparatorCaseIdentifier, Years age) |> Some
+                | "age", age, Some uom when uom.Contains("week") -> Age(comparatorCaseIdentifier, Weeks age) |> Some
+                | "age", age, Some uom when uom.Contains("month") -> Age(comparatorCaseIdentifier, Months age) |> Some
+                | "age", age, Some uom when uom.Contains("year") -> Age(comparatorCaseIdentifier, Years age) |> Some
+                | "bmi", score, None -> Score(BMI, comparatorCaseIdentifier, score) |> Some
+                | "ost score", score, None -> Score(OST, comparatorCaseIdentifier, score) |> Some
+                | "orai score", score, None -> Score(ORAI, comparatorCaseIdentifier, score) |> Some
+                | "osiris score", score, None -> Score(OSIRIS, comparatorCaseIdentifier, score) |> Some
+                | "score score", score, None -> Score(SCORE, comparatorCaseIdentifier, score) |> Some
+                | "frax", score, None -> Score(FRAX, comparatorCaseIdentifier, score) |> Some
+                | biometricTypeRaw, biometricValue, biometricUoM ->
+                    let biometricType =
+                        match biometricTypeRaw with
+                        | "sbp" | "systolic blood pressure" -> BiometricType.SBP 
+                        | "dbp" -> BiometricType.DBP
+                        | "diastolic blood pressure" | "glycemia" -> BiometricType.DBP
+                        | other -> BiometricType.Specified (other.ToUpper()) 
+                    
+                    Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
+
+        member this.parseSex (s: string) =
+            match s |> trimlow |> fun x -> x.StartsWith "sex" with
+            | true when s.Contains(EQUAL_SIGN) ->
+                let sex = s.Split(EQUAL_SIGN).[1] |> trimlow
+                match sex with
+                | "m" -> Sex Male |> Some
+                | "f" -> Sex Female |> Some
+                | x -> Sex (Other x) |> Some
+            | _ -> None
         
-        {
-            ID = id
-            Title = details.Title
-            OneLiner = details.OneLiner
-            Type = details.Type
-            Importance = details.Importance
-            Description = details.Description
-            Why = details.Why
-            What = details.What
-            ScreeningRisks = details.ScreeningRisks
-            ScreeningBenefits = details.ScreeningBenefits
-            Grade = grade
-            Periodicity = period
-            ICD = icd
-        }
+        member this.parseMedicalCondition (s: string) =
+            match s with
+            | x when x.Contains(LEFT_BRACKET) && x.Contains(RIGHT_BRACKET) && x.Contains(ICD_DELIMITER) ->
+                let [|code; description|] = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
+                MedicalCondition (ICD {Code = code; Description = description |> trim}) |> Some
+            | x ->
+                let description = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "") |> trim
+                MedicalCondition (MedicalCondition.Other description) |> Some
 
-    let parseRawRecommendation (r: GuidelineRecommendation, path: String) =
-        let rec hfun (grade: Grade) (tokens: Token list)  =
+        member this.parseBiometricRule (s: string) =
+            let parsers = seq { this.parseComparator; this.parseSex; this.parseMedicalCondition }
+            parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
+             
+        member this.parseGuidelineSkeleton() =
+            let rec makeSkeleton (currentNodeId: int) (previousNodeId: int) =
+                
+                let currentNode = NODES.[currentNodeId]
+                
+                match currentNode with
+                | SingleRecommendationNode ->
+                    SimpleRecommendationShape (NodeIndex currentNodeId)
+                | AndRecommendationNode ->
+                    AndRecommendationShape (NodeIndex currentNodeId)
+                | OrRecommendationNode ->
+                    OrRecommendationShape (NodeIndex currentNodeId)
+                | DelayNode -> DelayShape (NodeIndex currentNodeId)
+                | RejectionNode -> RejectionShape (NodeIndex currentNodeId)
+                | DecisionNode | SequentialRecommendationNode | NestedRecommendationNode ->
+                    let currentNodeDestinations = DESTINATIONS.[currentNodeId] |> List.sortByDescending (fun (_, _, connectionText) -> connectionText)
+                    match currentNodeDestinations with
+                    | [(_, firstDestination, _); (_, secondDestination, _)] when currentNode = DecisionNode ->
+                        DecisionShape(NodeIndex currentNodeId, makeSkeleton firstDestination currentNodeId, makeSkeleton secondDestination currentNodeId)
+                    | currentDestinations when currentNode = SequentialRecommendationNode ->
+                        SequentialRecommendationShape(NodeIndex currentNodeId, currentDestinations |> List.map (fun (_, destination, _) -> makeSkeleton destination currentNodeId))
+                    | allCurrentDestinations when currentNode = NestedRecommendationNode ->
+                        NestedRecommendationShape(NodeIndex currentNodeId, allCurrentDestinations |> List.map (fun (_, destination, _) -> makeSkeleton destination currentNodeId))                    
+                    | invalidNode -> failwith ("Invalid Intermediary Node: " + invalidNode.ToString())
+                | InformationNode ->
+                    let (_, destination, _) = DESTINATIONS.[currentNodeId].Head
+                    makeSkeleton destination currentNodeId
+                | GradeNode ->
+                    let (_, destination, _) = DESTINATIONS.[currentNodeId].Head
+                    GradeShape (NodeIndex currentNodeId, makeSkeleton destination currentNodeId)
+                    
+            let connectionSources = CONNECTIONS |> List.map (fun (source, _, _) -> source) |> List.distinct
+            let connectionDestinations = CONNECTIONS |> List.map (fun (_, destination, _) -> destination) |> List.distinct
+            let originNode = connectionSources |> List.find (fun source -> connectionDestinations |> List.contains source |> not)
+            
+            printfn "Origin: %A" originNode 
+            
+            makeSkeleton originNode -1
+
+
+        member this.parseDecision (tokens: Token list) =
+            let detokenize token =
+                match token with
+                | SimpleToken tkn -> tkn
+                | _ -> failwith ("not a simple token")
+            
+            let rec hfun (tokens: Token list) =
+                match tokens with
+                | SimpleToken tkn::[] -> Singlet(this.parseBiometricRule tkn)
+                | ComposedToken tokens'::[] -> hfun tokens'
+                | tkn::Empty::[] -> hfun [tkn]        
+                | tkn::SimpleToken "AND"::xs -> AND(hfun [tkn], hfun xs)
+                | tkn::SimpleToken "OR"::xs -> OR(hfun [tkn], hfun xs)
+                | SimpleToken "NOT"::tkn::[] -> Not(hfun [tkn])
+                | SimpleToken "NOT"::tkn::Empty::[] -> Not(hfun [tkn])
+                | SimpleToken "NOT"::tkn::SimpleToken "AND"::xs -> AND(hfun [SimpleToken "NOT"; tkn], hfun xs)
+                | SimpleToken "NOT"::tkn::SimpleToken "OR"::xs -> OR(hfun [SimpleToken "NOT"; tkn], hfun xs)
+                | SimpleToken "|MS|"::tkn::SimpleToken "~"::xs ->
+                    let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty) |> List.map detokenize
+                    Any(List.collect (fun token -> [Singlet(this.parseBiometricRule token)]) orRemoved)
+                | SimpleToken "|SS|"::tkn::SimpleToken "~"::xs ->
+                    let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty) |> List.map detokenize
+                    LogicalRules.Single(List.collect (fun token -> [Singlet(this.parseBiometricRule token)]) orRemoved)
+                | _ -> failwith ("Unmatched token: " + (tokens |> string))
+                
+            hfun tokens
+        
+        member this.parseGrade (s: string) =
+            match s |> toTitleCase |> trim with
+            | "Grade A" -> GradeA
+            | "Grade B" -> GradeB
+            | "Grade C" -> GradeC
+            | "Grade D" -> GradeD
+            | "Grade I" -> GradeI
+            | "No Grade" -> NoGrade
+            | unmatchedGrade -> failwith ("Unmatched Grade: " + (unmatchedGrade |> string))
+
+        member this.parseSingleRecommendationDetails (id: String) =
+            let noDetails = {|
+                            Title = ""
+                            OneLiner = ""
+                            Type = RecommendationType.NoType
+                            Importance = RecommendationImportance.NoImportance
+                            Description = ""
+                            Why = ""
+                            What = ""
+                            ScreeningRisks = ""
+                            ScreeningBenefits = ""
+                            |}
+            
+            match id with
+            | "" -> noDetails
+            | code -> let detailsTable =
+                          ROWS |> List.filter (fun row -> row.Name.Trim() = TABLE && row.``Text Area 1``.Trim() = code)
+                      match detailsTable with
+                      | [] -> noDetails
+                      | table -> {|
+                                 Title = table.Head.``Text Area 2``.Replace("Title:", "").Trim()
+                                 OneLiner = table.Head.``Text Area 3``.Replace("OneLiner:", "").Trim()
+                                 Type = RecommendationType.FromString(table.Head.``Text Area 5``.Replace("Type:", "").Trim())
+                                 Importance = RecommendationImportance.FromString(RecommendationImportanceDictionary.[table.Head.``Text Area 4``.Replace("Importance:", "").Trim().Replace(" ", "").ToLower()])
+                                 Description = table.Head.``Text Area 10``.Replace("Description:", "").Trim()
+                                 Why = table.Head.``Text Area 6``.Replace("Why:", "").Trim()
+                                 What = table.Head.``Text Area 7``.Replace("What:", "").Trim()
+                                 ScreeningRisks = table.Head.``Text Area 8``.Replace("ScreeningBenefits:", "").Trim()
+                                 ScreeningBenefits = table.Head.``Text Area 9``.Replace("ScreeningRisks:", "").Trim()
+                                 |}
+                       
+        member this.parseSimpleRecommendationContent (text: String) (periodicity: String) (grade: Grade): SimpleRecommendation =
+            
+            let icd = parseICD text
+            
+            let id = extractRecommendationId text
+            
+            let period =
+                match periodicity |> trimlow with
+                | "1-time screening" -> OneTime
+                | x when x.StartsWith "repeated -" -> Repeated (firstLetterUpperCase (x.Replace("repeated -", "").Trim()))
+                | x when x.StartsWith "every" && x.EndsWith "years" -> 
+                    let y = x.Replace("every", "").Replace("years", "") |> int
+                    EveryXYears y
+                | x when x.StartsWith "every" && x.EndsWith "months" -> 
+                    let y = x.Replace("every", "").Replace("months", "") |> int
+                    EveryXMonths y
+                | _ -> Nothing
+
+            let details = this.parseSingleRecommendationDetails id
+            
+            {
+                ID = id
+                Title = details.Title
+                OneLiner = details.OneLiner
+                Type = details.Type
+                Importance = details.Importance
+                Description = details.Description
+                Why = details.Why
+                What = details.What
+                ScreeningRisks = details.ScreeningRisks
+                ScreeningBenefits = details.ScreeningBenefits
+                Grade = grade
+                Periodicity = period
+                ICD = icd
+            }
+        
+        member this.parseSimpleRecommendationTokens (tokens: Token list) (grade: Grade) =
             match tokens with
-            | SimpleToken tkn::[] -> parseRecommendation grade tkn "" path |> Recommendation
-            | SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "" path |> Recommendation
-            | SimpleToken "Repeated"::SimpleToken tkn::Empty::[] -> parseRecommendation grade tkn "Repeated"  path|> Recommendation
-            | SimpleToken "Repeated"::SimpleToken tkn::[] -> parseRecommendation grade tkn "Repeated" path |> Recommendation
-            | SimpleToken tkn::SimpleToken period::[] -> parseRecommendation grade tkn period path |> Recommendation
-            | SimpleToken tkn::SimpleToken period::Empty::[] -> parseRecommendation grade tkn period path |> Recommendation
-            | ComposedToken tkns::[] -> hfun grade tkns
-            | tkn::Empty::[] -> hfun grade [tkn]  
-            | tkn::SimpleToken "AND"::xs -> 
-                GuidelineRecommendation.Multiple [hfun grade [tkn]; hfun grade xs]
-            | tkn::SimpleToken period::SimpleToken "AND"::xs -> 
-                GuidelineRecommendation.Multiple [hfun grade [tkn; SimpleToken period]; hfun grade xs]
-            | tkn::SimpleToken "OR"::xs -> 
-                GuidelineRecommendation.Single [hfun grade [tkn]; hfun grade xs]
-            | tkn::SimpleToken period::SimpleToken "OR"::xs -> 
-                GuidelineRecommendation.Single [hfun grade [tkn; SimpleToken period]; hfun grade xs]
-            | _ -> failwith ("Unmatched token: " + (tokens |> string))
-        match r with
-        | Raw r -> hfun (r.Grade) (r.Text |> tokenize)
-        | _ -> r    
-    
-    let parseTerminator (grade: Grade option) (s: String) (path: String) = 
-        match grade, s.Trim() with
-        | None, s' when s'.ToLower() = "rejection" -> Rejection
-        | Some grade, s' when s'.ToLower() = "rejection" -> RejectionWithGrade grade
-        | None, text -> 
-            ((Raw({ Text = text; Grade = NoGrade }), path))
-            |> parseRawRecommendation
-            |> GuidelineProposal
-        | Some grade, text -> 
-            ((Raw({ Text = text; Grade = grade }), path)) 
-            |> parseRawRecommendation
-            |> GuidelineProposal
-    
-    let guidelineParser (path: String) =
-        // printf "%A" path
-        let rows = extractRows path
-        let dictMap = rows |> List.map (fun row -> NodeIndex row.Id, row) |> Map.ofList
-        let skeleton = skeletonParser rows
-        let rec internalParser (shape: ShapeData) =
-            match shape with
-            | Process(ni, Terminator(ni')) -> 
-                let grade = parseGrade dictMap.[ni].``Text Area 1``
-                parseTerminator grade dictMap.[ni'].``Text Area 1`` path
-            | Terminator(ni) -> parseTerminator (Some NoGrade) dictMap.[ni].``Text Area 1`` path
-            | Decision(ni, yes, no) -> 
-                let decision = dictMap.[ni].``Text Area 1`` |> tokenize |> decisionParser
-                SelectionRules.Decision( {| LogicalRules = decision; Branches = {| Yes = internalParser yes; No = internalParser no |} |})
-            | Process(_, rest) -> internalParser rest
-            | Multiple(xs) -> SelectionRules.Manifold(xs |> List.map internalParser)
-            | Delay(_) -> SelectionRules.Delay
-            | _ -> failwith ("Failed Shape: " + (shape |> string))
-        internalParser skeleton
-
+            | [SimpleToken tkn] 
+            | SimpleToken tkn::[ Empty ] ->
+                this.parseSimpleRecommendationContent tkn "" grade |> SimpleRecommendation
+            | SimpleToken tkn::[SimpleToken period]
+            | SimpleToken tkn::SimpleToken period::[Empty] ->
+                this.parseSimpleRecommendationContent tkn period grade |> SimpleRecommendation
+            | tkn::[Empty] -> this.parseSimpleRecommendationTokens [tkn] grade
+            | _ -> failwith ("Unmatched token in parseSimpleRecommendationTokens() : " + (tokens |> string))
         
+        member this.parseSimpleRecommendation (recommendationContent: String) (grade: Grade)=
+            this.parseSimpleRecommendationTokens (recommendationContent.Trim() |> tokenize) grade
+            
+        member this.parseNonSimpleRecommendationDetails (id: String) =
+            let noDetails = {|
+                            Title = ""
+                            OneLiner = ""
+                            Description = ""
+                            |}
+            
+            match id with
+            | "" -> noDetails
+            | code -> let detailsTable =
+                          ROWS |> List.filter (fun row -> row.Name.Trim() = TABLE && row.``Text Area 1``.Trim() = code)
+                      match detailsTable with
+                      | [] -> noDetails
+                      | table -> {|
+                                 Title = table.Head.``Text Area 2``.Replace("Title:", "").Trim()
+                                 OneLiner = table.Head.``Text Area 3``.Replace("OneLiner:", "").Trim()
+                                 Description = table.Head.``Text Area 4``.Replace("Description:", "").Trim()
+                                 |}
+                                 
+        member this.parseComposedRecommendationContent (text: String) (relation: RecommendationRelation) =
+            let id = extractRecommendationId text
+            let details = this.parseNonSimpleRecommendationDetails id
+            
+            {
+                ID = id
+                Title = details.Title
+                OneLiner = details.OneLiner
+                Description = details.Description
+                Relation = relation
+                RecommendationsList = []
+            }
+            
+        member this.parseComposedRecommendationTokens (tokens: Token list) (relation: RecommendationRelation) (grade: Grade) =
+            match tokens with
+            | SimpleToken tkn::ComposedToken tkns::[Empty] ->
+                let composedRecommendationPartial = this.parseComposedRecommendationContent tkn relation
+                let recommendationsList = this.parseComposedRecommendationTokens tkns relation grade
+                let composedRecommendationComplete = { composedRecommendationPartial with RecommendationsList = recommendationsList }
+                [ComposedRecommendation composedRecommendationComplete]
+            | SimpleToken tkn::SimpleToken period::SimpleToken relationTkn::afterTokens when relationTkn = relation.ToString()  ->
+                let previousTokens = [SimpleToken tkn; SimpleToken period]
+                let currentRecommendation = this.parseSimpleRecommendationTokens previousTokens grade
+                [currentRecommendation] @ this.parseComposedRecommendationTokens afterTokens relation grade
+            | SimpleToken tkn::SimpleToken relationTkn::afterTokens when relationTkn = relation.ToString() ->
+                let previousTokens = [SimpleToken tkn;]
+                let currentRecommendation = this.parseSimpleRecommendationTokens previousTokens grade
+                [currentRecommendation] @ this.parseComposedRecommendationTokens afterTokens relation grade
+            | SimpleToken tkn::SimpleToken period::[Empty] ->
+                let previousTokens = [SimpleToken tkn; SimpleToken period]
+                [this.parseSimpleRecommendationTokens previousTokens grade]
+            | SimpleToken tkn::[Empty] ->
+                let previousTokens = [SimpleToken tkn]
+                [this.parseSimpleRecommendationTokens previousTokens grade]                
+            | _ -> failwith ("Unmatched token: " + (tokens |> string))                
+                
+        member this.parseComposedRecommendation (recommendationContent: String) (relation: RecommendationRelation) (grade: Grade) =
+            let guidelineRecommendation = this.parseComposedRecommendationTokens (recommendationContent.Trim() |> tokenize) relation grade
+            guidelineRecommendation.Head
+            
+            
+        member this.parseNestedRecommendationContent (text: String) =
+            let id = extractRecommendationId text
+            let details = this.parseNonSimpleRecommendationDetails id
+            
+            {
+                ID = id
+                Title = details.Title
+                OneLiner = details.OneLiner
+                Description = details.Description
+                NestedRelations = []
+                RecommendationsList = []
+            }        
+            
+        member this.parseSequentialRecommendationContent (text: String) =
+            let id = extractRecommendationId text
+            let details = this.parseNonSimpleRecommendationDetails id
+            
+            {
+                ID = id
+                Title = details.Title
+                OneLiner = details.OneLiner
+                Description = details.Description
+                SequentialRelations = []
+                RecommendationsList = []
+            }
+            
+        member this.parseNestedRecommendation nodeIndex destinationShapes =
+            let currentNodeRow = ROWS_MAP.[nodeIndex]
+            let nestedRecommendationPartial = this.parseNestedRecommendationContent currentNodeRow.``Text Area 1``
+            
+            let recommendations = destinationShapes |> List.map (function destinationShape -> this.parseRecommendations destinationShape)
+            let recommendationsId = recommendations |>
+                                        List.map (function r -> match r with
+                                                                | SimpleRecommendation r  -> r.ID | ComposedRecommendation r -> r.ID | SequentialRecommendation r -> r.ID | NestedRecommendation r -> r.ID)
+            
+            let nestedRelations = NESTED_RELATIONS.[nestedRecommendationPartial.ID] |> List.filter (function relation -> recommendationsId |> List.contains relation.FirstId)            
+            
+            {nestedRecommendationPartial with NestedRelations = nestedRelations; RecommendationsList = recommendations}
+            
+        member this.parseSequentialRecommendation nodeIndex destinationShapes=
+            let currentNodeRow = ROWS_MAP.[nodeIndex]
+            let sequentialRecommendationPartial = this.parseSequentialRecommendationContent currentNodeRow.``Text Area 1``
+            let recommendations = destinationShapes |> List.map (function destinationShape -> this.parseRecommendations destinationShape)
+            
+            {sequentialRecommendationPartial with SequentialRelations = SEQUENTIAL_RELATIONS.[sequentialRecommendationPartial.ID]; RecommendationsList = recommendations}
+            
+        member this.parseRecommendations (shape: ShapeData) =
+            match shape with
+            | SimpleRecommendationShape(nodeIndex) ->
+                this.parseSimpleRecommendation ROWS_MAP.[nodeIndex].``Text Area 1`` NoGrade
+            | OrRecommendationShape(nodeIndex) ->
+                this.parseComposedRecommendation ROWS_MAP.[nodeIndex].``Text Area 1`` RecommendationRelation.OR NoGrade
+            | AndRecommendationShape(nodeIndex) ->                
+                this.parseComposedRecommendation ROWS_MAP.[nodeIndex].``Text Area 1`` RecommendationRelation.AND NoGrade
+            | NestedRecommendationShape(nodeIndex, destinationShapes) ->
+                NestedRecommendation (this.parseNestedRecommendation nodeIndex destinationShapes)
+            | SequentialRecommendationShape(nodeIndex, destinationShapes) ->
+                SequentialRecommendation (this.parseSequentialRecommendation nodeIndex destinationShapes)
+            | GradeShape(gradeNodeIndex, SimpleRecommendationShape(recommendationNodeIndex)) ->
+                let grade = this.parseGrade ROWS_MAP.[gradeNodeIndex].``Text Area 1``
+                this.parseSimpleRecommendation ROWS_MAP.[recommendationNodeIndex].``Text Area 1`` grade
+            | GradeShape(gradeNodeIndex, OrRecommendationShape(recommendationNodeIndex)) ->
+                let grade = this.parseGrade ROWS_MAP.[gradeNodeIndex].``Text Area 1``
+                this.parseComposedRecommendation ROWS_MAP.[recommendationNodeIndex].``Text Area 1`` RecommendationRelation.OR grade
+            | GradeShape(gradeNodeIndex, AndRecommendationShape(recommendationNodeIndex)) ->
+                let grade = this.parseGrade ROWS_MAP.[gradeNodeIndex].``Text Area 1``
+                this.parseComposedRecommendation ROWS_MAP.[recommendationNodeIndex].``Text Area 1`` RecommendationRelation.AND grade              
+            | _ -> failwith ("Unmatched Shape in parseRecommendations(): " + (shape |> string))  
+            
+        member this.parseGuideline() =
+            let guidelineSkeleton = this.parseGuidelineSkeleton()
+            
+            let rec parseSelectionRules (shape: ShapeData) =
+                match shape with
+                | SimpleRecommendationShape _
+                | OrRecommendationShape _
+                | AndRecommendationShape _ 
+                | NestedRecommendationShape _
+                | SequentialRecommendationShape _
+                | GradeShape (_, SimpleRecommendationShape _)
+                | GradeShape (_, OrRecommendationShape _)
+                | GradeShape (_, AndRecommendationShape _)
+                | GradeShape (_, NestedRecommendationShape _)
+                | GradeShape (_, SequentialRecommendationShape _) ->
+                    GuidelineProposal (this.parseRecommendations(shape))
+                | GradeShape(gradeNodeIndex, RejectionShape _) ->
+                    let grade = this.parseGrade ROWS_MAP.[gradeNodeIndex].``Text Area 1``
+                    Rejection grade
+                | RejectionShape _ ->
+                    Rejection NoGrade
+                | DecisionShape(nodeIndex, yesBranch, noBranch) -> 
+                    let decision = ROWS_MAP.[nodeIndex].``Text Area 1`` |> tokenize |> this.parseDecision
+                    SelectionRules.Decision( { LogicalRules = decision; Branches = { Yes = parseSelectionRules yesBranch; No = parseSelectionRules noBranch } })
+                | DelayShape _ -> SelectionRules.Delay
+                | _ -> failwith ("Unmatched Shape in parseSelectionRules() : " + (shape |> string))  
+                
+            
+            parseSelectionRules guidelineSkeleton                                                                                                                                                                             

@@ -8,6 +8,7 @@
     </PropertyGroup>
     <ItemGroup>
         <Compile Include="BaseConverters.fs" />
+        <Compile Include="NewGuidelines.fs" />
         <Compile Include="QuestionConverters.fs" />
         <Compile Include="UserConverters.fs" />
         <Compile Include="FirestoreIntegration.fs" />
@@ -15,13 +16,13 @@
         <Compile Include="TypesUtils.fs" />
         <Compile Include="GuidelineUtils.fs" />
         <Compile Include="Types.fs" />
-        <Compile Include="Parser.fs" />
+<!--        <Compile Include="Parser.fs" />-->
         <Compile Include="GeneratorsUtils.fs" />
-        <Compile Include="QuestionGenerator.fs" />
+<!--        <Compile Include="QuestionGenerator.fs" />-->
         <Compile Include="MultipleQuestionContent.fs" />
         <Compile Include="SingleQuestionContent.fs" />
-        <Compile Include="RecommendationGenerator.fs" />
-        <Compile Include="GuidelinesEncoding.fs" />
+<!--        <Compile Include="RoadmapGenerator.fs" />-->
+<!--        <Compile Include="GuidelinesEncoding.fs" />-->
         <Compile Include="Tokenizer.fs" />
         <Compile Include="Json.fs" />
         <Compile Include="Api.fs" />

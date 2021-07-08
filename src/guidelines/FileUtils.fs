@@ -3,16 +3,18 @@ namespace Guidelines
 [<AutoOpen>]
 module FileUtils =
     open System.IO
-    open System
 
     [<Literal>]
-    let DATADIR = __SOURCE_DIRECTORY__ + @"/data/"
+    let DATA_DIR = __SOURCE_DIRECTORY__ + @"/data/prod/"
+    
+    [<Literal>]
+    let TEMPLATE_DIR = __SOURCE_DIRECTORY__ + @"/data/test/Guideline Template/"
 
     [<Literal>]
-    let GuidelineTemplatePath = DATADIR + "Guideline Template - Schema.csv"
+    let GuidelineTemplatePath = TEMPLATE_DIR + "Guideline Template.csv"
 
     [<Literal>]
-    let GuidelineMetaPath = DATADIR + "Guideline Template - Meta.json"
+    let GuidelineMetaPath = TEMPLATE_DIR + "Guideline Template.json"
 
     type GuidelineMetaDataProvider = FSharp.Data.JsonProvider<GuidelineMetaPath>
 

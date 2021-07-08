@@ -6,11 +6,11 @@ module GuidelinesGlobal =
     open Logger
 
     let logger = Logger.Logger("GuidelinesGlobal")
-    let filePaths = DATADIR |> loadPaths
+    let filePaths = DATA_DIR |> loadPaths
     
     let GUIDELINES = 
         filePaths
-        |> Array.map (fun x -> guidelineParser x.GuidelinePath)
+        |> Array.map (fun x -> Parser(x.GuidelinePath).parseGuideline())
 
     // printf "%A" GUIDELINES
     
@@ -28,32 +28,28 @@ module GuidelinesGlobal =
 
         filePaths |> Array.map (fun x -> x.MetaInfoPath |> genInfo)        
 
-    let rec extractRec (sr: SelectionRules) =
+    let rec extractRecommendations (sr: SelectionRules) =
         let rec hfun sr =
             match sr with
             | GuidelineProposal r -> [r]
-            | Rejection -> []
+            | Rejection _ -> []
             | Delay -> []
-            | RejectionWithGrade _ -> []
             | Decision decision -> (hfun decision.Branches.Yes) @ (hfun decision.Branches.No)
-            | Manifold xs -> xs |> List.collect hfun
 
         sr |> hfun     
 
     let RECOMMENDATIONS = 
         GUIDELINES 
         |> Array.toList
-        |> List.collect extractRec
+        |> List.collect extractRecommendations
 
     let rec extractLogicalRules (sr: SelectionRules) =
         let rec hfun sr =
             match sr with
             | GuidelineProposal r -> []
-            | Rejection -> []
+            | Rejection _ -> []
             | Delay -> []
-            | RejectionWithGrade _ -> []
             | Decision decision -> [decision.LogicalRules] @ (hfun decision.Branches.Yes) @ (hfun decision.Branches.No)
-            | Manifold xs -> xs |> List.collect hfun
         
         sr |> hfun
     
@@ -86,7 +82,7 @@ module GuidelinesGlobal =
         |> List.collect extractMedicalConditions
     
     [<Literal>]
-    let QuestionsTemplate = DATADIR + "Questions Formulation - Single Select.tsv"
+    let QuestionsTemplate = DATA_DIR + "Questions Formulation - Single Select.tsv"
     type QuestionsData = FSharp.Data.CsvProvider<QuestionsTemplate, "\t">
     let questionsMap = 
         QuestionsData.GetSample()
@@ -105,20 +101,20 @@ module GuidelinesGlobal =
         let makeGuidelineData (sr: SelectionRules) (info: GuidelineInfo) = {
             Info = info
             Guideline = sr
-            PotentialRecommendations = sr |> extractRec
+            PotentialRecommendations = sr |> extractRecommendations
         }
         
         Array.map2 makeGuidelineData GUIDELINES GUIDELINES_INFO    
 
     [<Literal>]
-    let MultiSelectQuestionsTemplatePath = DATADIR + "Questions Formulation - MultiSelect - Backend.tsv"
+    let MultiSelectQuestionsTemplatePath = DATA_DIR + "Questions Formulation - MultiSelect - Backend.tsv"
     type MultiSelectQuestionShapeDataProvider = FSharp.Data.CsvProvider<MultiSelectQuestionsTemplatePath,"\t">
     let extractMSQRows (path: string) =
         let rows = MultiSelectQuestionShapeDataProvider.Load path |> fun x -> x.Rows
         rows |> Seq.toArray
         
-    let MultiSelectQuestions_Frontend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Frontend.tsv")
-    let MultiSelectQuestions_Backend = extractMSQRows (DATADIR + "Questions Formulation - MultiSelect - Backend.tsv")
+    let MultiSelectQuestions_Frontend = extractMSQRows (DATA_DIR + "Questions Formulation - MultiSelect - Frontend.tsv")
+    let MultiSelectQuestions_Backend = extractMSQRows (DATA_DIR + "Questions Formulation - MultiSelect - Backend.tsv")
     
     let getIndexAndQuestionOptions(biometricRules: BiometricRules list) =  
         

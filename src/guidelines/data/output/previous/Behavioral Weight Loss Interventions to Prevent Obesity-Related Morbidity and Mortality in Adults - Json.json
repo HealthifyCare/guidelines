@@ -1,0 +1,414 @@
+"{
+  "Decision": {
+    "LogicalRules": {
+      "Singlet": {
+        "Age": [
+          ">",
+          "18 Years"
+        ]
+      }
+    },
+    "Branches": {
+      "Yes": {
+        "Decision": {
+          "LogicalRules": {
+            "AND": [
+              {
+                "Singlet": {
+                  "Score": [
+                    "BMI",
+                    ">=",
+                    18.5
+                  ]
+                }
+              },
+              {
+                "Singlet": {
+                  "Score": [
+                    "BMI",
+                    "<",
+                    25.0
+                  ]
+                }
+              }
+            ]
+          },
+          "Branches": {
+            "Yes": {
+              "Decision": {
+                "LogicalRules": {
+                  "OR": [
+                    {
+                      "Singlet": {
+                        "MedicalCondition": {
+                          "ICD": {
+                            "Code": "I10",
+                            "Description": "Essential (primary) hypertension"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "Singlet": {
+                        "MedicalCondition": {
+                          "ICD": {
+                            "Code": "E78.5",
+                            "Description": "Hyperlipidemia, unspecified"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Branches": {
+                  "Yes": {
+                    "GuidelineProposal": {
+                      "SimpleRecommendation": {
+                        "Id": "R.00019",
+                        "Title": "",
+                        "OneLiner": "",
+                        "Type": "Behavior",
+                        "Importance": "WellBeing",
+                        "Description": "",
+                        "Why": "some text GR.00026",
+                        "What": "Dietary counseling and surveillance",
+                        "ScreeningRisks": "",
+                        "ScreeningBenefits": "",
+                        "Grade": "No Grade",
+                        "Periodicity": "NA"
+                      }
+                    }
+                  },
+                  "No": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "OR": [
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "R73",
+                                  "Description": "Elevated blood glucose level"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "E08-E13",
+                                  "Description": "Diabetes mellitus"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "GuidelineProposal": {
+                            "ComposedRecommendation": {
+                              "Id": "AR.00002",
+                              "Title": "AR2",
+                              "OneLiner": "One Liner.",
+                              "Description": "Description.",
+                              "Relation": "AND",
+                              "RecommendationsList": [
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.3",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Dietary counseling and surveillance",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "No Grade",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.3",
+                                      "Description": "Dietary counseling and surveillance"
+                                    }
+                                  }
+                                },
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.82",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Exercise counseling",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "No Grade",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.82",
+                                      "Description": "Exercise counseling"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "No": {
+                          "GuidelineProposal": {
+                            "SimpleRecommendation": {
+                              "Id": "R.00019",
+                              "Title": "",
+                              "OneLiner": "",
+                              "Type": "Behavior",
+                              "Importance": "WellBeing",
+                              "Description": "",
+                              "Why": "some text GR.00026",
+                              "What": "Dietary counseling and surveillance",
+                              "ScreeningRisks": "",
+                              "ScreeningBenefits": "",
+                              "Grade": "No Grade",
+                              "Periodicity": "NA"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "No": {
+              "Decision": {
+                "LogicalRules": {
+                  "AND": [
+                    {
+                      "Singlet": {
+                        "Score": [
+                          "BMI",
+                          ">=",
+                          25.0
+                        ]
+                      }
+                    },
+                    {
+                      "Singlet": {
+                        "Score": [
+                          "BMI",
+                          "<",
+                          30.0
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "Branches": {
+                  "Yes": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "Any": [
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "I10",
+                                  "Description": "Essential (primary) hypertension"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "E78.5",
+                                  "Description": "Hyperlipidemia, unspecified"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "R73",
+                                  "Description": "Elevated blood glucose level"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "E08-E13",
+                                  "Description": "Diabetes mellitus"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "GuidelineProposal": {
+                            "ComposedRecommendation": {
+                              "Id": "AR.00001",
+                              "Title": "AR1",
+                              "OneLiner": "One Liner.",
+                              "Description": "Description.",
+                              "Relation": "AND",
+                              "RecommendationsList": [
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.3",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Dietary counseling and surveillance",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "No Grade",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.3",
+                                      "Description": "Dietary counseling and surveillance"
+                                    }
+                                  }
+                                },
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.82",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Exercise counseling",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "No Grade",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.82",
+                                      "Description": "Exercise counseling"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "No": {
+                          "GuidelineProposal": {
+                            "SimpleRecommendation": {
+                              "Id": "R.00019",
+                              "Title": "",
+                              "OneLiner": "",
+                              "Type": "Behavior",
+                              "Importance": "WellBeing",
+                              "Description": "",
+                              "Why": "some text GR.00026",
+                              "What": "Dietary counseling and surveillance",
+                              "ScreeningRisks": "",
+                              "ScreeningBenefits": "",
+                              "Grade": "No Grade",
+                              "Periodicity": "NA"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "No": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "Singlet": {
+                          "Score": [
+                            "BMI",
+                            ">=",
+                            30.0
+                          ]
+                        }
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "GuidelineProposal": {
+                            "ComposedRecommendation": {
+                              "Id": "AR.00003",
+                              "Title": "AR3",
+                              "OneLiner": "One Liner.",
+                              "Description": "Description.",
+                              "Relation": "AND",
+                              "RecommendationsList": [
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.3",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Dietary counseling and surveillance",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "Grade B",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.3",
+                                      "Description": "Dietary counseling and surveillance"
+                                    }
+                                  }
+                                },
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "Z71.82",
+                                    "Title": "",
+                                    "OneLiner": "",
+                                    "Type": "Behavior",
+                                    "Importance": "WellBeing",
+                                    "Description": "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years.",
+                                    "Why": "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels.",
+                                    "What": "Exercise counseling",
+                                    "ScreeningRisks": "",
+                                    "ScreeningBenefits": "",
+                                    "Grade": "Grade B",
+                                    "Periodicity": "NA",
+                                    "ICD": {
+                                      "Code": "Z71.82",
+                                      "Description": "Exercise counseling"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "No": {
+                          "Rejection": "No Grade"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "No": {
+        "Rejection": "No Grade"
+      }
+    }
+  }
+}"

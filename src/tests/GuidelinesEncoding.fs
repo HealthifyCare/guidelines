@@ -1,22 +1,22 @@
-module Tests.GuidelinesEncoding
+  module Tests.GuidelinesEncoding
 
-open System.Net.Http.Headers
-open Xunit
-open Xunit.Abstractions
+  open System.Net.Http.Headers
+  open Xunit
+  open Xunit.Abstractions
 
-open Guidelines
-open Types
-open Parser
+  open Guidelines
+  open Types
+  open Parser
 
-[<Trait("Category", "UnitTest")>]        
-type GuidelinesEncodingTests(output: ITestOutputHelper) =
-    let writeActual path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Actual Encoding: \n %A \n" path guideline)
-    let writeExpected path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Expected Encoding: \n %A \n" path guideline)
+  [<Trait("Category", "UnitTest")>]        
+  type GuidelinesEncodingTests(output: ITestOutputHelper) =
+      let writeActual path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Actual Encoding: \n %A \n" path guideline)
+      let writeExpected path guideline = output.WriteLine (sprintf "Testing Guideline: %s \n Expected Encoding: \n %A \n" path guideline)
     
-    let writeObject object = output.WriteLine (sprintf "%A" object)
+      let writeObject object = output.WriteLine (sprintf "%A" object)
     
-    let guidelinesLoader index =
-        (DATADIR |> loadPaths).[index].GuidelinePath
+      let guidelinesLoader index =
+          (DATADIR |> loadPaths).[index].GuidelinePath
         
     [<Fact>]
     let ``Testing - Lung Cancer Screening`` () =

@@ -1,0 +1,76 @@
+parsedSkeleton DecisionShape
+  (NodeIndex 4,
+   DecisionShape
+     (NodeIndex 136,
+      DecisionShape
+        (NodeIndex 5,
+         DecisionShape
+           (NodeIndex 6,
+            DecisionShape
+              (NodeIndex 8,
+               DecisionShape
+                 (NodeIndex 9,
+                  DecisionShape
+                    (NodeIndex 10,
+                     DecisionShape
+                       (NodeIndex 11,
+                        DecisionShape
+                          (NodeIndex 98,
+                           DecisionShape
+                             (NodeIndex 59,
+                              DecisionShape
+                                (NodeIndex 60,
+                                 DecisionShape
+                                   (NodeIndex 61,
+                                    SequentialRecommendationShape
+                                      (NodeIndex 62,
+                                       [SimpleRecommendationShape (NodeIndex 67);
+                                        AndRecommendationShape (NodeIndex 66);
+                                        GradeShape
+                                          (NodeIndex 143,
+                                           OrRecommendationShape (NodeIndex 65));
+                                        SimpleRecommendationShape (NodeIndex 64);
+                                        GradeShape
+                                          (NodeIndex 144,
+                                           SimpleRecommendationShape
+                                             (NodeIndex 63))]),
+                                    SequentialRecommendationShape
+                                      (NodeIndex 41,
+                                       [NestedRecommendationShape
+                                          (NodeIndex 80,
+                                           [SimpleRecommendationShape
+                                              (NodeIndex 81);
+                                            NestedRecommendationShape
+                                              (NodeIndex 82,
+                                               [AndRecommendationShape
+                                                  (NodeIndex 83);
+                                                GradeShape
+                                                  (NodeIndex 147,
+                                                   OrRecommendationShape
+                                                     (NodeIndex 84))])]);
+                                        OrRecommendationShape (NodeIndex 44);
+                                        OrRecommendationShape (NodeIndex 43);
+                                        GradeShape
+                                          (NodeIndex 146,
+                                           AndRecommendationShape (NodeIndex 42))])),
+                                 SequentialRecommendationShape
+                                   (NodeIndex 37,
+                                    [AndRecommendationShape (NodeIndex 39);
+                                     AndRecommendationShape (NodeIndex 40);
+                                     OrRecommendationShape (NodeIndex 38)])),
+                              SequentialRecommendationShape
+                                (NodeIndex 12,
+                                 [AndRecommendationShape (NodeIndex 14);
+                                  OrRecommendationShape (NodeIndex 13)])),
+                           NestedRecommendationShape
+                             (NodeIndex 99,
+                              [SimpleRecommendationShape (NodeIndex 100);
+                               NestedRecommendationShape
+                                 (NodeIndex 101,
+                                  [SimpleRecommendationShape (NodeIndex 131);
+                                   SimpleRecommendationShape (NodeIndex 102);
+                                   GradeShape
+                                     (NodeIndex 142,
+                                      OrRecommendationShape (NodeIndex 103))]);
+                               GradeShape
+     

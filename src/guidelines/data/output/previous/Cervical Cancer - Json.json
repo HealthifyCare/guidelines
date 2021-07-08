@@ -1,0 +1,297 @@
+"{
+  "Decision": {
+    "LogicalRules": {
+      "Singlet": {
+        "Sex": "Female"
+      }
+    },
+    "Branches": {
+      "Yes": {
+        "Decision": {
+          "LogicalRules": {
+            "Singlet": {
+              "MedicalCondition": {
+                "ICD": {
+                  "Code": "Z90.710",
+                  "Description": "Acquired absence of both cervix and uterus"
+                }
+              }
+            }
+          },
+          "Branches": {
+            "Yes": {
+              "Rejection": "Grade D"
+            },
+            "No": {
+              "Decision": {
+                "LogicalRules": {
+                  "AND": [
+                    {
+                      "Singlet": {
+                        "Age": [
+                          ">=",
+                          "21 Years"
+                        ]
+                      }
+                    },
+                    {
+                      "Singlet": {
+                        "Age": [
+                          "<=",
+                          "29 Years"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "Branches": {
+                  "Yes": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "OR": [
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "ICD": {
+                                  "Code": "D84.9",
+                                  "Description": "Immunodeficiency, unspecified"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "MedicalCondition": {
+                                "Other": "Diethylstilbestrol treatment"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "GuidelineProposal": {
+                            "SimpleRecommendation": {
+                              "Id": "R.00008",
+                              "Title": "Cervical Cancer",
+                              "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                              "Type": "Screening",
+                              "Importance": "LifeSaving",
+                              "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                              "Why": "In cases when women had an in utero exposure to diethylstilbestrol or have a compromised immune system, it is recommended to see the doctor for a personalized intervention.",
+                              "What": "Check with the doctor for an individualized recommendation.",
+                              "ScreeningRisks": "Finding early cell changes on the cervix that might become cervical cancer, or certain types of human papillomavirus (HPV) means that you can be monitored and treated to prevent cervical cancer.",
+                              "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                              "Grade": "No Grade",
+                              "Periodicity": "NA"
+                            }
+                          }
+                        },
+                        "No": {
+                          "GuidelineProposal": {
+                            "SimpleRecommendation": {
+                              "Id": "R.00043",
+                              "Title": "Cervical Cancer",
+                              "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                              "Type": "Screening",
+                              "Importance": "LifeSaving",
+                              "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                              "Why": "This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who\nhave been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.",
+                              "What": "Cervical cytology, also known as Pap test/smear. During the Pap test, the doctor will use a plastic or metal instrument, called a speculum, to widen your vagina. This helps the doctor examine the vagina and the cervix, and collect a few cells and mucus from the cervix and the area around it. The cells are sent to a laboratory to be checked to see if they look normal.",
+                              "ScreeningRisks": "The Pap test (or Pap smear) looks for precancers, cell changes on the cervix that might become cervical cancer if they are not treated appropriately. Finding these changes early means that you can be monitored and treated so they do not get a chance to turn into cervical cancer.",
+                              "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                              "Grade": "Grade A",
+                              "Periodicity": "Every 3 Years"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "No": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "AND": [
+                          {
+                            "Singlet": {
+                              "Age": [
+                                ">=",
+                                "30 Years"
+                              ]
+                            }
+                          },
+                          {
+                            "Singlet": {
+                              "Age": [
+                                "<=",
+                                "65 Years"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "Decision": {
+                            "LogicalRules": {
+                              "OR": [
+                                {
+                                  "Singlet": {
+                                    "MedicalCondition": {
+                                      "ICD": {
+                                        "Code": "D84.9",
+                                        "Description": "Immunodeficiency, unspecified"
+                                      }
+                                    }
+                                  }
+                                },
+                                {
+                                  "Singlet": {
+                                    "MedicalCondition": {
+                                      "Other": "Diethylstilbestrol treatment"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Branches": {
+                              "Yes": {
+                                "GuidelineProposal": {
+                                  "SimpleRecommendation": {
+                                    "Id": "R.00008",
+                                    "Title": "Cervical Cancer",
+                                    "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                                    "Type": "Screening",
+                                    "Importance": "LifeSaving",
+                                    "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                                    "Why": "In cases when women had an in utero exposure to diethylstilbestrol or have a compromised immune system, it is recommended to see the doctor for a personalized intervention.",
+                                    "What": "Check with the doctor for an individualized recommendation.",
+                                    "ScreeningRisks": "Finding early cell changes on the cervix that might become cervical cancer, or certain types of human papillomavirus (HPV) means that you can be monitored and treated to prevent cervical cancer.",
+                                    "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                                    "Grade": "No Grade",
+                                    "Periodicity": "NA"
+                                  }
+                                }
+                              },
+                              "No": {
+                                "GuidelineProposal": {
+                                  "NestedRecommendation": {
+                                    "Id": "NR.00001",
+                                    "Title": "NR1",
+                                    "OneLiner": "One Liner.",
+                                    "Description": "Description.",
+                                    "NestedRelations": [
+                                      {
+                                        "ParentId": "NR.00001",
+                                        "FirstId": "R.00043",
+                                        "SecondId": "R.00044",
+                                        "Relation": "OR"
+                                      },
+                                      {
+                                        "ParentId": "NR.00001",
+                                        "FirstId": "R.00044",
+                                        "SecondId": "AR.00004",
+                                        "Relation": "OR"
+                                      }
+                                    ],
+                                    "RecommendationsList": [
+                                      {
+                                        "SimpleRecommendation": {
+                                          "Id": "R.00043",
+                                          "Title": "Cervical Cancer",
+                                          "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                                          "Type": "Screening",
+                                          "Importance": "LifeSaving",
+                                          "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                                          "Why": "This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who\nhave been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.",
+                                          "What": "Cervical cytology, also known as Pap test/smear. During the Pap test, the doctor will use a plastic or metal instrument, called a speculum, to widen your vagina. This helps the doctor examine the vagina and the cervix, and collect a few cells and mucus from the cervix and the area around it. The cells are sent to a laboratory to be checked to see if they look normal.",
+                                          "ScreeningRisks": "The Pap test (or Pap smear) looks for precancers, cell changes on the cervix that might become cervical cancer if they are not treated appropriately. Finding these changes early means that you can be monitored and treated so they do not get a chance to turn into cervical cancer.",
+                                          "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                                          "Grade": "Grade A",
+                                          "Periodicity": "Every 3 Years"
+                                        }
+                                      },
+                                      {
+                                        "SimpleRecommendation": {
+                                          "Id": "R.00044",
+                                          "Title": "Cervical Cancer",
+                                          "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                                          "Type": "Screening",
+                                          "Importance": "LifeSaving",
+                                          "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                                          "Why": "This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who\nhave been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.",
+                                          "What": "Primary HPV testing. If your result is normal, your doctor may tell you that you can wait five years until your next screening test.",
+                                          "ScreeningRisks": "Cervical screening checks a sample of cells from your cervix for certain types of human papillomavirus (HPV).\nThese types of HPV can cause abnormal changes to the cells in your cervix and are called \"high risk\" types of HPV.\nIf these types of HPV are found during screening (an HPV positive result), the sample of cells is then checked for abnormal changes. If abnormal cells are not treated, they may turn into cervical cancer.",
+                                          "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                                          "Grade": "Grade A",
+                                          "Periodicity": "Every 5 Years"
+                                        }
+                                      },
+                                      {
+                                        "ComposedRecommendation": {
+                                          "Id": "AR.00004",
+                                          "Title": "AR4",
+                                          "OneLiner": "One Liner.",
+                                          "Description": "Description.",
+                                          "Relation": "AND",
+                                          "RecommendationsList": [
+                                            {
+                                              "SimpleRecommendation": {
+                                                "Id": "R.00044",
+                                                "Title": "Cervical Cancer",
+                                                "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                                                "Type": "Screening",
+                                                "Importance": "LifeSaving",
+                                                "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                                                "Why": "This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who\nhave been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.",
+                                                "What": "Primary HPV testing. If your result is normal, your doctor may tell you that you can wait five years until your next screening test.",
+                                                "ScreeningRisks": "Cervical screening checks a sample of cells from your cervix for certain types of human papillomavirus (HPV).\nThese types of HPV can cause abnormal changes to the cells in your cervix and are called \"high risk\" types of HPV.\nIf these types of HPV are found during screening (an HPV positive result), the sample of cells is then checked for abnormal changes. If abnormal cells are not treated, they may turn into cervical cancer.",
+                                                "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                                                "Grade": "Grade A",
+                                                "Periodicity": "Every 5 Years"
+                                              }
+                                            },
+                                            {
+                                              "SimpleRecommendation": {
+                                                "Id": "R.00043",
+                                                "Title": "Cervical Cancer",
+                                                "OneLiner": "Cervical screening is one of the best ways to protect yourself from cervical cancer.",
+                                                "Type": "Screening",
+                                                "Importance": "LifeSaving",
+                                                "Description": "Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina).\u2028Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.\u2028Cancer of the cervix often has no symptoms in its early stages.\nIf you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.\nAbnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out.",
+                                                "Why": "This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who\nhave been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.",
+                                                "What": "Cervical cytology, also known as Pap test/smear. During the Pap test, the doctor will use a plastic or metal instrument, called a speculum, to widen your vagina. This helps the doctor examine the vagina and the cervix, and collect a few cells and mucus from the cervix and the area around it. The cells are sent to a laboratory to be checked to see if they look normal.",
+                                                "ScreeningRisks": "The Pap test (or Pap smear) looks for precancers, cell changes on the cervix that might become cervical cancer if they are not treated appropriately. Finding these changes early means that you can be monitored and treated so they do not get a chance to turn into cervical cancer.",
+                                                "ScreeningBenefits": "You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:\ntreating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.",
+                                                "Grade": "Grade A",
+                                                "Periodicity": "Every 5 Years"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "No": {
+                          "Rejection": "Grade D"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "No": {
+        "Rejection": "No Grade"
+      }
+    }
+  }
+}"

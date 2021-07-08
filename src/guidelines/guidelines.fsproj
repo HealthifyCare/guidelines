@@ -24,7 +24,7 @@
     <Compile Include="RandomEntityGenerator.fs" />
     <Compile Include="GeneratorsUtils.fs" />
     <Compile Include="UserUpdater.fs" />
-    <Compile Include="RecommendationGenerator.fs" />
+    <Compile Include="RoadmapGenerator.fs" />
     <Compile Include="MultipleQuestionContent.fs" />
     <Compile Include="SingleQuestionContent.fs" />
     <Compile Include="QuestionGenerator.fs" />

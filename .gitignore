@@ -375,3 +375,4 @@ FodyWeavers.xsd
 /src/guidelines/.idea/.idea.guidelines.dir/.idea/misc.xml
 /src/guidelines/.idea/.idea.guidelines.dir/riderModule.iml
 /src/guidelines/.idea/.idea.guidelines.dir/.idea/vcs.xml
+/src/guidelines/data/output/current/*

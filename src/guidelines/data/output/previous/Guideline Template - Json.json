@@ -1,0 +1,1495 @@
+actualParsedGuidelineJSON "{
+  "Decision": {
+    "LogicalRules": {
+      "Singlet": {
+        "Sex": "Female"
+      }
+    },
+    "Branches": {
+      "Yes": {
+        "Decision": {
+          "LogicalRules": {
+            "Singlet": {
+              "Sex": "Male"
+            }
+          },
+          "Branches": {
+            "Yes": {
+              "Decision": {
+                "LogicalRules": {
+                  "Singlet": {
+                    "Age": [
+                      "<",
+                      "80 Years"
+                    ]
+                  }
+                },
+                "Branches": {
+                  "Yes": {
+                    "Decision": {
+                      "LogicalRules": {
+                        "Singlet": {
+                          "MedicalCondition": {
+                            "ICD": {
+                              "Code": "MDT1.0",
+                              "Description": "MD1"
+                            }
+                          }
+                        }
+                      },
+                      "Branches": {
+                        "Yes": {
+                          "Decision": {
+                            "LogicalRules": {
+                              "Singlet": {
+                                "MedicalCondition": {
+                                  "ICD": {
+                                    "Code": "MDT2.0",
+                                    "Description": "MD2"
+                                  }
+                                }
+                              }
+                            },
+                            "Branches": {
+                              "Yes": {
+                                "Decision": {
+                                  "LogicalRules": {
+                                    "Singlet": {
+                                      "MedicalCondition": {
+                                        "ICD": {
+                                          "Code": "MDT3.0",
+                                          "Description": "MD3"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "Branches": {
+                                    "Yes": {
+                                      "Decision": {
+                                        "LogicalRules": {
+                                          "Singlet": {
+                                            "MedicalCondition": {
+                                              "ICD": {
+                                                "Code": "MDT4.0",
+                                                "Description": "MD4"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "Branches": {
+                                          "Yes": {
+                                            "Decision": {
+                                              "LogicalRules": {
+                                                "Singlet": {
+                                                  "MedicalCondition": {
+                                                    "ICD": {
+                                                      "Code": "MDT5.0",
+                                                      "Description": "MD5"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "Branches": {
+                                                "Yes": {
+                                                  "Decision": {
+                                                    "LogicalRules": {
+                                                      "Singlet": {
+                                                        "MedicalCondition": {
+                                                          "ICD": {
+                                                            "Code": "MDT6.0",
+                                                            "Description": "MD6"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "Branches": {
+                                                      "Yes": {
+                                                        "Decision": {
+                                                          "LogicalRules": {
+                                                            "Singlet": {
+                                                              "MedicalCondition": {
+                                                                "ICD": {
+                                                                  "Code": "MDT7.0",
+                                                                  "Description": "MD7"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "Branches": {
+                                                            "Yes": {
+                                                              "Decision": {
+                                                                "LogicalRules": {
+                                                                  "Singlet": {
+                                                                    "MedicalCondition": {
+                                                                      "ICD": {
+                                                                        "Code": "MDT8.0",
+                                                                        "Description": "MD8"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "Branches": {
+                                                                  "Yes": {
+                                                                    "Decision": {
+                                                                      "LogicalRules": {
+                                                                        "Singlet": {
+                                                                          "MedicalCondition": {
+                                                                            "ICD": {
+                                                                              "Code": "MDT9.0",
+                                                                              "Description": "MD9"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "Branches": {
+                                                                        "Yes": {
+                                                                          "GuidelineProposal": {
+                                                                            "SequentialRecommendation": {
+                                                                              "Id": "SR.00004",
+                                                                              "Title": "SR4",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Description": "Description.",
+                                                                              "SequentialRelations": [
+                                                                                {
+                                                                                  "ParentId": "SR.00004",
+                                                                                  "RecommendationId": "R.00042",
+                                                                                  "Rank": 1
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00004",
+                                                                                  "RecommendationId": "R.00043",
+                                                                                  "Rank": 2
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00004",
+                                                                                  "RecommendationId": "OR.00009",
+                                                                                  "Rank": 3
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00004",
+                                                                                  "RecommendationId": "AR.00009",
+                                                                                  "Rank": 4
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00004",
+                                                                                  "RecommendationId": "R.00048",
+                                                                                  "Rank": 5
+                                                                                }
+                                                                              ],
+                                                                              "RecommendationsList": [
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00048",
+                                                                                    "Title": "R48",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "NA"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "ComposedRecommendation": {
+                                                                                    "Id": "AR.00009",
+                                                                                    "Title": "AR9",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "Relation": "AND",
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00046",
+                                                                                          "Title": "R46",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00047",
+                                                                                          "Title": "R47",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "ComposedRecommendation": {
+                                                                                    "Id": "OR.00009",
+                                                                                    "Title": "OR9",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "Relation": "OR",
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00044",
+                                                                                          "Title": "R44",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "Grade B",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00045",
+                                                                                          "Title": "R45",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "Grade B",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00043",
+                                                                                    "Title": "R43",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "NA"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00042",
+                                                                                    "Title": "R42",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "Grade A",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "No": {
+                                                                          "GuidelineProposal": {
+                                                                            "SequentialRecommendation": {
+                                                                              "Id": "SR.00003",
+                                                                              "Title": "SR3",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Description": "Description.",
+                                                                              "SequentialRelations": [
+                                                                                {
+                                                                                  "ParentId": "SR.00003",
+                                                                                  "RecommendationId": "AR.00007",
+                                                                                  "Rank": 1
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00003",
+                                                                                  "RecommendationId": "OR.00006",
+                                                                                  "Rank": 2
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00003",
+                                                                                  "RecommendationId": "OR.00007",
+                                                                                  "Rank": 3
+                                                                                },
+                                                                                {
+                                                                                  "ParentId": "SR.00003",
+                                                                                  "RecommendationId": "CR.00005",
+                                                                                  "Rank": 4
+                                                                                }
+                                                                              ],
+                                                                              "RecommendationsList": [
+                                                                                {
+                                                                                  "NestedRecommendation": {
+                                                                                    "Id": "CR.00005",
+                                                                                    "Title": "CR5",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "NestedRelations": [
+                                                                                      {
+                                                                                        "ParentId": "CR.00005",
+                                                                                        "FirstId": "R.00036",
+                                                                                        "SecondId": "CR.00006",
+                                                                                        "Relation": "OR"
+                                                                                      }
+                                                                                    ],
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00036",
+                                                                                          "Title": "R36",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 3 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "NestedRecommendation": {
+                                                                                          "Id": "CR.00006",
+                                                                                          "Title": "CR6",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Description": "Description.",
+                                                                                          "NestedRelations": [
+                                                                                            {
+                                                                                              "ParentId": "CR.00006",
+                                                                                              "FirstId": "AR.00008",
+                                                                                              "SecondId": "OR.00008",
+                                                                                              "Relation": "OR"
+                                                                                            }
+                                                                                          ],
+                                                                                          "RecommendationsList": [
+                                                                                            {
+                                                                                              "ComposedRecommendation": {
+                                                                                                "Id": "AR.00008",
+                                                                                                "Title": "AR8",
+                                                                                                "OneLiner": "One Liner.",
+                                                                                                "Description": "Description.",
+                                                                                                "Relation": "AND",
+                                                                                                "RecommendationsList": [
+                                                                                                  {
+                                                                                                    "SimpleRecommendation": {
+                                                                                                      "Id": "R.00037",
+                                                                                                      "Title": "R37",
+                                                                                                      "OneLiner": "One Liner.",
+                                                                                                      "Type": "Screening",
+                                                                                                      "Importance": "LifeSaving",
+                                                                                                      "Description": "Description.",
+                                                                                                      "Why": "Why.",
+                                                                                                      "What": "What.",
+                                                                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                                                                      "Grade": "No Grade",
+                                                                                                      "Periodicity": "Every 3 Years"
+                                                                                                    }
+                                                                                                  },
+                                                                                                  {
+                                                                                                    "SimpleRecommendation": {
+                                                                                                      "Id": "R.00038",
+                                                                                                      "Title": "R38",
+                                                                                                      "OneLiner": "One Liner.",
+                                                                                                      "Type": "Screening",
+                                                                                                      "Importance": "LifeSaving",
+                                                                                                      "Description": "Description.",
+                                                                                                      "Why": "Why.",
+                                                                                                      "What": "What.",
+                                                                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                                                                      "Grade": "No Grade",
+                                                                                                      "Periodicity": "Every 5 Years"
+                                                                                                    }
+                                                                                                  },
+                                                                                                  {
+                                                                                                    "SimpleRecommendation": {
+                                                                                                      "Id": "R.00039",
+                                                                                                      "Title": "R39",
+                                                                                                      "OneLiner": "One Liner.",
+                                                                                                      "Type": "Screening",
+                                                                                                      "Importance": "LifeSaving",
+                                                                                                      "Description": "Description.",
+                                                                                                      "Why": "Why.",
+                                                                                                      "What": "What.",
+                                                                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                                                                      "Grade": "No Grade",
+                                                                                                      "Periodicity": "NA"
+                                                                                                    }
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            },
+                                                                                            {
+                                                                                              "ComposedRecommendation": {
+                                                                                                "Id": "OR.00008",
+                                                                                                "Title": "OR8",
+                                                                                                "OneLiner": "One Liner.",
+                                                                                                "Description": "Description.",
+                                                                                                "Relation": "OR",
+                                                                                                "RecommendationsList": [
+                                                                                                  {
+                                                                                                    "SimpleRecommendation": {
+                                                                                                      "Id": "R.000040",
+                                                                                                      "Title": "",
+                                                                                                      "OneLiner": "",
+                                                                                                      "Type": "NoType",
+                                                                                                      "Importance": "",
+                                                                                                      "Description": "",
+                                                                                                      "Why": "",
+                                                                                                      "What": "",
+                                                                                                      "ScreeningRisks": "",
+                                                                                                      "ScreeningBenefits": "",
+                                                                                                      "Grade": "Grade A",
+                                                                                                      "Periodicity": "Every 3 Years"
+                                                                                                    }
+                                                                                                  },
+                                                                                                  {
+                                                                                                    "SimpleRecommendation": {
+                                                                                                      "Id": "R.00041",
+                                                                                                      "Title": "R41",
+                                                                                                      "OneLiner": "One Liner.",
+                                                                                                      "Type": "Screening",
+                                                                                                      "Importance": "LifeSaving",
+                                                                                                      "Description": "Description.",
+                                                                                                      "Why": "Why.",
+                                                                                                      "What": "What.",
+                                                                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                                                                      "Grade": "Grade A",
+                                                                                                      "Periodicity": "NA"
+                                                                                                    }
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            }
+                                                                                          ]
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "ComposedRecommendation": {
+                                                                                    "Id": "OR.00007",
+                                                                                    "Title": "OR7",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "Relation": "OR",
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00034",
+                                                                                          "Title": "R34",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00035",
+                                                                                          "Title": "R35",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "ComposedRecommendation": {
+                                                                                    "Id": "OR.00006",
+                                                                                    "Title": "OR6",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "Relation": "OR",
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00032",
+                                                                                          "Title": "R32",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00033",
+                                                                                          "Title": "R33",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "No Grade",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "ComposedRecommendation": {
+                                                                                    "Id": "AR.00007",
+                                                                                    "Title": "AR7",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Description": "Description.",
+                                                                                    "Relation": "AND",
+                                                                                    "RecommendationsList": [
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00030",
+                                                                                          "Title": "R30",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "Grade A",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      },
+                                                                                      {
+                                                                                        "SimpleRecommendation": {
+                                                                                          "Id": "R.00031",
+                                                                                          "Title": "R31",
+                                                                                          "OneLiner": "One Liner.",
+                                                                                          "Type": "Screening",
+                                                                                          "Importance": "LifeSaving",
+                                                                                          "Description": "Description.",
+                                                                                          "Why": "Why.",
+                                                                                          "What": "What.",
+                                                                                          "ScreeningRisks": "ScreeningBenefits.",
+                                                                                          "ScreeningBenefits": "ScreeningRisks.",
+                                                                                          "Grade": "Grade A",
+                                                                                          "Periodicity": "Every 1 Years"
+                                                                                        }
+                                                                                      }
+                                                                                    ]
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "No": {
+                                                                    "GuidelineProposal": {
+                                                                      "SequentialRecommendation": {
+                                                                        "Id": "SR.00002",
+                                                                        "Title": "SR2",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Description": "Description.",
+                                                                        "SequentialRelations": [
+                                                                          {
+                                                                            "ParentId": "SR.00002",
+                                                                            "RecommendationId": "OR.00005",
+                                                                            "Rank": 1
+                                                                          },
+                                                                          {
+                                                                            "ParentId": "SR.00002",
+                                                                            "RecommendationId": "AR.00006",
+                                                                            "Rank": 3
+                                                                          },
+                                                                          {
+                                                                            "ParentId": "SR.00002",
+                                                                            "RecommendationId": "AR.00005",
+                                                                            "Rank": 2
+                                                                          }
+                                                                        ],
+                                                                        "RecommendationsList": [
+                                                                          {
+                                                                            "ComposedRecommendation": {
+                                                                              "Id": "AR.00006",
+                                                                              "Title": "AR6",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Description": "Description.",
+                                                                              "Relation": "AND",
+                                                                              "RecommendationsList": [
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00028",
+                                                                                    "Title": "R28",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00029",
+                                                                                    "Title": "R29",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "ComposedRecommendation": {
+                                                                              "Id": "AR.00005",
+                                                                              "Title": "AR5",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Description": "Description.",
+                                                                              "Relation": "AND",
+                                                                              "RecommendationsList": [
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00026",
+                                                                                    "Title": "R26",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00027",
+                                                                                    "Title": "R27",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "ComposedRecommendation": {
+                                                                              "Id": "OR.00005",
+                                                                              "Title": "OR5",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Description": "Description.",
+                                                                              "Relation": "OR",
+                                                                              "RecommendationsList": [
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00024",
+                                                                                    "Title": "R24",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                },
+                                                                                {
+                                                                                  "SimpleRecommendation": {
+                                                                                    "Id": "R.00025",
+                                                                                    "Title": "R25",
+                                                                                    "OneLiner": "One Liner.",
+                                                                                    "Type": "Screening",
+                                                                                    "Importance": "LifeSaving",
+                                                                                    "Description": "Description.",
+                                                                                    "Why": "Why.",
+                                                                                    "What": "What.",
+                                                                                    "ScreeningRisks": "ScreeningBenefits.",
+                                                                                    "ScreeningBenefits": "ScreeningRisks.",
+                                                                                    "Grade": "No Grade",
+                                                                                    "Periodicity": "Every 1 Years"
+                                                                                  }
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            },
+                                                            "No": {
+                                                              "GuidelineProposal": {
+                                                                "SequentialRecommendation": {
+                                                                  "Id": "SR.00001",
+                                                                  "Title": "SR1",
+                                                                  "OneLiner": "One Liner.",
+                                                                  "Description": "Description.",
+                                                                  "SequentialRelations": [
+                                                                    {
+                                                                      "ParentId": "SR.00001",
+                                                                      "RecommendationId": "OR.00004",
+                                                                      "Rank": 1
+                                                                    },
+                                                                    {
+                                                                      "ParentId": "SR.00001",
+                                                                      "RecommendationId": "AR.00004",
+                                                                      "Rank": 2
+                                                                    }
+                                                                  ],
+                                                                  "RecommendationsList": [
+                                                                    {
+                                                                      "ComposedRecommendation": {
+                                                                        "Id": "AR.00004",
+                                                                        "Title": "AR4",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Description": "Description.",
+                                                                        "Relation": "AND",
+                                                                        "RecommendationsList": [
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00022",
+                                                                              "Title": "R22",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "No Grade",
+                                                                              "Periodicity": "Every 1 Years"
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00023",
+                                                                              "Title": "R23",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "No Grade",
+                                                                              "Periodicity": "Every 1 Years"
+                                                                            }
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "ComposedRecommendation": {
+                                                                        "Id": "OR.00004",
+                                                                        "Title": "OR4",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Description": "Description.",
+                                                                        "Relation": "OR",
+                                                                        "RecommendationsList": [
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00020",
+                                                                              "Title": "R20",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "No Grade",
+                                                                              "Periodicity": "Every 1 Years"
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00021",
+                                                                              "Title": "R21",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "No Grade",
+                                                                              "Periodicity": "Every 1 Years"
+                                                                            }
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "No": {
+                                                        "GuidelineProposal": {
+                                                          "NestedRecommendation": {
+                                                            "Id": "CR.00006",
+                                                            "Title": "CR6",
+                                                            "OneLiner": "One Liner.",
+                                                            "Description": "Description.",
+                                                            "NestedRelations": [
+                                                              {
+                                                                "ParentId": "CR.00006",
+                                                                "FirstId": "R.00009",
+                                                                "SecondId": "CR.00002",
+                                                                "Relation": "OR"
+                                                              },
+                                                              {
+                                                                "ParentId": "CR.00006",
+                                                                "FirstId": "CR.00002",
+                                                                "SecondId": "R.00099",
+                                                                "Relation": "OR"
+                                                              }
+                                                            ],
+                                                            "RecommendationsList": [
+                                                              {
+                                                                "SimpleRecommendation": {
+                                                                  "Id": "R.00009",
+                                                                  "Title": "R9",
+                                                                  "OneLiner": "One Liner.",
+                                                                  "Type": "Screening",
+                                                                  "Importance": "LifeSaving",
+                                                                  "Description": "Description.",
+                                                                  "Why": "Why.",
+                                                                  "What": "What.",
+                                                                  "ScreeningRisks": "ScreeningBenefits.",
+                                                                  "ScreeningBenefits": "ScreeningRisks.",
+                                                                  "Grade": "No Grade",
+                                                                  "Periodicity": "Every 3 Years"
+                                                                }
+                                                              },
+                                                              {
+                                                                "NestedRecommendation": {
+                                                                  "Id": "CR.00002",
+                                                                  "Title": "CR2",
+                                                                  "OneLiner": "One Liner.",
+                                                                  "Description": "Description.",
+                                                                  "NestedRelations": [
+                                                                    {
+                                                                      "ParentId": "CR.00002",
+                                                                      "FirstId": "R.00009",
+                                                                      "SecondId": "OR.00002",
+                                                                      "Relation": "AND"
+                                                                    }
+                                                                  ],
+                                                                  "RecommendationsList": [
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00099",
+                                                                        "Title": "",
+                                                                        "OneLiner": "",
+                                                                        "Type": "NoType",
+                                                                        "Importance": "",
+                                                                        "Description": "",
+                                                                        "Why": "",
+                                                                        "What": "",
+                                                                        "ScreeningRisks": "",
+                                                                        "ScreeningBenefits": "",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "Every 3 Years"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00009",
+                                                                        "Title": "R9",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "Every 3 Years"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "ComposedRecommendation": {
+                                                                        "Id": "OR.00002",
+                                                                        "Title": "OR2",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Description": "Description.",
+                                                                        "Relation": "OR",
+                                                                        "RecommendationsList": [
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00010",
+                                                                              "Title": "R10",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "Grade I",
+                                                                              "Periodicity": "Every 5 Years"
+                                                                            }
+                                                                          },
+                                                                          {
+                                                                            "SimpleRecommendation": {
+                                                                              "Id": "R.00011",
+                                                                              "Title": "R11",
+                                                                              "OneLiner": "One Liner.",
+                                                                              "Type": "Screening",
+                                                                              "Importance": "LifeSaving",
+                                                                              "Description": "Description.",
+                                                                              "Why": "Why.",
+                                                                              "What": "What.",
+                                                                              "ScreeningRisks": "ScreeningBenefits.",
+                                                                              "ScreeningBenefits": "ScreeningRisks.",
+                                                                              "Grade": "Grade I",
+                                                                              "Periodicity": "NA"
+                                                                            }
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              {
+                                                                "SimpleRecommendation": {
+                                                                  "Id": "R.00099",
+                                                                  "Title": "",
+                                                                  "OneLiner": "",
+                                                                  "Type": "NoType",
+                                                                  "Importance": "",
+                                                                  "Description": "",
+                                                                  "Why": "",
+                                                                  "What": "",
+                                                                  "ScreeningRisks": "",
+                                                                  "ScreeningBenefits": "",
+                                                                  "Grade": "Grade A",
+                                                                  "Periodicity": "Every 3 Years"
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "No": {
+                                                  "GuidelineProposal": {
+                                                    "NestedRecommendation": {
+                                                      "Id": "CR.00003",
+                                                      "Title": "CR3",
+                                                      "OneLiner": "One Liner.",
+                                                      "Description": "Description.",
+                                                      "NestedRelations": [
+                                                        {
+                                                          "ParentId": "CR.00003",
+                                                          "FirstId": "R.00012",
+                                                          "SecondId": "CR.00004",
+                                                          "Relation": "AND"
+                                                        }
+                                                      ],
+                                                      "RecommendationsList": [
+                                                        {
+                                                          "SimpleRecommendation": {
+                                                            "Id": "R.00012",
+                                                            "Title": "R12",
+                                                            "OneLiner": "One Liner.",
+                                                            "Type": "Screening",
+                                                            "Importance": "LifeSaving",
+                                                            "Description": "Description.",
+                                                            "Why": "Why.",
+                                                            "What": "What.",
+                                                            "ScreeningRisks": "ScreeningBenefits.",
+                                                            "ScreeningBenefits": "ScreeningRisks.",
+                                                            "Grade": "Grade B",
+                                                            "Periodicity": "Every 3 Years"
+                                                          }
+                                                        },
+                                                        {
+                                                          "NestedRecommendation": {
+                                                            "Id": "CR.00004",
+                                                            "Title": "CR4",
+                                                            "OneLiner": "One Liner.",
+                                                            "Description": "Description.",
+                                                            "NestedRelations": [
+                                                              {
+                                                                "ParentId": "CR.00004",
+                                                                "FirstId": "OR.00003",
+                                                                "SecondId": "AR.00003",
+                                                                "Relation": "OR"
+                                                              }
+                                                            ],
+                                                            "RecommendationsList": [
+                                                              {
+                                                                "ComposedRecommendation": {
+                                                                  "Id": "OR.00003",
+                                                                  "Title": "OR3",
+                                                                  "OneLiner": "One Liner.",
+                                                                  "Description": "Description.",
+                                                                  "Relation": "OR",
+                                                                  "RecommendationsList": [
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00013",
+                                                                        "Title": "R13",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "Every 3 Years"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00014",
+                                                                        "Title": "R14",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "Every 5 Years"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00015",
+                                                                        "Title": "R15",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "NA"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              {
+                                                                "ComposedRecommendation": {
+                                                                  "Id": "AR.00003",
+                                                                  "Title": "AR3",
+                                                                  "OneLiner": "One Liner.",
+                                                                  "Description": "Description.",
+                                                                  "Relation": "AND",
+                                                                  "RecommendationsList": [
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.000016",
+                                                                        "Title": "",
+                                                                        "OneLiner": "",
+                                                                        "Type": "NoType",
+                                                                        "Importance": "",
+                                                                        "Description": "",
+                                                                        "Why": "",
+                                                                        "What": "",
+                                                                        "ScreeningRisks": "",
+                                                                        "ScreeningBenefits": "",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "Every 3 Years"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00017",
+                                                                        "Title": "R17",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "NA"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00018",
+                                                                        "Title": "R18",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "NA"
+                                                                      }
+                                                                    },
+                                                                    {
+                                                                      "SimpleRecommendation": {
+                                                                        "Id": "R.00019",
+                                                                        "Title": "R19",
+                                                                        "OneLiner": "One Liner.",
+                                                                        "Type": "Screening",
+                                                                        "Importance": "LifeSaving",
+                                                                        "Description": "Description.",
+                                                                        "Why": "Why.",
+                                                                        "What": "What.",
+                                                                        "ScreeningRisks": "ScreeningBenefits.",
+                                                                        "ScreeningBenefits": "ScreeningRisks.",
+                                                                        "Grade": "No Grade",
+                                                                        "Periodicity": "NA"
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "No": {
+                                            "GuidelineProposal": {
+                                              "NestedRecommendation": {
+                                                "Id": "CR.00002",
+                                                "Title": "CR2",
+                                                "OneLiner": "One Liner.",
+                                                "Description": "Description.",
+                                                "NestedRelations": [
+                                                  {
+                                                    "ParentId": "CR.00002",
+                                                    "FirstId": "R.00009",
+                                                    "SecondId": "OR.00002",
+                                                    "Relation": "AND"
+                                                  }
+                                                ],
+                                                "RecommendationsList": [
+                                                  {
+                                                    "SimpleRecommendation": {
+                                                      "Id": "R.00009",
+                                                      "Title": "R9",
+                                                      "OneLiner": "One Liner.",
+                                                      "Type": "Screening",
+                                                      "Importance": "LifeSaving",
+                                                      "Description": "Description.",
+                                                      "Why": "Why.",
+                                                      "What": "What.",
+                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                      "Grade": "No Grade",
+                                                      "Periodicity": "Every 3 Years"
+                                                    }
+                                                  },
+                                                  {
+                                                    "ComposedRecommendation": {
+                                                      "Id": "OR.00002",
+                                                      "Title": "OR2",
+                                                      "OneLiner": "One Liner.",
+                                                      "Description": "Description.",
+                                                      "Relation": "OR",
+                                                      "RecommendationsList": [
+                                                        {
+                                                          "SimpleRecommendation": {
+                                                            "Id": "R.00010",
+                                                            "Title": "R10",
+                                                            "OneLiner": "One Liner.",
+                                                            "Type": "Screening",
+                                                            "Importance": "LifeSaving",
+                                                            "Description": "Description.",
+                                                            "Why": "Why.",
+                                                            "What": "What.",
+                                                            "ScreeningRisks": "ScreeningBenefits.",
+                                                            "ScreeningBenefits": "ScreeningRisks.",
+                                                            "Grade": "No Grade",
+                                                            "Periodicity": "Every 5 Years"
+                                                          }
+                                                        },
+                                                        {
+                                                          "SimpleRecommendation": {
+                                                            "Id": "R.00011",
+                                                            "Title": "R11",
+                                                            "OneLiner": "One Liner.",
+                                                            "Type": "Screening",
+                                                            "Importance": "LifeSaving",
+                                                            "Description": "Description.",
+                                                            "Why": "Why.",
+                                                            "What": "What.",
+                                                            "ScreeningRisks": "ScreeningBenefits.",
+                                                            "ScreeningBenefits": "ScreeningRisks.",
+                                                            "Grade": "No Grade",
+                                                            "Periodicity": "NA"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "No": {
+                                      "GuidelineProposal": {
+                                        "NestedRecommendation": {
+                                          "Id": "CR.00001",
+                                          "Title": "CR1",
+                                          "OneLiner": "One Liner.",
+                                          "Description": "Description.",
+                                          "NestedRelations": [
+                                            {
+                                              "ParentId": "CR.00001",
+                                              "FirstId": "R.00006",
+                                              "SecondId": "AR.00002",
+                                              "Relation": "OR"
+                                            }
+                                          ],
+                                          "RecommendationsList": [
+                                            {
+                                              "SimpleRecommendation": {
+                                                "Id": "R.00006",
+                                                "Title": "R6",
+                                                "OneLiner": "One Liner.",
+                                                "Type": "Screening",
+                                                "Importance": "LifeSaving",
+                                                "Description": "Description.",
+                                                "Why": "Why.",
+                                                "What": "What.",
+                                                "ScreeningRisks": "ScreeningBenefits.",
+                                                "ScreeningBenefits": "ScreeningRisks.",
+                                                "Grade": "No Grade",
+                                                "Periodicity": "Every 3 Years"
+                                              }
+                                            },
+                                            {
+                                              "ComposedRecommendation": {
+                                                "Id": "AR.00002",
+                                                "Title": "AR2",
+                                                "OneLiner": "One Liner.",
+                                                "Description": "Description.",
+                                                "Relation": "AND",
+                                                "RecommendationsList": [
+                                                  {
+                                                    "SimpleRecommendation": {
+                                                      "Id": "R.00007",
+                                                      "Title": "R7",
+                                                      "OneLiner": "One Liner.",
+                                                      "Type": "Screening",
+                                                      "Importance": "LifeSaving",
+                                                      "Description": "Description.",
+                                                      "Why": "Why.",
+                                                      "What": "What.",
+                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                      "Grade": "No Grade",
+                                                      "Periodicity": "Every 3 Years"
+                                                    }
+                                                  },
+                                                  {
+                                                    "SimpleRecommendation": {
+                                                      "Id": "R.00008",
+                                                      "Title": "R8",
+                                                      "OneLiner": "One Liner.",
+                                                      "Type": "Screening",
+                                                      "Importance": "LifeSaving",
+                                                      "Description": "Description.",
+                                                      "Why": "Why.",
+                                                      "What": "What.",
+                                                      "ScreeningRisks": "ScreeningBenefits.",
+                                                      "ScreeningBenefits": "ScreeningRisks.",
+                                                      "Grade": "No Grade",
+                                                      "Periodicity": "NA"
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "No": {
+                                "GuidelineProposal": {
+                                  "ComposedRecommendation": {
+                                    "Id": "AR.00001",
+                                    "Title": "AR1",
+                                    "OneLiner": "One Liner.",
+                                    "Description": "Description.",
+                                    "Relation": "AND",
+                                    "RecommendationsList": [
+                                      {
+                                        "SimpleRecommendation": {
+                                          "Id": "R.00004",
+                                          "Title": "R4",
+                                          "OneLiner": "One Liner.",
+                                          "Type": "Screening",
+                                          "Importance": "LifeSaving",
+                                          "Description": "Description.",
+                                          "Why": "Why.",
+                                          "What": "What.",
+                                          "ScreeningRisks": "ScreeningBenefits.",
+                                          "ScreeningBenefits": "ScreeningRisks.",
+                                          "Grade": "Grade D",
+                                          "Periodicity": "Every 3 Years"
+                                        }
+                                      },
+                                      {
+                                        "SimpleRecommendation": {
+                                          "Id": "R.00005",
+                                          "Title": "R5",
+                                          "OneLiner": "One Liner.",
+                                          "Type": "Screening",
+                                          "Importance": "LifeSaving",
+                                          "Description": "Description.",
+                                          "Why": "Why.",
+                                          "What": "What.",
+                                          "ScreeningRisks": "ScreeningBenefits.",
+                                          "ScreeningBenefits": "ScreeningRisks.",
+                                          "Grade": "Grade D",
+                                          "Periodicity": "NA"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "No": {
+                          "GuidelineProposal": {
+                            "ComposedRecommendation": {
+                              "Id": "OR.00001",
+                              "Title": "OR1",
+                              "OneLiner": "One Liner.",
+                              "Description": "Description.",
+                              "Relation": "OR",
+                              "RecommendationsList": [
+                                {
+                                  "SimpleRecommendation": {
+                                    "Id": "R.00002",
+                                    "Title": "R2",
+                                    "OneLiner": "One Liner.",
+                                    "Type": "Screening",
+                                    "Importance": "LifeSaving",
+                                    "Description": "Description.",
+                                    "Why": "Why.",
+                                    "What": "What.",
+                                    "ScreeningRisks": "ScreeningBenefits.",
+                                    "ScreeningBenefits": "ScreeningRisks.",
+                                    "Grade": "Grade C",
+                                    "Periodicity": "Every 3 Years"
+                                  }
+                                },
+                                {
+                                  "SimpleRecomme

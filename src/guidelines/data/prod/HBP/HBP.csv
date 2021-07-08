@@ -1,0 +1,53 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
+1,Page,,,,,,,,,Page 1,,,,,,,,,
+2,MinimalTextBlock,Standard,1,,,,,,,"Aici inteleg ca citirile pentru BP se fac la cabinetul medicului, si apoi recomandarile acestui GL sunt pentru a confirma hypertension, pentru care sunt optiunile Home si Ambulatory.",,,,,,,,,
+3,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
+Prevalence of hypertension rates increase with age, from 7.3% in persons aged 18 to 39 years to 32.4% in those aged 40 to 59 years and to 65.0% in those aged 60 years or older. High blood pressure is a major contributing risk factor to heart failure, heart attack, stroke, and chronic kidney disease",,,,,,,,,
+4,Sticky Note,Standard,1,,,,,,,"Benefits of Screening
+The benefits of screening for high blood pressure in adults to prevent cardiovascular morbidity and mortality are substantial and that the harms of screening are small.",,,,,,,,,
+5,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+Advancing age is the most important risk factor for high blood pressure. Also overweight or obese, and African Americans ethnicity respresnt risk factors for high blood pressure.",,,,,,,,,
+6,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+Blood pressure measurement represents a quick method of examination of blood pressure. This can be realized from home or from ambulatory. 2 measurements taken while the patient was seated, allowed for at least 5 minutes between entry into the office and blood pressure measurement, used an appropriately sized arm cuff, and placed the patient’s arm at the level of the right atrium during measurement",,,,,,,,,
+7,Text,Standard,1,,,,,,,High Blood Pressure,,,,,,,,,
+8,Decision,Flowchart Shapes,1,,,,,,,age >= 18,,,,,,,,,
+9,Process,Flowchart Shapes,1,,,,,,,[Screening for high blood pressure] every 1 years,,,,,,,,,
+10,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
+11,Predefined Process,Flowchart Shapes,1,,,,,,,[OR.00004: Title] ([R.00026: Ambulatory blood pressure measurement] every 1 years OR [R.00027: Home blood pressure measurement] every 1 years),,,,,,,,,
+12,Process,Flowchart Shapes,1,,,,,,, Blood pressure measurement,,,,,,,,,
+13,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,,,,
+14,Decision,Flowchart Shapes,1,,,,,,,age >= 40,,,,,,,,,
+15,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 130 mmHg OR Diastolic blood pressure >= 85 mmHg OR BMI > 25 OR [Black],,,,,,,,,
+16,Process,Flowchart Shapes,1,,,,,,,[Screening for high blood pressure] every 3 to 5 years ,,,,,,,,,
+17,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
+18,Predefined Process,Flowchart Shapes,1,,,,,,,[OR.00005: Title] ([R.00026: Ambulatory blood pressure measurement] every 3 years OR [R.00027: Home blood pressure measurement] every 3 years),,,,,,,,,
+19,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
+20,Note,Flowchart Shapes,1,,,,,,,"[R03.0: Elevated blood-presure reading, without diagnosis of hypertension]",,,,,,,,,
+21,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,,,,
+22,Table,Tables,1,,,,,,,R.00026,Title: High Blood Pressure,"OneLiner: High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",Importance: Life Saving,Type: Screening,"Why: This recommendation applies to adults aged 18
+years or older without known hypertension. Persons at increased risk for high blood pressure are those who have high-normal blood pressure (130–139/85–89 mm Hg), those who are overweight or obese, and African Americans.","What: In addition to office blood pressure measurement, ambulatory blood pressure monitoring may be used to confirm a diagnosis of hypertension after initial screening. Ambulatory blood pressure monitoring devices are small, portable machines that record blood pressure at regular intervals over 12 to 24 hours while patients go about their normal activities and while they are sleeping. Measurements are typically taken at 20- to 30-minute intervals.","ScreeningBenefits: There is good evidence that screening for and treatment of high blood pressure in  adults substantially reduces the incidence of cardiovascular events. Elevated 24-hour ambulatory systolic blood pressure was consistently and significantly associated with stroke and other cardiovascular outcomes, independent of office blood pressure and with greater predictive value. Because of its large evidence base, ambulatory blood pressure measurement is considered the best confirmatory test for hypertension.","ScreeningRisks: The harms of screening may be relatively minor and short-term in nature. Four studies addressed harms associated with ambulatory blood pressure measurement and found that use of the monitoring device was associated with sleep disturbances, discomfort, and restrictions in daily activities.","Description: Blood pressure is recorded with 2 numbers. The systolic pressure (higher number) is the force at which your heart pumps blood around your body.
+The diastolic pressure (lower number) is the resistance to the blood flow in the blood vessels. They're both measured in millimetres of mercury (mmHg).
+As a general guide: high blood pressure is considered to be 140/90 mmHg or higher (or 150/90mmHg or higher if you're over the age of 80); ideal blood pressure is usually considered to be between 90/60 mmHg and 120/80 mmHg.  Blood pressure readings between 120/80mmHg and 140/90mmHg could mean you're at risk of developing high blood pressure if you do not take steps to keep your blood pressure under control.
+Everyone's blood pressure will be slightly different. What's considered low or high for you may be normal for someone else."
+23,Table,Tables,1,,,,,,,R.00027,Title: High Blood Pressure,"OneLiner: High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",Importance: Life Saving,Type: Screening,"Why: This recommendation applies to adults aged 18
+years or older without known hypertension. Persons at increased risk for high blood pressure are those who have high-normal blood pressure (130–139/85–89 mm Hg), those who are overweight or obese, and African Americans.","What: In addition to office blood pressure measurement, home blood pressure measurement. may be used to confirm a diagnosis of hypertension after initial screening. Home blood pressure monitoring may also be a reasonable confirmatory method for high blood pressure but has less evidence to support its use, compared to the ambulatory measurement. The devices that can be used are fully automated oscillometric devices that record measurements taken from the patient's brachial artery. More <a href=""https://www.cdc.gov/bloodpressure/measure.htm"" target=""_blank"">info</a>. ",ScreeningBenefits: There is good evidence that screening for and treatment of high blood pressure in  adults substantially reduces the incidence of cardiovascular events.   Four studies found that elevated blood pressure with home blood pressure monitoring showed a significant association with increased risk for cardiovascular outcomes.,"ScreeningRisks: The harms of screening may be relatively minor and short-term in nature. Four studies addressed harms associated with ambulatory blood pressure measurement and found that use of the monitoring device was associated with sleep disturbances, discomfort, and restrictions in daily activities.","Description: Blood pressure is recorded with 2 numbers. The systolic pressure (higher number) is the force at which your heart pumps blood around your body.
+The diastolic pressure (lower number) is the resistance to the blood flow in the blood vessels. They're both measured in millimetres of mercury (mmHg).
+As a general guide: high blood pressure is considered to be 140/90 mmHg or higher (or 150/90mmHg or higher if you're over the age of 80); ideal blood pressure is usually considered to be between 90/60 mmHg and 120/80 mmHg.  Blood pressure readings between 120/80mmHg and 140/90mmHg could mean you're at risk of developing high blood pressure if you do not take steps to keep your blood pressure under control.
+Everyone's blood pressure will be slightly different. What's considered low or high for you may be normal for someone else."
+24,Table,Tables,1,,,,,,,OR.00004,Title: Title,OneLiner: One Liner.,Description: Description.,,,,,,
+25,Table,Tables,1,,,,,,,OR.00005,Title: Title,OneLiner: One Liner.,Description: Description.,,,,,,
+26,Line,,1,,,8,14,None,Arrow,Yes,,,,,,,,,
+27,Line,,1,,,8,10,None,Arrow,No,,,,,,,,,
+28,Line,,1,,,13,10,None,Arrow, No,,,,,,,,,
+29,Line,,1,,,12,13,None,Arrow,,,,,,,,,,
+30,Line,,1,,,9,12,None,Arrow,,,,,,,,,,
+31,Line,,1,,,14,9,None,Arrow,Yes,,,,,,,,,
+32,Line,,1,,,14,15,None,Arrow,No,,,,,,,,,
+33,Line,,1,,,15,9,None,Arrow,Yes,,,,,,,,,
+34,Line,,1,,,15,16,None,Arrow,No,,,,,,,,,
+35,Line,,1,,,16,21,None,Arrow,,,,,,,,,,
+36,Line,,1,,,19,11,None,Arrow,,,,,,,,,,
+37,Line,,1,,,13,19,None,Arrow,Yes,,,,,,,,,
+38,Line,,1,,,21,10,None,Arrow,No,,,,,,,,,
+39,Line,,1,,,21,17,None,Arrow,Yes,,,,,,,,,
+40,Line,,1,,,17,18,None,Arrow,,,,,,,,,,

@@ -1,0 +1,70 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
+1,Page,,,,,,,,,Page 1,,,,,,,,,
+2,MinimalTextBlock,Standard,1,,,,,,,USPSTF all through,,,,,,,,,
+3,Decision,Flowchart Shapes,1,,,,,,,Age < 18,,,,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,Age >= 12,,,,,,,,,
+5,Paper Tape,Flowchart Shapes,1,,,,,,,Grade I,,,,,,,,,
+6,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
+7,Process,Flowchart Shapes,1,,,,,,,[Z13.31: Encounter for screening for depression],,,,,,,,,
+8,Text,Standard,1,,,,,,,"Depression is a leading cause of disability in the United States. Surveys have shown that 8% of adolescents reported having a major depression in the past year. Depression alters perception of life. It negatively affects developmental trajectories, impairs performance at school and at work, and affects interaction with family and friends. 
+Major depression disorder in childhood or adolescence is strongly associated  with reccurent depression as adults and suicidal risk.
+Detection and treatment of major depression has a net benefit  and improves the symptoms of depression, the performances and decreases the severity of the disorder.
+
+Potential harms:
+Potential harms of screening are low and are associated to the social stigma of association with depression. Additionally, treatment has the potential harms of the medication used and its side effects.
+
+Benefits: 
+There are net benefits of screening for major depression in adolescents. Medication, Psychotherapy, combined therapy or collaborative care are treatment approaches which are effective  in reducing the severity of depression thus improving the simptoms and performance.
+
+
+Screening is recommended for all adolescents with ages between 12 and 18, regardless of background, however, certain factors increase the risk of depression and screeing of adolescents with any of these risk factors is highly recommended. 
+
+Risk factors for major depression are: 
+	- female sex;
+	- older age; 
+	- family (especially maternal) history of depression; 
+	- prior episode of depression;
+	- other mental health or behavioral problems; 
+	- chronic medical illness; 
+	- overweight and obesity;
+	- Hispanic race/ethnicity;
+	- childhood abuse or neglect;
+	- exposure to traumatic events (including natural disasters);
+	- loss of a loved one or romantic relationship;
+	- family conflict;
+	- uncertainty about sexual orientation;
+	- low socioeconomic status;
+	- poor academic performance;
+
+Disclaimer
+This recommendation algorithm only to screening for major depressive disorder and does not address screening for other depressive disorders, such as minor depression or dysthymia.
+
+Notes:
+PHQ-A - Patient Health Questionnaire for Adolescents 
+BDI - primary care version of the Beck Depression Inventory
+
+Collaborative care is a multicomponent, health care system–level intervention that uses care managers to link primary care providers, patients, and mental health specialists.",,,,,,,,,
+9,Predefined Process,Flowchart Shapes,1,,,,,,,[OR.00009: Title] ([R.00046: PHQ-A] OR [R.00047: BDI]),,,,,,,,,
+10,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
+11,Note,Flowchart Shapes,1,,,,,,,"Risk factors for MDD include female sex; older age; family (especially maternal) history of depression; prior episode of depression; other mental health or behavioral problems; chronic medical illness; overweight and obesity; and, in some studies, Hispanic race/ethnicity. Other psychosocial risk factors include childhood abuse or neglect, exposure to traumatic events (including natural disasters), loss of a loved one or romantic relationship, family conflict, uncertainty about sexual orientation, low socioeconomic status, and poor academic performance.",,,,,,,,,
+12,Decision,Flowchart Shapes,1,,,,,,,Sex = F OR Age>14 OR BMI>25 OR [Hispanic] OR [Z81.8: Family history of depression] OR {|MS| - 013 - Medical Conditions for Depression in youth ~ [Z86.59: Prior episode of depression] OR [Z86.59: Personal history of other mental and behavioral disorders - depression in youth] OR [Chronic medical illness]} OR {|MS| - 014 - Events for Depression in youth ~ [Z62.810: Childhood abuse] OR [Z62.812: Childhood neglect] OR [Z65.5: Exposure to traumatic events (including natural disasters)] OR [Z63.4: Loss of a loved one] OR [Z63.0: Loss of romantic relationship] OR [Z63.8: Family conflict]} OR {|MS| - 013 - Medical Conditions for Depression in youth ~ [Uncertainty about sexual orientation] OR [Low socioeconomic status] OR [Poor academic performance]},,,,,,,,,
+13,Table,Tables,1,,,,,,,R.00046,Title: PHQ-A,"OneLiner: Among children and adolescents aged 8 to
+15 years, 2% of boys and 4% of girls reported having
+depression in the past year.",Importance: Wellbeing,Type: Screening,"Why: Risk factors for depression include female sex, older age, family history of depression, prior episode of depression, other mental health or behavioral problems, chronic medical illness, overweight and obesity, Hispanic race/ethnicity, childhood abuse or neglect, exposure to traumatic events (including natural disasters), loss of a loved one or romantic relationship, family conflict, uncertainty about sexual orientation, low socioeconomic status, and poor academic performance.","What: Patient Health Questionnaire for Adolescents (PHQ-A). The initial screening is followed
+by a second phase in which skilled clinicians take
+into account contextual factors surrounding the patient's current situation, through either additional probing or a formal diagnostic interview.","ScreeningBenefits: Medication, Psychotherapy, combined therapy or collaborative care are treatment approaches which are effective  in reducing the severity of depression thus improving the simptoms and performance.",ScreeningRisks: Potential harms of screening are low and are associated to the social stigma of association with depression.,"Description: Depression is a leading cause of disability in the United States. Children and adolescents with MDD typically have functional impairments in their performance at school or work, as well as in their interactions with their families and peers. Depression can also negatively affect the developmental trajectories of affected youth. Major depressive disorder in children and adolescents is strongly associated with recurrent depression in adulthood; other mental disorders; and increased risk for suicidal ideation, suicide attempts, and suicide completion."
+14,Table,Tables,1,,,,,,,R.00047,Title: BDI,"OneLiner: Among children and adolescents aged 8 to
+15 years, 2% of boys and 4% of girls reported having
+depression in the past year.",Importance: Wellbeing,Type: Screening,"Why: Risk factors for depression include female sex, older age, family history of depression, prior episode of depression, other mental health or behavioral problems, chronic medical illness, overweight and obesity, Hispanic race/ethnicity, childhood abuse or neglect, exposure to traumatic events (including natural disasters), loss of a loved one or romantic relationship, family conflict, uncertainty about sexual orientation, low socioeconomic status, and poor academic performance.","What: The primary care version of the Beck Depression Inventory. The initial screening is followed
+by a second phase in which skilled clinicians take
+into account contextual factors surrounding the patient's current situation, through either additional probing or a formal diagnostic interview.","ScreeningBenefits: Medication, Psychotherapy, combined therapy or collaborative care are treatment approaches which are effective  in reducing the severity of depression thus improving the simptoms and performance.",ScreeningRisks: Potential harms of screening are low and are associated to the social stigma of association with depression.,"Description: Depression is a leading cause of disability in the United States. Children and adolescents with MDD typically have functional impairments in their performance at school or work, as well as in their interactions with their families and peers. Depression can also negatively affect the developmental trajectories of affected youth. Major depressive disorder in children and adolescents is strongly associated with recurrent depression in adulthood; other mental disorders; and increased risk for suicidal ideation, suicide attempts, and suicide completion."
+15,Table,Tables,1,,,,,,,OR.00009,Title: Title,OneLiner: One Liner.,Description: Description.,,,,,,
+16,Line,,1,,,3,4,None,Arrow,Yes,,,,,,,,,
+17,Line,,1,,,4,12,None,Arrow,Yes,,,,,,,,,
+18,Line,,1,,,4,5,None,Arrow,No,,,,,,,,,
+19,Line,,1,,,3,6,None,Arrow,No,,,,,,,,,
+20,Line,,1,,,5,6,None,Arrow,,,,,,,,,,
+21,Line,,1,,,7,10,None,Arrow,,,,,,,,,,
+22,Line,,1,,,10,9,None,Arrow,,,,,,,,,,
+23,Line,,1,,,12,7,None,Arrow,Yes,,,,,,,,,
+24,Line,,1,,,12,6,None,Arrow,No,,,,,,,,,

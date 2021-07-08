@@ -180,9 +180,9 @@ type ParserTests(output: ITestOutputHelper) =
                         GuidelineShapeDataProvider.Row(17, "Line", "", System.Nullable(1), "", "", System.Nullable(4), System.Nullable(6), "None", "Arrow", "", "", "", "", "", "", "", "", "", "");
                         GuidelineShapeDataProvider.Row(18, "Line", "", System.Nullable(1), "", "", System.Nullable(3), System.Nullable(7), "None", "Arrow", "", "", "", "", "", "", "", "", "", "")]
 
-       let expectedSkeleton = Decision(NodeIndex 2, Process (NodeIndex 5, Process (NodeIndex 4, Terminator (NodeIndex 6))), Process (NodeIndex 3, Terminator (NodeIndex 7)))
+       let expectedSkeleton = DecisionShape(NodeIndex 2, SingleRecommendationShape (NodeIndex 6), SingleRecommendationShape (NodeIndex 7))
        
-       let actualSkeleton = skeletonParser inputRows
+       let actualSkeleton = parseGuidelineSkeleton inputRows
        
        writeActual actualSkeleton
        writeExpected expectedSkeleton
@@ -197,7 +197,7 @@ type ParserTests(output: ITestOutputHelper) =
                             "{|SS| - 001 - Medical history for AAA ~ [History of vascular aneurysms] OR [I25.10: Atherosclerotic heart disease of native coronary artery without angina pectoris] OR [I67.9: Cerebrovascular disease, unspecified]} OR [Family history abdominal aortic aneurysm in a first-degree relative]"
                             ]
         
-        let actualParsedDecision = inputStrings |> List.map tokenize |> List.map decisionParser        
+        let actualParsedDecision = inputStrings |> List.map tokenize |> List.map parseDecision        
         let expectedParsedDecision = [Singlet (MedicalCondition (ICD { Code = "Z33.1"; Description = "Pregnant state, incidental" }));
                                       Any [Singlet (MedicalCondition (MedicalCondition.Other "History of vascular aneurysms"));
                                            Singlet(MedicalCondition(ICD {Code = "I25.10"; Description = "Atherosclerotic heart disease of native coronary artery without angina pectoris" }));
@@ -299,7 +299,7 @@ type ParserTests(output: ITestOutputHelper) =
                                         RejectionWithGrade GradeB
                                         GuidelineProposal (Recommendation secondRecommendation)]
         
-        let actualParsedTerminator = List.map3 parseTerminator inputGrades inputString inputPaths
+        let actualParsedTerminator = List.map3 parseSingleRecommendation inputGrades inputString inputPaths
         
         writeActual actualParsedTerminator
         writeExpected expectedParsedTerminator
@@ -308,11 +308,11 @@ type ParserTests(output: ITestOutputHelper) =
 
     [<Fact>]
     let ``Testing - parseRawRecommendation`` () =
-        let inputRecommendations: GuidelineRecommendation list = [Raw({ Text = "[GR.00050: Urine culture]"; Grade = NoGrade });
-                                                                  Raw({ Text = "[GR1: prima] OR ([GR2: doua] AND [GR3: treia])"; Grade = NoGrade })
-                                                                  Raw({ Text = "[GR1: prima] every 2 years OR [GR2: doua] every 5 years"; Grade = NoGrade })
-                                                                  Raw({ Text = "[GR1: prima] every 2 years OR ([GR2: doua] every 5 years AND [GR3: treia] every 5 years)"; Grade = GradeB })
-                                                                  Raw({ Text = "[GR.00060: VDRL test] every 3 months OR [GR.00061: RPR test] every 3 months"; Grade = GradeA })]
+        let inputRecommendations: GuidelineRecommendation list = [Raw({ Content = "[GR.00050: Urine culture]"; Grade = NoGrade });
+                                                                  Raw({ Content = "[GR1: prima] OR ([GR2: doua] AND [GR3: treia])"; Grade = NoGrade })
+                                                                  Raw({ Content = "[GR1: prima] every 2 years OR [GR2: doua] every 5 years"; Grade = NoGrade })
+                                                                  Raw({ Content = "[GR1: prima] every 2 years OR ([GR2: doua] every 5 years AND [GR3: treia] every 5 years)"; Grade = GradeB })
+                                                                  Raw({ Content = "[GR.00060: VDRL test] every 3 months OR [GR.00061: RPR test] every 3 months"; Grade = GradeA })]
         
         let inputPath =
             match getOS with
@@ -387,7 +387,7 @@ type ParserTests(output: ITestOutputHelper) =
         
         printf "%s" __SOURCE_DIRECTORY__
         
-        let actualParsedGuideline = guidelineParser inputPath
+        let actualParsedGuideline = parseGuideline inputPath
         
         let firstRecommendation = {
                                     ID = "GR.00050"
@@ -415,3 +415,19 @@ type ParserTests(output: ITestOutputHelper) =
         
         Assert.True((expectedParsedGuideline = actualParsedGuideline))
         
+        
+        
+        
+    [<Fact>]
+    let ``Testing - guidelineParser | Recommendations`` () =
+        
+        let inputPath =
+            match getOS with
+            | Windows -> __SOURCE_DIRECTORY__ + @"\..\guidelines\data\Recommendations Template\Recommendations Template.csv"
+            | OSX -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Recommendations Template/Recommendations Template.csv"
+            | Linux -> __SOURCE_DIRECTORY__ + @"/../guidelines/data/Recommendations Template/Recommendations Template.csv"        
+        
+        
+        let actualParsedGuideline = parseGuideline inputPath
+        
+        writeActual actualParsedGuideline

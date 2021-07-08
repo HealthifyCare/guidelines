@@ -117,9 +117,9 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Periodicity.ToString`` () =
         
-        let inputs = [Nothing; OneTime; Periodical; Repeated; EveryXYears 2;]
+        let inputs = [Nothing; OneTime; Repeated ("AB"); EveryXYears 2;]
         
-        let expected = ["NA"; "OneTime"; "Periodical"; "Repeated"; "Every 2 Years"]
+        let expected = ["NA"; "OneTime"; "Repeated: AB"; "Every 2 Years"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -131,9 +131,9 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Periodicity.FromString`` () =
         
-        let inputs = ["NA"; "OneTime"; "Periodical"; "Repeated"; "Every 2 Years"]
+        let inputs = ["NA"; "OneTime"; "Repeated: AB"; "Every 2 Years"]
         
-        let expected = [Nothing; OneTime; Periodical; Repeated; EveryXYears 2;]
+        let expected = [Nothing; OneTime; Repeated("AB"); EveryXYears 2;]
         let actuals = inputs |> List.map (fun s -> Periodicity.FromString s)
         
         writeExpected expected

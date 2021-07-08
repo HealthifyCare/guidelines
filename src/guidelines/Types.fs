@@ -111,28 +111,35 @@ module Types =
     with
         override this.ToString() =  
             match this with
-            | GradeA -> "GradeA"
-            | GradeB -> "GradeB"
-            | GradeC -> "GradeC"
-            | GradeD -> "GradeD"
-            | GradeI -> "GradeI"
-            | NoGrade -> "NA"
+            | GradeA -> "Grade A"
+            | GradeB -> "Grade B"
+            | GradeC -> "Grade C"
+            | GradeD -> "Grade D"
+            | GradeI -> "Grade I"
+            | NoGrade -> "No Grade"
             
         static member FromString (s: string) =
             match s with
-            | "GradeA" -> GradeA
-            | "GradeB" -> GradeB
-            | "GradeC" -> GradeC
-            | "GradeD" -> GradeD
-            | "GradeI" -> GradeI
-            | "NA" -> NoGrade
+            | "Grade A" -> GradeA
+            | "Grade B" -> GradeB
+            | "Grade C" -> GradeC
+            | "Grade D" -> GradeD
+            | "Grade I" -> GradeI
+            | "No Grade" -> NoGrade
             | _ -> failwith (sprintf "Invalid Grade: %s" s)
+            
+        static member ToJson grade =
+            JString (grade.ToString())
+        
+        static member OfJson grade =
+            match grade with
+            | JString s -> Ok (Grade.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in Grade: %A" grade))            
     
     type Periodicity =
         | Nothing
         | OneTime
-        | Periodical
-        | Repeated
+        | Repeated of string
         | EveryXYears of int
         | EveryXMonths of int
     with
@@ -140,24 +147,23 @@ module Types =
             match this with
             | Nothing -> "NA"
             | OneTime -> "OneTime"
-            | Periodical -> "Periodical"
-            | Repeated -> "Repeated"
-            | EveryXYears x -> "Every " + (string x) + " Years"
-            | EveryXMonths x -> "Every " + (string x) + " Months"
+            | Repeated details -> "Repeated - " + details
+            | EveryXYears period -> "Every " + (string period) + " Years"
+            | EveryXMonths period -> "Every " + (string period) + " Months"
             
         static member FromString (s: string) =
             match s with
             | "NA" -> Nothing
             | "OneTime" -> OneTime
-            | "Periodical" -> Periodical
-            | "Repeated" -> Repeated
+            | _ when s.StartsWith("Repeated -") ->
+                Repeated (s.Replace("Repeated -", "").Trim())
             | _ when s.StartsWith("Every") && s.EndsWith("Years") ->
                 match Int32.TryParse(s.Replace("Every", "").Replace("Years", "")) with
                 | false, _ -> failwith (sprintf "Invalid Periodicity[Years]: %s" s)
-                | true, v -> EveryXYears v 
+                | true, period -> EveryXYears period 
             | _ -> failwith (sprintf "Invalid Periodicity: %s" s) 
-    
-    type Recommendation = {
+            
+    type SimpleRecommendation = {
         ID: string
         Title: string
         OneLiner: string
@@ -203,29 +209,156 @@ module Types =
             <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
             <*> jopt "ICD" (fun x -> x.ICD)
             
-    type RawRecommendation = {
-        Grade: Grade
-        Text: string
+    type RawRecommendation = string
+    
+    type Rank = int
+    
+    type RecommendationRelation =
+    | AND 
+    | OR
+    
+    with
+        override this.ToString() =  
+        match this with
+        | AND -> "AND"
+        | OR -> "OR"
+        
+        static member FromString (s: string) =
+            match s with
+            | "AND" -> AND
+            | "OR" -> OR
+            | _ -> failwith (sprintf "Invalid RecommendationRelation: %s" s)
+            
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (RecommendationRelation.FromString s)
+            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            
+    type NestedRecommendationRelation = {
+        ParentId: string
+        FirstId: string
+        SecondId: string
+        Relation: RecommendationRelation
     } with
         static member JsonObjCodec =
-            fun gr txt -> {
-                Grade = gr |> Grade.FromString
-                Text = txt
-            }
-            <!> jreq "Grade" (Some << fun g -> g.Grade |> string)
-            <*> jreq "Text" (Some << fun g -> g.Text)
-    
+            (fun pid fid sid rel -> {
+                ParentId = pid
+                FirstId = fid
+                SecondId = sid
+                Relation = rel
+            })            
+            
+            <!> jreq "ParentId" (Some << fun x -> x.ParentId)
+            <*> jreq "FirstId" (Some << fun x -> x.FirstId)
+            <*> jreq "SecondId" (Some << fun x -> x.SecondId)
+            <*> jreq "Relation" (Some << fun x -> x.Relation)
+            
+    type SequentialRecommendationRank = {
+        ParentId: string
+        RecommendationId: string
+        Rank: Rank
+    } with
+        static member JsonObjCodec =
+            (fun pid rid rnk -> {
+                ParentId = pid
+                RecommendationId = rid
+                Rank = rnk
+            })            
+            <!> jreq "ParentId" (Some << fun x -> x.ParentId)
+            <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Rank" (Some << fun x -> x.Rank)            
+
     type GuidelineRecommendation =
-        | Recommendation of Recommendation
-        | Multiple of GuidelineRecommendation list
-        | Single of GuidelineRecommendation list
+        | SimpleRecommendation of SimpleRecommendation
+        | ComposedRecommendation of ComposedRecommendation
+        | SequentialRecommendation of SequentialRecommendation
+        | NestedRecommendation of NestedRecommendation
         | Raw of RawRecommendation
     with
         static member JsonObjCodec =
-            Recommendation <!> jreq "Recommendation" (function Recommendation(v) -> Some v | _ -> None)            
-            <|> (Multiple <!> jreq "Multiple" (function Multiple v -> Some v | _ -> None))            
-            <|> (Single <!> jreq "Single" (function Single v -> Some v | _ -> None))
-            <|> (Raw <!> jreq "Raw" (function Raw s -> Some s | _ -> None))        
+            SimpleRecommendation <!> jreq "SimpleRecommendation" (function SimpleRecommendation v -> Some v | _ -> None)            
+            <|> (ComposedRecommendation <!> jreq "ComposedRecommendation" (function ComposedRecommendation v -> Some v | _ -> None))
+            <|> (SequentialRecommendation <!> jreq "SequentialRecommendation" (function SequentialRecommendation v -> Some v | _ -> None))
+            <|> (NestedRecommendation <!> jreq "NestedRecommendation" (function NestedRecommendation v -> Some v | _ -> None))
+            <|> (Raw <!> jreq "Raw" (function Raw v -> Some v | _ -> None))
+    
+    and ComposedRecommendation = {
+        ID: string
+        Title: string
+        OneLiner: string
+        Description: string
+        Relation: RecommendationRelation
+        RecommendationsList: GuidelineRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun id tt ol desc rel rl -> {
+                ID = id
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                Relation = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "Id" (Some << fun x -> x.ID)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Relation" (Some << fun x -> x.Relation)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
+            
+    and NestedRecommendation = {
+        ID: string
+        Title: string
+        OneLiner: string
+        Description: string
+        NestedRelations: NestedRecommendationRelation list
+        RecommendationsList: GuidelineRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun id tt ol desc rel rl -> {
+                ID = id
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                NestedRelations = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "Id" (Some << fun x -> x.ID)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "NestedRelations" (Some << fun x -> x.NestedRelations)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
+    
+    and SequentialRecommendation = {
+        ID: string
+        Title: string
+        OneLiner: string
+        Description: string
+        SequentialRelations: SequentialRecommendationRank list
+        RecommendationsList: GuidelineRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun id tt ol desc rel rl -> {
+                ID = id
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                SequentialRelations = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "Id" (Some << fun x -> x.ID)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "SequentialRelations" (Some << fun x -> x.SequentialRelations)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)               
 
     // Not sure if the Json conversion is correct.
     type Comparator =
@@ -619,8 +752,21 @@ module Types =
             })
             <!> jreq "Longitude" (Some << fun x -> x.Longitude)
             <*> jreq "Latitude" (Some << fun x -> x.Latitude)
+            
+
+    type GuidelineUserRecommendation =
+        | SimpleUserRecommendation of SimpleUserRecommendation
+        | ComposedUserRecommendation of ComposedUserRecommendation
+        | SequentialUserRecommendation of SequentialUserRecommendation
+        | NestedUserRecommendation of NestedUserRecommendation
+    with
+        static member JsonObjCodec =
+            SimpleUserRecommendation <!> jreq "SimpleUserRecommendation" (function SimpleUserRecommendation v -> Some v | _ -> None)            
+            <|> (ComposedUserRecommendation <!> jreq "ComposedUserRecommendation" (function ComposedUserRecommendation v -> Some v | _ -> None))
+            <|> (SequentialUserRecommendation <!> jreq "SequentialUserRecommendation" (function SequentialUserRecommendation v -> Some v | _ -> None))
+            <|> (NestedUserRecommendation <!> jreq "NestedUserRecommendation" (function NestedUserRecommendation v -> Some v | _ -> None))
         
-    type UserRecommendation = {
+    and SimpleUserRecommendation = {
         ScreeningId: string        
         RecommendationId: string
         Title: string
@@ -634,10 +780,11 @@ module Types =
         Where: Coordinates // How do we solve this?
         ScreeningRisks: string
         ScreeningBenefits: string
+        Grade: Grade
         Periodicity: Periodicity
     } with
         static member JsonObjCodec =
-            (fun id rid tt  ol tp imp desc why what whe where sr sb per -> {
+            (fun id rid tt  ol tp imp desc why what whe where sr sb gr per -> {
                 ScreeningId = id
                 RecommendationId = rid 
                 Title = tt
@@ -651,6 +798,7 @@ module Types =
                 Where = where
                 ScreeningRisks = sr
                 ScreeningBenefits = sb
+                Grade = gr |> Grade.FromString
                 Periodicity = per |> Periodicity.FromString
             })
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
@@ -666,8 +814,93 @@ module Types =
             <*> jreq "Where" (Some << fun x -> x.Where)
             <*> jreq "ScreeningRisks" (Some << fun x -> x.ScreeningRisks)
             <*> jreq "ScreeningBenefits" (Some << fun x -> x.ScreeningBenefits)
+            <*> jreq "Grade" (Some << fun x -> x.Grade.ToString())
             <*> jreq "Periodicity" (Some << fun x -> x.Periodicity.ToString())
 
+    and ComposedUserRecommendation = {
+        ScreeningId: string
+        RecommendationId: string
+        Title: string
+        OneLiner: string
+        Description: string
+        Relation: RecommendationRelation
+        RecommendationsList: GuidelineUserRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun sid rid tt ol desc rel rl -> {
+                ScreeningId = sid
+                RecommendationId = rid
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                Relation = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
+            <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Relation" (Some << fun x -> x.Relation)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
+            
+    and NestedUserRecommendation = {
+        ScreeningId: string
+        RecommendationId: string
+        Title: string
+        OneLiner: string
+        Description: string
+        NestedRelations: NestedRecommendationRelation list
+        RecommendationsList: GuidelineUserRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun sid rid tt ol desc rel rl -> {
+                ScreeningId = sid
+                RecommendationId = rid
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                NestedRelations = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
+            <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "NestedRelations" (Some << fun x -> x.NestedRelations)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
+    
+    and SequentialUserRecommendation = {
+        ScreeningId: string
+        RecommendationId: string
+        Title: string
+        OneLiner: string
+        Description: string
+        SequentialRelations: SequentialRecommendationRank list
+        RecommendationsList: GuidelineUserRecommendation list
+    } with
+        static member JsonObjCodec =
+            (fun sid rid tt ol desc rel rl -> {
+                ScreeningId = sid
+                RecommendationId = rid
+                Title = tt
+                OneLiner = ol
+                Description = desc
+                SequentialRelations = rel
+                RecommendationsList = rl
+            })            
+            
+            <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
+            <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Title" (Some << fun x -> x.Title)
+            <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "SequentialRelations" (Some << fun x -> x.SequentialRelations)
+            <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
+            
     type GuidelineInfo = {
         ID: string
         Name: string
@@ -694,7 +927,7 @@ module Types =
         
     type GuidelineLevelRecommendation = {
         GuidelineInfo: GuidelineInfo
-        UserRecommendations: UserRecommendation list
+        UserRecommendations: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
             (fun ginf urec -> {GuidelineInfo = ginf; UserRecommendations = urec;})
@@ -730,14 +963,48 @@ module Types =
         | All of LogicalRules list
         | Not of LogicalRules
         | Singlet of BiometricRules
-        
-    type SelectionRules =
-        | Decision of {| LogicalRules: LogicalRules; Branches :  {| Yes: SelectionRules; No: SelectionRules |} |}
-        | Rejection
-        | Delay
-        | RejectionWithGrade of Grade
+    with
+        static member JsonObjCodec =
+            [AND <!> jreq "AND" (function AND (firstLogicalRules, secondLogicalRules) -> Some (firstLogicalRules, secondLogicalRules) | _ -> None)
+             OR <!> jreq "OR" (function OR (firstLogicalRules, secondLogicalRules) -> Some (firstLogicalRules, secondLogicalRules) | _ -> None)
+             Any <!> jreq "Any" (function Any logicalRules -> Some logicalRules | _ -> None)
+             Single <!> jreq "Single" (function Single logicalRules -> Some logicalRules | _ -> None)
+             All <!> jreq "All" (function All logicalRules -> Some logicalRules | _ -> None)
+             Not <!> jreq "Not" (function Not logicalRules -> Some logicalRules | _ -> None)
+             Singlet <!> jreq "Singlet" (function Singlet biometricRules -> Some biometricRules | _ -> None)
+            ] |> jchoice
+   
+    type Decision = {
+        LogicalRules: LogicalRules;
+        Branches: Branches;
+    } with
+        static member JsonObjCodec =
+            (fun lr br -> {LogicalRules = lr; Branches = br;})
+            <!> jreq "LogicalRules" (Some << fun x -> x.LogicalRules)
+            <*> jreq "Branches" (Some << fun x -> x.Branches)
+    
+    and Branches = {
+        Yes: SelectionRules;
+        No: SelectionRules;
+    } with 
+        static member JsonObjCodec =
+            (fun y n -> {Yes = y; No = n;})
+            <!> jreq "Yes" (Some << fun x -> x.Yes)
+            <*> jreq "No" (Some << fun x -> x.No)
+    
+    and SelectionRules =
+        | Decision of Decision
         | GuidelineProposal of GuidelineRecommendation
-        | Manifold of SelectionRules list
+        | Rejection of Grade
+        | Delay
+        
+    with
+        static member JsonObjCodec =
+            [Decision <!> jreq "Decision" (function Decision decision -> Some decision | _ -> None) 
+             GuidelineProposal <!> jreq "GuidelineProposal" (function GuidelineProposal guidelineRecommendation -> Some guidelineRecommendation | _ -> None)
+             Rejection <!> jreq "Rejection" (function Rejection grade -> Some grade | _ -> None)
+             (fun () -> Delay) <!> jreq "Delay" (function Delay -> Some () | _ -> None)
+            ] |> jchoice
     
     type UserBackup = {
         DateAdded: UTCTick

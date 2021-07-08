@@ -12,7 +12,7 @@ module RequestProcessor =
     open QuestionResponder
     open Firestore
     open FlowTypes
-    open RecommendationGenerator
+    open RoadmapGenerator
     
     type RequestProcessorMessages =
         | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
@@ -79,7 +79,7 @@ module RequestProcessor =
                     match userState.RoadmapStatus with
                     | Complete ->
                         // Retrieve User Roadmap
-                        let userRoadmap = retrieveRoadmap userState userState.RoadmapStatus
+                        let userRoadmap = RoadmapGenerator(userState).retrieveRoadmap
                         logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
                         // TODO Save Roadmap if wanted
     //                    let writtenUser = userConnector.saveRoadmap userRoadmap

@@ -6,6 +6,9 @@ module TypesUtils =
     open Guidelines    
     open Types
     open ShapeDataHelper
+    open Logger
+    
+    let logger = Logger.Logger("TypesUtils")
     
     let KG_TO_POUND_RATIO = Decimal(2.2046)
     let POUND_TO_KG_RATIO = Decimal(0.453592)
@@ -55,9 +58,11 @@ module TypesUtils =
                         elif isICD10_PCS code then
                             {Code = code.ToUpper() |> trim; Description = description |> trim} |> Some
                         else
-                            raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
+                            logger.debug("parseICD()", [c], "Could not parse ICD10")
+                            None
                     else
-                        raise (ICD10ParsingError(sprintf "Could not parse ICD10: %A" c))
+                        logger.debug("parseICD()", [c], "Could not parse ICD10")
+                        None
             | _ -> None
         with
         | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None

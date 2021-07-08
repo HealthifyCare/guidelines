@@ -1,0 +1,8 @@
+{
+    "ID": "GLT.00001",
+    "Guideline": "Recommendations Tests",
+    "Multistage": false,
+    "Stages": ["First Test Phase"],
+    "GuidelineUrl": "https://www.google.com",
+    "GuidelineInfo": "recommendations tests"
+}
