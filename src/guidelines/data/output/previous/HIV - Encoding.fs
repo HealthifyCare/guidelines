@@ -24,7 +24,7 @@ Decision
                                                  Title = "HIV"
                                                  OneLiner =
                                                            "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "HIV (human immunodeficiency virus) is a virus that damages the cells in your immune system and weakens your ability to fight everyday infections and disease.
@@ -50,7 +50,7 @@ treatment of HIV infection would result in substantial benefits. Identification 
                                                 Title = "HIV"
                                                 OneLiner =
                                                           "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "HIV (human immunodeficiency virus) is a virus that damages the cells in your immune system and weakens your ability to fight everyday infections and disease.
@@ -85,7 +85,7 @@ treatment of HIV infection would result in substantial benefits."
                                                 Title = "HIV"
                                                 OneLiner =
                                                           "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "HIV (human immunodeficiency virus) is a virus that damages the cells in your immune system and weakens your ability to fight everyday infections and disease.
@@ -187,8 +187,8 @@ treatment of HIV infection would result in substantial benefits."
                                                                            "HIV"
                                                                     OneLiner =
                                                                               "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
-                                                                    Type =
-                                                                          Screening
+                                                                    Category =
+                                                                              Screening
                                                                     Importance =
                                                                                 LifeSaving
                                                                     Description =

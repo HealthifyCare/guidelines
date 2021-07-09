@@ -42,8 +42,8 @@ Decision
                                                                             "Hepatitis C"
                                                                      OneLiner =
                                                                                "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
-                                                                     Type =
-                                                                           Screening
+                                                                     Category =
+                                                                               Screening
                                                                      Importance =
                                                                                  LifeSaving
                                                                      Description =
@@ -77,8 +77,8 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                                            "Hepatitis C"
                                                                     OneLiner =
                                                                               "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
-                                                                    Type =
-                                                                          Screening
+                                                                    Category =
+                                                                              Screening
                                                                     Importance =
                                                                                 LifeSaving
                                                                     Description =
@@ -119,7 +119,7 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                 Title = "Hepatitis C"
                                                 OneLiner =
                                                           "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "Hepatitis C is a virus that can infect the liver.
@@ -164,8 +164,8 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                                            "Hepatitis C"
                                                                     OneLiner =
                                                                               "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
-                                                                    Type =
-                                                                          Screening
+                                                                    Category =
+                                                                              Screening
                                                                     Importance =
                                                                                 LifeSaving
                                                                     Description =

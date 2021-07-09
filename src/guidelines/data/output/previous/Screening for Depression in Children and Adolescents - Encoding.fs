@@ -139,8 +139,8 @@ Decision
                                                                                                           "Among children and adolescents aged 8 to
 15 years, 2% of boys and 4% of girls reported having
 depression in the past year."
-                                                                                                Type =
-                                                                                                      Screening
+                                                                                                Category =
+                                                                                                          Screening
                                                                                                 Importance =
                                                                                                             WellBeing
                                                                                                 Description =
@@ -170,8 +170,8 @@ into account contextual factors surrounding the patient's current situation, thr
                                                                                                           "Among children and adolescents aged 8 to
 15 years, 2% of boys and 4% of girls reported having
 depression in the past year."
-                                                                                                Type =
-                                                                                                      Screening
+                                                                                                Category =
+                                                                                                          Screening
                                                                                                 Importance =
                                                                                                             WellBeing
                                                                                                 Description =

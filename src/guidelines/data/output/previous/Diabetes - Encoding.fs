@@ -26,7 +26,7 @@ Decision
                                                       Title = "Diabetes"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "Diabetes is a lifelong condition that causes a person's blood sugar level to become too high.
@@ -55,7 +55,7 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                       Title = "Diabetes"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "Diabetes is a lifelong condition that causes a person's blood sugar level to become too high.
@@ -84,7 +84,7 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                       Title = "Diabetes"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "Diabetes is a lifelong condition that causes a person's blood sugar level to become too high.
@@ -160,7 +160,7 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                 Title = "Diabetes"
                                                 OneLiner =
                                                           "34.2 million people have diabetes (10.5% of the US population)."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = WellBeing
                                                 Description =
                                                              "Diabetes is a lifelong condition that causes a person's blood sugar level to become too high.

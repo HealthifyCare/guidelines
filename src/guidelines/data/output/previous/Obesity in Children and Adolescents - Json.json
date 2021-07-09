@@ -40,7 +40,7 @@
                   "Id": "R.00051",
                   "Title": "Obesity in Youth",
                   "OneLiner": "Approximately 17%of children and adolescents aged 2 to 19 years in the United States have obesity, and almost 32%of children and adolescents are overweight or have obesity. <i>CDC</i>.",
-                  "Type": "Behavior",
+                  "Category": "Behavior",
                   "Importance": "WellBeing",
                   "Description": "Obesity in children and adolescents is associated with morbidity such as mental health and psychological issues, asthma, obstructive sleep apnea, orthopedic problems, and adverse cardiovascular and metabolic outcomes (eg, high blood pressure, abnormal lipid levels, and insulin resistance). Children and adolescents may also experience teasing and bullying behaviors based on their weight. Obesity in childhood and adolescence may continue into adulthood and lead to adverse cardiovascular outcomes or other obesity-related morbidity, such as type 2 diabetes.",
                   "Why": "This recommendation applies to children and adolescents 6 years and older.",

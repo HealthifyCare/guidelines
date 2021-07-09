@@ -137,8 +137,8 @@ Decision
                                                                                                                                                 "Gestational Diabetes"
                                                                                                                                          OneLiner =
                                                                                                                                                    "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. CDC"
-                                                                                                                                         Type =
-                                                                                                                                               Screening
+                                                                                                                                         Category =
+                                                                                                                                                   Screening
                                                                                                                                          Importance =
                                                                                                                                                      WellBeing
                                                                                                                                          Description =
@@ -166,8 +166,8 @@ group at increased risk for gestational diabetes (Hispanic, Native American, Sou
                                                                                                                                                 "Gestational Diabetes"
                                                                                                                                          OneLiner =
                                                                                                                                                    "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. CDC"
-                                                                                                                                         Type =
-                                                                                                                                               Screening
+                                                                                                                                         Category =
+                                                                                                                                                   Screening
                                                                                                                                          Importance =
                                                                                                                                                      WellBeing
                                                                                                                                          Description =
@@ -198,8 +198,8 @@ in a nonfasting state. If the screening threshold is met or exceeded (130 mg/dL,
                                                                                                                      "Gestational Diabetes"
                                                                                                               OneLiner =
                                                                                                                         "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. CDC"
-                                                                                                              Type =
-                                                                                                                    Screening
+                                                                                                              Category =
+                                                                                                                        Screening
                                                                                                               Importance =
                                                                                                                           WellBeing
                                                                                                               Description =

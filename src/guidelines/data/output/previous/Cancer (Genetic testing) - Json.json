@@ -71,7 +71,7 @@
                   "Id": "Z71.83",
                   "Title": "Genetic Testing",
                   "OneLiner": "Cancer is not usually inherited, but some types – mainly breast, ovarian, colorectal and prostate cancer – can be strongly influenced by genes and can run in families.",
-                  "Type": "Screening",
+                  "Category": "Screening",
                   "Importance": "LifeSaving",
                   "Description": "We all carry certain genes that are normally protective against cancer. These genes correct any DNA damage that naturally happens when cells divide.\nInheriting faulty versions or \"variants\" of these genes significantly raises your risk of developing cancer, because the altered genes cannot repair the damaged cells, which can build up and form a tumour. \nBRCA1 and BRCA2 are examples of genes that raise your cancer risk if they become altered. Having a variant BRCA gene greatly increases a woman's chance of developing breast cancer and ovarian cancer. They also increase a man's chance of developing male breast cancer and prostate cancer.",
                   "Why": "Risk assessment is recommended to women who have family members with breast, ovarian,\ntubal, or peritoneal cancer or have a personal history of these types of cancer.",

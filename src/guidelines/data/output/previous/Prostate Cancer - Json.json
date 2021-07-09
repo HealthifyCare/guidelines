@@ -50,7 +50,7 @@
                         "Id": "Z12.5",
                         "Title": "Prostate Cancer",
                         "OneLiner": "Aside from skin cancer, prostate cancer is the most common cancer among men in the United States. <i>CDC</i>",
-                        "Type": "Screening",
+                        "Category": "Screening",
                         "Importance": "LifeSaving",
                         "Description": "Cancer is a disease in which cells in the body grow out of control. When cancer starts in the prostate, it is called prostate cancer. Many men with prostate cancer—especially those with tumors that have not spread beyond the prostate—die of other causes without ever having any symptoms from the cancer. <a href = \"https://www.cdc.gov/cancer/prostate/basic_info/index.htm\" target=\"_blank\"><i>CDC</i></a>",
                         "Why": "Older age, African American race, and family history of prostate cancer are the most important risk factors for prostate cancer.",

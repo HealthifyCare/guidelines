@@ -36,8 +36,8 @@ Decision
                                                                                                   "Smoking Cessation"
                                                                                            OneLiner =
                                                                                                      "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                           Type =
-                                                                                                 Behavior
+                                                                                           Category =
+                                                                                                     Behavior
                                                                                            Importance =
                                                                                                        LifeSaving
                                                                                            Description =
@@ -93,8 +93,8 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                                                                                                            "Behavioral Intervention"
                                                                                                                     OneLiner =
                                                                                                                               "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                    Type =
-                                                                                                                          Behavior
+                                                                                                                    Category =
+                                                                                                                              Behavior
                                                                                                                     Importance =
                                                                                                                                 LifeSaving
                                                                                                                     Description =
@@ -144,8 +144,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                                      "Nicotine Replacement"
                                                                                                                                               OneLiner =
                                                                                                                                                         "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                                              Type =
-                                                                                                                                                    Treatment
+                                                                                                                                              Category =
+                                                                                                                                                        Treatment
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -175,8 +175,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                                      "Bupropion"
                                                                                                                                               OneLiner =
                                                                                                                                                         "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                                              Type =
-                                                                                                                                                    Treatment
+                                                                                                                                              Category =
+                                                                                                                                                        Treatment
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -206,8 +206,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                                      "Varenicline"
                                                                                                                                               OneLiner =
                                                                                                                                                         "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                                              Type =
-                                                                                                                                                    Treatment
+                                                                                                                                              Category =
+                                                                                                                                                        Treatment
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -254,8 +254,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                       "Behavioral Intervention"
                                                                                                OneLiner =
                                                                                                          "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                               Type =
-                                                                                                     Behavior
+                                                                                               Category =
+                                                                                                         Behavior
                                                                                                Importance =
                                                                                                            LifeSaving
                                                                                                Description =
@@ -305,8 +305,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                 "Nicotine Replacement"
                                                                                                                          OneLiner =
                                                                                                                                    "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                         Type =
-                                                                                                                               Treatment
+                                                                                                                         Category =
+                                                                                                                                   Treatment
                                                                                                                          Importance =
                                                                                                                                      LifeSaving
                                                                                                                          Description =
@@ -336,8 +336,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                 "Bupropion"
                                                                                                                          OneLiner =
                                                                                                                                    "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                         Type =
-                                                                                                                               Treatment
+                                                                                                                         Category =
+                                                                                                                                   Treatment
                                                                                                                          Importance =
                                                                                                                                      LifeSaving
                                                                                                                          Description =
@@ -367,8 +367,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                                                                                 "Varenicline"
                                                                                                                          OneLiner =
                                                                                                                                    "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
-                                                                                                                         Type =
-                                                                                                                               Treatment
+                                                                                                                         Category =
+                                                                                                                                   Treatment
                                                                                                                          Importance =
                                                                                                                                      LifeSaving
                                                                                                                          Description =

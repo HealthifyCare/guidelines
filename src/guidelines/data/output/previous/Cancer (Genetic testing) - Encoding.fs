@@ -41,7 +41,7 @@ Decision
                                                  Title = "Genetic Testing"
                                                  OneLiner =
                                                            "Cancer is not usually inherited, but some types – mainly breast, ovarian, colorectal and prostate cancer – can be strongly influenced by genes and can run in families."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "We all carry certain genes that are normally protective against cancer. These genes correct any DNA damage that naturally happens when cells divide.

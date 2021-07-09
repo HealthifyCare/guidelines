@@ -100,8 +100,8 @@ Decision
                                                                                                       "Confirmatory Test"
                                                                                                OneLiner =
                                                                                                          "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            LifeSaving
                                                                                                Description =
@@ -127,8 +127,8 @@ Decision
                                                                                                       "HBsAg Test"
                                                                                                OneLiner =
                                                                                                          "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            LifeSaving
                                                                                                Description =
@@ -201,8 +201,8 @@ Decision
                                                                                                                                                "Confirmatory Test"
                                                                                                                                         OneLiner =
                                                                                                                                                   "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                                                                        Type =
-                                                                                                                                              Screening
+                                                                                                                                        Category =
+                                                                                                                                                  Screening
                                                                                                                                         Importance =
                                                                                                                                                     LifeSaving
                                                                                                                                         Description =
@@ -228,8 +228,8 @@ Decision
                                                                                                                                                "HBsAg Test"
                                                                                                                                         OneLiner =
                                                                                                                                                   "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                                                                        Type =
-                                                                                                                                              Screening
+                                                                                                                                        Category =
+                                                                                                                                                  Screening
                                                                                                                                         Importance =
                                                                                                                                                     LifeSaving
                                                                                                                                         Description =
@@ -291,8 +291,8 @@ Decision
                                                                                                                                               "Confirmatory Test"
                                                                                                                                        OneLiner =
                                                                                                                                                  "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                                                                       Type =
-                                                                                                                                             Screening
+                                                                                                                                       Category =
+                                                                                                                                                 Screening
                                                                                                                                        Importance =
                                                                                                                                                    LifeSaving
                                                                                                                                        Description =
@@ -318,8 +318,8 @@ Decision
                                                                                                                                               "HBsAg Test"
                                                                                                                                        OneLiner =
                                                                                                                                                  "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
-                                                                                                                                       Type =
-                                                                                                                                             Screening
+                                                                                                                                       Category =
+                                                                                                                                                 Screening
                                                                                                                                        Importance =
                                                                                                                                                    LifeSaving
                                                                                                                                        Description =

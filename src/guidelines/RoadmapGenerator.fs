@@ -18,9 +18,10 @@ module RoadmapGenerator =
                 GuidelineUserRecommendation.SimpleUserRecommendation  {
                                             ScreeningId = guidelineInfo.ID
                                             RecommendationId = simpleRecommendation.ID
+                                            Type = RecommendationType.Simple
                                             Title = simpleRecommendation.Title
                                             OneLiner = simpleRecommendation.OneLiner
-                                            Type = simpleRecommendation.Type
+                                            Category = simpleRecommendation.Category
                                             Importance = simpleRecommendation.Importance
                                             Description = simpleRecommendation.Description
                                             Why = simpleRecommendation.Why
@@ -37,6 +38,7 @@ module RoadmapGenerator =
                 GuidelineUserRecommendation.ComposedUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = composedRecommendation.ID
+                                                Type = RecommendationType.Composed
                                                 Title = composedRecommendation.Title
                                                 OneLiner = composedRecommendation.OneLiner
                                                 Description = composedRecommendation.Description
@@ -49,6 +51,7 @@ module RoadmapGenerator =
                 GuidelineUserRecommendation.NestedUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = nestedRecommendation.ID
+                                                Type = RecommendationType.Nested
                                                 Title = nestedRecommendation.Title
                                                 OneLiner = nestedRecommendation.OneLiner
                                                 Description = nestedRecommendation.Description
@@ -61,6 +64,7 @@ module RoadmapGenerator =
                 GuidelineUserRecommendation.SequentialUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = sequentialRecommendation.ID
+                                                Type = RecommendationType.Sequential
                                                 Title = sequentialRecommendation.Title
                                                 OneLiner = sequentialRecommendation.OneLiner
                                                 Description = sequentialRecommendation.Description

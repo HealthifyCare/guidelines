@@ -17,7 +17,7 @@ Decision
                                                  Title = "Breast Cancer"
                                                  OneLiner =
                                                            "Breast cancer is the second most common cancer among women in the United States. <a href = "https://gis.cdc.gov/Cancer/USCS/#/AtAGlance/" target = "_blank"><i>CDC</i></a>."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "Breast cancer is a disease in which cells in the breast grow out of control. There are different kinds of breast cancer. The kind of breast cancer depends on which cells in the breast turn into cancer. Breast cancer can spread outside the breast through blood vessels and lymph vessels. When breast cancer spreads to other parts of the body, it is said to have metastasized. <a href = "https://www.cdc.gov/cancer/breast/basic_info/what-is-breast-cancer.htm" target = "_blank"><i>CDC</i></a>."
@@ -68,8 +68,8 @@ Decision
                                                                                                  "Breast Cancer"
                                                                                           OneLiner =
                                                                                                     "Breast cancer is the second most common cancer among women in the United States. <a href = "https://gis.cdc.gov/Cancer/USCS/#/AtAGlance/" target = "_blank"><i>CDC</i></a>."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =

@@ -37,8 +37,8 @@ Decision
                                                                       Title = ""
                                                                       OneLiner =
                                                                                 ""
-                                                                      Type =
-                                                                            Behavior
+                                                                      Category =
+                                                                                Behavior
                                                                       Importance =
                                                                                   WellBeing
                                                                       Description =
@@ -96,8 +96,8 @@ Decision
                                                                                                                            ""
                                                                                                                     OneLiner =
                                                                                                                               ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
+                                                                                                                    Category =
+                                                                                                                              Behavior
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =
@@ -127,8 +127,8 @@ Decision
                                                                                                                            ""
                                                                                                                     OneLiner =
                                                                                                                               ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
+                                                                                                                    Category =
+                                                                                                                              Behavior
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =
@@ -160,8 +160,8 @@ Decision
                                                                                                 ""
                                                                                          OneLiner =
                                                                                                    ""
-                                                                                         Type =
-                                                                                               Behavior
+                                                                                         Category =
+                                                                                                   Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
@@ -249,8 +249,8 @@ Decision
                                                                                                                            ""
                                                                                                                     OneLiner =
                                                                                                                               ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
+                                                                                                                    Category =
+                                                                                                                              Behavior
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =
@@ -280,8 +280,8 @@ Decision
                                                                                                                            ""
                                                                                                                     OneLiner =
                                                                                                                               ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
+                                                                                                                    Category =
+                                                                                                                              Behavior
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =
@@ -313,8 +313,8 @@ Decision
                                                                                                 ""
                                                                                          OneLiner =
                                                                                                    ""
-                                                                                         Type =
-                                                                                               Behavior
+                                                                                         Category =
+                                                                                                   Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
@@ -363,8 +363,8 @@ Decision
                                                                                                                           ""
                                                                                                                    OneLiner =
                                                                                                                              ""
-                                                                                                                   Type =
-                                                                                                                         Behavior
+                                                                                                                   Category =
+                                                                                                                             Behavior
                                                                                                                    Importance =
                                                                                                                                WellBeing
                                                                                                                    Description =
@@ -394,8 +394,8 @@ Decision
                                                                                                                           ""
                                                                                                                    OneLiner =
                                                                                                                              ""
-                                                                                                                   Type =
-                                                                                                                         Behavior
+                                                                                                                   Category =
+                                                                                                                             Behavior
                                                                                                                    Importance =
                                                                                                                                WellBeing
                                                                                                                    Description =

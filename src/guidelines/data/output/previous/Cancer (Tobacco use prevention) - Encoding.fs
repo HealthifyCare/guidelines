@@ -15,7 +15,7 @@ Decision
                                                 Title = "Tobacco Prevention"
                                                 OneLiner =
                                                           "If smoking continues at current rates, 5.6 million - or 1 out of every 13 - of today’s children will ultimately die prematurely from a smoking-related illness."
-                                                Type = Behavior
+                                                Category = Behavior
                                                 Importance = WellBeing
                                                 Description =
                                                              "Tobacco use is the leading cause of preventable death in the US. An estimated annual 480.000 deaths are attributable to tobacco use in adults, including secondhand smoke. It is estimated that every day about 1600 youth aged 12 to 17 years smoke their first cigarette and that about 5.6 million adolescents alive today will die prematurely of a smoking-related illness. Although conventional cigarette use has gradually declined among children in the US since the late 1990s, tobacco use via electronic cigarettes (e-cigarettes) is quickly rising and is now more common among youth than cigarette smoking. e-Cigarette products usually contain nicotine, which is addictive, raising concerns about e-cigarette use and nicotine addiction in children. More <a href="https://www.cdc.gov/tobacco/data_statistics/fact_sheets/youth_data/tobacco_use/index.htm" target="_blank">info</a>."

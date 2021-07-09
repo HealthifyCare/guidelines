@@ -76,8 +76,8 @@ Decision
                                                                                                       "CVD Prevention"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
-                                                                                               Type =
-                                                                                                     Behavior
+                                                                                               Category =
+                                                                                                         Behavior
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
@@ -109,8 +109,8 @@ choosemyplate.gov/" target="_blank">here</a>, and <a href="https://www.thecommun
                                                                                                       "CVD Prevention"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
-                                                                                               Type =
-                                                                                                     Behavior
+                                                                                               Category =
+                                                                                                         Behavior
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =

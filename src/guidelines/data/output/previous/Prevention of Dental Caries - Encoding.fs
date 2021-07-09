@@ -58,8 +58,8 @@ Decision
                                                                                                                             "Fluoride Supplementation"
                                                                                                                      OneLiner =
                                                                                                                                ""
-                                                                                                                     Type =
-                                                                                                                           Treatment
+                                                                                                                     Category =
+                                                                                                                               Treatment
                                                                                                                      Importance =
                                                                                                                                  WellBeing
                                                                                                                      Description =
@@ -90,8 +90,8 @@ prescribe oral fluoride supplementation starting at age 6 months for children wh
                                                                                                                             "Fluoride Varnish"
                                                                                                                      OneLiner =
                                                                                                                                ""
-                                                                                                                     Type =
-                                                                                                                           Treatment
+                                                                                                                     Category =
+                                                                                                                               Treatment
                                                                                                                      Importance =
                                                                                                                                  WellBeing
                                                                                                                      Description =
@@ -121,8 +121,8 @@ apply fluoride varnish to the primary teeth of all infants and children starting
                                                                                                  "Fluoride Supplementation"
                                                                                           OneLiner =
                                                                                                     ""
-                                                                                          Type =
-                                                                                                Treatment
+                                                                                          Category =
+                                                                                                    Treatment
                                                                                           Importance =
                                                                                                       WellBeing
                                                                                           Description =
@@ -164,8 +164,8 @@ prescribe oral fluoride supplementation starting at age 6 months for children wh
                                                                             "Fluoride Varnish"
                                                                      OneLiner =
                                                                                ""
-                                                                     Type =
-                                                                           Treatment
+                                                                     Category =
+                                                                               Treatment
                                                                      Importance =
                                                                                  WellBeing
                                                                      Description =

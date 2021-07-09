@@ -38,8 +38,8 @@ Decision
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
-                                                                          Type =
-                                                                                Screening
+                                                                          Category =
+                                                                                    Screening
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =
@@ -68,8 +68,8 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
-                                                                          Type =
-                                                                                Screening
+                                                                          Category =
+                                                                                    Screening
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =

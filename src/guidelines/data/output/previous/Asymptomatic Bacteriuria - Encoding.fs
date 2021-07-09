@@ -14,7 +14,7 @@ Decision
                             Title = "Asymptomatic Bacteuria"
                             OneLiner =
                                       "While few infants and toddlers have asymptomatic bacteriuria, the incidence is up to 15% or greater in women and men age 65 to 80 years and as high as 40% to 50% after age 80."
-                            Type = Screening
+                            Category = Screening
                             Importance = WellBeing
                             Description =
                                          "Asymptomatic bacteriuria occurs when the urinary tract is colonized with significant amounts of pathogenic bacteria, primarily from the gastrointestinal tract, in the absence of symptoms or signs of a urinary tract infection. The most common pathogen is Escherichia coli, although other bacteria such as Klebsiella, Proteus mirabilis, and group B streptococcus can be involved."

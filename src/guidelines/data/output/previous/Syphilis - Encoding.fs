@@ -116,8 +116,8 @@ Decision
                                                                                                                                                      "FTA-ABS"
                                                                                                                                               OneLiner =
                                                                                                                                                         "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                              Type =
-                                                                                                                                                    Screening
+                                                                                                                                              Category =
+                                                                                                                                                        Screening
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -145,8 +145,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                      "TP-PA"
                                                                                                                                               OneLiner =
                                                                                                                                                         "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                              Type =
-                                                                                                                                                    Screening
+                                                                                                                                              Category =
+                                                                                                                                                        Screening
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -186,8 +186,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                      "VDRL"
                                                                                                                                               OneLiner =
                                                                                                                                                         "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                              Type =
-                                                                                                                                                    Screening
+                                                                                                                                              Category =
+                                                                                                                                                        Screening
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -215,8 +215,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                      "RPR"
                                                                                                                                               OneLiner =
                                                                                                                                                         "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                              Type =
-                                                                                                                                                    Screening
+                                                                                                                                              Category =
+                                                                                                                                                        Screening
                                                                                                                                               Importance =
                                                                                                                                                           LifeSaving
                                                                                                                                               Description =
@@ -281,8 +281,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                     "FTA-ABS"
                                                                                                                                              OneLiner =
                                                                                                                                                        "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                             Type =
-                                                                                                                                                   Screening
+                                                                                                                                             Category =
+                                                                                                                                                       Screening
                                                                                                                                              Importance =
                                                                                                                                                          LifeSaving
                                                                                                                                              Description =
@@ -310,8 +310,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                     "TP-PA"
                                                                                                                                              OneLiner =
                                                                                                                                                        "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                             Type =
-                                                                                                                                                   Screening
+                                                                                                                                             Category =
+                                                                                                                                                       Screening
                                                                                                                                              Importance =
                                                                                                                                                          LifeSaving
                                                                                                                                              Description =
@@ -351,8 +351,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                     "VDRL"
                                                                                                                                              OneLiner =
                                                                                                                                                        "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                             Type =
-                                                                                                                                                   Screening
+                                                                                                                                             Category =
+                                                                                                                                                       Screening
                                                                                                                                              Importance =
                                                                                                                                                          LifeSaving
                                                                                                                                              Description =
@@ -380,8 +380,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                     "RPR"
                                                                                                                                              OneLiner =
                                                                                                                                                        "During 2019, there were 129,813 reported new diagnoses of syphilis (all stages), compared to 37,968 new diagnoses of HIV infection in 2018. <a href="https://www.cdc.gov/std/syphilis/stdfact-syphilis-detailed.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                                             Type =
-                                                                                                                                                   Screening
+                                                                                                                                             Category =
+                                                                                                                                                       Screening
                                                                                                                                              Importance =
                                                                                                                                                          LifeSaving
                                                                                                                                              Description =

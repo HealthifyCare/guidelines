@@ -14,7 +14,7 @@ Decision
                                                  Title = "Depression"
                                                  OneLiner =
                                                            "Depression is among the leading causes of disability in persons 15 years and older."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can "snap out of" by "pulling yourself together". The good news is that with the right treatment and support, most people with depression can make a full recovery."
@@ -57,8 +57,8 @@ Decision
                                                                                                  "Depression"
                                                                                           OneLiner =
                                                                                                     "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =
@@ -98,8 +98,8 @@ Decision
                                                                                                                           "Depression"
                                                                                                                    OneLiner =
                                                                                                                              "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -125,8 +125,8 @@ Decision
                                                                                                                           "Depression"
                                                                                                                    OneLiner =
                                                                                                                              "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -166,8 +166,8 @@ Decision
                                                                                                      "Depression"
                                                                                               OneLiner =
                                                                                                         "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -193,8 +193,8 @@ Decision
                                                                                                      "Depression"
                                                                                               OneLiner =
                                                                                                         "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
