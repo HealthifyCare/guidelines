@@ -14,7 +14,7 @@ Decision
                                                  Title = "Depression"
                                                  OneLiner =
                                                            "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can "snap out of" by "pulling yourself together". The good news is that with the right treatment and support, most people with depression can make a full recovery."
@@ -57,8 +57,8 @@ Decision
                                                                                                  "Depression"
                                                                                           OneLiner =
                                                                                                     "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =
@@ -99,8 +99,8 @@ and Depression Scales."
                                                                                                                           "Patient Health Questionnaire"
                                                                                                                    OneLiner =
                                                                                                                              "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -126,8 +126,8 @@ and Depression Scales."
                                                                                                                           "Hospital Anxiety and Depression Scale"
                                                                                                                    OneLiner =
                                                                                                                              "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -168,8 +168,8 @@ and Depression Scales."
                                                                                                      "Patient Health Questionnaire"
                                                                                               OneLiner =
                                                                                                         "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -195,8 +195,8 @@ and Depression Scales."
                                                                                                      "Hospital Anxiety and Depression Scale"
                                                                                               OneLiner =
                                                                                                         "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
