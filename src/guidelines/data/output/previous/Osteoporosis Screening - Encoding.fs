@@ -56,7 +56,7 @@ Decision
                                                                    { ID =
                                                                          "OR.00007"
                                                                      Title =
-                                                                            "Osteoporosis Screening"
+                                                                            "Osteoporosis"
                                                                      OneLiner =
                                                                                "In the United States, the estimated prevalence of osteoporosis among the community-dwelling population 50 years and older in 2010 was 10.3% (10.2 million adults), based on National Health and Nutrition Examination Survey data."
                                                                      Description =
@@ -354,7 +354,7 @@ than central DXA measurement."
                                                                                                                                  { ID =
                                                                                                                                        "OR.00007"
                                                                                                                                    Title =
-                                                                                                                                          "Osteoporosis Screening"
+                                                                                                                                          "Osteoporosis"
                                                                                                                                    OneLiner =
                                                                                                                                              "In the United States, the estimated prevalence of osteoporosis among the community-dwelling population 50 years and older in 2010 was 10.3% (10.2 million adults), based on National Health and Nutrition Examination Survey data."
                                                                                                                                    Description =

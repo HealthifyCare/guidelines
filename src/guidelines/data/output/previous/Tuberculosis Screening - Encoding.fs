@@ -22,8 +22,7 @@ Decision
                                                  OneLiner =
                                                            "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
                                                  Description =
-                                                              "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA); both are moderately sensitive and
-highly specific for the detection of tuberculosis."
+                                                              "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis."
                                                  Relation = OR
                                                  RecommendationsList =
                                                                       [SimpleRecommendation
@@ -102,8 +101,7 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                                      OneLiner =
                                                                                "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
                                                                      Description =
-                                                                                  "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA); both are moderately sensitive and
-highly specific for the detection of tuberculosis."
+                                                                                  "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis."
                                                                      Relation =
                                                                                OR
                                                                      RecommendationsList =

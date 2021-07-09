@@ -115,11 +115,11 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                   { ID =
                                                                         "OR.00002"
                                                                     Title =
-                                                                           "OR2"
+                                                                           "Colorectal Cancer"
                                                                     OneLiner =
-                                                                              "One Liner."
+                                                                              "Colorectal cancer is the second leading cause of cancer death in the US."
                                                                     Description =
-                                                                                 "Description."
+                                                                                 "Below are various screening tests for colorectal cancer. Talk to your care provider to see which is best for you."
                                                                     Relation =
                                                                               OR
                                                                     RecommendationsList =
@@ -127,7 +127,7 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                                             { ID =
                                                                                                   "R.00002"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: gFOBT"
+                                                                                                     "gFOBT"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
                                                                                               Type =
@@ -156,7 +156,7 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                             { ID =
                                                                                                   "R.00003"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: FIT"
+                                                                                                     "FIT"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
                                                                                               Type =
@@ -185,7 +185,7 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                             { ID =
                                                                                                   "R.00004"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: FIT-DNA"
+                                                                                                     "FIT-DNA"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
                                                                                               Type =
@@ -214,7 +214,7 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                             { ID =
                                                                                                   "R.00005"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: Flexible Sigmoidoscopy"
+                                                                                                     "Flexible Sigmoidoscopy"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
                                                                                               Type =
@@ -243,7 +243,7 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                             { ID =
                                                                                                   "R.00006"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: Colonoscopy"
+                                                                                                     "Colonoscopy"
                                                                                               OneLiner =
                                                                                                         "“My fear of colonoscopies was nothing compared to my fear of dying from colorectal cancer!”"
                                                                                               Type =
@@ -271,7 +271,7 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                                             { ID =
                                                                                                   "R.00007"
                                                                                               Title =
-                                                                                                     "Colorectal Cancer: CT Colonography"
+                                                                                                     "CT Colonography"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
                                                                                               Type =

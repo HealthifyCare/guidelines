@@ -34,21 +34,22 @@ Decision
                                                                  (SimpleRecommendation
                                                                     { ID =
                                                                           "R.00019"
-                                                                      Title = ""
+                                                                      Title =
+                                                                             "Weight Loss"
                                                                       OneLiner =
-                                                                                ""
+                                                                                "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
                                                                       Type =
                                                                             Behavior
                                                                       Importance =
                                                                                   WellBeing
                                                                       Description =
-                                                                                   ""
+                                                                                   "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
                                                                       Why =
-                                                                           "some text GR.00026"
+                                                                           "This recommendation applies to adults with a BMI between 18.5 and 25 who have been diagnosed with high blood pressure or who have high levels of fat in blood test results. It also applies to adults with a BMI between 25 and 30 who do not have a diagnose of high blood pressure, hyperlipidemia, or high blood glucose levels."
                                                                       What =
-                                                                            "Dietary counseling and surveillance"
+                                                                            "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                       ScreeningRisks =
-                                                                                      ""
+                                                                                      "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                       ScreeningBenefits =
                                                                                          ""
                                                                       Grade =
@@ -77,101 +78,54 @@ Decision
                                                                   Branches =
                                                                             { Yes =
                                                                                    GuidelineProposal
-                                                                                     (ComposedRecommendation
+                                                                                     (SimpleRecommendation
                                                                                         { ID =
-                                                                                              "AR.00002"
+                                                                                              "R.00059"
                                                                                           Title =
-                                                                                                 "AR2"
+                                                                                                 "Weight Loss"
                                                                                           OneLiner =
-                                                                                                    "One Liner."
+                                                                                                    "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
+                                                                                          Type =
+                                                                                                Behavior
+                                                                                          Importance =
+                                                                                                      WellBeing
                                                                                           Description =
-                                                                                                       "Description."
-                                                                                          Relation =
-                                                                                                    AND
-                                                                                          RecommendationsList =
-                                                                                                               [SimpleRecommendation
-                                                                                                                  { ID =
-                                                                                                                        "Z71.3"
-                                                                                                                    Title =
-                                                                                                                           ""
-                                                                                                                    OneLiner =
-                                                                                                                              ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
-                                                                                                                    Importance =
-                                                                                                                                WellBeing
-                                                                                                                    Description =
-                                                                                                                                 "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                    Why =
-                                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                    What =
-                                                                                                                          "Dietary counseling and surveillance"
-                                                                                                                    ScreeningRisks =
-                                                                                                                                    ""
-                                                                                                                    ScreeningBenefits =
-                                                                                                                                       ""
-                                                                                                                    Grade =
-                                                                                                                           NoGrade
-                                                                                                                    Periodicity =
-                                                                                                                                 Nothing
-                                                                                                                    ICD =
-                                                                                                                         Some
-                                                                                                                           { Code =
-                                                                                                                                   "Z71.3"
-                                                                                                                             Description =
-                                                                                                                                          "Dietary counseling and surveillance" } };
-                                                                                                                SimpleRecommendation
-                                                                                                                  { ID =
-                                                                                                                        "Z71.82"
-                                                                                                                    Title =
-                                                                                                                           ""
-                                                                                                                    OneLiner =
-                                                                                                                              ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
-                                                                                                                    Importance =
-                                                                                                                                WellBeing
-                                                                                                                    Description =
-                                                                                                                                 "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                    Why =
-                                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                    What =
-                                                                                                                          "Exercise counseling"
-                                                                                                                    ScreeningRisks =
-                                                                                                                                    ""
-                                                                                                                    ScreeningBenefits =
-                                                                                                                                       ""
-                                                                                                                    Grade =
-                                                                                                                           NoGrade
-                                                                                                                    Periodicity =
-                                                                                                                                 Nothing
-                                                                                                                    ICD =
-                                                                                                                         Some
-                                                                                                                           { Code =
-                                                                                                                                   "Z71.82"
-                                                                                                                             Description =
-                                                                                                                                          "Exercise counseling" } }] })
+                                                                                                       "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
+                                                                                          Why =
+                                                                                               "This recommendation applies to all adults with a BMI >= 30, or with an increased risk factor, such as high blood glucose level, diabetes, high blood pressure, or high levels of fat in blood test results."
+                                                                                          What =
+                                                                                                "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
+                                                                                          ScreeningRisks =
+                                                                                                          "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                          ScreeningBenefits =
+                                                                                                             ""
+                                                                                          Grade =
+                                                                                                 NoGrade
+                                                                                          Periodicity =
+                                                                                                       Nothing
+                                                                                          ICD =
+                                                                                               None })
                                                                               No =
                                                                                   GuidelineProposal
                                                                                     (SimpleRecommendation
                                                                                        { ID =
                                                                                              "R.00019"
                                                                                          Title =
-                                                                                                ""
+                                                                                                "Weight Loss"
                                                                                          OneLiner =
-                                                                                                   ""
+                                                                                                   "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
                                                                                          Type =
                                                                                                Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
-                                                                                                      ""
+                                                                                                      "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
                                                                                          Why =
-                                                                                              "some text GR.00026"
+                                                                                              "This recommendation applies to adults with a BMI between 18.5 and 25 who have been diagnosed with high blood pressure or who have high levels of fat in blood test results. It also applies to adults with a BMI between 25 and 30 who do not have a diagnose of high blood pressure, hyperlipidemia, or high blood glucose levels."
                                                                                          What =
-                                                                                               "Dietary counseling and surveillance"
+                                                                                               "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                                          ScreeningRisks =
-                                                                                                         ""
+                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                          ScreeningBenefits =
                                                                                                             ""
                                                                                          Grade =
@@ -230,101 +184,54 @@ Decision
                                                                   Branches =
                                                                             { Yes =
                                                                                    GuidelineProposal
-                                                                                     (ComposedRecommendation
+                                                                                     (SimpleRecommendation
                                                                                         { ID =
-                                                                                              "AR.00001"
+                                                                                              "R.00059"
                                                                                           Title =
-                                                                                                 "AR1"
+                                                                                                 "Weight Loss"
                                                                                           OneLiner =
-                                                                                                    "One Liner."
+                                                                                                    "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
+                                                                                          Type =
+                                                                                                Behavior
+                                                                                          Importance =
+                                                                                                      WellBeing
                                                                                           Description =
-                                                                                                       "Description."
-                                                                                          Relation =
-                                                                                                    AND
-                                                                                          RecommendationsList =
-                                                                                                               [SimpleRecommendation
-                                                                                                                  { ID =
-                                                                                                                        "Z71.3"
-                                                                                                                    Title =
-                                                                                                                           ""
-                                                                                                                    OneLiner =
-                                                                                                                              ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
-                                                                                                                    Importance =
-                                                                                                                                WellBeing
-                                                                                                                    Description =
-                                                                                                                                 "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                    Why =
-                                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                    What =
-                                                                                                                          "Dietary counseling and surveillance"
-                                                                                                                    ScreeningRisks =
-                                                                                                                                    ""
-                                                                                                                    ScreeningBenefits =
-                                                                                                                                       ""
-                                                                                                                    Grade =
-                                                                                                                           NoGrade
-                                                                                                                    Periodicity =
-                                                                                                                                 Nothing
-                                                                                                                    ICD =
-                                                                                                                         Some
-                                                                                                                           { Code =
-                                                                                                                                   "Z71.3"
-                                                                                                                             Description =
-                                                                                                                                          "Dietary counseling and surveillance" } };
-                                                                                                                SimpleRecommendation
-                                                                                                                  { ID =
-                                                                                                                        "Z71.82"
-                                                                                                                    Title =
-                                                                                                                           ""
-                                                                                                                    OneLiner =
-                                                                                                                              ""
-                                                                                                                    Type =
-                                                                                                                          Behavior
-                                                                                                                    Importance =
-                                                                                                                                WellBeing
-                                                                                                                    Description =
-                                                                                                                                 "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                    Why =
-                                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                    What =
-                                                                                                                          "Exercise counseling"
-                                                                                                                    ScreeningRisks =
-                                                                                                                                    ""
-                                                                                                                    ScreeningBenefits =
-                                                                                                                                       ""
-                                                                                                                    Grade =
-                                                                                                                           NoGrade
-                                                                                                                    Periodicity =
-                                                                                                                                 Nothing
-                                                                                                                    ICD =
-                                                                                                                         Some
-                                                                                                                           { Code =
-                                                                                                                                   "Z71.82"
-                                                                                                                             Description =
-                                                                                                                                          "Exercise counseling" } }] })
+                                                                                                       "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
+                                                                                          Why =
+                                                                                               "This recommendation applies to all adults with a BMI >= 30, or with an increased risk factor, such as high blood glucose level, diabetes, high blood pressure, or high levels of fat in blood test results."
+                                                                                          What =
+                                                                                                "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
+                                                                                          ScreeningRisks =
+                                                                                                          "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                          ScreeningBenefits =
+                                                                                                             ""
+                                                                                          Grade =
+                                                                                                 NoGrade
+                                                                                          Periodicity =
+                                                                                                       Nothing
+                                                                                          ICD =
+                                                                                               None })
                                                                               No =
                                                                                   GuidelineProposal
                                                                                     (SimpleRecommendation
                                                                                        { ID =
                                                                                              "R.00019"
                                                                                          Title =
-                                                                                                ""
+                                                                                                "Weight Loss"
                                                                                          OneLiner =
-                                                                                                   ""
+                                                                                                   "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
                                                                                          Type =
                                                                                                Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
-                                                                                                      ""
+                                                                                                      "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
                                                                                          Why =
-                                                                                              "some text GR.00026"
+                                                                                              "This recommendation applies to adults with a BMI between 18.5 and 25 who have been diagnosed with high blood pressure or who have high levels of fat in blood test results. It also applies to adults with a BMI between 25 and 30 who do not have a diagnose of high blood pressure, hyperlipidemia, or high blood glucose levels."
                                                                                          What =
-                                                                                               "Dietary counseling and surveillance"
+                                                                                               "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                                          ScreeningRisks =
-                                                                                                         ""
+                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                          ScreeningBenefits =
                                                                                                             ""
                                                                                          Grade =
@@ -344,80 +251,33 @@ Decision
                                                                  Branches =
                                                                            { Yes =
                                                                                   GuidelineProposal
-                                                                                    (ComposedRecommendation
+                                                                                    (SimpleRecommendation
                                                                                        { ID =
-                                                                                             "AR.00003"
+                                                                                             "R.00059"
                                                                                          Title =
-                                                                                                "AR3"
+                                                                                                "Weight Loss"
                                                                                          OneLiner =
-                                                                                                   "One Liner."
+                                                                                                   "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
+                                                                                         Type =
+                                                                                               Behavior
+                                                                                         Importance =
+                                                                                                     WellBeing
                                                                                          Description =
-                                                                                                      "Description."
-                                                                                         Relation =
-                                                                                                   AND
-                                                                                         RecommendationsList =
-                                                                                                              [SimpleRecommendation
-                                                                                                                 { ID =
-                                                                                                                       "Z71.3"
-                                                                                                                   Title =
-                                                                                                                          ""
-                                                                                                                   OneLiner =
-                                                                                                                             ""
-                                                                                                                   Type =
-                                                                                                                         Behavior
-                                                                                                                   Importance =
-                                                                                                                               WellBeing
-                                                                                                                   Description =
-                                                                                                                                "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                   Why =
-                                                                                                                        "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                   What =
-                                                                                                                         "Dietary counseling and surveillance"
-                                                                                                                   ScreeningRisks =
-                                                                                                                                   ""
-                                                                                                                   ScreeningBenefits =
-                                                                                                                                      ""
-                                                                                                                   Grade =
-                                                                                                                          GradeB
-                                                                                                                   Periodicity =
-                                                                                                                                Nothing
-                                                                                                                   ICD =
-                                                                                                                        Some
-                                                                                                                          { Code =
-                                                                                                                                  "Z71.3"
-                                                                                                                            Description =
-                                                                                                                                         "Dietary counseling and surveillance" } };
-                                                                                                               SimpleRecommendation
-                                                                                                                 { ID =
-                                                                                                                       "Z71.82"
-                                                                                                                   Title =
-                                                                                                                          ""
-                                                                                                                   OneLiner =
-                                                                                                                             ""
-                                                                                                                   Type =
-                                                                                                                         Behavior
-                                                                                                                   Importance =
-                                                                                                                               WellBeing
-                                                                                                                   Description =
-                                                                                                                                "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
-                                                                                                                   Why =
-                                                                                                                        "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
-                                                                                                                   What =
-                                                                                                                         "Exercise counseling"
-                                                                                                                   ScreeningRisks =
-                                                                                                                                   ""
-                                                                                                                   ScreeningBenefits =
-                                                                                                                                      ""
-                                                                                                                   Grade =
-                                                                                                                          GradeB
-                                                                                                                   Periodicity =
-                                                                                                                                Nothing
-                                                                                                                   ICD =
-                                                                                                                        Some
-                                                                                                                          { Code =
-                                                                                                                                  "Z71.82"
-                                                                                                                            Description =
-                                                                                                                                         "Exercise counseling" } }] })
+                                                                                                      "Obesity is associated with health problems such as increased risk for coronary heart disease, type 2 diabetes, various types of cancer, gallstones, and disability. Obesity is also associated with an increased risk for death, particularly among adults younger than 65 years."
+                                                                                         Why =
+                                                                                              "This recommendation applies to all adults with a BMI >= 30, or with an increased risk factor, such as high blood glucose level, diabetes, high blood pressure, or high levels of fat in blood test results."
+                                                                                         What =
+                                                                                               "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
+                                                                                         ScreeningRisks =
+                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                         ScreeningBenefits =
+                                                                                                            ""
+                                                                                         Grade =
+                                                                                                GradeB
+                                                                                         Periodicity =
+                                                                                                      Nothing
+                                                                                         ICD =
+                                                                                              None })
                                                                              No =
                                                                                  Rejection
                                                                                    NoGrade } } } } } }

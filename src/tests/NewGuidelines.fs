@@ -17,7 +17,7 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
     let makeGuidelinePath fileName =
         match getOS with
         | Windows -> __SOURCE_DIRECTORY__ + sprintf @"\..\guidelines\data\prod\%s\%s.csv" fileName fileName
-        | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/prod/%s/%s.csv" fileName fileName                
+        | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/prod/%s/%s.csv" fileName fileName
     
     let makeOutputPath fileName dir =
         match getOS with
@@ -49,8 +49,8 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         
         let previousGuidelinePath = makeOutputPath (sprintf "%s - Encoding.fs" fileName) "previous"
         let currentGuidelinePath = makeOutputPath (sprintf "%s - Encoding.fs" fileName) dir
-        let previousGuideline = (File.ReadAllText(previousGuidelinePath))
-        let currentGuideline = (File.ReadAllText(currentGuidelinePath))
+        let previousGuideline = (File.ReadAllText(previousGuidelinePath)).Replace("\n","").Replace("\r","")
+        let currentGuideline = (File.ReadAllText(currentGuidelinePath)).Replace("\n","").Replace("\r","")
         
         previousGuideline, currentGuideline
         

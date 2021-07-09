@@ -40,16 +40,18 @@ Decision
                                          GuidelineProposal
                                            (ComposedRecommendation
                                               { ID = "AR.00006"
-                                                Title = "Title"
-                                                OneLiner = "One Liner."
-                                                Description = "Description."
+                                                Title = "CVD Prevention"
+                                                OneLiner =
+                                                          "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
+                                                Description =
+                                                             "There is a positive but small benefit of behavioral counseling for the prevention of CVD in adults without obesity and without high blood pressure, abnormal blood glucose levels or diabetes. It is recommended that you talk to your care provider about the benefits of behavioral counseling to promote a healthy diet and physical exercise in your case."
                                                 Relation = AND
                                                 RecommendationsList =
                                                                      [SimpleRecommendation
                                                                         { ID =
                                                                               "Z71.3"
                                                                           Title =
-                                                                                 "CVD Prevention"
+                                                                                 "Counseling for healthy diet"
                                                                           OneLiner =
                                                                                     "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
                                                                           Type =
@@ -85,7 +87,7 @@ intake, salt intake, and physical activity levels. Behavioral counseling interve
                                                                         { ID =
                                                                               "Z71.82"
                                                                           Title =
-                                                                                 "CVD Prevention"
+                                                                                 "Counseling for physical activity"
                                                                           OneLiner =
                                                                                     "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
                                                                           Type =

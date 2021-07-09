@@ -111,11 +111,11 @@ Decision
                                                                                                              { ID =
                                                                                                                    "SR.00002"
                                                                                                                Title =
-                                                                                                                      "Title"
+                                                                                                                      "Gestational Diabetes"
                                                                                                                OneLiner =
-                                                                                                                         "One Liner."
+                                                                                                                         "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. <i>CDC</i>"
                                                                                                                Description =
-                                                                                                                            "Description."
+                                                                                                                            "This is a 2-steps approach for gestational diabetis testing. First the oral glucose challenge test is administered and, if the results are above the thresholds, patients receive the oral glucose tolerance test."
                                                                                                                SequentialRelations =
                                                                                                                                     [{ ParentId =
                                                                                                                                                  "SR.00002"
@@ -134,7 +134,7 @@ Decision
                                                                                                                                        { ID =
                                                                                                                                              "R.00042"
                                                                                                                                          Title =
-                                                                                                                                                "Gestational Diabetes"
+                                                                                                                                                "Oral Glucose Tolerance Test"
                                                                                                                                          OneLiner =
                                                                                                                                                    "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. CDC"
                                                                                                                                          Type =
@@ -163,7 +163,7 @@ group at increased risk for gestational diabetes (Hispanic, Native American, Sou
                                                                                                                                        { ID =
                                                                                                                                              "R.00048"
                                                                                                                                          Title =
-                                                                                                                                                "Gestational Diabetes"
+                                                                                                                                                "Oral Glucose Challenge Test"
                                                                                                                                          OneLiner =
                                                                                                                                                    "Every year, 2% to 10% of pregnancies in the United States are affected by gestational diabetes. CDC"
                                                                                                                                          Type =

@@ -78,34 +78,34 @@ Decision
                                                                                         { ID =
                                                                                               "SR.00001"
                                                                                           Title =
-                                                                                                 "SR1"
+                                                                                                 "Syphilis"
                                                                                           OneLiner =
-                                                                                                    "One Liner."
+                                                                                                    "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href="https://www.cdc.gov/std/syphilis/default.htm" target="_blank"><i>CDC</i></a>."
                                                                                           Description =
-                                                                                                       "Description."
+                                                                                                       "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests."
                                                                                           SequentialRelations =
                                                                                                                [{ ParentId =
                                                                                                                             "SR.00001"
                                                                                                                   RecommendationId =
-                                                                                                                                    "OR.00004"
+                                                                                                                                    "OR.00003"
                                                                                                                   Rank =
                                                                                                                         1 };
                                                                                                                 { ParentId =
                                                                                                                             "SR.00001"
                                                                                                                   RecommendationId =
-                                                                                                                                    "OR.00003"
+                                                                                                                                    "OR.00004"
                                                                                                                   Rank =
                                                                                                                         2 }]
                                                                                           RecommendationsList =
                                                                                                                [ComposedRecommendation
                                                                                                                   { ID =
-                                                                                                                        "OR.00003"
+                                                                                                                        "OR.00004"
                                                                                                                     Title =
-                                                                                                                           "OR3"
+                                                                                                                           "Confirmatory Treponemal Test"
                                                                                                                     OneLiner =
-                                                                                                                              "One Liner."
+                                                                                                                              "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
                                                                                                                     Description =
-                                                                                                                                 "Description."
+                                                                                                                                 "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test."
                                                                                                                     Relation =
                                                                                                                               OR
                                                                                                                     RecommendationsList =
@@ -169,13 +169,13 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                    None }] };
                                                                                                                 ComposedRecommendation
                                                                                                                   { ID =
-                                                                                                                        "OR.00004"
+                                                                                                                        "OR.00003"
                                                                                                                     Title =
-                                                                                                                           "OR4"
+                                                                                                                           "Initial Nontreponemal Test"
                                                                                                                     OneLiner =
-                                                                                                                              "One Liner."
+                                                                                                                              "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
                                                                                                                     Description =
-                                                                                                                                 "Description."
+                                                                                                                                 "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test."
                                                                                                                     Relation =
                                                                                                                               OR
                                                                                                                     RecommendationsList =
@@ -243,34 +243,34 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                        { ID =
                                                                                              "SR.00002"
                                                                                          Title =
-                                                                                                "SR2"
+                                                                                                "Syphilis"
                                                                                          OneLiner =
-                                                                                                   "One Liner."
+                                                                                                   "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href="https://www.cdc.gov/std/syphilis/default.htm" target="_blank"><i>CDC</i></a>."
                                                                                          Description =
-                                                                                                      "Description."
+                                                                                                      "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests."
                                                                                          SequentialRelations =
                                                                                                               [{ ParentId =
                                                                                                                            "SR.00002"
                                                                                                                  RecommendationId =
-                                                                                                                                   "OR.00005"
+                                                                                                                                   "OR.00003"
                                                                                                                  Rank =
                                                                                                                        1 };
                                                                                                                { ParentId =
                                                                                                                            "SR.00002"
                                                                                                                  RecommendationId =
-                                                                                                                                   "OR.00006"
+                                                                                                                                   "OR.00004"
                                                                                                                  Rank =
                                                                                                                        2 }]
                                                                                          RecommendationsList =
                                                                                                               [ComposedRecommendation
                                                                                                                  { ID =
-                                                                                                                       "OR.00006"
+                                                                                                                       "OR.00004"
                                                                                                                    Title =
-                                                                                                                          "OR6"
+                                                                                                                          "Confirmatory Treponemal Test"
                                                                                                                    OneLiner =
-                                                                                                                             "One Liner."
+                                                                                                                             "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
                                                                                                                    Description =
-                                                                                                                                "Description."
+                                                                                                                                "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test."
                                                                                                                    Relation =
                                                                                                                              OR
                                                                                                                    RecommendationsList =
@@ -334,13 +334,13 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                                                   None }] };
                                                                                                                ComposedRecommendation
                                                                                                                  { ID =
-                                                                                                                       "OR.00005"
+                                                                                                                       "OR.00003"
                                                                                                                    Title =
-                                                                                                                          "OR5"
+                                                                                                                          "Initial Nontreponemal Test"
                                                                                                                    OneLiner =
-                                                                                                                             "One Liner."
+                                                                                                                             "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
                                                                                                                    Description =
-                                                                                                                                "Description."
+                                                                                                                                "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test."
                                                                                                                    Relation =
                                                                                                                              OR
                                                                                                                    RecommendationsList =

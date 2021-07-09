@@ -61,11 +61,11 @@ Decision
                                                                    { ID =
                                                                          "AR.00005"
                                                                      Title =
-                                                                            "Title"
+                                                                            "CVD Prevention"
                                                                      OneLiner =
-                                                                               "One Liner."
+                                                                               "Someone in the United States has a stroke every 40 seconds. Every 4 minutes, someone dies of stroke. <a href="https://www.cdc.gov/stroke/facts.htm" target="_blank"><i>CDC</i></a>."
                                                                      Description =
-                                                                                  "Description."
+                                                                                  "Adults with cardiovascular disease risk factors are recommended to receive behavioral counseling interventions to promote a healthy diet and physical activity."
                                                                      Relation =
                                                                                AND
                                                                      RecommendationsList =
@@ -73,7 +73,7 @@ Decision
                                                                                              { ID =
                                                                                                    "Z71.3"
                                                                                                Title =
-                                                                                                      "CVD Prevention"
+                                                                                                      "Counseling for a healthy diet"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
                                                                                                Type =
@@ -106,7 +106,7 @@ choosemyplate.gov/" target="_blank">here</a>, and <a href="https://www.thecommun
                                                                                              { ID =
                                                                                                    "Z71.82"
                                                                                                Title =
-                                                                                                      "CVD Prevention"
+                                                                                                      "Counseling for physical activity"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
                                                                                                Type =
@@ -114,8 +114,7 @@ choosemyplate.gov/" target="_blank">here</a>, and <a href="https://www.thecommun
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
-                                                                                                            "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. Physical activity counseling focuses on patients
-achieving 90 to 180 minutes per week of moderate to vigorous activity. Good supporting material can be found <a href="https://health.gov/our-work/physical-activity/move-your-waycampaign" target="_blank">here</a> and <a href="https://www.thecommunityguide.org/topic/physical-activity" target="_blank">here</a>."
+                                                                                                            "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. Physical activity counseling focuses on patients achieving 90 to 180 minutes per week of moderate to vigorous activity. Good supporting material can be found <a href="https://health.gov/our-work/physical-activity/move-your-waycampaign" target="_blank">here</a> and <a href="https://www.thecommunityguide.org/topic/physical-activity" target="_blank">here</a>."
                                                                                                Why =
                                                                                                     "This recommendation applies to adults 18 years or older with known hypertension or elevated blood pressure, those with dyslipidemia, or those who have mixed or multiple risk factors such as metabolic syndrome or an estimated 10-year CVD risk of 7.5% or greater."
                                                                                                What =
