@@ -7,26 +7,25 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 6,Terminator,Flowchart Shapes,1,,,,,,,[Z12.31: Encounter for screening mammogram for malignant neoplasm of breast] every 2 years,,,,,,,,,
 7,Decision,Flowchart Shapes,1,,,,,,,[Z80.3: Family history of malignant neoplasm of breast],,,,,,,,,
 8,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-9,Terminator,Flowchart Shapes,1,,,,,,,[Z12.31: Encounter for screening mammogram for malignant neoplasm of breast] every 2 years,,,,,,,,,
-10,Text,Standard,1,,,,,,,Breast Cancer,,,,,,,,,
-11,Sticky Note,Standard,1,,,,,,,"Benefits and Harms of Screening
+9,Text,Standard,1,,,,,,,Breast Cancer,,,,,,,,,
+10,Sticky Note,Standard,1,,,,,,,"Benefits and Harms of Screening
 Benefits: Screening strategy offer substantial benefit in terms of reducing death by breast cancer Harms:  The most important harm of screening is the detection and treatment of invasive and noninvasive cancer that would never have been detected, or threaten health, in the absence of screening (overdiagnosis and overtreatment). Secondly, false-positive and false-negative results represent other principal harms.",,,,,,,,,
-12,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-13,Paper Tape,Flowchart Shapes,1,,,,,,,Grade C,,,,,,,,,
-14,Sticky Note,Standard,1,,,,,,,"Importance
+11,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
+12,Paper Tape,Flowchart Shapes,1,,,,,,,Grade C,,,,,,,,,
+13,Sticky Note,Standard,1,,,,,,,"Importance
 Breast cancer is the second-leading cause of cancer death among women in the United States",,,,,,,,,
-15,Sticky Note,Standard,1,,,,,,,"Risk Factors
+14,Sticky Note,Standard,1,,,,,,,"Risk Factors
 Advancing age is the most important risk factor for breast cancer in most women. Having a first-degree relative with breast cancer is associated with an approximately 2-fold increased risk for breast cancer in women aged 40 to 49 years. Increased breast density is a risk factor for breast cancer.",,,,,,,,,
-16,Sticky Note,Standard,1,,,,,,,"Screening and Treatment
+15,Sticky Note,Standard,1,,,,,,,"Screening and Treatment
 Mammography imaging has since improved, which may result in more tumors being detected at a curable stage today than at the time of these trials. However, breast cancer treatments have also improved, and as treatment improves, the advantage of earlier detection decreases, so that some of the women who died of breast cancer in the nonscreened groups in these trials would survive today.",,,,,,,,,
-17,Table,Tables,1,,,,,,,Z12.31,Title: Breast Cancer,"OneLiner: Breast cancer is the second most common cancer among women in the United States. <a href = ""https://gis.cdc.gov/Cancer/USCS/#/AtAGlance/"" target = ""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,Why: Advancing age is the most important risk factor for breast cancer in most women. Having a first-degree relative with breast cancer is associated with an approximately 2-fold increased risk for breast cancer in women aged 40 to 49 years. Increased breast density is a risk factor for breast cancer.,What: Mammography,"ScreeningBenefits: Breast screening helps identify breast cancer early. The earlier the condition is found, the better the chances of surviving it. You're also less likely to need a mastectomy (breast removal) or chemotherapy if breast cancer is detected at an early stage. More information can be found <a href = ""https://www.nhs.uk/conditions/breast-cancer-screening/why-its-offered/"" target =  ""_blank"">here</a>.","ScreeningRisks: The risks of breast screening are overtreatment, unnecessary distress, missed diagnosis, radiation. More information can be found <a href = ""https://www.nhs.uk/conditions/breast-cancer-screening/why-its-offered/"" target =  ""_blank"">here</a>.","Description: Breast cancer is a disease in which cells in the breast grow out of control. There are different kinds of breast cancer. The kind of breast cancer depends on which cells in the breast turn into cancer. Breast cancer can spread outside the breast through blood vessels and lymph vessels. When breast cancer spreads to other parts of the body, it is said to have metastasized. <a href = ""https://www.cdc.gov/cancer/breast/basic_info/what-is-breast-cancer.htm"" target = ""_blank""><i>CDC</i></a>."
-18,Line,,1,,,2,12,None,Arrow,Yes,,,,,,,,,
-19,Line,,1,,,3,7,None,Arrow,Yes,,,,,,,,,
-20,Line,,1,,,7,13,None,Arrow,Yes,,,,,,,,,
+16,Table,Tables,1,,,,,,,Z12.31,Title: Breast Cancer,"OneLiner: Breast cancer is the second most common cancer among women in the United States. <a href = ""https://gis.cdc.gov/Cancer/USCS/#/AtAGlance/"" target = ""_blank""><i>CDC</i></a>.",Importance: Life Saving,Type: Screening,"Why: Advancing age is the most important risk factor for breast cancer in most women. Having a first-degree relative with breast cancer is associated with an approximately 2-fold increased risk for breast cancer in women aged 40 to 49 years. Increased breast density is a risk factor for breast cancer.<br> While screening mammography in women aged 40 to 49 years may reduce the risk for breast cancer death, the number of deaths averted is smaller than that in older women and the number of false-positive results and unnecessary biopsies is larger. For these reasons, screening for breast cancer in women aged 40 to 49 should be an individualized decision made together with the clinician.",What: Mammography. ,"ScreeningBenefits: Breast screening helps identify breast cancer early. The earlier the condition is found, the better the chances of surviving it. You're also less likely to need a mastectomy (breast removal) or chemotherapy if breast cancer is detected at an early stage. More information can be found <a href = ""https://www.nhs.uk/conditions/breast-cancer-screening/why-its-offered/"" target =  ""_blank"">here</a>.","ScreeningRisks: The risks of breast screening are overtreatment, unnecessary distress, missed diagnosis, radiation. More information can be found <a href = ""https://www.nhs.uk/conditions/breast-cancer-screening/why-its-offered/"" target =  ""_blank"">here</a>.","Description: Breast cancer is a disease in which cells in the breast grow out of control. There are different kinds of breast cancer. The kind of breast cancer depends on which cells in the breast turn into cancer. Breast cancer can spread outside the breast through blood vessels and lymph vessels. When breast cancer spreads to other parts of the body, it is said to have metastasized. <a href = ""https://www.cdc.gov/cancer/breast/basic_info/what-is-breast-cancer.htm"" target = ""_blank""><i>CDC</i></a>."
+17,Line,,1,,,2,11,None,Arrow,Yes,,,,,,,,,
+18,Line,,1,,,3,7,None,Arrow,Yes,,,,,,,,,
+19,Line,,1,,,7,12,None,Arrow,Yes,,,,,,,,,
+20,Line,,1,,,11,6,None,Arrow,,,,,,,,,,
 21,Line,,1,,,12,6,None,Arrow,,,,,,,,,,
-22,Line,,1,,,13,9,None,Arrow,,,,,,,,,,
-23,Line,,1,,,2,3,None,Arrow,No,,,,,,,,,
-24,Line,,1,,,3,8,None,Arrow,No,,,,,,,,,
-25,Line,,1,,,7,8,None,Arrow,No,,,,,,,,,
-26,Line,,1,,,4,2,None,Arrow,Yes,,,,,,,,,
-27,Line,,1,,,4,5,None,Arrow,No,,,,,,,,,
+22,Line,,1,,,2,3,None,Arrow,No,,,,,,,,,
+23,Line,,1,,,3,8,None,Arrow,No,,,,,,,,,
+24,Line,,1,,,7,8,None,Arrow,No,,,,,,,,,
+25,Line,,1,,,4,2,None,Arrow,Yes,,,,,,,,,
+26,Line,,1,,,4,5,None,Arrow,No,,,,,,,,,

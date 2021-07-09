@@ -16,14 +16,16 @@ Decision
                      GuidelineProposal
                        (ComposedRecommendation
                           { ID = "OR.00003"
-                            Title = "Title"
-                            OneLiner = "One Liner."
-                            Description = "Description."
+                            Title = "Diabetes"
+                            OneLiner =
+                                      "More than 34 million people in the United States have diabetes, and 1 in 5 of them don’t know they have it. <a href="https://www.cdc.gov/diabetes/basics/quick-facts.html" target="_blank"><i>CDC</i></a>."
+                            Description =
+                                         "Glucose abnormalities can be detected by measuring hemoglobin A1c or fasting plasma glucose or with an oral glucose tolerance test. The diagnosis of glucose abnormalities or type 2 diabetes should be confirmed. Repeated testing with the same test on a different day is the preferred method of confirmation."
                             Relation = OR
                             RecommendationsList =
                                                  [SimpleRecommendation
                                                     { ID = "R.00057"
-                                                      Title = "Diabetes"
+                                                      Title = "Hemoglobin A1c"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
                                                       Category = Screening
@@ -52,7 +54,8 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                       ICD = None };
                                                   SimpleRecommendation
                                                     { ID = "R.00058"
-                                                      Title = "Diabetes"
+                                                      Title =
+                                                             "Fasting Blood Sugar Test"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
                                                       Category = Screening
@@ -81,7 +84,8 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                       ICD = None };
                                                   SimpleRecommendation
                                                     { ID = "R.00045"
-                                                      Title = "Diabetes"
+                                                      Title =
+                                                             "Oral Glucose Tolerance Test"
                                                       OneLiner =
                                                                 "34.2 million people have diabetes (10.5% of the US population)."
                                                       Category = Screening

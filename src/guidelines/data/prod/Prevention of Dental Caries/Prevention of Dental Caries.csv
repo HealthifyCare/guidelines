@@ -6,7 +6,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 5,Decision,Flowchart Shapes,1,,,,,,,water supply deficient in fluoride,,,,,,,,,
 6,Decision,Flowchart Shapes,1,,,,,,,progeny age > 0.5 years,,,,,,,,,
 7,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-8,Preparation,Flowchart Shapes,1,,,,,,,"[AR.00007: Title] ([Z29.3: Encounter for prophylactic fluoride administration] AND [R.00020: topical fluoride varnish]  Repeated -  Periodically, according to the schedule recommended by your care provider.)",,,,,,,,,
+8,Preparation,Flowchart Shapes,1,,,,,,,"[AR.00007: Dental Caries] ([Z29.3: Encounter for prophylactic fluoride administration] AND [R.00020: topical fluoride varnish]  Repeated -  Periodically, according to the schedule recommended by your care provider.)",,,,,,,,,
 9,Decision,Flowchart Shapes,1,,,,,,,primary tooth eruption,,,,,,,,,
 10,Decision,Flowchart Shapes,1,,,,,,,primary tooth eruption,,,,,,,,,
 11,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,

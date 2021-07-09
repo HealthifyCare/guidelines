@@ -13,8 +13,8 @@ Decision
                                                { ID = "R.00052"
                                                  Title = "Depression"
                                                  OneLiner =
-                                                           "Depression is among the leading causes of disability in persons 15 years and older."
-                                                 Category = Screening
+                                                           "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                 Type = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can "snap out of" by "pulling yourself together". The good news is that with the right treatment and support, most people with depression can make a full recovery."
@@ -56,9 +56,9 @@ Decision
                                                                                           Title =
                                                                                                  "Depression"
                                                                                           OneLiner =
-                                                                                                    "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                          Category =
-                                                                                                    Screening
+                                                                                                    "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                          Type =
+                                                                                                Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =
@@ -83,11 +83,12 @@ Decision
                                                                                        { ID =
                                                                                              "OR.00001"
                                                                                          Title =
-                                                                                                "OR1"
+                                                                                                "Depression"
                                                                                          OneLiner =
-                                                                                                   "One Liner."
+                                                                                                   "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
                                                                                          Description =
-                                                                                                      "Description."
+                                                                                                      "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
+and Depression Scales."
                                                                                          Relation =
                                                                                                    OR
                                                                                          RecommendationsList =
@@ -95,11 +96,11 @@ Decision
                                                                                                                  { ID =
                                                                                                                        "R.00054"
                                                                                                                    Title =
-                                                                                                                          "Depression"
+                                                                                                                          "Patient Health Questionnaire"
                                                                                                                    OneLiner =
-                                                                                                                             "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                                                   Category =
-                                                                                                                             Screening
+                                                                                                                             "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                                                   Type =
+                                                                                                                         Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -122,11 +123,11 @@ Decision
                                                                                                                  { ID =
                                                                                                                        "R.00055"
                                                                                                                    Title =
-                                                                                                                          "Depression"
+                                                                                                                          "Hospital Anxiety and Depression Scale"
                                                                                                                    OneLiner =
-                                                                                                                             "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                                                   Category =
-                                                                                                                             Screening
+                                                                                                                             "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                                                   Type =
+                                                                                                                         Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -151,11 +152,12 @@ Decision
                                                                   { ID =
                                                                         "OR.00001"
                                                                     Title =
-                                                                           "OR1"
+                                                                           "Depression"
                                                                     OneLiner =
-                                                                              "One Liner."
+                                                                              "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
                                                                     Description =
-                                                                                 "Description."
+                                                                                 "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
+and Depression Scales."
                                                                     Relation =
                                                                               OR
                                                                     RecommendationsList =
@@ -163,11 +165,11 @@ Decision
                                                                                             { ID =
                                                                                                   "R.00054"
                                                                                               Title =
-                                                                                                     "Depression"
+                                                                                                     "Patient Health Questionnaire"
                                                                                               OneLiner =
-                                                                                                        "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                              Category =
-                                                                                                        Screening
+                                                                                                        "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                              Type =
+                                                                                                    Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -190,11 +192,11 @@ Decision
                                                                                             { ID =
                                                                                                   "R.00055"
                                                                                               Title =
-                                                                                                     "Depression"
+                                                                                                     "Hospital Anxiety and Depression Scale"
                                                                                               OneLiner =
-                                                                                                        "Depression is among the leading causes of disability in persons 15 years and older."
-                                                                                              Category =
-                                                                                                        Screening
+                                                                                                        "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                              Type =
+                                                                                                    Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =

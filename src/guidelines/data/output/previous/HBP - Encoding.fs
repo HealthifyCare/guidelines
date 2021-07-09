@@ -45,11 +45,11 @@ Decision
                                                                     { ID =
                                                                           "OR.00004"
                                                                       Title =
-                                                                             "Title"
+                                                                             "High Blood Pressure"
                                                                       OneLiner =
-                                                                                "One Liner."
+                                                                                "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
                                                                       Description =
-                                                                                   "Description."
+                                                                                   "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                       Relation =
                                                                                 OR
                                                                       RecommendationsList =
@@ -57,7 +57,7 @@ Decision
                                                                                               { ID =
                                                                                                     "R.00026"
                                                                                                 Title =
-                                                                                                       "High Blood Pressure"
+                                                                                                       "Ambulatory BP Monitoring"
                                                                                                 OneLiner =
                                                                                                           "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                 Category =
@@ -89,7 +89,7 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                               { ID =
                                                                                                     "R.00027"
                                                                                                 Title =
-                                                                                                       "High Blood Pressure"
+                                                                                                       "Home BP Monitoring"
                                                                                                 OneLiner =
                                                                                                           "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                 Category =
@@ -190,11 +190,11 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                         { ID =
                                                                                               "OR.00004"
                                                                                           Title =
-                                                                                                 "Title"
+                                                                                                 "High Blood Pressure"
                                                                                           OneLiner =
-                                                                                                    "One Liner."
+                                                                                                    "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
                                                                                           Description =
-                                                                                                       "Description."
+                                                                                                       "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                                           Relation =
                                                                                                     OR
                                                                                           RecommendationsList =
@@ -202,7 +202,7 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                   { ID =
                                                                                                                         "R.00026"
                                                                                                                     Title =
-                                                                                                                           "High Blood Pressure"
+                                                                                                                           "Ambulatory BP Monitoring"
                                                                                                                     OneLiner =
                                                                                                                               "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                                     Category =
@@ -234,7 +234,7 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                   { ID =
                                                                                                                         "R.00027"
                                                                                                                     Title =
-                                                                                                                           "High Blood Pressure"
+                                                                                                                           "Home BP Monitoring"
                                                                                                                     OneLiner =
                                                                                                                               "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                                     Category =
@@ -301,13 +301,13 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                   GuidelineProposal
                                                                                     (ComposedRecommendation
                                                                                        { ID =
-                                                                                             "OR.00005"
+                                                                                             "OR.00004"
                                                                                          Title =
-                                                                                                "Title"
+                                                                                                "High Blood Pressure"
                                                                                          OneLiner =
-                                                                                                   "One Liner."
+                                                                                                   "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
                                                                                          Description =
-                                                                                                      "Description."
+                                                                                                      "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                                          Relation =
                                                                                                    OR
                                                                                          RecommendationsList =
@@ -315,7 +315,7 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                  { ID =
                                                                                                                        "R.00026"
                                                                                                                    Title =
-                                                                                                                          "High Blood Pressure"
+                                                                                                                          "Ambulatory BP Monitoring"
                                                                                                                    OneLiner =
                                                                                                                              "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                                    Category =
@@ -347,7 +347,7 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                  { ID =
                                                                                                                        "R.00027"
                                                                                                                    Title =
-                                                                                                                          "High Blood Pressure"
+                                                                                                                          "Home BP Monitoring"
                                                                                                                    OneLiner =
                                                                                                                              "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
                                                                                                                    Category =

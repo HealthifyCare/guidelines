@@ -72,7 +72,7 @@ Decision
                                                                                                              { ID =
                                                                                                                    "O36.01"
                                                                                                                Title =
-                                                                                                                      "Antibody Testing"
+                                                                                                                      "Rh Antibody Testing"
                                                                                                                OneLiner =
                                                                                                                          "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
                                                                                                                Category =
@@ -108,9 +108,11 @@ Each group can be either RhD positive or RhD negative, which means in total ther
                                          GuidelineProposal
                                            (ComposedRecommendation
                                               { ID = "AR.00008"
-                                                Title = "Title"
-                                                OneLiner = "One Liner."
-                                                Description = "Description."
+                                                Title = "Rh(D) Testing"
+                                                OneLiner =
+                                                          "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
+                                                Description =
+                                                             "Rh(D) blood typing and antibody testing are strongly recommended for all pregnant women during their first visit for pregnancy-related care."
                                                 Relation = AND
                                                 RecommendationsList =
                                                                      [SimpleRecommendation
@@ -149,7 +151,7 @@ Each group can be either RhD positive or RhD negative, which means in total ther
                                                                         { ID =
                                                                               "O36.01"
                                                                           Title =
-                                                                                 "Antibody Testing"
+                                                                                 "Rh Antibody Testing"
                                                                           OneLiner =
                                                                                     "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
                                                                           Category =
