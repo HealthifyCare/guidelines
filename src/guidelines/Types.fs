@@ -756,23 +756,26 @@ module Types =
 
     type RecommendationType =
         | Simple
-        | Composed
+        | And
+        | Or
         | Nested
         | Sequential
     with
         override this.ToString() =  
             match this with
             | Simple -> "Simple"
-            | Composed -> "Composed"
+            | And -> "And"
+            | Or -> "Or"            
             | Nested -> "Nested"
             | Sequential -> "Sequential"
-            
+
         static member FromString s =
             match toTitleCase s with
             | "Simple" -> Simple
-            | "Composed" -> Composed
+            | "And" -> And
+            | "Or" -> Or                 
             | "Nested" -> Nested
-            | "Sequential" -> Sequential
+            | "Sequential" -> Sequential       
             | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
         
     type GuidelineUserRecommendation =

@@ -34,11 +34,19 @@ module RoadmapGenerator =
                                             Periodicity = simpleRecommendation.Periodicity
                                         }
                 
-            | GuidelineRecommendation.ComposedRecommendation composedRecommendation -> 
+            | GuidelineRecommendation.ComposedRecommendation composedRecommendation ->
+                
+                let composedRecommendationType =
+                    match composedRecommendation.Relation with
+                    | RecommendationRelation.AND ->
+                        RecommendationType.And
+                    | RecommendationRelation.OR ->
+                        RecommendationType.Or
+                        
                 GuidelineUserRecommendation.ComposedUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = composedRecommendation.ID
-                                                Type = RecommendationType.Composed
+                                                Type = composedRecommendationType
                                                 Title = composedRecommendation.Title
                                                 OneLiner = composedRecommendation.OneLiner
                                                 Description = composedRecommendation.Description
