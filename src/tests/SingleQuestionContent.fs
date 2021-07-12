@@ -1,5 +1,7 @@
 ﻿module Tests.SingleQuestionContent
 
+open System
+open FSharpPlus.Control
 open Guidelines.Questions
 open Guidelines.Types
 open Xunit
@@ -42,12 +44,13 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         Assert.True((actualResult = expectedResult))
         
     [<Fact>]
-    let ``Testing - Check all medical conditions`` () =
+    let ``Testing - Check all simple questions`` () =
         let rec getProblemIndices strings acc lastIndex =
             match strings with
             | stringsList ->
                 let idxProblem = stringsList
-                                 |> List.tryFindIndex (fun (question: string) -> question.Contains("Does the following apply to you:")) 
+                                 |> List.tryFindIndex (fun (question: string) ->
+                                     question.Contains("Does the following apply to you:")) 
                 match idxProblem with
                 | None -> acc
                 | Some idx ->
@@ -65,11 +68,24 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         
         let questionProblems = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
         
-        //Check which ones are from Multiple Select Questions
-        //let problemMedicalConditions = [for idx in problemIndices -> MEDICAL_CONDITIONS.[idx]]
+        //Check which medical conditions pose a problem after excluding those from Multiple Select Questions
+        let problemMedicalConditions = [for idx in problemIndices -> MEDICAL_CONDITIONS.[idx]]
+            //get all entries in MSQ table into a list
+        let acc = []
+        let msqTable = [ for row in MultiSelectQuestions_Backend -> [row::acc]]
+        let msqConditions = msqTable
+                            |> List.concat |> List.concat
+                            |> List.map (fun tuple ->
+                                [(Microsoft.FSharp.Reflection.FSharpValue.GetTupleFields tuple |> Array.toList)::acc])
+                            |> List.concat |> List.concat |> List.concat
+                            |> List.map (fun item -> item.ToString())
+            //Check if there are questions that were not generated properly for medical conditions other than the ones
+            //involved in the Multiple Select Questions                    
+        let f = fun (condition: MedicalCondition) -> List.contains (condition.ToString()) msqConditions
+        let remainingConditions = problemMedicalConditions |> List.filter f
        
-        writeActual questionProblems
+        writeActual problemMedicalConditions 
         
-        Assert.True((5 = 5))
+        Assert.True((remainingConditions.Length = 0))
         
         
