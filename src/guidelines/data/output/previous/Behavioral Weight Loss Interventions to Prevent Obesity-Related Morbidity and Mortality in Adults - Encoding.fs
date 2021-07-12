@@ -38,8 +38,8 @@ Decision
                                                                              "Weight Loss"
                                                                       OneLiner =
                                                                                 "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                      Type =
-                                                                            Behavior
+                                                                      Category =
+                                                                                Behavior
                                                                       Importance =
                                                                                   WellBeing
                                                                       Description =
@@ -85,8 +85,8 @@ Decision
                                                                                                  "Weight Loss"
                                                                                           OneLiner =
                                                                                                     "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                                          Type =
-                                                                                                Behavior
+                                                                                          Category =
+                                                                                                    Behavior
                                                                                           Importance =
                                                                                                       WellBeing
                                                                                           Description =
@@ -114,8 +114,8 @@ Decision
                                                                                                 "Weight Loss"
                                                                                          OneLiner =
                                                                                                    "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                                         Type =
-                                                                                               Behavior
+                                                                                         Category =
+                                                                                                   Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
@@ -191,8 +191,8 @@ Decision
                                                                                                  "Weight Loss"
                                                                                           OneLiner =
                                                                                                     "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                                          Type =
-                                                                                                Behavior
+                                                                                          Category =
+                                                                                                    Behavior
                                                                                           Importance =
                                                                                                       WellBeing
                                                                                           Description =
@@ -220,8 +220,8 @@ Decision
                                                                                                 "Weight Loss"
                                                                                          OneLiner =
                                                                                                    "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                                         Type =
-                                                                                               Behavior
+                                                                                         Category =
+                                                                                                   Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =
@@ -258,8 +258,8 @@ Decision
                                                                                                 "Weight Loss"
                                                                                          OneLiner =
                                                                                                    "There's no quick fix for obesity. Weight loss programmes take time and commitment, and work best when fully completed."
-                                                                                         Type =
-                                                                                               Behavior
+                                                                                         Category =
+                                                                                                   Behavior
                                                                                          Importance =
                                                                                                      WellBeing
                                                                                          Description =

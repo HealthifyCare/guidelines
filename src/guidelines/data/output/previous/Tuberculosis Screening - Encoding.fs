@@ -32,8 +32,8 @@ Decision
                                                                                   "TST"
                                                                            OneLiner =
                                                                                      "The number of tuberculosis reported cases in the US in 2019 was 8,916, a rate of 2.7 per 100,000 persons. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        LifeSaving
                                                                            Description =
@@ -61,8 +61,8 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                                                   "IGRA"
                                                                            OneLiner =
                                                                                      "The number of tuberculosis reported cases in the US in 2019 was 8,916, a rate of 2.7 per 100,000 persons. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        LifeSaving
                                                                            Description =
@@ -112,8 +112,8 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                                                                       "TST"
                                                                                                OneLiner =
                                                                                                          "The number of tuberculosis reported cases in the US in 2019 was 8,916, a rate of 2.7 per 100,000 persons. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            LifeSaving
                                                                                                Description =
@@ -141,8 +141,8 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                                                                       "IGRA"
                                                                                                OneLiner =
                                                                                                          "The number of tuberculosis reported cases in the US in 2019 was 8,916, a rate of 2.7 per 100,000 persons. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            LifeSaving
                                                                                                Description =

@@ -94,8 +94,8 @@ interventions have a small benefit."
                                                                                                                                  "Multifactiorial Interventions"
                                                                                                                           OneLiner =
                                                                                                                                     "In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity."
-                                                                                                                          Type =
-                                                                                                                                Behavior
+                                                                                                                          Category =
+                                                                                                                                    Behavior
                                                                                                                           Importance =
                                                                                                                                       WellBeing
                                                                                                                           Description =
@@ -122,8 +122,8 @@ reductions in the number of falls among participants who received multifactorial
                                                                                                                                  "Exercise Interventions"
                                                                                                                           OneLiner =
                                                                                                                                     "In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity."
-                                                                                                                          Type =
-                                                                                                                                Behavior
+                                                                                                                          Category =
+                                                                                                                                    Behavior
                                                                                                                           Importance =
                                                                                                                                       WellBeing
                                                                                                                           Description =
@@ -152,8 +152,8 @@ Exercise interventions reduced the number of persons experiencing a fall, and th
                                                                                                        "No Vit D Supplementation"
                                                                                                 OneLiner =
                                                                                                           "In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity."
-                                                                                                Type =
-                                                                                                      Behavior
+                                                                                                Category =
+                                                                                                          Behavior
                                                                                                 Importance =
                                                                                                             WellBeing
                                                                                                 Description =

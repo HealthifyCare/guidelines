@@ -54,8 +54,8 @@ Decision
                                                                                  "Counseling for healthy diet"
                                                                           OneLiner =
                                                                                     "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
-                                                                          Type =
-                                                                                Behavior
+                                                                          Category =
+                                                                                    Behavior
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =
@@ -90,8 +90,8 @@ intake, salt intake, and physical activity levels. Behavioral counseling interve
                                                                                  "Counseling for physical activity"
                                                                           OneLiner =
                                                                                     "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
-                                                                          Type =
-                                                                                Behavior
+                                                                          Category =
+                                                                                    Behavior
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =

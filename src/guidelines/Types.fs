@@ -50,14 +50,14 @@ module Types =
             <!> jreq "Code" (Some << fun x -> x.Code)
             <*> jreq "Description" (Some << fun x -> x.Description)
 
-    type RecommendationType =
+    type RecommendationCategory =
         | Screening
         | Behavior
         | Treatment
         | Test
         | Genetic
         | Intervention
-        | NoType
+        | NoCategory
     with
         override this.ToString() =  
             match this with
@@ -67,7 +67,7 @@ module Types =
             | Test -> "Test"
             | Genetic -> "Genetic"
             | Intervention -> "Intervention"
-            | NoType -> "NoType"
+            | NoCategory -> "NoCategory"
             
         static member FromString s =
             match toTitleCase s with
@@ -77,8 +77,8 @@ module Types =
             | "Test" -> Test
             | "Genetic" -> Genetic
             | "Intervention" -> Intervention
-            | "NoType" -> NoType
-            | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
+            | "NoCategory" -> NoCategory
+            | _ -> failwith (sprintf "Invalid RecommendationCategory: %s" s)
             
     type RecommendationImportance =
         | LifeSaving
@@ -167,7 +167,7 @@ module Types =
         ID: string
         Title: string
         OneLiner: string
-        Type: RecommendationType
+        Category: RecommendationCategory
         Importance: RecommendationImportance
         Description: string
         Why: string
@@ -183,7 +183,7 @@ module Types =
                 ID = id
                 Title = tt
                 OneLiner = ol
-                Type = tp |> RecommendationType.FromString
+                Category = tp |> RecommendationCategory.FromString
                 Importance= imp |> RecommendationImportance.FromString
                 Description = desc
                 Why =  why
@@ -198,7 +198,7 @@ module Types =
             <!> jreq "Id" (Some << fun x -> x.ID)
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
-            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Category" (Some << fun x -> x.Category.ToString())
             <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Why" (Some << fun x -> x.Why)
@@ -754,6 +754,30 @@ module Types =
             <*> jreq "Latitude" (Some << fun x -> x.Latitude)
             
 
+    type RecommendationType =
+        | Simple
+        | And
+        | Or
+        | Nested
+        | Sequential
+    with
+        override this.ToString() =  
+            match this with
+            | Simple -> "Simple"
+            | And -> "And"
+            | Or -> "Or"            
+            | Nested -> "Nested"
+            | Sequential -> "Sequential"
+
+        static member FromString s =
+            match toTitleCase s with
+            | "Simple" -> Simple
+            | "And" -> And
+            | "Or" -> Or                 
+            | "Nested" -> Nested
+            | "Sequential" -> Sequential       
+            | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
+        
     type GuidelineUserRecommendation =
         | SimpleUserRecommendation of SimpleUserRecommendation
         | ComposedUserRecommendation of ComposedUserRecommendation
@@ -769,9 +793,10 @@ module Types =
     and SimpleUserRecommendation = {
         ScreeningId: string        
         RecommendationId: string
+        Type: RecommendationType
         Title: string
         OneLiner: string
-        Type: RecommendationType
+        Category: RecommendationCategory
         Importance: RecommendationImportance
         Description: string
         Why: string
@@ -784,12 +809,13 @@ module Types =
         Periodicity: Periodicity
     } with
         static member JsonObjCodec =
-            (fun id rid tt  ol tp imp desc why what whe where sr sb gr per -> {
+            (fun id rid tp tt ol ct imp desc why what whe where sr sb gr per -> {
                 ScreeningId = id
-                RecommendationId = rid 
+                RecommendationId = rid
+                Type = tp |> RecommendationType.FromString
                 Title = tt
                 OneLiner = ol
-                Type = tp |> RecommendationType.FromString
+                Category = ct |> RecommendationCategory.FromString
                 Importance = imp |> RecommendationImportance.FromString
                 Description = desc
                 Why = why
@@ -803,9 +829,10 @@ module Types =
             })
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
-            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Category" (Some << fun x -> x.Category.ToString())
             <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Why" (Some << fun x -> x.Why)
@@ -820,6 +847,7 @@ module Types =
     and ComposedUserRecommendation = {
         ScreeningId: string
         RecommendationId: string
+        Type: RecommendationType
         Title: string
         OneLiner: string
         Description: string
@@ -828,9 +856,10 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc whe rel rl -> {
+            (fun sid rid tp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
+                Type = tp |> RecommendationType.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -841,6 +870,7 @@ module Types =
             
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
@@ -851,6 +881,7 @@ module Types =
     and NestedUserRecommendation = {
         ScreeningId: string
         RecommendationId: string
+        Type: RecommendationType
         Title: string
         OneLiner: string
         Description: string
@@ -859,9 +890,10 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc whe rel rl -> {
+            (fun sid rid tp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
+                Type = tp |> RecommendationType.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -872,6 +904,7 @@ module Types =
             
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
@@ -882,6 +915,7 @@ module Types =
     and SequentialUserRecommendation = {
         ScreeningId: string
         RecommendationId: string
+        Type: RecommendationType
         Title: string
         OneLiner: string
         Description: string
@@ -890,9 +924,10 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tt ol desc whe rel rl -> {
+            (fun sid rid tp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
+                Type = tp |> RecommendationType.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -903,6 +938,7 @@ module Types =
             
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
+            <*> jreq "Type" (Some << fun x -> x.Type.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)

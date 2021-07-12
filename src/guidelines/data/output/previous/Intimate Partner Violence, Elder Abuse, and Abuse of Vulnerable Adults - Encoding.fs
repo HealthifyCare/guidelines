@@ -29,8 +29,8 @@ Decision
                                                                                   "HARK"
                                                                            OneLiner =
                                                                                      "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        WellBeing
                                                                            Description =
@@ -56,8 +56,8 @@ Decision
                                                                                   "HITS"
                                                                            OneLiner =
                                                                                      "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        WellBeing
                                                                            Description =
@@ -84,8 +84,8 @@ of intimate partner violence."
                                                                                   "E-HITS"
                                                                            OneLiner =
                                                                                      "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        WellBeing
                                                                            Description =
@@ -111,8 +111,8 @@ of intimate partner violence."
                                                                                   "PVS"
                                                                            OneLiner =
                                                                                      "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        WellBeing
                                                                            Description =
@@ -138,8 +138,8 @@ of intimate partner violence."
                                                                                   "WAST"
                                                                            OneLiner =
                                                                                      "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
-                                                                           Type =
-                                                                                 Screening
+                                                                           Category =
+                                                                                     Screening
                                                                            Importance =
                                                                                        WellBeing
                                                                            Description =

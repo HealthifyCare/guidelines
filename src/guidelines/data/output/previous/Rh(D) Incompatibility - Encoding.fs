@@ -75,8 +75,8 @@ Decision
                                                                                                                       "Rh Antibody Testing"
                                                                                                                OneLiner =
                                                                                                                          "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
-                                                                                                               Type =
-                                                                                                                     Screening
+                                                                                                               Category =
+                                                                                                                         Screening
                                                                                                                Importance =
                                                                                                                            LifeSaving
                                                                                                                Description =
@@ -122,8 +122,8 @@ Each group can be either RhD positive or RhD negative, which means in total ther
                                                                                  "Blood Typing"
                                                                           OneLiner =
                                                                                     "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
-                                                                          Type =
-                                                                                Screening
+                                                                          Category =
+                                                                                    Screening
                                                                           Importance =
                                                                                       LifeSaving
                                                                           Description =
@@ -154,8 +154,8 @@ Each group can be either RhD positive or RhD negative, which means in total ther
                                                                                  "Rh Antibody Testing"
                                                                           OneLiner =
                                                                                     "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
-                                                                          Type =
-                                                                                Screening
+                                                                          Category =
+                                                                                    Screening
                                                                           Importance =
                                                                                       LifeSaving
                                                                           Description =

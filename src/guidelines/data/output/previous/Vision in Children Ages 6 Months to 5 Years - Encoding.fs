@@ -20,7 +20,7 @@ Decision
                                                              "Visual Acuity Tests"
                                                       OneLiner =
                                                                 "Amblyopia (also called Lazy Eye) starts in childhood, and it’s the most common cause of vision loss in kids. Up to 3 out of 100 children have it. <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/amblyopia-lazy-eye" target="_blank"><i>NIH</i></a>."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "One of the most important causes of vision abnormalities in children is amblyopia (also known as “lazy eye”). Amblyopia is an alteration in the visual neural pathway in a child’s developing brain that can lead to permanent vision loss in the affected eye. It usually occurs in 1 eye but can occur in both. Risk factors associated with the development of amblyopia include strabismus (ocular misalignment); vision deprivation caused by media opacity (eg, cataracts); high, uncorrected refractive errors (eg, myopia, hyperopia, and astigmatism); and anisometropia. Among children younger than 6 years, 1% to 6% have amblyopia or its risk factors (strabismus, anisometropia, or both), which, if left untreated, could lead to amblyopia. Early identification of vision abnormalities could prevent the development of amblyopia."
@@ -41,7 +41,7 @@ Decision
                                                              "Ocular alignment tests"
                                                       OneLiner =
                                                                 "Amblyopia (also called Lazy Eye) starts in childhood, and it’s the most common cause of vision loss in kids. Up to 3 out of 100 children have it. <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/amblyopia-lazy-eye" target="_blank"><i>NIH</i></a>."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "One of the most important causes of vision abnormalities in children is amblyopia (also known as “lazy eye”). Amblyopia is an alteration in the visual neural pathway in a child’s developing brain that can lead to permanent vision loss in the affected eye. It usually occurs in 1 eye but can occur in both. Risk factors associated with the development of amblyopia include strabismus (ocular misalignment); vision deprivation caused by media opacity (eg, cataracts); high, uncorrected refractive errors (eg, myopia, hyperopia, and astigmatism); and anisometropia. Among children younger than 6 years, 1% to 6% have amblyopia or its risk factors (strabismus, anisometropia, or both), which, if left untreated, could lead to amblyopia. Early identification of vision abnormalities could prevent the development of amblyopia."
@@ -62,7 +62,7 @@ Decision
                                                              "Steroacuity Tests"
                                                       OneLiner =
                                                                 "Amblyopia (also called Lazy Eye) starts in childhood, and it’s the most common cause of vision loss in kids. Up to 3 out of 100 children have it. <a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/amblyopia-lazy-eye" target="_blank"><i>NIH</i></a>."
-                                                      Type = Screening
+                                                      Category = Screening
                                                       Importance = WellBeing
                                                       Description =
                                                                    "One of the most important causes of vision abnormalities in children is amblyopia (also known as “lazy eye”). Amblyopia is an alteration in the visual neural pathway in a child’s developing brain that can lead to permanent vision loss in the affected eye. It usually occurs in 1 eye but can occur in both. Risk factors associated with the development of amblyopia include strabismus (ocular misalignment); vision deprivation caused by media opacity (eg, cataracts); high, uncorrected refractive errors (eg, myopia, hyperopia, and astigmatism); and anisometropia. Among children younger than 6 years, 1% to 6% have amblyopia or its risk factors (strabismus, anisometropia, or both), which, if left untreated, could lead to amblyopia. Early identification of vision abnormalities could prevent the development of amblyopia."

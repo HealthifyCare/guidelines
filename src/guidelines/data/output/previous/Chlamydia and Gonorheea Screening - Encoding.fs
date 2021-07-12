@@ -25,8 +25,8 @@ Decision
                                                                              "Chlamydia and Gonorrhea"
                                                                       OneLiner =
                                                                                 "Chlamydia and gonorrhea are easily cured but can cause serious health problems as well as infertility if left untreated."
-                                                                      Type =
-                                                                            Screening
+                                                                      Category =
+                                                                                Screening
                                                                       Importance =
                                                                                   WellBeing
                                                                       Description =
@@ -104,8 +104,8 @@ Rectal and pharyngeal swabs can be collected from persons who engage in anal and
                                                                                                  "Chlamydia and Gonorrhea"
                                                                                           OneLiner =
                                                                                                     "Chlamydia and gonorrhea are easily cured but can cause serious health problems as well as infertility if left untreated."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       WellBeing
                                                                                           Description =

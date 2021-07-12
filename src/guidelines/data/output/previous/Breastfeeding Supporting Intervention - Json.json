@@ -74,7 +74,7 @@
                         "Id": "R.00040",
                         "Title": "Breastfeeding Support",
                         "OneLiner": "It's never too early to start thinking about how you're going to feed your baby. But you do not have to make up your mind until your baby is born.",
-                        "Type": "Screening",
+                        "Category": "Screening",
                         "Importance": "WellBeing",
                         "Description": "Other benefits of breastfeeding are that your breast milk is perfectly designed for your baby, and it is available for your baby whenever your baby needs it. Breastfeeding can also build a strong emotional bond between you and your baby.\nFormula milk does not provide the same protection from illness and does not give you any health benefits. More <a href=\"https://www.cdc.gov/breastfeeding/\" target=\"_blank\">info</a>.",
                         "Why": "This recommendation applies to pregnant women, new mothers, and their infants and children, and does not apply to circumstances in which there are contraindications to breastfeeding (eg, certain maternal medical conditions or infant metabolic disorders, such as galactosemia), or preterm infants.",

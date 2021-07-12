@@ -27,8 +27,8 @@ Decision
                                                                              "Abdomen Ultrasonography"
                                                                       OneLiner =
                                                                                 "Although rare, the risk for death associated to the rupture of the AAA is as high as 81%."
-                                                                      Type =
-                                                                            Screening
+                                                                      Category =
+                                                                                Screening
                                                                       Importance =
                                                                                   LifeSaving
                                                                       Description =
@@ -142,8 +142,8 @@ Decision
                                                                                                  "Abdomen Ultrasonography"
                                                                                           OneLiner =
                                                                                                     "Although rare, the risk for death associated to the rupture of the AAA is as high as 81%."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =

@@ -71,8 +71,8 @@ Decision
                                                                                                       "Central DXA"
                                                                                                OneLiner =
                                                                                                          "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
@@ -101,8 +101,8 @@ Absorptiometry (DXA) of the hip and lumbar spine. DXA is the most commonly used 
                                                                                                       "Peripheral DXA"
                                                                                                OneLiner =
                                                                                                          "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
@@ -131,8 +131,8 @@ with portable devices and may be less costly and more accessible than central DX
                                                                                                       "QUS"
                                                                                                OneLiner =
                                                                                                          "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                               Type =
-                                                                                                     Screening
+                                                                                               Category =
+                                                                                                         Screening
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
@@ -369,8 +369,8 @@ than central DXA measurement."
                                                                                                                                                                     "Central DXA"
                                                                                                                                                              OneLiner =
                                                                                                                                                                        "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                                                                                             Type =
-                                                                                                                                                                   Screening
+                                                                                                                                                             Category =
+                                                                                                                                                                       Screening
                                                                                                                                                              Importance =
                                                                                                                                                                          WellBeing
                                                                                                                                                              Description =
@@ -399,8 +399,8 @@ Absorptiometry (DXA) of the hip and lumbar spine. DXA is the most commonly used 
                                                                                                                                                                     "Peripheral DXA"
                                                                                                                                                              OneLiner =
                                                                                                                                                                        "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                                                                                             Type =
-                                                                                                                                                                   Screening
+                                                                                                                                                             Category =
+                                                                                                                                                                       Screening
                                                                                                                                                              Importance =
                                                                                                                                                                          WellBeing
                                                                                                                                                              Description =
@@ -429,8 +429,8 @@ with portable devices and may be less costly and more accessible than central DX
                                                                                                                                                                     "QUS"
                                                                                                                                                              OneLiner =
                                                                                                                                                                        "21% to 30% of patients who experience a hip fracture die within 1 year"
-                                                                                                                                                             Type =
-                                                                                                                                                                   Screening
+                                                                                                                                                             Category =
+                                                                                                                                                                       Screening
                                                                                                                                                              Importance =
                                                                                                                                                                          WellBeing
                                                                                                                                                              Description =

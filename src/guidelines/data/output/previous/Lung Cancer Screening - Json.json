@@ -85,7 +85,7 @@
                         "Id": "R.00035",
                         "Title": "Lung Cancer",
                         "OneLiner": "Lung cancer is the second most common cancer and the leading cause of cancer death in the US.",
-                        "Type": "Screening",
+                        "Category": "Screening",
                         "Importance": "LifeSaving",
                         "Description": "Lung cancer is the leading cause of cancer death and the second most diagnosed cancer in both men and women in the United States. After increasing for decades, lung cancer rates are decreasing nationally, as fewer people smoke cigarettes.\nCigarette smoking is the number one cause of lung cancer. Lung cancer also can be caused by using other types of tobacco (such as pipes or cigars), breathing secondhand smoke, being exposed to substances such as asbestos or radon at home or work, and having a family history of lung cancer. <a href=\"https://www.cdc.gov/cancer/lung/basic_info/\" target=\"_blank\"><i>CDC</i></a>.",
                         "Why": "This recommendation applies to adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.",

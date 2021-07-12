@@ -47,8 +47,8 @@ Decision
                                                                             "Breastfeeding Support"
                                                                      OneLiner =
                                                                                "It's never too early to start thinking about how you're going to feed your baby. But you do not have to make up your mind until your baby is born."
-                                                                     Type =
-                                                                           Screening
+                                                                     Category =
+                                                                               Screening
                                                                      Importance =
                                                                                  WellBeing
                                                                      Description =

@@ -110,8 +110,8 @@ Decision
                                                                                                                            "Cognitive-Behavioral Therapy"
                                                                                                                     OneLiner =
                                                                                                                               "As many as 1 in 7 women are affected by perinatal depression, which is the occurrence of a depressive disorder during pregnancy or following childbirth."
-                                                                                                                    Type =
-                                                                                                                          Screening
+                                                                                                                    Category =
+                                                                                                                              Screening
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =
@@ -142,8 +142,8 @@ risk."
                                                                                                                            "Interpersonal Therapy"
                                                                                                                     OneLiner =
                                                                                                                               "As many as 1 in 7 women are affected by perinatal depression, which is the occurrence of a depressive disorder during pregnancy or following childbirth."
-                                                                                                                    Type =
-                                                                                                                          Screening
+                                                                                                                    Category =
+                                                                                                                              Screening
                                                                                                                     Importance =
                                                                                                                                 WellBeing
                                                                                                                     Description =

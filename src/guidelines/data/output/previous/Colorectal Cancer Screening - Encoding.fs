@@ -89,8 +89,8 @@ Decision
                                                                             "Colorectal Cancer"
                                                                      OneLiner =
                                                                                "Colorectal cancer screening saves lives."
-                                                                     Type =
-                                                                           Screening
+                                                                     Category =
+                                                                               Screening
                                                                      Importance =
                                                                                  LifeSaving
                                                                      Description =
@@ -130,8 +130,8 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                                                      "gFOBT"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -159,8 +159,8 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                                      "FIT"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -188,8 +188,8 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                                      "FIT-DNA"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -217,8 +217,8 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                                      "Flexible Sigmoidoscopy"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -246,8 +246,8 @@ There's also a small risk that the colonoscopy test you might have if screening 
                                                                                                      "Colonoscopy"
                                                                                               OneLiner =
                                                                                                         "“My fear of colonoscopies was nothing compared to my fear of dying from colorectal cancer!”"
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =
@@ -274,8 +274,8 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                                                      "CT Colonography"
                                                                                               OneLiner =
                                                                                                         "Colorectal cancer screening saves lives."
-                                                                                              Type =
-                                                                                                    Screening
+                                                                                              Category =
+                                                                                                        Screening
                                                                                               Importance =
                                                                                                           LifeSaving
                                                                                               Description =

@@ -52,8 +52,8 @@ Decision
                                                                              "Lung Cancer"
                                                                       OneLiner =
                                                                                 "Lung cancer is the second most common cancer and the leading cause of cancer death in the US."
-                                                                      Type =
-                                                                            Screening
+                                                                      Category =
+                                                                                Screening
                                                                       Importance =
                                                                                   LifeSaving
                                                                       Description =

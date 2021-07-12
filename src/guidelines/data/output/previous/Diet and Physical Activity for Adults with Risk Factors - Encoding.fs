@@ -76,8 +76,8 @@ Decision
                                                                                                       "Counseling for a healthy diet"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
-                                                                                               Type =
-                                                                                                     Behavior
+                                                                                               Category =
+                                                                                                         Behavior
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =
@@ -109,8 +109,8 @@ choosemyplate.gov/" target="_blank">here</a>, and <a href="https://www.thecommun
                                                                                                       "Counseling for physical activity"
                                                                                                OneLiner =
                                                                                                          "Cardiovascular disease (CVD) is a leading cause of death in the US."
-                                                                                               Type =
-                                                                                                     Behavior
+                                                                                               Category =
+                                                                                                         Behavior
                                                                                                Importance =
                                                                                                            WellBeing
                                                                                                Description =

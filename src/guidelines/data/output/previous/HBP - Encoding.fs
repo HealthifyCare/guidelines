@@ -60,8 +60,8 @@ Decision
                                                                                                        "Ambulatory BP Monitoring"
                                                                                                 OneLiner =
                                                                                                           "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                Type =
-                                                                                                      Screening
+                                                                                                Category =
+                                                                                                          Screening
                                                                                                 Importance =
                                                                                                             LifeSaving
                                                                                                 Description =
@@ -92,8 +92,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                        "Home BP Monitoring"
                                                                                                 OneLiner =
                                                                                                           "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                Type =
-                                                                                                      Screening
+                                                                                                Category =
+                                                                                                          Screening
                                                                                                 Importance =
                                                                                                             LifeSaving
                                                                                                 Description =
@@ -205,8 +205,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                            "Ambulatory BP Monitoring"
                                                                                                                     OneLiner =
                                                                                                                               "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                                    Type =
-                                                                                                                          Screening
+                                                                                                                    Category =
+                                                                                                                              Screening
                                                                                                                     Importance =
                                                                                                                                 LifeSaving
                                                                                                                     Description =
@@ -237,8 +237,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                            "Home BP Monitoring"
                                                                                                                     OneLiner =
                                                                                                                               "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                                    Type =
-                                                                                                                          Screening
+                                                                                                                    Category =
+                                                                                                                              Screening
                                                                                                                     Importance =
                                                                                                                                 LifeSaving
                                                                                                                     Description =
@@ -318,8 +318,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                           "Ambulatory BP Monitoring"
                                                                                                                    OneLiner =
                                                                                                                              "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =
@@ -350,8 +350,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                                           "Home BP Monitoring"
                                                                                                                    OneLiner =
                                                                                                                              "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes."
-                                                                                                                   Type =
-                                                                                                                         Screening
+                                                                                                                   Category =
+                                                                                                                             Screening
                                                                                                                    Importance =
                                                                                                                                LifeSaving
                                                                                                                    Description =

@@ -14,7 +14,7 @@ Decision
                             Title = "Preeclampsia"
                             OneLiner =
                                       "Preeclampsia affects approximately 4% of pregnancies in the United States."
-                            Type = Screening
+                            Category = Screening
                             Importance = LifeSaving
                             Description =
                                          "Preeclampsia is a condition that affects some pregnant women, usually during the second half of pregnancy (from around 20 weeks) or soon after their baby is delivered. It has multiple subtypes and potentially serious, even fatal health outcomes. Preeclampsia can lead to poor health outcomes in both the mother and infant. It is the second leading cause of maternal mortality worldwide and may also lead to other serious maternal complications, including stroke, eclampsia, and organ failure. Adverse perinatal

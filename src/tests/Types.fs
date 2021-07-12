@@ -62,7 +62,7 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - RecommendationType.ToString`` () =
         
-        let inputs = [RecommendationType.Screening; RecommendationType.Behavior; RecommendationType.Treatment; RecommendationType.Test; RecommendationType.Genetic]
+        let inputs = [RecommendationCategory.Screening; RecommendationCategory.Behavior; RecommendationCategory.Treatment; RecommendationCategory.Test; RecommendationCategory.Genetic]
         
         let expected = ["Screening"; "Behavior"; "Treatment"; "Test"; "Genetic"]
         
@@ -78,8 +78,8 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         
         let inputs = ["Screening"; "Behavior"; "Treatment"; "Test"; "Genetic"]
         
-        let expected = [RecommendationType.Screening; RecommendationType.Behavior; RecommendationType.Treatment; RecommendationType.Test; RecommendationType.Genetic]
-        let actuals = inputs |> List.map (fun s -> RecommendationType.FromString s)
+        let expected = [RecommendationCategory.Screening; RecommendationCategory.Behavior; RecommendationCategory.Treatment; RecommendationCategory.Test; RecommendationCategory.Genetic]
+        let actuals = inputs |> List.map (fun s -> RecommendationCategory.FromString s)
 
         writeExpected expected
         writeActual actuals

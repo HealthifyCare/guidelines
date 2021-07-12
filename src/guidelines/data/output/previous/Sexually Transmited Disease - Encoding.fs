@@ -15,7 +15,7 @@ Decision
                                                  Title = "STI"
                                                  OneLiner =
                                                            "Approximately 20 million new cases of sexually transmited diseases (STIs) occur each year in the United States half of which occur in persons aged 15 to 24 years."
-                                                 Type = Screening
+                                                 Category = Screening
                                                  Importance = LifeSaving
                                                  Description =
                                                               "Sexually transmitted infections are frequently asymptomatic, which leads persons to unknowingly transmit STIs to others. Serious sequelae of STIs include pelvic inﬂammatory disease, infertility, and cancer. 
@@ -119,7 +119,7 @@ Advice includes: abstinence, correct and consistent condom use, and limiting the
                                                 Title = "STI"
                                                 OneLiner =
                                                           "Approximately 20 million new cases of sexually transmited diseases (STIs) occur each year in the United States half of which occur in persons aged 15 to 24 years."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "Sexually transmitted infections are frequently asymptomatic, which leads persons to unknowingly transmit STIs to others. Serious sequelae of STIs include pelvic inﬂammatory disease, infertility, and cancer. 

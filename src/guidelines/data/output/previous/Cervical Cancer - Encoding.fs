@@ -50,8 +50,8 @@ Decision
                                                                                                  "Cervical Cancer"
                                                                                           OneLiner =
                                                                                                     "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                          Type =
-                                                                                                Screening
+                                                                                          Category =
+                                                                                                    Screening
                                                                                           Importance =
                                                                                                       LifeSaving
                                                                                           Description =
@@ -80,8 +80,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                 "Pap Test"
                                                                                          OneLiner =
                                                                                                    "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                         Type =
-                                                                                               Screening
+                                                                                         Category =
+                                                                                                   Screening
                                                                                          Importance =
                                                                                                      LifeSaving
                                                                                          Description =
@@ -143,8 +143,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                      "Cervical Cancer"
                                                                                                               OneLiner =
                                                                                                                         "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                                              Type =
-                                                                                                                    Screening
+                                                                                                              Category =
+                                                                                                                        Screening
                                                                                                               Importance =
                                                                                                                           LifeSaving
                                                                                                               Description =
@@ -200,8 +200,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                                               "Pap Test"
                                                                                                                                        OneLiner =
                                                                                                                                                  "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                                                                       Type =
-                                                                                                                                             Screening
+                                                                                                                                       Category =
+                                                                                                                                                 Screening
                                                                                                                                        Importance =
                                                                                                                                                    LifeSaving
                                                                                                                                        Description =
@@ -230,8 +230,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                                               "Primary hrHPV Testing"
                                                                                                                                        OneLiner =
                                                                                                                                                  "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                                                                       Type =
-                                                                                                                                             Screening
+                                                                                                                                       Category =
+                                                                                                                                                 Screening
                                                                                                                                        Importance =
                                                                                                                                                    LifeSaving
                                                                                                                                        Description =
@@ -272,8 +272,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                                                                         "Primary hrHPV Testing"
                                                                                                                                                                  OneLiner =
                                                                                                                                                                            "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                                                                                                 Type =
-                                                                                                                                                                       Screening
+                                                                                                                                                                 Category =
+                                                                                                                                                                           Screening
                                                                                                                                                                  Importance =
                                                                                                                                                                              LifeSaving
                                                                                                                                                                  Description =
@@ -302,8 +302,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                                                                         "Pap Test"
                                                                                                                                                                  OneLiner =
                                                                                                                                                                            "Cervical screening is one of the best ways to protect yourself from cervical cancer."
-                                                                                                                                                                 Type =
-                                                                                                                                                                       Screening
+                                                                                                                                                                 Category =
+                                                                                                                                                                           Screening
                                                                                                                                                                  Importance =
                                                                                                                                                                              LifeSaving
                                                                                                                                                                  Description =

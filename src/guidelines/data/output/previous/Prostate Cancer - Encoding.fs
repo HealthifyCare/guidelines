@@ -32,7 +32,7 @@ Decision
                                                                              "Prostate Cancer"
                                                                       OneLiner =
                                                                                 "Aside from skin cancer, prostate cancer is the most common cancer among men in the United States. <i>CDC</i>"
-                                                                      Type =
+                                                                      Category =
                                                                             Screening
                                                                       Importance =
                                                                                   LifeSaving

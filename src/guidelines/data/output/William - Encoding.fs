@@ -43,7 +43,7 @@ and Depression Scales."
                                                                                  "Patient Health Questionnaire"
                                                                           OneLiner =
                                                                                     "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                          Type =
+                                                                          Category =
                                                                                 Screening
                                                                           Importance =
                                                                                       LifeSaving
@@ -77,7 +77,7 @@ and Depression Scales."
                                                                                  "Hospital Anxiety and Depression Scale"
                                                                           OneLiner =
                                                                                     "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
-                                                                          Type =
+                                                                          Category =
                                                                                 Screening
                                                                           Importance =
                                                                                       LifeSaving
@@ -284,7 +284,7 @@ and Depression Scales."
                                                 Title = "HIV"
                                                 OneLiner =
                                                           "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "HIV (human immunodeficiency virus) is a virus that damages the cells in your immune system and weakens your ability to fight everyday infections and disease.
@@ -461,7 +461,7 @@ treatment of HIV infection would result in substantial benefits."
                                                 Title = "Hepatitis C"
                                                 OneLiner =
                                                           "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
-                                                Type = Screening
+                                                Category = Screening
                                                 Importance = LifeSaving
                                                 Description =
                                                              "Hepatitis C is a virus that can infect the liver.
@@ -569,7 +569,7 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
-                                                                          Type =
+                                                                          Category =
                                                                                 Screening
                                                                           Importance =
                                                                                       WellBeing
@@ -606,7 +606,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
-                                                                          Type =
+                                                                          Category =
                                                                                 Screening
                                                                           Importance =
                                                                                       WellBeing

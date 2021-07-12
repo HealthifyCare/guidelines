@@ -45,7 +45,7 @@ Decision
                                                  Title = "Skin Cancer"
                                                  OneLiner =
                                                            "Skin cancer is the most commonexternal icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
-                                                 Type = Behavior
+                                                 Category = Behavior
                                                  Importance = WellBeing
                                                  Description =
                                                               "A substantial body of observational evidence demonstrates that the strongest connection between UV radiation exposure and skin cancer results from exposure in childhood and adolescence."
@@ -75,7 +75,7 @@ reassurance of protection from sunscreen use."
                                                 Title = "Skin Cancer"
                                                 OneLiner =
                                                           "Skin cancer is the most commonexternal icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
-                                                Type = Behavior
+                                                Category = Behavior
                                                 Importance = WellBeing
                                                 Description =
                                                              "A substantial body of observational evidence demonstrates that the strongest connection between UV radiation exposure and skin cancer results from exposure in childhood and adolescence."
