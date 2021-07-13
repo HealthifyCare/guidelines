@@ -98,27 +98,49 @@ module RoadmapGenerator =
                 | false -> this.getValidRecommendationsForGuideline decision.Branches.No
             | Rejection _ -> []
             | Delay -> []
+            | GuidelineProposal r -> [r]
+            
+        member this.getGenericRecommendationsForGuideline (selectionRules: SelectionRules) =
+            match selectionRules with
+            | Decision decision -> 
+                (this.getGenericRecommendationsForGuideline decision.Branches.Yes) @ (this.getGenericRecommendationsForGuideline decision.Branches.No)
+            | Rejection _ -> []
+            | Delay -> []
             | GuidelineProposal r -> [r]                
         
-        member this.retrieveAllGuidelinesRecommendations =
+        member this.retrieveUserValidGuidelinesRecommendations =
             GUIDELINES_DATA
-            |> Seq.map (fun guidelineData -> {| GuidelineInfo = guidelineData.Info; ValidRecommendations = this.getValidRecommendationsForGuideline guidelineData.Guideline |}) 
+            |> Seq.map (fun guidelineData -> {| GuidelineInfo = guidelineData.Info; ValidRecommendations = guidelineData.Guideline |> this.getValidRecommendationsForGuideline  |}) 
             |> Seq.map (fun guidelineAndRecommendations -> this.makeUserRecommendationsForGuideline guidelineAndRecommendations.GuidelineInfo guidelineAndRecommendations.ValidRecommendations)
             |> Seq.toList
+            
+        member this.retrieveGenericGuidelinesRecommendations =
+            GUIDELINES_DATA
+            |> Seq.map (fun guidelineData -> {| GuidelineInfo = guidelineData.Info; ValidRecommendations = guidelineData.Guideline |> this.getGenericRecommendationsForGuideline |> List.distinct  |}) 
+            |> Seq.map (fun guidelineAndRecommendations -> this.makeUserRecommendationsForGuideline guidelineAndRecommendations.GuidelineInfo guidelineAndRecommendations.ValidRecommendations)
+            |> Seq.toList            
 
         member this.makeOutputPath fileName =
             match getOS with
             | Windows -> __SOURCE_DIRECTORY__ + sprintf @"\..\guidelines\data\output\%s" fileName 
             | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/output/%s" fileName          
-        member this.retrieveRoadmap =
+        
+        member this.retrieveUserRoadmap =
             let roadmap = {
                 UserId = user.Id
                 Status = user.RoadmapStatus
-                Recommendations = this.retrieveAllGuidelinesRecommendations
+                Recommendations = this.retrieveUserValidGuidelinesRecommendations
             }
             
-            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
-            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             roadmap
+            
+        member this.retrieveGenericRoadmap =
+            let roadmap = {
+                UserId = user.Id
+                Status = user.RoadmapStatus
+                Recommendations = this.retrieveGenericGuidelinesRecommendations
+            }
+            
+            roadmap            
             
             

@@ -17,7 +17,7 @@ module RequestProcessor =
     type RequestProcessorMessages =
         | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
         | PostAnsweredSimpleQuestion of User * QuestionStore * AsyncReplyChannel<Result<User, string>>
-        | RetrieveRoadmap of User * AsyncReplyChannel<Result<Roadmap, string>>
+        | RetrieveRoadmap of User * Boolean * AsyncReplyChannel<Result<Roadmap, string>>
         | KillRequestProcessor
     
     type RequestProcessor(userConnector, questionConnector) =
@@ -74,12 +74,15 @@ module RequestProcessor =
                     channel.Reply (Success(writtenUser))         
                     return! loop()
                 
-                | RetrieveRoadmap (userState, channel) ->
+                | RetrieveRoadmap (userState, onlyValidRecommendations, channel) ->
                     logger.debug("RetrieveRoadmap", [userState], "Retrieving Roadmap")
                     match userState.RoadmapStatus with
                     | Complete ->
                         // Retrieve User Roadmap
-                        let userRoadmap = RoadmapGenerator(userState).retrieveRoadmap
+                        let userRoadmap =
+                            match onlyValidRecommendations with
+                            | true -> RoadmapGenerator(userState).retrieveUserRoadmap
+                            | false -> RoadmapGenerator(userState).retrieveGenericRoadmap 
                         logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
                         // TODO Save Roadmap if wanted
     //                    let writtenUser = userConnector.saveRoadmap userRoadmap
@@ -159,7 +162,7 @@ module RequestProcessor =
         member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =
             agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))    
         
-        member this.RetrieveRoadmap (userId:UserId):Result<Roadmap,string>=
+        member this.RetrieveRoadmap (userId:UserId, onlyValidRecommendations:Boolean):Result<Roadmap,string>=
             (* Retrieve User *)
             logger.debug("RetrieveRoadmap()", [userId], "With userId")
             let userResult = userConnector.readUser userId
@@ -169,7 +172,7 @@ module RequestProcessor =
             (* Continue Only If User Exists *)
             | Success userState ->
                 logger.debug("RetrieveRoadmap()", [userState], "Successful userState")
-                agent.PostAndReply (fun channel -> RetrieveRoadmap(userState, channel))
+                agent.PostAndReply (fun channel -> RetrieveRoadmap(userState, onlyValidRecommendations, channel))
             (* Retrieve User Failure *)
             | Failure f ->
                 logger.error("RetrieveRoadmap()", [userId], "Failed to retrieve user with Id")
