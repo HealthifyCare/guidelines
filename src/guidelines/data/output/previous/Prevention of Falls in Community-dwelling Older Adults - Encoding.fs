@@ -62,6 +62,8 @@ Decision
                                                                              "Falls Prevention"
                                                                       OneLiner =
                                                                                 "Falls are the leading cause of injury-related morbidity and mortality among older adults in the US."
+                                                                      Importance =
+                                                                                  WellBeing
                                                                       Description =
                                                                                    "Studies show that vitamin D supplementation has no benefit in preventing falls in older adults. However, exercise interventions have a moderate benefit in preventing falls and multifactorial
 interventions have a small benefit."
@@ -82,6 +84,8 @@ interventions have a small benefit."
                                                                                                        "Exercise and Multifactorial Interventions"
                                                                                                 OneLiner =
                                                                                                           "Falls are the leading cause of injury-related morbidity and mortality among older adults in the US."
+                                                                                                Importance =
+                                                                                                            WellBeing
                                                                                                 Description =
                                                                                                              "Exercise interventions are recommended and shown to prevent falls in community-dwelling adults 65 years or older who are at increased risk for falls. Multifactorial interventions should be performed selectively based on the consideration of benefits in your individual case together with your care provider."
                                                                                                 Relation =

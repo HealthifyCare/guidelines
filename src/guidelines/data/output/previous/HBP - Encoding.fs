@@ -48,6 +48,8 @@ Decision
                                                                              "High Blood Pressure"
                                                                       OneLiner =
                                                                                 "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
+                                                                      Importance =
+                                                                                  LifeSaving
                                                                       Description =
                                                                                    "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                       Relation =
@@ -193,6 +195,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                  "High Blood Pressure"
                                                                                           OneLiner =
                                                                                                     "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
+                                                                                          Importance =
+                                                                                                      LifeSaving
                                                                                           Description =
                                                                                                        "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                                           Relation =
@@ -306,6 +310,8 @@ years or older without known hypertension. Persons at increased risk for high bl
                                                                                                 "High Blood Pressure"
                                                                                          OneLiner =
                                                                                                    "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href="https://www.cdc.gov/bloodpressure/" target="_blank"><i>CDC</i></a>."
+                                                                                         Importance =
+                                                                                                     LifeSaving
                                                                                          Description =
                                                                                                       "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office."
                                                                                          Relation =

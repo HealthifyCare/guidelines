@@ -46,6 +46,8 @@ Decision
                                                                                                   "Dental Caries"
                                                                                            OneLiner =
                                                                                                      "These recommendations apply to children age 5 years and younger."
+                                                                                           Importance =
+                                                                                                       WellBeing
                                                                                            Description =
                                                                                                         "Oral fluoride supplementation prevents dental caries in children with inadequate water fluoridation. All children with erupted primary teeth can benefit from the periodic application of fluoride varnish, regardless of the levels of fluoride in their water."
                                                                                            Relation =

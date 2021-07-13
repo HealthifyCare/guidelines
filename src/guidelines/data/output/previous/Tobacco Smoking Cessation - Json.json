@@ -71,6 +71,7 @@
                               "Id": "NR.00003",
                               "Title": "Smoking Cessation",
                               "OneLiner": "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure.",
+                              "Importance": "LifeSaving",
                               "Description": "Combining behavioral and pharmacotherapy interventions has been shown to increase tobacco smoking cessation rates compared with either usual care/brief cessation interventions alone or pharmacotherapy alone.",
                               "NestedRelations": [
                                 {
@@ -106,6 +107,7 @@
                                     "Id": "OR.00010",
                                     "Title": "Pharmacotherapy",
                                     "OneLiner": "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure.",
+                                    "Importance": "LifeSaving",
                                     "Description": "These are the current pharmacotherapy interventions approved\nby the FDA for the treatment of tobacco smoking dependence in adults. All 3 types of pharmacotherapy increase tobacco smoking cessation rates.",
                                     "Relation": "OR",
                                     "RecommendationsList": [
@@ -181,6 +183,7 @@
                         "Id": "NR.00003",
                         "Title": "Smoking Cessation",
                         "OneLiner": "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure.",
+                        "Importance": "LifeSaving",
                         "Description": "Combining behavioral and pharmacotherapy interventions has been shown to increase tobacco smoking cessation rates compared with either usual care/brief cessation interventions alone or pharmacotherapy alone.",
                         "NestedRelations": [
                           {
@@ -216,6 +219,7 @@
                               "Id": "OR.00010",
                               "Title": "Pharmacotherapy",
                               "OneLiner": "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure.",
+                              "Importance": "LifeSaving",
                               "Description": "These are the current pharmacotherapy interventions approved\nby the FDA for the treatment of tobacco smoking dependence in adults. All 3 types of pharmacotherapy increase tobacco smoking cessation rates.",
                               "Relation": "OR",
                               "RecommendationsList": [

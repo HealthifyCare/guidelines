@@ -77,6 +77,8 @@ Decision
                                                                             "Hepatitis B"
                                                                      OneLiner =
                                                                                "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
+                                                                     Importance =
+                                                                                 LifeSaving
                                                                      Description =
                                                                                   "Screening for hepatitis B should be performed with HBsAg tests approved by the US Food and Drug Administration, followed by a confirmatory test for initially reactive results."
                                                                      SequentialRelations =
@@ -178,6 +180,8 @@ Decision
                                                                                                                      "Hepatitis B"
                                                                                                               OneLiner =
                                                                                                                         "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
+                                                                                                              Importance =
+                                                                                                                          LifeSaving
                                                                                                               Description =
                                                                                                                            "Screening for hepatitis B should be performed with HBsAg tests approved by the US Food and Drug Administration, followed by a confirmatory test for initially reactive results."
                                                                                                               SequentialRelations =
@@ -268,6 +272,8 @@ Decision
                                                                                                                     "Hepatitis B"
                                                                                                              OneLiner =
                                                                                                                        "Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer."
+                                                                                                             Importance =
+                                                                                                                         LifeSaving
                                                                                                              Description =
                                                                                                                           "Screening for hepatitis B should be performed with HBsAg tests approved by the US Food and Drug Administration, followed by a confirmatory test for initially reactive results."
                                                                                                              SequentialRelations =

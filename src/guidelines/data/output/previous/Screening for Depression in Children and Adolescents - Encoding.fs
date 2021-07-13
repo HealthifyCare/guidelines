@@ -125,6 +125,8 @@ Decision
                                                                              "Youth Depression"
                                                                       OneLiner =
                                                                                 "Among children and adolescents aged 8 to 15 years, 2% of boys and 4% of girls reported having depression in the past year."
+                                                                      Importance =
+                                                                                  WellBeing
                                                                       Description =
                                                                                    "Two of the most widely used and documented screening instruments are the Patient Health Questionnaire for Adolescents and the primary care version of the Beck Depression Inventory."
                                                                       Relation =

@@ -19,6 +19,7 @@ Decision
                             Title = "Diabetes"
                             OneLiner =
                                       "More than 34 million people in the United States have diabetes, and 1 in 5 of them don’t know they have it. <a href="https://www.cdc.gov/diabetes/basics/quick-facts.html" target="_blank"><i>CDC</i></a>."
+                            Importance = WellBeing
                             Description =
                                          "Glucose abnormalities can be detected by measuring hemoglobin A1c or fasting plasma glucose or with an oral glucose tolerance test. The diagnosis of glucose abnormalities or type 2 diabetes should be confirmed. Repeated testing with the same test on a different day is the preferred method of confirmation."
                             Relation = OR

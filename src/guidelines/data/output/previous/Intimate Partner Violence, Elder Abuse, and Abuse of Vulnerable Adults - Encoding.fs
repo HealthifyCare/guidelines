@@ -18,6 +18,7 @@ Decision
                                                         "Intimate Partner Violence"
                                                  OneLiner =
                                                            "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+                                                 Importance = WellBeing
                                                  Description =
                                                               "Several screening instruments can be used to screen women for IPV. The following instruments have proven good accuracy for detecting IPV."
                                                  Relation = OR

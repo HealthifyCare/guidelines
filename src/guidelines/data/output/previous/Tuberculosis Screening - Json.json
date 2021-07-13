@@ -38,7 +38,8 @@
                   "Id": "OR.00011",
                   "Title": "Tuberculosis",
                   "OneLiner": "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href=\"https://www.cdc.gov/tb/statistics/default.htm\" target=\"_blank\"><i>CDC</i></a>.",
-                  "Description": "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA); both are moderately sensitive and\nhighly specific for the detection of tuberculosis.",
+                  "Importance": "LifeSaving",
+                  "Description": "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis.",
                   "Relation": "OR",
                   "RecommendationsList": [
                     {
@@ -93,7 +94,8 @@
                         "Id": "OR.00011",
                         "Title": "Tuberculosis",
                         "OneLiner": "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href=\"https://www.cdc.gov/tb/statistics/default.htm\" target=\"_blank\"><i>CDC</i></a>.",
-                        "Description": "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA); both are moderately sensitive and\nhighly specific for the detection of tuberculosis.",
+                        "Importance": "LifeSaving",
+                        "Description": "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis.",
                         "Relation": "OR",
                         "RecommendationsList": [
                           {

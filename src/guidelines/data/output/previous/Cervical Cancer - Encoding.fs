@@ -173,6 +173,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                     "Cervical Cancer"
                                                                                                              OneLiner =
                                                                                                                        "The number of deaths from cervical cancer in the US has decreased substantially since the implementation of widespread cervical cancer screening and has declined from 2.8 to 2.3 deaths per 100,000 women from 2000 to 2015."
+                                                                                                             Importance =
+                                                                                                                         LifeSaving
                                                                                                              Description =
                                                                                                                           "Screening with Pap test alone, hrHPV testing alone, and cotesting offer a reasonable balance between benefits and harms for women aged 30 to 65 years. Women in this age group should discuss with their health care professional which testing strategy is best for them."
                                                                                                              NestedRelations =
@@ -260,6 +262,8 @@ treating cells that may have gone back to normal on their own, bleeding or an in
                                                                                                                                               "Cotesting"
                                                                                                                                        OneLiner =
                                                                                                                                                  "Cervical screening is one of the best ways to protect yourself from cervical cancer."
+                                                                                                                                       Importance =
+                                                                                                                                                   LifeSaving
                                                                                                                                        Description =
                                                                                                                                                     "In the cotesting strategy, the recommendation is to repeat the tests every 5 years."
                                                                                                                                        Relation =

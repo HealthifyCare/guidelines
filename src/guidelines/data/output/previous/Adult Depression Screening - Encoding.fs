@@ -86,6 +86,8 @@ Decision
                                                                                                 "Depression"
                                                                                          OneLiner =
                                                                                                    "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                                         Importance =
+                                                                                                     LifeSaving
                                                                                          Description =
                                                                                                       "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
 and Depression Scales."
@@ -155,6 +157,8 @@ and Depression Scales."
                                                                            "Depression"
                                                                     OneLiner =
                                                                               "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
+                                                                    Importance =
+                                                                                LifeSaving
                                                                     Description =
                                                                                  "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
 and Depression Scales."

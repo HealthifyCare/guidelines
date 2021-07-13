@@ -64,6 +64,8 @@ Decision
                                                                             "CVD Prevention"
                                                                      OneLiner =
                                                                                "Someone in the United States has a stroke every 40 seconds. Every 4 minutes, someone dies of stroke. <a href="https://www.cdc.gov/stroke/facts.htm" target="_blank"><i>CDC</i></a>."
+                                                                     Importance =
+                                                                                 WellBeing
                                                                      Description =
                                                                                   "Adults with cardiovascular disease risk factors are recommended to receive behavioral counseling interventions to promote a healthy diet and physical activity."
                                                                      Relation =

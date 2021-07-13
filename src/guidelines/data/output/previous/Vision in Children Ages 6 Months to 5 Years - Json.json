@@ -14,6 +14,7 @@
             "Id": "AR.00009",
             "Title": "Visual Acuity",
             "OneLiner": "All kids ages 3 to 5 need to have their vision checked at least once. <a href=\"https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/amblyopia-lazy-eye\" target=\"_blank\"><i>NIH</i></a>.",
+            "Importance": "WellBeing",
             "Description": "Screening tests for vision abnormalities in children include visual acuity tests, ocular alignment tests, and stereoacuity tests. For children younger than 3 years, screeningmay include the fixation and follow test (for visual acuity), the red reflex test (for media opacity), and the corneal light reflex test (for strabismus).",
             "Relation": "AND",
             "RecommendationsList": [

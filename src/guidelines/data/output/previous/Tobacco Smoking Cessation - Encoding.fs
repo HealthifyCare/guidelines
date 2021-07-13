@@ -74,6 +74,8 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                                                                                  "Smoking Cessation"
                                                                                           OneLiner =
                                                                                                     "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
+                                                                                          Importance =
+                                                                                                      LifeSaving
                                                                                           Description =
                                                                                                        "Combining behavioral and pharmacotherapy interventions has been shown to increase tobacco smoking cessation rates compared with either usual care/brief cessation interventions alone or pharmacotherapy alone."
                                                                                           NestedRelations =
@@ -131,6 +133,8 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                                                                                                            "Pharmacotherapy"
                                                                                                                     OneLiner =
                                                                                                                               "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
+                                                                                                                    Importance =
+                                                                                                                                LifeSaving
                                                                                                                     Description =
                                                                                                                                  "These are the current pharmacotherapy interventions approved
 by the FDA for the treatment of tobacco smoking dependence in adults. All 3 types of pharmacotherapy increase tobacco smoking cessation rates."
@@ -235,6 +239,8 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                                             "Smoking Cessation"
                                                                      OneLiner =
                                                                                "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
+                                                                     Importance =
+                                                                                 LifeSaving
                                                                      Description =
                                                                                   "Combining behavioral and pharmacotherapy interventions has been shown to increase tobacco smoking cessation rates compared with either usual care/brief cessation interventions alone or pharmacotherapy alone."
                                                                      NestedRelations =
@@ -292,6 +298,8 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                                                                                       "Pharmacotherapy"
                                                                                                OneLiner =
                                                                                                          "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
+                                                                                               Importance =
+                                                                                                           LifeSaving
                                                                                                Description =
                                                                                                             "These are the current pharmacotherapy interventions approved
 by the FDA for the treatment of tobacco smoking dependence in adults. All 3 types of pharmacotherapy increase tobacco smoking cessation rates."

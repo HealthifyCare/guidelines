@@ -118,6 +118,8 @@ Sometimes abnormal growths, called polyps, form in the colon or rectum. Over tim
                                                                            "Colorectal Cancer"
                                                                     OneLiner =
                                                                               "Colorectal cancer is the second leading cause of cancer death in the US."
+                                                                    Importance =
+                                                                                LifeSaving
                                                                     Description =
                                                                                  "Below are various screening tests for colorectal cancer. Talk to your care provider to see which is best for you."
                                                                     Relation =

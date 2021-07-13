@@ -43,6 +43,7 @@ Decision
                                                 Title = "CVD Prevention"
                                                 OneLiner =
                                                           "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
+                                                Importance = WellBeing
                                                 Description =
                                                              "There is a positive but small benefit of behavioral counseling for the prevention of CVD in adults without obesity and without high blood pressure, abnormal blood glucose levels or diabetes. It is recommended that you talk to your care provider about the benefits of behavioral counseling to promote a healthy diet and physical exercise in your case."
                                                 Relation = AND

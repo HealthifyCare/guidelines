@@ -47,6 +47,7 @@ module RoadmapGenerator =
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = composedRecommendation.ID
                                                 Type = composedRecommendationType
+                                                Importance = composedRecommendation.Importance
                                                 Title = composedRecommendation.Title
                                                 OneLiner = composedRecommendation.OneLiner
                                                 Description = composedRecommendation.Description
@@ -60,6 +61,7 @@ module RoadmapGenerator =
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = nestedRecommendation.ID
                                                 Type = RecommendationType.Nested
+                                                Importance = nestedRecommendation.Importance
                                                 Title = nestedRecommendation.Title
                                                 OneLiner = nestedRecommendation.OneLiner
                                                 Description = nestedRecommendation.Description
@@ -73,6 +75,7 @@ module RoadmapGenerator =
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = sequentialRecommendation.ID
                                                 Type = RecommendationType.Sequential
+                                                Importance = sequentialRecommendation.Importance
                                                 Title = sequentialRecommendation.Title
                                                 OneLiner = sequentialRecommendation.OneLiner
                                                 Description = sequentialRecommendation.Description
@@ -132,6 +135,8 @@ module RoadmapGenerator =
                 Recommendations = this.retrieveUserValidGuidelinesRecommendations
             }
             
+            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
+            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             roadmap
             
         member this.retrieveGenericRoadmap =
@@ -140,6 +145,9 @@ module RoadmapGenerator =
                 Status = user.RoadmapStatus
                 Recommendations = this.retrieveGenericGuidelinesRecommendations
             }
+            
+            File.WriteAllText(this.makeOutputPath "Generic - Encoding.fs", sprintf "%A" roadmap)
+            File.WriteAllText(this.makeOutputPath "Generic - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             
             roadmap            
             

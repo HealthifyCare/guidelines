@@ -100,15 +100,16 @@
                     "GuidelineProposal": {
                       "ComposedRecommendation": {
                         "Id": "AR.00005",
-                        "Title": "Title",
-                        "OneLiner": "One Liner.",
-                        "Description": "Description.",
+                        "Title": "CVD Prevention",
+                        "OneLiner": "Someone in the United States has a stroke every 40 seconds. Every 4 minutes, someone dies of stroke. <a href=\"https://www.cdc.gov/stroke/facts.htm\" target=\"_blank\"><i>CDC</i></a>.",
+                        "Importance": "WellBeing",
+                        "Description": "Adults with cardiovascular disease risk factors are recommended to receive behavioral counseling interventions to promote a healthy diet and physical activity.",
                         "Relation": "AND",
                         "RecommendationsList": [
                           {
                             "SimpleRecommendation": {
                               "Id": "Z71.3",
-                              "Title": "CVD Prevention",
+                              "Title": "Counseling for a healthy diet",
                               "OneLiner": "Cardiovascular disease (CVD) is a leading cause of death in the US.",
                               "Category": "Behavior",
                               "Importance": "WellBeing",
@@ -128,11 +129,11 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "Z71.82",
-                              "Title": "CVD Prevention",
+                              "Title": "Counseling for physical activity",
                               "OneLiner": "Cardiovascular disease (CVD) is a leading cause of death in the US.",
                               "Category": "Behavior",
                               "Importance": "WellBeing",
-                              "Description": "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. Physical activity counseling focuses on patients\nachieving 90 to 180 minutes per week of moderate to vigorous activity. Good supporting material can be found <a href=\"https://health.gov/our-work/physical-activity/move-your-waycampaign\" target=\"_blank\">here</a> and <a href=\"https://www.thecommunityguide.org/topic/physical-activity\" target=\"_blank\">here</a>.",
+                              "Description": "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. Physical activity counseling focuses on patients achieving 90 to 180 minutes per week of moderate to vigorous activity. Good supporting material can be found <a href=\"https://health.gov/our-work/physical-activity/move-your-waycampaign\" target=\"_blank\">here</a> and <a href=\"https://www.thecommunityguide.org/topic/physical-activity\" target=\"_blank\">here</a>.",
                               "Why": "This recommendation applies to adults 18 years or older with known hypertension or elevated blood pressure, those with dyslipidemia, or those who have mixed or multiple risk factors such as metabolic syndrome or an estimated 10-year CVD risk of 7.5% or greater.",
                               "What": "Counseling interventions to promote physical activity. Interventions usually involve a median of 12 contacts, with an estimated 6 hours of contact time over 6 to 18 months. Interventions typically involve some 1-on-1 time with an interventionist and include motivational interviewing and behavioral change techniques such as goal setting, problem solving, and self-monitoring. Primary care clinicians as well as a wide range of specially trained professionals, including nurses, exercise specialists, physical therapists, masters- and doctoral-level counselors trained in behavioral methods, and lifestyle coaches, can deliver these interventions.",
                               "ScreeningRisks": "There is evidence that counseling interventions reduce overall CVD events (eg, myocardial infarction and stroke), improve blood pressure, lipid and fasting blood glucose levels, and body weight/adiposity, as well as improve healthy eating habits.",

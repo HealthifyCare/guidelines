@@ -65,6 +65,7 @@
                               "Id": "AR.00007",
                               "Title": "Dental Caries",
                               "OneLiner": "These recommendations apply to children age 5 years and younger.",
+                              "Importance": "WellBeing",
                               "Description": "Oral fluoride supplementation prevents dental caries in children with inadequate water fluoridation. All children with erupted primary teeth can benefit from the periodic application of fluoride varnish, regardless of the levels of fluoride in their water.",
                               "Relation": "AND",
                               "RecommendationsList": [
@@ -72,7 +73,7 @@
                                   "SimpleRecommendation": {
                                     "Id": "Z29.3",
                                     "Title": "Fluoride Supplementation",
-                                    "OneLiner": "",
+                                    "OneLiner": "Children living in communities with fluoridated tap water have fewer cavities than children whose water is not fluoridated. <a href=\"https://www.cdc.gov/oralhealth/basics/childrens-oral-health/\" target=\"_blank\"><i>CDC</i></a>.",
                                     "Category": "Treatment",
                                     "Importance": "WellBeing",
                                     "Description": "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years.",
@@ -92,7 +93,7 @@
                                   "SimpleRecommendation": {
                                     "Id": "R.00020",
                                     "Title": "Fluoride Varnish",
-                                    "OneLiner": "",
+                                    "OneLiner": "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href=\"https://www.cdc.gov/oralhealth/basics/childrens-oral-health/\" target=\"_blank\"><i>CDC</i></a>.",
                                     "Category": "Treatment",
                                     "Importance": "WellBeing",
                                     "Description": "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years.",
@@ -113,7 +114,7 @@
                             "SimpleRecommendation": {
                               "Id": "Z29.3",
                               "Title": "Fluoride Supplementation",
-                              "OneLiner": "",
+                              "OneLiner": "Children living in communities with fluoridated tap water have fewer cavities than children whose water is not fluoridated. <a href=\"https://www.cdc.gov/oralhealth/basics/childrens-oral-health/\" target=\"_blank\"><i>CDC</i></a>.",
                               "Category": "Treatment",
                               "Importance": "WellBeing",
                               "Description": "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years.",
@@ -154,7 +155,7 @@
                       "SimpleRecommendation": {
                         "Id": "R.00020",
                         "Title": "Fluoride Varnish",
-                        "OneLiner": "",
+                        "OneLiner": "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href=\"https://www.cdc.gov/oralhealth/basics/childrens-oral-health/\" target=\"_blank\"><i>CDC</i></a>.",
                         "Category": "Treatment",
                         "Importance": "WellBeing",
                         "Description": "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years.",

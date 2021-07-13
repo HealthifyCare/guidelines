@@ -111,6 +111,7 @@ Each group can be either RhD positive or RhD negative, which means in total ther
                                                 Title = "Rh(D) Testing"
                                                 OneLiner =
                                                           "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns."
+                                                Importance = LifeSaving
                                                 Description =
                                                              "Rh(D) blood typing and antibody testing are strongly recommended for all pregnant women during their first visit for pregnancy-related care."
                                                 Relation = AND

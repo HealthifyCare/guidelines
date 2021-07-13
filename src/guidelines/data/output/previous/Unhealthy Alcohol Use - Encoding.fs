@@ -26,6 +26,7 @@ Decision
                                                 Title = "Unhealthy Alcohol Use"
                                                 OneLiner =
                                                           "Excessive alcohol use led to approximately 95,000 deaths and 2.8 million years of potential life lost (YPLL) each year in the United States from 2011 – 2015. <a href="https://www.cdc.gov/alcohol/fact-sheets/alcohol-use.htm" target="_blank"><i>CDC</i></a>."
+                                                Importance = WellBeing
                                                 Description =
                                                              "Two screening methods with best accuracy for assessing unhealthy alcohol use in adults 18 years or older include the abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C) and the NIAAA-recommended Single Alcohol Screening Question (SASQ)."
                                                 Relation = OR
