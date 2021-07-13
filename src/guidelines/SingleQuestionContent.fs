@@ -20,14 +20,14 @@ module SingleQuestionContent =
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description
         
-    let getContentMedicalConditionICD icd description =
-        let found = questionsMap.TryFind (icd + " " + description)
+    let getContentMedicalConditionICD (icd: string) (description: string) =
+        let found = questionsMap.TryFind (icd.ToLower() + " " + description.ToLower())
         match found with
         | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
         | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
     
-    let getContentMedicalConditionOther description =
-        let found = questionsMap.TryFind (description)
+    let getContentMedicalConditionOther (description: string) =
+        let found = questionsMap.TryFind (description.ToLower())
         match found with
         | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
         | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
@@ -53,7 +53,7 @@ module SingleQuestionContent =
         }
         
         
-    let biometricRuleToSingleQuestion questionId (biometricRules: BiometricRules) =
+    let biometricRuleToSingleQuestion questionId biometricRules =
         match biometricRules with
         | Age _ ->             
             {

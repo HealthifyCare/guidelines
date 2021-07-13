@@ -57,7 +57,7 @@ Decision
                                                                                                                      Title =
                                                                                                                             "Fluoride Supplementation"
                                                                                                                      OneLiner =
-                                                                                                                               ""
+                                                                                                                               "Children living in communities with fluoridated tap water have fewer cavities than children whose water is not fluoridated. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
                                                                                                                      Category =
                                                                                                                                Treatment
                                                                                                                      Importance =
@@ -89,7 +89,7 @@ prescribe oral fluoride supplementation starting at age 6 months for children wh
                                                                                                                      Title =
                                                                                                                             "Fluoride Varnish"
                                                                                                                      OneLiner =
-                                                                                                                               ""
+                                                                                                                               "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
                                                                                                                      Category =
                                                                                                                                Treatment
                                                                                                                      Importance =
@@ -120,7 +120,7 @@ apply fluoride varnish to the primary teeth of all infants and children starting
                                                                                           Title =
                                                                                                  "Fluoride Supplementation"
                                                                                           OneLiner =
-                                                                                                    ""
+                                                                                                    "Children living in communities with fluoridated tap water have fewer cavities than children whose water is not fluoridated. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
                                                                                           Category =
                                                                                                     Treatment
                                                                                           Importance =
@@ -163,7 +163,7 @@ prescribe oral fluoride supplementation starting at age 6 months for children wh
                                                                      Title =
                                                                             "Fluoride Varnish"
                                                                      OneLiner =
-                                                                               ""
+                                                                               "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
                                                                      Category =
                                                                                Treatment
                                                                      Importance =
