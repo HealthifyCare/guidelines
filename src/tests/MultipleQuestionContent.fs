@@ -6,6 +6,7 @@ open Xunit
 open Xunit.Abstractions
 open Guidelines
 open MultipleQuestionContent
+open GuidelinesGlobal
 
 [<Trait("Category", "UnitTest")>]
 type MultipleQuestionContentTests(output: ITestOutputHelper) =
@@ -57,3 +58,32 @@ type MultipleQuestionContentTests(output: ITestOutputHelper) =
                                                  "malignant neoplasm of rectosigmoid junction";
                                                  "malignant neoplasm of rectum";
                                                  "malignant neoplasm of anus and anal canal"]))
+        
+    [<Fact>]
+    let ``Testing - Check all multiple select questions`` () =
+        
+        let rec extractMsqConditions (lr: LogicalRules) =
+            let rec hfun lr =
+                match lr with
+                | AND (a, b) -> (hfun a) @ (hfun b) 
+                | OR (a, b) -> (hfun a) @ (hfun b)
+                | Any rules -> [rules]
+                | All rules -> []
+                | Not rule -> []
+                | Singlet rule -> []
+            
+            lr |> hfun
+            
+        let msqLogicalRulesSets = LOGICAL_RULES |> List.collect extractMsqConditions
+        
+        let unLogilcalRule = fun (LogicalRules.Singlet(lr)) -> lr 
+        let unLogicalRuleList logicalRulesList = List.map unLogilcalRule logicalRulesList
+        let msqConditionSets = List.map unLogicalRuleList msqLogicalRulesSets
+        
+        let idList = [ for conditionSet in msqLogicalRulesSets -> "someID" ]
+    
+        let msqContentGenerated = List.map2 biometricRuleToMultipleQuestion idList msqConditionSets
+        
+        writeActual msqContentGenerated
+        
+        Assert.True((msqContentGenerated.Length > 1))

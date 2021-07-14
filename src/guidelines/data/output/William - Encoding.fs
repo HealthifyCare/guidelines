@@ -25,13 +25,14 @@
                                            [ComposedUserRecommendation
                                               { ScreeningId = "GL.00002"
                                                 RecommendationId = "OR.00001"
+                                                Type = Or
                                                 Title = "Depression"
                                                 OneLiner =
                                                           "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
                                                 Description =
                                                              "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
 and Depression Scales."
-                                                When = 08-Jul-21 9:11:30 PM
+                                                When = 14-Jul-21 3:43:46 PM
                                                 Relation = OR
                                                 RecommendationsList =
                                                                      [SimpleUserRecommendation
@@ -39,12 +40,14 @@ and Depression Scales."
                                                                                        "GL.00002"
                                                                           RecommendationId =
                                                                                             "R.00054"
+                                                                          Type =
+                                                                                Simple
                                                                           Title =
                                                                                  "Patient Health Questionnaire"
                                                                           OneLiner =
                                                                                     "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
                                                                           Category =
-                                                                                Screening
+                                                                                    Screening
                                                                           Importance =
                                                                                       LifeSaving
                                                                           Description =
@@ -54,7 +57,7 @@ and Depression Scales."
                                                                           What =
                                                                                 "Patient Health Questionnaire or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions."
                                                                           When =
-                                                                                08-Jul-21 9:11:30 PM
+                                                                                14-Jul-21 3:43:46 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -73,12 +76,14 @@ and Depression Scales."
                                                                                        "GL.00002"
                                                                           RecommendationId =
                                                                                             "R.00055"
+                                                                          Type =
+                                                                                Simple
                                                                           Title =
                                                                                  "Hospital Anxiety and Depression Scale"
                                                                           OneLiner =
                                                                                     "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href="https://www.cdc.gov/nchs/fastats/depression.htm" target="_blank"><i>CDC</i></a>."
                                                                           Category =
-                                                                                Screening
+                                                                                    Screening
                                                                           Importance =
                                                                                       LifeSaving
                                                                           Description =
@@ -88,7 +93,7 @@ and Depression Scales."
                                                                           What =
                                                                                 "Hospital Anxiety and Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions."
                                                                           When =
-                                                                                08-Jul-21 9:11:30 PM
+                                                                                14-Jul-21 3:43:46 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -281,6 +286,7 @@ and Depression Scales."
                                            [SimpleUserRecommendation
                                               { ScreeningId = "GL.00018"
                                                 RecommendationId = "R.00029"
+                                                Type = Simple
                                                 Title = "HIV"
                                                 OneLiner =
                                                           "Approximately 1.1 million persons in the US are currently living with HIV, and more than 700,000 persons have died of AIDS since the first cases were reported in 1981."
@@ -296,7 +302,7 @@ With an early diagnosis and effective treatments, most people with HIV will not 
                                                      "This recommendation applies to adolescents, adults, and all pregnant persons regardless of age. Risk factors for HIV include new sex partners, male-to-male sexual contact, injection drug use, inconsisten condom use, transactional sex, and persons who request testing for STIs."
                                                 What =
                                                       "An antigen/antibody immunoassay test for HIV. The test detects HIV-1 and HIV-2 antibodies and the HIV-1 p24 antigen, with supplemental testing after a reactive assay to differentiate between HIV-1 and HIV-2 antibodies. If supplemental testing for HIV-1/HIV-2 antibodies is nonreactive or indeterminate (or if acute HIV infection or recent exposure is suspected or reported), an HIV-1 nucleic acid test is recommended to differentiate acute HIV-1 infection from a false positive test result."
-                                                When = 08-Jul-21 9:11:30 PM
+                                                When = 14-Jul-21 3:43:46 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -458,6 +464,7 @@ treatment of HIV infection would result in substantial benefits."
                                            [SimpleUserRecommendation
                                               { ScreeningId = "GL.00030"
                                                 RecommendationId = "Z11.59"
+                                                Type = Simple
                                                 Title = "Hepatitis C"
                                                 OneLiner =
                                                           "An estimated 2.4 million people in the United States were living with hepatitis C during 2013–2016. <a href="https://www.cdc.gov/hepatitis/hcv/hcvfaq.htm#section1" target="_blank"><i>CDC</i></a>."
@@ -470,7 +477,7 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                      "The recommendation applies to all asymptomatic adults (including pregnant persons) aged 18 to 79 years without known liver disease. The most important risk factor for hepatitis C infection is past or current injection drug use."
                                                 What =
                                                       "Screening with anti-hepatitis C antibody testing followed by polymerase chain reaction testing for hepatitis C RNA is accurate for identifying patients with chronic hepatitis C infection. Currently, diagnostic evaluations are often performed with various noninvasive tests that have lower risk for harm than liver biopsy for diagnosing fibrosis stage or cirrhosis in persons who screen positive."
-                                                When = 08-Jul-21 9:11:30 PM
+                                                When = 14-Jul-21 3:43:46 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -551,12 +558,13 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                            [ComposedUserRecommendation
                                               { ScreeningId = "GL.00036"
                                                 RecommendationId = "OR.00012"
+                                                Type = Or
                                                 Title = "Unhealthy Alcohol Use"
                                                 OneLiner =
                                                           "Excessive alcohol use led to approximately 95,000 deaths and 2.8 million years of potential life lost (YPLL) each year in the United States from 2011 – 2015. <a href="https://www.cdc.gov/alcohol/fact-sheets/alcohol-use.htm" target="_blank"><i>CDC</i></a>."
                                                 Description =
                                                              "Two screening methods with best accuracy for assessing unhealthy alcohol use in adults 18 years or older include the abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C) and the NIAAA-recommended Single Alcohol Screening Question (SASQ)."
-                                                When = 08-Jul-21 9:11:30 PM
+                                                When = 14-Jul-21 3:43:46 PM
                                                 Relation = OR
                                                 RecommendationsList =
                                                                      [SimpleUserRecommendation
@@ -564,13 +572,15 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                                                        "GL.00036"
                                                                           RecommendationId =
                                                                                             "R.00062"
+                                                                          Type =
+                                                                                Simple
                                                                           Title =
                                                                                  "AUDIT-C"
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
                                                                           Category =
-                                                                                Screening
+                                                                                    Screening
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =
@@ -582,7 +592,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           What =
                                                                                 "The abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C). The test has good sensitivity and specificity for detecting the full spectrum of unhealthy alcohol use across multiple populations. The AUDIT-C has 3 questions about frequency of alcohol use, typical amount of alcohol use, and occasions of heavy use, and takes 1 to 2 minutes to administer. The USAUDIT and USAUDIT-C are based on US standards."
                                                                           When =
-                                                                                08-Jul-21 9:11:30 PM
+                                                                                14-Jul-21 3:43:46 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -601,13 +611,15 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                                        "GL.00036"
                                                                           RecommendationId =
                                                                                             "R.00063"
+                                                                          Type =
+                                                                                Simple
                                                                           Title =
                                                                                  "SASQ"
                                                                           OneLiner =
                                                                                     "One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use."
                                                                           Category =
-                                                                                Screening
+                                                                                    Screening
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =
@@ -619,7 +631,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           What =
                                                                                 "The NIAAA-recommended Single Alcohol Screening Question (SASQ). The SASQ also has adequate sensitivity and specificity across the unhealthy alcohol use spectrum and requires less than 1 minute to administer, asking “How many times in the past year have you had 5 [for men] or 4 [for women and all adults older than 65 years] or more drinks in a day?”."
                                                                           When =
-                                                                                08-Jul-21 9:11:30 PM
+                                                                                14-Jul-21 3:43:46 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
