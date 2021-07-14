@@ -59,6 +59,8 @@ Decision
                                                                             "Osteoporosis"
                                                                      OneLiner =
                                                                                "In the United States, the estimated prevalence of osteoporosis among the community-dwelling population 50 years and older in 2010 was 10.3% (10.2 million adults), based on National Health and Nutrition Examination Survey data."
+                                                                     Importance =
+                                                                                 WellBeing
                                                                      Description =
                                                                                   "These are the most common bone measurement screening tests for osteoporosis. Advantages of each one are presented in their description."
                                                                      Relation =
@@ -357,6 +359,8 @@ than central DXA measurement."
                                                                                                                                           "Osteoporosis"
                                                                                                                                    OneLiner =
                                                                                                                                              "In the United States, the estimated prevalence of osteoporosis among the community-dwelling population 50 years and older in 2010 was 10.3% (10.2 million adults), based on National Health and Nutrition Examination Survey data."
+                                                                                                                                   Importance =
+                                                                                                                                               WellBeing
                                                                                                                                    Description =
                                                                                                                                                 "These are the most common bone measurement screening tests for osteoporosis. Advantages of each one are presented in their description."
                                                                                                                                    Relation =

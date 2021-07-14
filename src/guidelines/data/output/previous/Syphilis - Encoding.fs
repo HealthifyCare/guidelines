@@ -81,6 +81,8 @@ Decision
                                                                                                  "Syphilis"
                                                                                           OneLiner =
                                                                                                     "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href="https://www.cdc.gov/std/syphilis/default.htm" target="_blank"><i>CDC</i></a>."
+                                                                                          Importance =
+                                                                                                      LifeSaving
                                                                                           Description =
                                                                                                        "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests."
                                                                                           SequentialRelations =
@@ -104,6 +106,8 @@ Decision
                                                                                                                            "Confirmatory Treponemal Test"
                                                                                                                     OneLiner =
                                                                                                                               "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
+                                                                                                                    Importance =
+                                                                                                                                LifeSaving
                                                                                                                     Description =
                                                                                                                                  "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test."
                                                                                                                     Relation =
@@ -174,6 +178,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                            "Initial Nontreponemal Test"
                                                                                                                     OneLiner =
                                                                                                                               "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
+                                                                                                                    Importance =
+                                                                                                                                LifeSaving
                                                                                                                     Description =
                                                                                                                                  "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test."
                                                                                                                     Relation =
@@ -246,6 +252,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                 "Syphilis"
                                                                                          OneLiner =
                                                                                                    "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href="https://www.cdc.gov/std/syphilis/default.htm" target="_blank"><i>CDC</i></a>."
+                                                                                         Importance =
+                                                                                                     LifeSaving
                                                                                          Description =
                                                                                                       "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests."
                                                                                          SequentialRelations =
@@ -269,6 +277,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                           "Confirmatory Treponemal Test"
                                                                                                                    OneLiner =
                                                                                                                              "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
+                                                                                                                   Importance =
+                                                                                                                               LifeSaving
                                                                                                                    Description =
                                                                                                                                 "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test."
                                                                                                                    Relation =
@@ -339,6 +349,8 @@ Consequences of late-stage syphilis include development of inflammatory lesions 
                                                                                                                           "Initial Nontreponemal Test"
                                                                                                                    OneLiner =
                                                                                                                              "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused."
+                                                                                                                   Importance =
+                                                                                                                               LifeSaving
                                                                                                                    Description =
                                                                                                                                 "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test."
                                                                                                                    Relation =

@@ -71,15 +71,16 @@
                     "GuidelineProposal": {
                       "ComposedRecommendation": {
                         "Id": "OR.00004",
-                        "Title": "Title",
-                        "OneLiner": "One Liner.",
-                        "Description": "Description.",
+                        "Title": "High Blood Pressure",
+                        "OneLiner": "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href=\"https://www.cdc.gov/bloodpressure/\" target=\"_blank\"><i>CDC</i></a>.",
+                        "Importance": "LifeSaving",
+                        "Description": "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office.",
                         "Relation": "OR",
                         "RecommendationsList": [
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00026",
-                              "Title": "High Blood Pressure",
+                              "Title": "Ambulatory BP Monitoring",
                               "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -95,7 +96,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00027",
-                              "Title": "High Blood Pressure",
+                              "Title": "Home BP Monitoring",
                               "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -224,15 +225,16 @@
                           "GuidelineProposal": {
                             "ComposedRecommendation": {
                               "Id": "OR.00004",
-                              "Title": "Title",
-                              "OneLiner": "One Liner.",
-                              "Description": "Description.",
+                              "Title": "High Blood Pressure",
+                              "OneLiner": "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href=\"https://www.cdc.gov/bloodpressure/\" target=\"_blank\"><i>CDC</i></a>.",
+                              "Importance": "LifeSaving",
+                              "Description": "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office.",
                               "Relation": "OR",
                               "RecommendationsList": [
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00026",
-                                    "Title": "High Blood Pressure",
+                                    "Title": "Ambulatory BP Monitoring",
                                     "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
@@ -248,7 +250,7 @@
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00027",
-                                    "Title": "High Blood Pressure",
+                                    "Title": "Home BP Monitoring",
                                     "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
@@ -321,16 +323,17 @@
                         "Yes": {
                           "GuidelineProposal": {
                             "ComposedRecommendation": {
-                              "Id": "OR.00005",
-                              "Title": "Title",
-                              "OneLiner": "One Liner.",
-                              "Description": "Description.",
+                              "Id": "OR.00004",
+                              "Title": "High Blood Pressure",
+                              "OneLiner": "High blood pressure increases the risk for heart disease and stroke, two leading causes of death for Americans. <a href=\"https://www.cdc.gov/bloodpressure/\" target=\"_blank\"><i>CDC</i></a>.",
+                              "Importance": "LifeSaving",
+                              "Description": "Ambulatory and home blood pressure monitoring can be used to confirm a diagnosis of hypertension after initial screening at the doctor's office.",
                               "Relation": "OR",
                               "RecommendationsList": [
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00026",
-                                    "Title": "High Blood Pressure",
+                                    "Title": "Ambulatory BP Monitoring",
                                     "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
@@ -346,7 +349,7 @@
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00027",
-                                    "Title": "High Blood Pressure",
+                                    "Title": "Home BP Monitoring",
                                     "OneLiner": "High blood pressure rarely has noticeable symptoms, but if untreated, it increases your risk of serious problems such as heart attacks and strokes.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",

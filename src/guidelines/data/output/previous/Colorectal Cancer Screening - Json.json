@@ -191,15 +191,16 @@
                     "GuidelineProposal": {
                       "ComposedRecommendation": {
                         "Id": "OR.00002",
-                        "Title": "OR2",
-                        "OneLiner": "One Liner.",
-                        "Description": "Description.",
+                        "Title": "Colorectal Cancer",
+                        "OneLiner": "Colorectal cancer is the second leading cause of cancer death in the US.",
+                        "Importance": "LifeSaving",
+                        "Description": "Below are various screening tests for colorectal cancer. Talk to your care provider to see which is best for you.",
                         "Relation": "OR",
                         "RecommendationsList": [
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00002",
-                              "Title": "Colorectal Cancer: gFOBT",
+                              "Title": "gFOBT",
                               "OneLiner": "Colorectal cancer screening saves lives.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -215,7 +216,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00003",
-                              "Title": "Colorectal Cancer: FIT",
+                              "Title": "FIT",
                               "OneLiner": "Colorectal cancer screening saves lives.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -231,7 +232,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00004",
-                              "Title": "Colorectal Cancer: FIT-DNA",
+                              "Title": "FIT-DNA",
                               "OneLiner": "Colorectal cancer screening saves lives.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -247,7 +248,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00005",
-                              "Title": "Colorectal Cancer: Flexible Sigmoidoscopy",
+                              "Title": "Flexible Sigmoidoscopy",
                               "OneLiner": "Colorectal cancer screening saves lives.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -263,7 +264,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00006",
-                              "Title": "Colorectal Cancer: Colonoscopy",
+                              "Title": "Colonoscopy",
                               "OneLiner": "“My fear of colonoscopies was nothing compared to my fear of dying from colorectal cancer!”",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
@@ -279,7 +280,7 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00007",
-                              "Title": "Colorectal Cancer: CT Colonography",
+                              "Title": "CT Colonography",
                               "OneLiner": "Colorectal cancer screening saves lives.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",

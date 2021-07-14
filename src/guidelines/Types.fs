@@ -289,15 +289,17 @@ module Types =
         ID: string
         Title: string
         OneLiner: string
+        Importance: RecommendationImportance
         Description: string
         Relation: RecommendationRelation
         RecommendationsList: GuidelineRecommendation list
     } with
         static member JsonObjCodec =
-            (fun id tt ol desc rel rl -> {
+            (fun id tt ol imp desc rel rl -> {
                 ID = id
                 Title = tt
                 OneLiner = ol
+                Importance = imp |> RecommendationImportance.FromString
                 Description = desc
                 Relation = rel
                 RecommendationsList = rl
@@ -306,6 +308,7 @@ module Types =
             <!> jreq "Id" (Some << fun x -> x.ID)
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "Relation" (Some << fun x -> x.Relation)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
@@ -314,15 +317,17 @@ module Types =
         ID: string
         Title: string
         OneLiner: string
+        Importance: RecommendationImportance
         Description: string
         NestedRelations: NestedRecommendationRelation list
         RecommendationsList: GuidelineRecommendation list
     } with
         static member JsonObjCodec =
-            (fun id tt ol desc rel rl -> {
+            (fun id tt ol imp desc rel rl -> {
                 ID = id
                 Title = tt
                 OneLiner = ol
+                Importance = imp |> RecommendationImportance.FromString
                 Description = desc
                 NestedRelations = rel
                 RecommendationsList = rl
@@ -331,6 +336,7 @@ module Types =
             <!> jreq "Id" (Some << fun x -> x.ID)
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "NestedRelations" (Some << fun x -> x.NestedRelations)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)
@@ -339,15 +345,17 @@ module Types =
         ID: string
         Title: string
         OneLiner: string
+        Importance: RecommendationImportance
         Description: string
         SequentialRelations: SequentialRecommendationRank list
         RecommendationsList: GuidelineRecommendation list
     } with
         static member JsonObjCodec =
-            (fun id tt ol desc rel rl -> {
+            (fun id tt ol desc imp rel rl -> {
                 ID = id
                 Title = tt
                 OneLiner = ol
+                Importance = imp |> RecommendationImportance.FromString
                 Description = desc
                 SequentialRelations = rel
                 RecommendationsList = rl
@@ -356,6 +364,7 @@ module Types =
             <!> jreq "Id" (Some << fun x -> x.ID)
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Description" (Some << fun x -> x.Description)
             <*> jreq "SequentialRelations" (Some << fun x -> x.SequentialRelations)
             <*> jreq "RecommendationsList" (Some << fun x -> x.RecommendationsList)               
@@ -848,6 +857,7 @@ module Types =
         ScreeningId: string
         RecommendationId: string
         Type: RecommendationType
+        Importance: RecommendationImportance
         Title: string
         OneLiner: string
         Description: string
@@ -856,10 +866,11 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tp tt ol desc whe rel rl -> {
+            (fun sid rid tp imp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Type = tp |> RecommendationType.FromString
+                Importance = imp |> RecommendationImportance.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -871,6 +882,7 @@ module Types =
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
             <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
@@ -882,6 +894,7 @@ module Types =
         ScreeningId: string
         RecommendationId: string
         Type: RecommendationType
+        Importance: RecommendationImportance
         Title: string
         OneLiner: string
         Description: string
@@ -890,10 +903,11 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tp tt ol desc whe rel rl -> {
+            (fun sid rid tp imp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Type = tp |> RecommendationType.FromString
+                Importance = imp |> RecommendationImportance.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -905,6 +919,7 @@ module Types =
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
             <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)
@@ -916,6 +931,7 @@ module Types =
         ScreeningId: string
         RecommendationId: string
         Type: RecommendationType
+        Importance: RecommendationImportance
         Title: string
         OneLiner: string
         Description: string
@@ -924,10 +940,11 @@ module Types =
         RecommendationsList: GuidelineUserRecommendation list
     } with
         static member JsonObjCodec =
-            (fun sid rid tp tt ol desc whe rel rl -> {
+            (fun sid rid tp imp tt ol desc whe rel rl -> {
                 ScreeningId = sid
                 RecommendationId = rid
                 Type = tp |> RecommendationType.FromString
+                Importance = imp |> RecommendationImportance.FromString
                 Title = tt
                 OneLiner = ol
                 Description = desc
@@ -939,6 +956,7 @@ module Types =
             <!> jreq "ScreeningId" (Some << fun x -> x.ScreeningId)
             <*> jreq "RecommendationId" (Some << fun x -> x.RecommendationId)
             <*> jreq "Type" (Some << fun x -> x.Type.ToString())
+            <*> jreq "Importance" (Some << fun x -> x.Importance.ToString())
             <*> jreq "Title" (Some << fun x -> x.Title)
             <*> jreq "OneLiner" (Some << fun x -> x.OneLiner)
             <*> jreq "Description" (Some << fun x -> x.Description)

@@ -96,13 +96,24 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                 return! ServerErrors.INTERNAL_ERROR (f) next ctx
         }
         
-let handleRoadmap (guid: UserId) : HttpHandler =
+let handleUserRoadmap (guid: UserId) : HttpHandler =
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {    
-            let roadmapResult = Processor.getWorker.RetrieveRoadmap (guid)
+            let roadmapResult = Processor.getWorker.RetrieveRoadmap (guid, true)
             match roadmapResult with
             | Success roadmap ->
                 return! json roadmap next ctx
             | Failure f ->
-                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve Roadmap for User: %s \n \n %s" guid f) next ctx
+                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User Roadmap for User: %s \n \n %s" guid f) next ctx
         }
+        
+let handleGenericRoadmap (guid: UserId) : HttpHandler =
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {    
+            let roadmapResult = Processor.getWorker.RetrieveRoadmap (guid, false)
+            match roadmapResult with
+            | Success roadmap ->
+                return! json roadmap next ctx
+            | Failure f ->
+                return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve Generic Roadmap for User: %s \n \n %s" guid f) next ctx
+        }        

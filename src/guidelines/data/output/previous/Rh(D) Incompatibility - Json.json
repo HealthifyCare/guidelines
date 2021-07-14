@@ -102,7 +102,7 @@
                                 "GuidelineProposal": {
                                   "SimpleRecommendation": {
                                     "Id": "O36.01",
-                                    "Title": "Antibody Testing",
+                                    "Title": "Rh Antibody Testing",
                                     "OneLiner": "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
@@ -139,9 +139,10 @@
               "GuidelineProposal": {
                 "ComposedRecommendation": {
                   "Id": "AR.00008",
-                  "Title": "Title",
-                  "OneLiner": "One Liner.",
-                  "Description": "Description.",
+                  "Title": "Rh(D) Testing",
+                  "OneLiner": "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns.",
+                  "Importance": "LifeSaving",
+                  "Description": "Rh(D) blood typing and antibody testing are strongly recommended for all pregnant women during their first visit for pregnancy-related care.",
                   "Relation": "AND",
                   "RecommendationsList": [
                     {
@@ -167,7 +168,7 @@
                     {
                       "SimpleRecommendation": {
                         "Id": "O36.01",
-                        "Title": "Antibody Testing",
+                        "Title": "Rh Antibody Testing",
                         "OneLiner": "Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns.",
                         "Category": "Screening",
                         "Importance": "LifeSaving",

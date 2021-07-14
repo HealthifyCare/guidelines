@@ -353,6 +353,7 @@ module Parser =
             let noDetails = {|
                             Title = ""
                             OneLiner = ""
+                            Importance = RecommendationImportance.NoImportance
                             Description = ""
                             |}
             
@@ -365,7 +366,8 @@ module Parser =
                       | table -> {|
                                  Title = table.Head.``Text Area 2``.Replace("Title:", "").Trim()
                                  OneLiner = table.Head.``Text Area 3``.Replace("OneLiner:", "").Trim()
-                                 Description = table.Head.``Text Area 4``.Replace("Description:", "").Trim()
+                                 Importance = RecommendationImportance.FromString(RecommendationImportanceDictionary.[table.Head.``Text Area 4``.Replace("Importance:", "").Trim().Replace(" ", "").ToLower()])
+                                 Description = table.Head.``Text Area 5``.Replace("Description:", "").Trim()
                                  |}
                                  
         member this.parseComposedRecommendationContent (text: String) (relation: RecommendationRelation) =
@@ -376,6 +378,7 @@ module Parser =
                 ID = id
                 Title = details.Title
                 OneLiner = details.OneLiner
+                Importance = details.Importance
                 Description = details.Description
                 Relation = relation
                 RecommendationsList = []
@@ -417,6 +420,7 @@ module Parser =
                 ID = id
                 Title = details.Title
                 OneLiner = details.OneLiner
+                Importance = details.Importance
                 Description = details.Description
                 NestedRelations = []
                 RecommendationsList = []
@@ -430,6 +434,7 @@ module Parser =
                 ID = id
                 Title = details.Title
                 OneLiner = details.OneLiner
+                Importance = details.Importance
                 Description = details.Description
                 SequentialRelations = []
                 RecommendationsList = []

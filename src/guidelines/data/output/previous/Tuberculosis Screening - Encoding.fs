@@ -21,6 +21,7 @@ Decision
                                                  Title = "Tuberculosis"
                                                  OneLiner =
                                                            "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
+                                                 Importance = LifeSaving
                                                  Description =
                                                               "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis."
                                                  Relation = OR
@@ -100,6 +101,8 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                                             "Tuberculosis"
                                                                      OneLiner =
                                                                                "Up to 13 million people are estimated to live with latent TB infection in the United States. <a href="https://www.cdc.gov/tb/statistics/default.htm" target="_blank"><i>CDC</i></a>."
+                                                                     Importance =
+                                                                                 LifeSaving
                                                                      Description =
                                                                                   "Screening tests include the Mantoux tuberculin skin test (TST) and interferon-gamma release assays (IGRA). Both are moderately sensitive and highly specific for the detection of tuberculosis."
                                                                      Relation =

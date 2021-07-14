@@ -66,8 +66,8 @@ TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers f
 23,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
 24,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
 25,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
-26,Table,Tables,1,,,,,,,OR.00001,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.","Description: Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
-and Depression Scales.",,,,,,
+26,Table,Tables,1,,,,,,,OR.00001,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,"Description: Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
+and Depression Scales.",,,,,
 27,Line,,1,,,9,8,None,Arrow,No,,,,,,,,,
 28,Line,,1,,,10,13,None,Arrow,Yes,,,,,,,,,
 29,Line,,1,,,10,19,None,Arrow,No,,,,,,,,,

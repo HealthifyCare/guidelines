@@ -25,7 +25,7 @@
                 "SimpleRecommendation": {
                   "Id": "R.00052",
                   "Title": "Depression",
-                  "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                  "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                   "Category": "Screening",
                   "Importance": "LifeSaving",
                   "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",
@@ -75,7 +75,7 @@
                             "SimpleRecommendation": {
                               "Id": "R.00053",
                               "Title": "Depression",
-                              "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                              "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
                               "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",
@@ -92,16 +92,17 @@
                           "GuidelineProposal": {
                             "ComposedRecommendation": {
                               "Id": "OR.00001",
-                              "Title": "OR1",
-                              "OneLiner": "One Liner.",
-                              "Description": "Description.",
+                              "Title": "Depression",
+                              "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
+                              "Importance": "LifeSaving",
+                              "Description": "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety\nand Depression Scales.",
                               "Relation": "OR",
                               "RecommendationsList": [
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00054",
-                                    "Title": "Depression",
-                                    "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                                    "Title": "Patient Health Questionnaire",
+                                    "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
                                     "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",
@@ -116,8 +117,8 @@
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00055",
-                                    "Title": "Depression",
-                                    "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                                    "Title": "Hospital Anxiety and Depression Scale",
+                                    "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                                     "Category": "Screening",
                                     "Importance": "LifeSaving",
                                     "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",
@@ -140,16 +141,17 @@
                     "GuidelineProposal": {
                       "ComposedRecommendation": {
                         "Id": "OR.00001",
-                        "Title": "OR1",
-                        "OneLiner": "One Liner.",
-                        "Description": "Description.",
+                        "Title": "Depression",
+                        "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
+                        "Importance": "LifeSaving",
+                        "Description": "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety\nand Depression Scales.",
                         "Relation": "OR",
                         "RecommendationsList": [
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00054",
-                              "Title": "Depression",
-                              "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                              "Title": "Patient Health Questionnaire",
+                              "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
                               "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",
@@ -164,8 +166,8 @@
                           {
                             "SimpleRecommendation": {
                               "Id": "R.00055",
-                              "Title": "Depression",
-                              "OneLiner": "Depression is among the leading causes of disability in persons 15 years and older.",
+                              "Title": "Hospital Anxiety and Depression Scale",
+                              "OneLiner": "In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=\"https://www.cdc.gov/nchs/fastats/depression.htm\" target=\"_blank\"><i>CDC</i></a>.",
                               "Category": "Screening",
                               "Importance": "LifeSaving",
                               "Description": "Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can \"snap out of\" by \"pulling yourself together\". The good news is that with the right treatment and support, most people with depression can make a full recovery.",

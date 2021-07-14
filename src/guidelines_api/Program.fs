@@ -132,7 +132,8 @@ let webApp =
         requiresApiKey >=> requiresValidToken >=> choose [
                 GET >=> choose [route "/isUp" >=> isUpHandler]
                 POST >=> choose [route "/nextQuestion" >=> getUserId handleNextQuestion]
-                GET >=> choose [route "/roadmap" >=> getUserId handleRoadmap]
+                GET >=> choose [route "/roadmap" >=> getUserId handleUserRoadmap]
+                GET >=> choose [route "/genericRoadmap" >=> getUserId handleGenericRoadmap]
         ]
         RequestErrors.NOT_FOUND "Not Found" ]
 

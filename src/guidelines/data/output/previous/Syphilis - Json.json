@@ -141,28 +141,30 @@
                           "GuidelineProposal": {
                             "SequentialRecommendation": {
                               "Id": "SR.00001",
-                              "Title": "SR1",
-                              "OneLiner": "One Liner.",
-                              "Description": "Description.",
+                              "Title": "Syphilis",
+                              "OneLiner": "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href=\"https://www.cdc.gov/std/syphilis/default.htm\" target=\"_blank\"><i>CDC</i></a>.",
+                              "Importance": "LifeSaving",
+                              "Description": "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests.",
                               "SequentialRelations": [
                                 {
                                   "ParentId": "SR.00001",
-                                  "RecommendationId": "OR.00004",
+                                  "RecommendationId": "OR.00003",
                                   "Rank": 1
                                 },
                                 {
                                   "ParentId": "SR.00001",
-                                  "RecommendationId": "OR.00003",
+                                  "RecommendationId": "OR.00004",
                                   "Rank": 2
                                 }
                               ],
                               "RecommendationsList": [
                                 {
                                   "ComposedRecommendation": {
-                                    "Id": "OR.00003",
-                                    "Title": "OR3",
-                                    "OneLiner": "One Liner.",
-                                    "Description": "Description.",
+                                    "Id": "OR.00004",
+                                    "Title": "Confirmatory Treponemal Test",
+                                    "OneLiner": "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused.",
+                                    "Importance": "LifeSaving",
+                                    "Description": "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test.",
                                     "Relation": "OR",
                                     "RecommendationsList": [
                                       {
@@ -202,10 +204,11 @@
                                 },
                                 {
                                   "ComposedRecommendation": {
-                                    "Id": "OR.00004",
-                                    "Title": "OR4",
-                                    "OneLiner": "One Liner.",
-                                    "Description": "Description.",
+                                    "Id": "OR.00003",
+                                    "Title": "Initial Nontreponemal Test",
+                                    "OneLiner": "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused.",
+                                    "Importance": "LifeSaving",
+                                    "Description": "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test.",
                                     "Relation": "OR",
                                     "RecommendationsList": [
                                       {
@@ -251,28 +254,30 @@
                           "GuidelineProposal": {
                             "SequentialRecommendation": {
                               "Id": "SR.00002",
-                              "Title": "SR2",
-                              "OneLiner": "One Liner.",
-                              "Description": "Description.",
+                              "Title": "Syphilis",
+                              "OneLiner": "You should get tested regularly if you are pregnant, are a man who has sex with men, have HIV infection, and/or have partner(s) who have tested positive for syphilis. <a href=\"https://www.cdc.gov/std/syphilis/default.htm\" target=\"_blank\"><i>CDC</i></a>.",
+                              "Importance": "LifeSaving",
+                              "Description": "There are numerous screening tests for syphilis. The most common is a combination of nontreponemal and treponemal antibody tests.",
                               "SequentialRelations": [
                                 {
                                   "ParentId": "SR.00002",
-                                  "RecommendationId": "OR.00005",
+                                  "RecommendationId": "OR.00003",
                                   "Rank": 1
                                 },
                                 {
                                   "ParentId": "SR.00002",
-                                  "RecommendationId": "OR.00006",
+                                  "RecommendationId": "OR.00004",
                                   "Rank": 2
                                 }
                               ],
                               "RecommendationsList": [
                                 {
                                   "ComposedRecommendation": {
-                                    "Id": "OR.00006",
-                                    "Title": "OR6",
-                                    "OneLiner": "One Liner.",
-                                    "Description": "Description.",
+                                    "Id": "OR.00004",
+                                    "Title": "Confirmatory Treponemal Test",
+                                    "OneLiner": "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused.",
+                                    "Importance": "LifeSaving",
+                                    "Description": "The confirmatory test can be either the Fluorescent Treponemal Antibody Absorption [FTA-ABS] test or the Treponema Pallidum Particle Agglutination [TP-PA] test.",
                                     "Relation": "OR",
                                     "RecommendationsList": [
                                       {
@@ -312,10 +317,11 @@
                                 },
                                 {
                                   "ComposedRecommendation": {
-                                    "Id": "OR.00005",
-                                    "Title": "OR5",
-                                    "OneLiner": "One Liner.",
-                                    "Description": "Description.",
+                                    "Id": "OR.00003",
+                                    "Title": "Initial Nontreponemal Test",
+                                    "OneLiner": "Syphilis can be cured with the right antibiotics. However, treatment will not undo any damage that the infection has already caused.",
+                                    "Importance": "LifeSaving",
+                                    "Description": "The initial test can be either the Venereal Disease Research Laboratory [VDRL] test or the Rapid Plasma Reagin [RPR] test.",
                                     "Relation": "OR",
                                     "RecommendationsList": [
                                       {
