@@ -20,49 +20,9 @@ open Google.Apis.Auth.OAuth2
 open ProcessorHandler
 open Logger
 
-// firbase auth
+// firebase auth
 // Solution Hint: https://googleapis.dev/dotnet/Google.Apis.Auth/1.44.1/api/Google.Apis.Auth.OAuth2.GoogleCredential.html#Google_Apis_Auth_OAuth2_GoogleCredential_GetApplicationDefaultAsync_System_Threading_CancellationToken_
 let app = FirebaseApp.Create(AppOptions(Credential=GoogleCredential.GetApplicationDefault()))
-
-// ---------------------------------
-// Models
-// ---------------------------------
-
-type Message =
-    {
-        Text : string
-    }
-
-// ---------------------------------
-// Views
-// ---------------------------------
-
-module Views =
-    open GiraffeViewEngine
-
-    let layout (content: XmlNode list) =
-        html [] [
-            head [] [
-                title []  [ encodedText "guidelines_api" ]
-                link [ _rel  "stylesheet"
-                       _type "text/css"
-                       _href "/main.css" ]
-            ]
-            body [] content
-        ]
-
-    let partial () =
-        h1 [] [ encodedText "guidelines_api" ]
-
-    let index (model : Message) =
-        [
-            partial()
-            p [] [ encodedText model.Text ]
-        ] |> layout
-
-// ---------------------------------
-// Web app
-// ---------------------------------
 
 let apiKey = Environment.GetEnvironmentVariable("X_API_KEY");
 
@@ -150,7 +110,7 @@ let errorHandler (ex : Exception) (logger : ILogger) =
 // ---------------------------------
 
 let configureCors (builder : CorsPolicyBuilder) =
-    builder.WithOrigins([|"http://localhost:8081"; "http://localhost:80"; "localhost:4600"|])
+    builder.WithOrigins([|"https://localhost:8081"|])
            .AllowAnyMethod()
            .AllowAnyHeader()
            .AllowAnyOrigin()
@@ -189,7 +149,7 @@ let main _ =
         .UseContentRoot(contentRoot)
         .UseIISIntegration()
         .UseWebRoot(webRoot)        
-        .UseUrls("http://0.0.0.0:8081")
+        .UseUrls("https://0.0.0.0:8081")
         .Configure(Action<IApplicationBuilder> configureApp)
         .ConfigureServices(configureServices)
         .ConfigureLogging(configureLogging)

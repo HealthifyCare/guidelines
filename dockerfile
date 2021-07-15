@@ -1,25 +1,31 @@
-#Using multi-stage build for an efficient image assembly
+# Using multi-stage build for an efficient image assembly
 
 # STAGE 1: Specifying base/parent .NET SDK docker image
 FROM mcr.microsoft.com/dotnet/core/sdk:3.1 AS build-env
 
-# Setting working directory for the instructions that follow
+# Setting CONTAINER working directory for the instructions that follow
 WORKDIR /api
 
-# Copy solution file from host to the container
+# Copy solution file from HOST to the CONTAINER
 COPY *.sln .
 
-# Copy F# project files from host to the container for both projects
+# Copy F# project files from HOST to the CONTAINER for both projects
 COPY src/guidelines/*.fsproj ./src/guidelines/
 COPY src/guidelines_api/*.fsproj ./src/guidelines_api/
 
-# Run dotnet restore shell command into container to install all dependencies
-# described in the *.fsproj files
+# Run dotnet restore shell command into the CONTAINER to install all dependencies described in the *.fsproj files
 RUN dotnet restore
 
-# Copy everything else for each project from host to container
-COPY src/guidelines/. ./src/guidelines/
-COPY src/guidelines_api/. ./src/guidelines_api/
+# Copy DATA for GUIDELINES project from HOST to CONTAINER
+COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
+
+# Copy *fs files for both projects
+COPY src/guidelines/*.fs ./src/guidelines/
+COPY src/guidelines_api/*.fs ./src/guidelines_api/
+
+# Copy OTHER files for GUIDELINES_API 
+COPY src/guidelines_api/app.yaml ./src/guidelines_api/
+COPY src/guidelines_api/web.config ./src/guidelines_api/
 
 # Changing working directory for the instructions that follow
 WORKDIR /api/src/guidelines_api
@@ -34,20 +40,20 @@ FROM mcr.microsoft.com/dotnet/core/aspnet:3.1
 # Changing working directory for the instructions that follow
 WORKDIR /api
 
-# Copying from STAGE 1 (build-env) the build output (compiled application) 
-# to current directory in container
+# Copying from STAGE 1 (build-env) the build output (compiled application) to current directory in CONTAINER
 COPY --from=build-env /api/src/guidelines_api/out .
 
 # Expose port
-EXPOSE 8080
+EXPOSE 8081
 
 # Setting ASPNETCORE_URLS environment variable
-ENV ASPNETCORE_URLS=http://*:8080
+ENV ASPNETCORE_URLS=https://*:8081
 
 # Setting GOOGLE_APPLICATION_CREDENTIALS environment variable
 # required for storing the path to credentials for Firebase Application Authentication
-ENV GOOGLE_APPLICATION_CREDENTIALS=./firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
-# Needs to be transfered to Secret
+ENV GOOGLE_APPLICATION_CREDENTIALS=./src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
+
+# Needs to be transferred to secret
 ENV X_API_KEY = "some-secret-key-1234"
 
 # Start application by providing "dotnet guidelines_api.dll" as an entrypoint command and argument.
