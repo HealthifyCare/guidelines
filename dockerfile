@@ -16,16 +16,20 @@ COPY src/guidelines_api/*.fsproj ./src/guidelines_api/
 # Run dotnet restore shell command into the CONTAINER to install all dependencies described in the *.fsproj files
 RUN dotnet restore
 
-# Copy DATA for GUIDELINES project from HOST to CONTAINER
-COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
+# # Copy DATA for GUIDELINES project from HOST to CONTAINER
+# COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
+# 
+# # Copy *fs files for both projects
+# COPY src/guidelines/*.fs ./src/guidelines/
+# COPY src/guidelines_api/*.fs ./src/guidelines_api/
+# 
+# # Copy OTHER files for GUIDELINES_API 
+# COPY src/guidelines_api/app.yaml ./src/guidelines_api/app.yaml
+# COPY src/guidelines_api/web.config ./src/guidelines_api/web.config
 
-# Copy *fs files for both projects
-COPY src/guidelines/*.fs ./src/guidelines/
-COPY src/guidelines_api/*.fs ./src/guidelines_api/
-
-# Copy OTHER files for GUIDELINES_API 
-COPY src/guidelines_api/app.yaml ./src/guidelines_api/
-COPY src/guidelines_api/web.config ./src/guidelines_api/
+# Copy everything else for each project from host to container
+COPY src/guidelines/. ./src/guidelines/
+COPY src/guidelines_api/. ./src/guidelines_api/
 
 # Changing working directory for the instructions that follow
 WORKDIR /api/src/guidelines_api
@@ -42,19 +46,19 @@ WORKDIR /api
 
 # Copying from STAGE 1 (build-env) the build output (compiled application) to current directory in CONTAINER
 COPY --from=build-env /api/src/guidelines_api/out .
-
+COPY src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json ./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
 # Expose port
 EXPOSE 8081
 
 # Setting ASPNETCORE_URLS environment variable
-ENV ASPNETCORE_URLS=https://*:8081
+ENV ASPNETCORE_URLS=http://*:8081
 
 # Setting GOOGLE_APPLICATION_CREDENTIALS environment variable
 # required for storing the path to credentials for Firebase Application Authentication
-ENV GOOGLE_APPLICATION_CREDENTIALS=./src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
+ENV GOOGLE_APPLICATION_CREDENTIALS "./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json"
 
 # Needs to be transferred to secret
-ENV X_API_KEY = "some-secret-key-1234"
+ENV X_API_KEY "some-secret-key-1234"
 
 # Start application by providing "dotnet guidelines_api.dll" as an entrypoint command and argument.
 ENTRYPOINT ["dotnet", "guidelines_api.dll"]

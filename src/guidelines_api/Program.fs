@@ -79,7 +79,7 @@ let getUserId (handleUserState : string -> HttpHandler) =
                     | :? Exception as e ->
                         
                         // TODO We need to send error to the frontend here
-                        logger.error("getUserId()", [e.Message], "Caught Error in Application!!")
+                        logger.error("getUserId()", [e], "Caught Error in Application!!")
                         return None
             | None ->
                 logger.error("getUserId()", [], "Authorization Field not present in Header")
@@ -110,7 +110,7 @@ let errorHandler (ex : Exception) (logger : ILogger) =
 // ---------------------------------
 
 let configureCors (builder : CorsPolicyBuilder) =
-    builder.WithOrigins([|"https://localhost:8081"|])
+    builder.WithOrigins([|"http://localhost:8081"|])
            .AllowAnyMethod()
            .AllowAnyHeader()
            .AllowAnyOrigin()
@@ -149,7 +149,7 @@ let main _ =
         .UseContentRoot(contentRoot)
         .UseIISIntegration()
         .UseWebRoot(webRoot)        
-        .UseUrls("https://0.0.0.0:8081")
+        .UseUrls("http://0.0.0.0:8081")
         .Configure(Action<IApplicationBuilder> configureApp)
         .ConfigureServices(configureServices)
         .ConfigureLogging(configureLogging)
