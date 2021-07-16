@@ -14,7 +14,8 @@ COPY src/guidelines/*.fsproj ./src/guidelines/
 COPY src/guidelines_api/*.fsproj ./src/guidelines_api/
 
 # Run dotnet restore shell command into the CONTAINER to install all dependencies described in the *.fsproj files
-RUN dotnet restore
+RUN dotnet restore ./src/guidelines/guidelines.fsproj
+RUN dotnet restore ./src/guidelines_api/guidelines_api.fsproj
 
 # # Copy DATA for GUIDELINES project from HOST to CONTAINER
 # COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
