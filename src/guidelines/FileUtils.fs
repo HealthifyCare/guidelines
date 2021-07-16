@@ -6,15 +6,12 @@ module FileUtils =
 
     [<Literal>]
     let DATA_DIR = __SOURCE_DIRECTORY__ + @"/data/prod/"
-    
-    [<Literal>]
-    let TEMPLATE_DIR = __SOURCE_DIRECTORY__ + @"/data/test/Guideline Template/"
 
     [<Literal>]
-    let GuidelineTemplatePath = TEMPLATE_DIR + "Guideline Template.csv"
+    let GuidelineTemplatePath = DATA_DIR + "Guideline Template.csv"
 
     [<Literal>]
-    let GuidelineMetaPath = TEMPLATE_DIR + "Guideline Template.json"
+    let GuidelineMetaPath = DATA_DIR + "Guideline Template.json"
 
     type GuidelineMetaDataProvider = FSharp.Data.JsonProvider<GuidelineMetaPath>
 

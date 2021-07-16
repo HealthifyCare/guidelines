@@ -135,8 +135,8 @@ module RoadmapGenerator =
                 Recommendations = this.retrieveUserValidGuidelinesRecommendations
             }
             
-            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
-            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
+//            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
+//            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             roadmap
             
         member this.retrieveGenericRoadmap =
@@ -146,8 +146,8 @@ module RoadmapGenerator =
                 Recommendations = this.retrieveGenericGuidelinesRecommendations
             }
             
-            File.WriteAllText(this.makeOutputPath "Generic - Encoding.fs", sprintf "%A" roadmap)
-            File.WriteAllText(this.makeOutputPath "Generic - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
+//            File.WriteAllText(this.makeOutputPath "Generic - Encoding.fs", sprintf "%A" roadmap)
+//            File.WriteAllText(this.makeOutputPath "Generic - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             
             roadmap            
             

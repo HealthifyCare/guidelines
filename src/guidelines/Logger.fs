@@ -2,9 +2,7 @@ namespace Logger
 
 open System
 open System.Collections
-open System.Diagnostics
 open FSharpPlus
-open FSharpPlus.Control
 
 module Logger =
     
@@ -69,6 +67,7 @@ module Logger =
                 this.consoleColor <- ConsoleColor.Blue
                 match this.logLevel with
                 | Debug -> this.writeContent method parameters message
+                | _ -> ()
                 
         member this.error(method, ?parameters, ?message) = 
                 this.consoleColor <- ConsoleColor.Red;
@@ -78,4 +77,5 @@ module Logger =
         member this.info(method, ?parameters, ?message) = 
                 this.consoleColor <- ConsoleColor.Green;
                 match this.logLevel with
-                | Error | Debug -> this.writeContent method parameters message
+                | Debug -> this.writeContent method parameters message
+                | _ -> ()
