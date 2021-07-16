@@ -5,7 +5,7 @@ Decision
                      Decision
                        { LogicalRules =
                                        Singlet
-                                         (MedicalCondition (Other "ever smoker"))
+                                         (MedicalCondition (Other "Ever smoker"))
                          Branches =
                                    { Yes = Rejection GradeI
                                      No =
