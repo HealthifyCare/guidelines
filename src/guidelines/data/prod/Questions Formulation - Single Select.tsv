@@ -119,6 +119,8 @@ Medical Condition	ICD10	Z65.5 Exposure to traumatic events (including natural di
 Medical Condition	ICD10	Z65.1 History of imprisonment and other incarceration	Correctional Facilities	Have you ever been in prison or jail?		Syphilis	
 Medical Condition	vocabulary	Born in country with increased TB prevalence or has lived in country with increased TB prevalence	Increased TB Prevalence Countries	Were you born or have you lived in one of these countries: India, Indonesia, China, the Philippines, Pakistan, Nigeria, Bangladesh or South Africa?		Tuberculosis Screening	
 Medical Condition	vocabulary	has lived in high risk TB congregate settings	High Risk Settings	Have you ever lived in high risk congregate settings?	Such as homeless shelters and correctional facilities, like prisons or jails.	Tuberculosis Screening	
-Medical Condition	vocabulary	Have children between 3 and 5	Children 3 to 5	Do you have any children aged between 3 and 5 years old?		Vision in Children Ages 6 Months to 5 Years	
+Medical Condition	vocabulary	Have kids between 3 and 5	Children's age	Do you have any children aged between 3 and 5 years old?		Vision in Children Ages 6 Months to 5 Years	
 Medical Condition	ICD10	F10.10 Alcohol abuse, diagnosis	Alcohol Abuse	Have you been diagnosed with alcohol abuse?		Unhealthy Alcohol Use	
 Medical Condition	ICD10	Z71.4 Alcohol abuse counseling and surveillance	Unhealthy Alcohol Use Counseling	Are you receiving counseling to reduce unhealthy alcohol use?		Unhealthy Alcohol Use	
+Medical Condition	vocabulary	Have kids between 0.5 and 5	Children's age	Do you have any children aged between 6 months and 5 years old?		Prevention of Dental Caries	
+Medical Condition	vocabulary	Ever drink	Drinking habits	Do you ever drink alcohol?		Unhealthy Alcohol Use	
