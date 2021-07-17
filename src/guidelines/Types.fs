@@ -440,10 +440,10 @@ module Types =
             let ts = s |> trim
             match ts with
             | _ when ts.StartsWith("ICD") ->
-                MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "")))
+                MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "").Trim()))
             | _ when ts.StartsWith("Other") ->
                 let otherRegex = Regex(Regex.Escape("Other "));
-                MedicalCondition.Other (otherRegex.Replace(ts, "", 1))
+                MedicalCondition.Other (firstLetterUpperCase (otherRegex.Replace(ts, "", 1).Trim()))
             | _ ->
                 logger.error("MedicalCondition.FromString()", [s], "Invalid MedicalCondition:")
                 failwith (sprintf "Invalid MedicalCondition: %s" ts)
