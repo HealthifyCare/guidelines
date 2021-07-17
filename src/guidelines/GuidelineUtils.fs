@@ -1,5 +1,7 @@
 namespace Guidelines
 
+open Logger
+
 module GuidelineUtils =
     
     open System
@@ -7,6 +9,8 @@ module GuidelineUtils =
     open Types
     open Deedle
     open TypesUtils
+    
+    let logger = Logger.Logger("GuidelineUtils")
     
     let calculateBMI (weight:BiometricMeasure) (height:BiometricMeasure) =
         let weight = toKg weight
@@ -35,7 +39,9 @@ module GuidelineUtils =
                     DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Male.csv"
                 | Female ->
                     DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Female.csv"
-                | _ -> failwith "User Sex does not match."
+                | _ ->
+                    logger.error("ageToMonths", [], "User Sex does not match.")
+                    failwith "User Sex does not match."
                     
             let childrenPercentiles = Frame.ReadCsv(dataPath).IndexRows<decimal>("Age (in months)")
             let matchingRow = childrenPercentiles |> Frame.lookupRow ageInMonths Lookup.ExactOrSmaller

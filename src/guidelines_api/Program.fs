@@ -47,12 +47,14 @@ let validateToken (ctx: HttpContext) =
             } 
             |> Async.RunSynchronously           
         with 
-            | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken -> false
+            | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken ->
+                logger.error("validateToken()", [e], "FirebaseAuthException")
+                false
             | _ ->
-                printf "Failed to retrieve token from Firestore!"
+                logger.error("validateToken()", [], "Failed to retrieve token from Firestore!")
                 false
     | _ ->
-        printf "validateToken - Authorization Field not present in Header!"
+        logger.error("validateToken()", [], "Authorization Field not present in Header!")
         false
     //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
 
@@ -74,7 +76,7 @@ let getUserId (handleUserState : string -> HttpHandler) =
                     return! handleUserState decodedToken.Uid next ctx 
                 with 
                     | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken ->
-                        logger.error("getUserId()", [token], "AuthErrorCode.RevokedIdToken")
+                        logger.error("getUserId()", [token, e], "AuthErrorCode.RevokedIdToken")
                         return None
                     | :? Exception as e ->
                         
@@ -121,7 +123,7 @@ let configureApp (app : IApplicationBuilder) =
     
     // Development State can be set via ASPNETCORE_ENVIRONMENT Environment Variable. Checking it here.
     let env_state = env.IsDevelopment()
-    printfn "Environment State = Development: %b" env_state
+    logger.debug("configureApp()", [env_state], "Environment State, Development:")
     
     (match env.IsDevelopment() with
     | true  -> app.UseDeveloperExceptionPage()

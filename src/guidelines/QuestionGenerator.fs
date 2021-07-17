@@ -14,6 +14,7 @@ module QuestionGenerator =
     let logger = Logger.Logger("QuestionGenerator")
             
     let rec getNextQuestionTopicOrAnswer (user: User) (logicalRules: LogicalRules) =
+        logger.debug("getNextQuestionTopicOrAnswer()", [user, logicalRules], "user, logicalRules")
         match logicalRules with
         | Singlet biometricRule ->
             match compareBiometricRule user biometricRule with

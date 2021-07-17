@@ -1,4 +1,5 @@
 ﻿namespace Guidelines
+open Logger
 
 module SingleQuestionContent =
     
@@ -8,31 +9,38 @@ module SingleQuestionContent =
     open RandomEntityGenerator
     open GuidelinesGlobal
     
+    let logger = Logger.Logger("SingleQuestionContent")
+    
     let getQuestionTitleICD icd description =
+        logger.debug("getQuestionTitleICD", [icd, description], "icd, description")
         let found = questionsMap.TryFind (icd + " " + description)
         match found with
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description
     
     let getQuestionTitleOther description =
+        logger.debug("getQuestionTitleOther", [description], "description")
         let found = questionsMap.TryFind (description)
         match found with
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description
         
     let getContentMedicalConditionICD (icd: string) (description: string) =
+        logger.debug("getContentMedicalConditionICD", [icd, description], "description, icd")
         let found = questionsMap.TryFind (icd.ToLower() + " " + description.ToLower())
         match found with
         | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
         | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
     
     let getContentMedicalConditionOther (description: string) =
+        logger.debug("getContentMedicalConditionOther", [description], "description")
         let found = questionsMap.TryFind (description.ToLower())
         match found with
         | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
         | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
         
     let generateSpecifiedBiometricQuestionContent (Biometric(Specified biometric, comparator, measure)) content qID =
+        logger.debug("generateSpecifiedBiometricQuestionContent", [biometric, measure], "biometric, measure")
         {
             Id = qID
             QuestionTitle = toTitleCase (biometric)
@@ -54,6 +62,7 @@ module SingleQuestionContent =
         
         
     let biometricRuleToSingleQuestion questionId biometricRules =
+        logger.debug("biometricRuleToSingleQuestion", [questionId, biometricRules], "questionId, biometricRules")
         match biometricRules with
         | Age _ ->             
             {
@@ -244,4 +253,5 @@ module SingleQuestionContent =
                     }
             }
         | _ ->
+            logger.error("biometricRuleToSingleQuestion", [questionId, biometricRules], "Invalid Biometric Rule")
             failwith (sprintf "Invalid Biometric Rule: %A" biometricRules)

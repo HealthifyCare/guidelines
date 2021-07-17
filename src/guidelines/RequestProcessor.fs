@@ -41,6 +41,7 @@ module RequestProcessor =
                             getNextQuestionStoreContext userState userState.LastProcessedGuidelineId;
                         with 
                         | :? Exception as e ->
+                            logger.error("RetrieveNextSimpleQuestion", [userState, e], "Failed to getNextQuestionStoreContext")
                             failwith (sprintf "Failed to getNextQuestionStoreContext: %A. \n \n Error: \n %A" userState e)
                     
                     logger.debug("RetrieveNextSimpleQuestion", [nextQuestionStoreContextOption], "nextQuestionStoreContextOption")
@@ -114,12 +115,16 @@ module RequestProcessor =
                         match writtenUserOption with
                         | Success writtenUser -> 
                             this.NextSimpleQuestion writtenUser
-                        | Failure f -> failwith f
+                        | Failure f ->
+                            logger.error("tryAnswerQuestion()", [userState, nextQuestionPayloadOptionResult, f], "Failure")
+                            failwith f
                     | _ -> 
                         // Question is Other. Return QuestionStore and User
                         Success({NextQuestionStore = Some(nextQuestionStore); UserState = Some(userState) })
                 | None -> nextQuestionPayloadOptionResult
-            | Failure f -> failwith f
+            | Failure f ->
+                logger.error("tryAnswerQuestion()", [userState, nextQuestionPayloadOptionResult, f], "Failure")
+                failwith f
             
         member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionPayload , string>=
             (* Retrieve User *)

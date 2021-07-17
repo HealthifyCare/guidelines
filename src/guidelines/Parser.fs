@@ -12,8 +12,11 @@ module Parser =
     open Utils
     open FileUtils
     open TypesUtils
+    open Logger
     
     type Parser(path:String) =
+        
+        let logger = Logger.Logger("Parser")
         let RecommendationImportanceDictionary = Dictionary<string, string>()
         let RECOMMENDATION_IMPORTANCE_CASES = FSharpType.GetUnionCases typeof<RecommendationImportance>
 
@@ -214,7 +217,9 @@ module Parser =
                         SequentialRecommendationShape(NodeIndex currentNodeId, currentDestinations |> List.map (fun (_, destination, _) -> makeSkeleton destination currentNodeId))
                     | allCurrentDestinations when currentNode = NestedRecommendationNode ->
                         NestedRecommendationShape(NodeIndex currentNodeId, allCurrentDestinations |> List.map (fun (_, destination, _) -> makeSkeleton destination currentNodeId))                    
-                    | invalidNode -> failwith ("Invalid Intermediary Node: " + invalidNode.ToString())
+                    | invalidNode ->
+                        logger.error("parseGuidelineSkeleton", [invalidNode], "Invalid Intermediary Node: ")
+                        failwith ("Invalid Intermediary Node: " + invalidNode.ToString())
                 | InformationNode ->
                     let (_, destination, _) = DESTINATIONS.[currentNodeId].Head
                     makeSkeleton destination currentNodeId
@@ -226,7 +231,7 @@ module Parser =
             let connectionDestinations = CONNECTIONS |> List.map (fun (_, destination, _) -> destination) |> List.distinct
             let originNode = connectionSources |> List.find (fun source -> connectionDestinations |> List.contains source |> not)
             
-            printfn "Origin: %A" originNode 
+            logger.debug("parseGuidelineSkeleton", [originNode], "Origin")
             
             makeSkeleton originNode -1
 
@@ -235,7 +240,9 @@ module Parser =
             let detokenize token =
                 match token with
                 | SimpleToken tkn -> tkn
-                | _ -> failwith ("not a simple token")
+                | _ ->
+                    logger.error("parseDecision", [], "not a simple token")
+                    failwith ("not a simple token")
             
             let rec hfun (tokens: Token list) =
                 match tokens with
@@ -254,7 +261,9 @@ module Parser =
                 | SimpleToken "|SS|"::tkn::SimpleToken "~"::xs ->
                     let orRemoved = xs |> List.filter (fun token -> token <> SimpleToken "OR" && token <> Empty) |> List.map detokenize
                     LogicalRules.Single(List.collect (fun token -> [Singlet(this.parseBiometricRule token)]) orRemoved)
-                | _ -> failwith ("Unmatched token: " + (tokens |> string))
+                | _ ->
+                    logger.error("parseDecision", [tokens], "Unmatched token: ")
+                    failwith ("Unmatched token: " + (tokens |> string))
                 
             hfun tokens
         
@@ -266,7 +275,9 @@ module Parser =
             | "Grade D" -> GradeD
             | "Grade I" -> GradeI
             | "No Grade" -> NoGrade
-            | unmatchedGrade -> failwith ("Unmatched Grade: " + (unmatchedGrade |> string))
+            | unmatchedGrade ->
+                logger.error("parseGrade", [unmatchedGrade], "Unmatched Grade: ")
+                failwith ("Unmatched Grade: " + (unmatchedGrade |> string))
 
         member this.parseSingleRecommendationDetails (id: String) =
             let noDetails = {|
@@ -344,7 +355,9 @@ module Parser =
             | SimpleToken tkn::SimpleToken period::[Empty] ->
                 this.parseSimpleRecommendationContent tkn period grade |> SimpleRecommendation
             | tkn::[Empty] -> this.parseSimpleRecommendationTokens [tkn] grade
-            | _ -> failwith ("Unmatched token in parseSimpleRecommendationTokens() : " + (tokens |> string))
+            | _ ->
+                logger.error("parseSimpleRecommendationTokens", [tokens], "Unmatched token")
+                failwith ("Unmatched token in parseSimpleRecommendationTokens() : " + (tokens |> string))
         
         member this.parseSimpleRecommendation (recommendationContent: String) (grade: Grade)=
             this.parseSimpleRecommendationTokens (recommendationContent.Trim() |> tokenize) grade
@@ -405,7 +418,9 @@ module Parser =
             | SimpleToken tkn::[Empty] ->
                 let previousTokens = [SimpleToken tkn]
                 [this.parseSimpleRecommendationTokens previousTokens grade]                
-            | _ -> failwith ("Unmatched token: " + (tokens |> string))                
+            | _ ->
+                logger.error("parseComposedRecommendationTokens", [tokens], "Unmatched token")
+                failwith ("Unmatched token: " + (tokens |> string))                
                 
         member this.parseComposedRecommendation (recommendationContent: String) (relation: RecommendationRelation) (grade: Grade) =
             let guidelineRecommendation = this.parseComposedRecommendationTokens (recommendationContent.Trim() |> tokenize) relation grade
@@ -481,7 +496,9 @@ module Parser =
             | GradeShape(gradeNodeIndex, AndRecommendationShape(recommendationNodeIndex)) ->
                 let grade = this.parseGrade ROWS_MAP.[gradeNodeIndex].``Text Area 1``
                 this.parseComposedRecommendation ROWS_MAP.[recommendationNodeIndex].``Text Area 1`` RecommendationRelation.AND grade              
-            | _ -> failwith ("Unmatched Shape in parseRecommendations(): " + (shape |> string))  
+            | _ ->
+                logger.error("parseRecommendations", [shape], "Unmatched Shape")
+                failwith ("Unmatched Shape in parseRecommendations(): " + (shape |> string))  
             
         member this.parseGuideline() =
             let guidelineSkeleton = this.parseGuidelineSkeleton()
@@ -508,7 +525,9 @@ module Parser =
                     let decision = ROWS_MAP.[nodeIndex].``Text Area 1`` |> tokenize |> this.parseDecision
                     SelectionRules.Decision( { LogicalRules = decision; Branches = { Yes = parseSelectionRules yesBranch; No = parseSelectionRules noBranch } })
                 | DelayShape _ -> SelectionRules.Delay
-                | _ -> failwith ("Unmatched Shape in parseSelectionRules() : " + (shape |> string))  
+                | _ ->
+                    logger.error("parseGuideline", [shape], "Unmatched Shape")
+                    failwith ("Unmatched Shape in parseGuideline() : " + (shape |> string))  
                 
             
             parseSelectionRules guidelineSkeleton                                                                                                                                                                             

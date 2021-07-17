@@ -13,17 +13,18 @@ module UserUpdater =
     let logger = Logger.Logger("UserUpdater")
     
     let retrieveDecimalFromAnswer (answer: Answer) =
+        logger.debug("retrieveDecimalFromAnswer()", [answer], "answer")
         match answer.Content with
         | Float value -> Some (decimal value)
         | _ -> None
 
     let retrieveBoolFromAnswer (answer: Answer) =
+        logger.debug("retrieveBoolFromAnswer()", [answer], "answer")
         match answer.Content with
         | Bool value -> Some value
         | _ -> None
         
     let transformOptionsToMedicalConditions newQuestionStore = 
-        
         logger.debug("transformOptionsToMedicalConditions()", [newQuestionStore])
         
         let questionIndex, _ = getIndexAndQuestionOptions newQuestionStore.BiometricRules
@@ -48,7 +49,7 @@ module UserUpdater =
         UserAnswerToMedicalCondition
     
     let updateUserFromAnswer (user: User) (userQuestionsStore: QuestionStore list) (newQuestionStore: QuestionStore)=
-        
+        logger.debug("updateUserFromAnswer()", [user, userQuestionsStore, newQuestionStore], "user, userQuestionsStore, newQuestionStore")
         let answer = newQuestionStore.Question.AnswerRecipient
         // TODO: Implement also All Yes OR All No Answer when needed.
         let partiallyUpdatedUser =
@@ -71,6 +72,7 @@ module UserUpdater =
                  | Some true -> { user with MedicalConditions = { MedicalCondition = questionMedicalCondition; LastMod = answer.LastMod }::updatedMedicalConditionsList }
                  | Some false -> { user with RejectedMedicalConditions = { RejectedMedicalCondition = questionMedicalCondition; LastMod = answer.LastMod }::updatedRejectedMedicalConditionsList }
                  | _ ->
+                     logger.error("updateUserFromAnswer()", [questionMedicalCondition], "Invalid Parsing of MedicalCondition Bool")
                      failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)
             
             | _ when newQuestionStore.Question.QuestionType = QuestionType.SingleSelect ->
@@ -95,7 +97,9 @@ module UserUpdater =
                     // 5. Update User
                     { user with MedicalConditions =  selectedCondition::updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
                 
-                | _ -> failwith "Error - selected option from AnswerContent is not SingleSelect"
+                | _ ->
+                    logger.error("updateUserFromAnswer()", [], "Error - selected option from AnswerContent is not SingleSelect")
+                    failwith "Error - selected option from AnswerContent is not SingleSelect"
                 
             | _ when newQuestionStore.Question.QuestionType = QuestionType.MultipleSelect ->
                 logger.debug("updateUserFromAnswer()", [newQuestionStore], "QuestionType.MultipleSelect")
@@ -129,20 +133,24 @@ module UserUpdater =
                     { user with MedicalConditions =  selectedConditions @ updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
                 
                 | _ ->
-                    logger.error("Error - selected options from AnswerContent are not MultipleSelect", [answer.Content])
+                    logger.error("updateUserFromAnswer()", [answer.Content], "Error - selected options from AnswerContent are not MultipleSelect")
                     failwith "Error - selected options from AnswerContent are not MultipleSelect"
                  
             | [BiometricRules.Score(scoreType, _, _)] ->
+                logger.debug("updateUserFromAnswer()", [scoreType], "In Score scoreType")
                 let updatedScoresList = user.Scores |> List.filter (fun scoreStore -> scoreStore.ScoreType <> scoreType)         
                 let scoreStore = {ScoreType = scoreType; ScoreMeasure = retrieveDecimalFromAnswer answer |> Option.get; LastMod = answer.LastMod}    
                 {user with Scores = scoreStore::(updatedScoresList)}
             | _ ->
+                logger.error("updateUserFromAnswer()", [newQuestionStore.BiometricRules], "Invalid Biometric Rule in Source Question Store")
                 failwith (sprintf "Invalid Biometric Rule in Source Question Store: %A" newQuestionStore.BiometricRules)
         
         {partiallyUpdatedUser with LastProcessedGuidelineId = newQuestionStore.SourceGuidelineId;
                                    QuestionsStore = List.sortBy (fun q -> q.QuestionId) (newQuestionStore::(userQuestionsStore))}
 
     let updateUserFromUser (user: User) (updatedUser: User) =
+        logger.debug("updateUserFromUser()", [user, updatedUser], "user, updatedUser")
+        
         if user.Id = updatedUser.Id
         then 
             {
@@ -162,6 +170,8 @@ module UserUpdater =
                     Scores = updatedUser.Scores
                     Biometrics =  updatedUser.Biometrics 
             }
-        else failwith "Cannot update user with different ID!"  
+        else
+            logger.error("updateUserFromUser()", [user, updatedUser], "Cannot update user with different ID!")
+            failwith "Cannot update user with different ID!"  
 
 

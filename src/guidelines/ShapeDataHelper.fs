@@ -1,8 +1,11 @@
 namespace Guidelines
+open Logger
+
 module ShapeDataHelper =
 
     exception ICD10ParsingError of string
     
+    let logger = Logger.Logger("ShapeDataHelper")    
     let LINE = "Line"
     let TABLE = "Table"
     let ICD_DELIMITER = ":"
@@ -39,7 +42,9 @@ module ShapeDataHelper =
             | "Merge" -> RejectionNode
             | "Process" -> InformationNode
             | "Paper Tape" -> GradeNode
-            | x -> failwith ("Invalid NodeType: " + x)
+            | x ->
+                logger.error("NodeType.FromString", [x], "Invalid NodeType")
+                failwith ("Invalid NodeType: " + x)
                         
     let NODE_NAMES = ["Terminator"; "Decision"; "Document"; "Paper Tape"; "Delay"; "Preparation"; "Predefined Process"; "Connector"; "Merge"; "Process"]            
         

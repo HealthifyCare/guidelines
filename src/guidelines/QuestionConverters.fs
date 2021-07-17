@@ -33,6 +33,8 @@ module QuestionConverters =
     type SimpleQuestionToConverter() =
         inherit BaseToConverter()
         
+        let logger = Logger.Logger("SimpleQuestionToConverter")
+        
         // TODO: Move the converters and keyNames in the Types as members?
         member this.convertToValidation (validation: Interval list) =                    
             let extractInterval (interval : Interval) =
@@ -85,6 +87,8 @@ module QuestionConverters =
     type SimpleQuestionFromConverter() =
         inherit BaseFromConverter()
         
+        let logger = Logger.Logger("SimpleQuestionFromConverter")
+        
         member this.convertFromValidation (validations: Object list) =                    
             
             let extractInterval (intervalObject : Object) =
@@ -107,11 +111,11 @@ module QuestionConverters =
                 let value = content :?> bool;
                 Bool value 
             | :? float ->
-                printf "Float"
+                logger.debug("convertFromAnswerContent", [], "Float")
                 let value = content :?> float;
                 Float value 
             | :? int64 ->
-                printf "int64"
+                logger.debug("convertFromAnswerContent", [], "int64")
                 let value = int32(content :?> int64);
                 Count value
             | :? string ->
@@ -121,7 +125,7 @@ module QuestionConverters =
                 let values = content :?> List<Object> |> List.ofSeq |> List.map (fun c -> c |> string)
                 MultipleSelect values
             | _ ->
-                printf "Error converting %A to AnswerContent" content
+                logger.error("convertFromAnswerContent", [content], (sprintf "Error converting %A to AnswerContent" content))
                 NA ""
                 
         member this.convertFromAnswerUoM(uomRaw: Object) =   
@@ -152,9 +156,9 @@ module QuestionConverters =
             
             convertedQuestion
           
-        member this.fromFirestore dictionary:SimpleQuestion =
-            printf "fromFirestore() dictionary:SimpleQuestion %A \n \n" dictionary
-            (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dictionary
+        member this.fromFirestore simpleQuestionDict:SimpleQuestion =
+            logger.debug("fromFirestore", [simpleQuestionDict], "simpleQuestionDict")
+            (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore simpleQuestionDict
             
         member this.questionStoreFromFirestore dict =
             logger.debug("questionStoreFromFirestore()", [dict])
@@ -189,7 +193,7 @@ module QuestionConverters =
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
                 
-                printf "QuestionConverter From Firestore: Question Id  %A \n \n" dict.[K_Id]
+                logger.debug("FromFirestore", [dict.[K_Id], dict], "Question Id, dict")
                 
                 try
                     let validations = dict.[K_Validation] :?> ResizeArray<Object> |> Seq.toList
@@ -230,6 +234,7 @@ module QuestionConverters =
                     
                 with 
                     | :? Exception as e ->
+                        logger.error("FromFirestore", [e, dict], (sprintf "Failed to decode Question from Firestore: %A. \n \n Error: \n %A" dict e))
                         failwith (sprintf "Failed to decode Question from Firestore: %A. \n \n Error: \n %A" dict e)
                                             
                         

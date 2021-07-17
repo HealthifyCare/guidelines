@@ -18,19 +18,15 @@ RUN dotnet restore ./src/guidelines/guidelines.fsproj
 RUN dotnet restore ./src/guidelines_api/guidelines_api.fsproj
 
 # # Copy DATA for GUIDELINES project from HOST to CONTAINER
-# COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
+COPY src/guidelines/data/prod/. ./src/guidelines/data/prod/
 # 
 # # Copy *fs files for both projects
-# COPY src/guidelines/*.fs ./src/guidelines/
-# COPY src/guidelines_api/*.fs ./src/guidelines_api/
+COPY src/guidelines/*.fs ./src/guidelines/
+COPY src/guidelines_api/*.fs ./src/guidelines_api/
 # 
 # # Copy OTHER files for GUIDELINES_API 
-# COPY src/guidelines_api/app.yaml ./src/guidelines_api/app.yaml
-# COPY src/guidelines_api/web.config ./src/guidelines_api/web.config
-
-# Copy everything else for each project from host to container
-COPY src/guidelines/. ./src/guidelines/
-COPY src/guidelines_api/. ./src/guidelines_api/
+COPY src/guidelines_api/app.yaml ./src/guidelines_api/app.yaml
+COPY src/guidelines_api/web.config ./src/guidelines_api/web.config
 
 # Changing working directory for the instructions that follow
 WORKDIR /api/src/guidelines_api
@@ -47,7 +43,9 @@ WORKDIR /api
 
 # Copying from STAGE 1 (build-env) the build output (compiled application) to current directory in CONTAINER
 COPY --from=build-env /api/src/guidelines_api/out .
+COPY --from=build-env /api/src/guidelines/data/prod ./src/guidelines/data/prod/
 COPY src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json ./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
+
 # Expose port
 EXPOSE 8081
 

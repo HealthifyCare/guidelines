@@ -89,7 +89,9 @@ module RoadmapGenerator =
                                                 RecommendationsList = sequentialRecommendation.RecommendationsList |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)  
                                             }
                 
-            | _ -> failwith ("Invalid GuidelineRecommendation")
+            | _ ->
+                logger.error("makeUserRecommendationForGuideline", [], "Invalid GuidelineRecommendation")
+                failwith ("Invalid GuidelineRecommendation")
 
         member this.makeUserRecommendationsForGuideline (guidelineInfo: GuidelineInfo) (validGuidelineRecommendations: GuidelineRecommendation list) =
             logger.debug("makeUserRecommendationsForGuideline", [guidelineInfo, validGuidelineRecommendations], "guidelineInfo, validGuidelineRecommendations")
