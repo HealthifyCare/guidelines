@@ -165,3 +165,17 @@ dotnet watch run
 * [ICD10_CM Format](https://www.medicalbillingandcoding.org/icd-10-cm/)
 * [Website](https://www.icd10data.com/ICD10PCS/Codes) for codes.
 * [Regex](https://regex101.com/)
+
+
+## Cloud Run
+ [Here](https://cloud.google.com/run/docs/quickstarts/build-and-deploy/other) you can found GCC Documentation.
+ [Here](https://cloud.google.com/run/docs/configuring/containers#command-line) is information for Configuring Containers.
+ [Here](https://cloud.google.com/run/docs/reference/container-contract#port) is information about the Container Runtime Contract that needs to be respected.
+ 
+ 1. First, there needs to exist a project `healthify-backend` which requires
+ an active Billing Account, and Cloud Storage Object Admin rights (can be given from IAM).
+ 2. Second, you need to install `gcloud` command line tools, and configure it to proper GCC user and project. 
+ 
+ Then the main commands are:
+ a. `gcloud builds submit --tag gcr.io/healthify-backend/healthifybackend` executed from project root where Docker file resides. In the end you should see the image in GCC Container Registry for healthify-backend project.
+ b.Then `gcloud run deploy --image gcr.io/healthify-backend/healthifybackend --port 8081`. If successful, you should see your service running in the GCC Service Cloud under Cloud Run for healthify-backend project.
