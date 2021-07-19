@@ -33,7 +33,7 @@
                                                 Description =
                                                              "Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
 and Depression Scales."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Relation = OR
                                                 RecommendationsList =
                                                                      [SimpleUserRecommendation
@@ -58,7 +58,7 @@ and Depression Scales."
                                                                           What =
                                                                                 "Patient Health Questionnaire or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -94,7 +94,7 @@ and Depression Scales."
                                                                           What =
                                                                                 "Hospital Anxiety and Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -145,7 +145,7 @@ and Depression Scales."
                                                      "This recommendation applies to adults with a BMI between 18.5 and 25 who have been diagnosed with high blood pressure or who have high levels of fat in blood test results. It also applies to adults with a BMI between 25 and 30 who do not have a diagnose of high blood pressure, hyperlipidemia, or high blood glucose levels."
                                                 What =
                                                       "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -269,7 +269,7 @@ ovarian syndrome, or are members of certain racial/
 ethnic groups (that is, African Americans, American Indians or Alaskan Natives, Asian Americans, Hispanics or Latinos, or Native Hawaiians or Pacific Islanders) may be at increased risk for diabetes at a younger age or at a lower body mass index."
                                                 What =
                                                       "Talk to your doctor to see whether you need to test for blood glucose. Given your background, you may be at increased risk for diabetes"
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -304,7 +304,7 @@ psychological harms. The harms of lifestyle interventions to reduce the incidenc
                                                           "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
                                                 Description =
                                                              "There is a positive but small benefit of behavioral counseling for the prevention of CVD in adults without obesity and without high blood pressure, abnormal blood glucose levels or diabetes. It is recommended that you talk to your care provider about the benefits of behavioral counseling to promote a healthy diet and physical exercise in your case."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Relation = AND
                                                 RecommendationsList =
                                                                      [SimpleUserRecommendation
@@ -331,7 +331,7 @@ consumption of salt, fat, and red and processed meats). This guidance is general
                                                                           What =
                                                                                 "Counseling interventions to promote a healthy diet. Behavioral change techniques that are being used include goal setting and planning, monitoring and feedback, motivational interviewing, addressing barriers to change, increasing social support, and general education and advice."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -371,7 +371,7 @@ studies emphasizing walking."
                                                                           What =
                                                                                 "Counseling interventions to promote physical activity. Behavioral change techniques that are being used include goal setting and planning, monitoring and feedback, motivational interviewing, addressing barriers to change, increasing social support, and general education and advice."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -455,7 +455,7 @@ With an early diagnosis and effective treatments, most people with HIV will not 
                                                      "This recommendation applies to adolescents, adults, and all pregnant persons regardless of age. Risk factors for HIV include new sex partners, male-to-male sexual contact, injection drug use, inconsisten condom use, transactional sex, and persons who request testing for STIs."
                                                 What =
                                                       "An antigen/antibody immunoassay test for HIV. The test detects HIV-1 and HIV-2 antibodies and the HIV-1 p24 antigen, with supplemental testing after a reactive assay to differentiate between HIV-1 and HIV-2 antibodies. If supplemental testing for HIV-1/HIV-2 antibodies is nonreactive or indeterminate (or if acute HIV infection or recent exposure is suspected or reported), an HIV-1 nucleic acid test is recommended to differentiate acute HIV-1 infection from a false positive test result."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -554,33 +554,94 @@ treatment of HIV infection would result in substantial benefits."
                                        Stages =
                                                ["children whose water supply is  deficient in fluoride"] }
                       UserRecommendations =
-                                           [SimpleUserRecommendation
+                                           [ComposedUserRecommendation
                                               { ScreeningId = "GL.00025"
-                                                RecommendationId = "R.00020"
-                                                Type = Simple
-                                                Title = "Fluoride Varnish"
-                                                OneLiner =
-                                                          "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
-                                                Category = Treatment
+                                                RecommendationId = "AR.00007"
+                                                Type = And
                                                 Importance = WellBeing
+                                                Title = "Dental Caries"
+                                                OneLiner =
+                                                          "These recommendations apply to children age 5 years and younger."
                                                 Description =
-                                                             "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years."
-                                                Why =
-                                                     "It is recommended that primary care clinicians
+                                                             "Oral fluoride supplementation prevents dental caries in children with inadequate water fluoridation. All children with erupted primary teeth can benefit from the periodic application of fluoride varnish, regardless of the levels of fluoride in their water."
+                                                When = 16-Jul-21 6:55:12 PM
+                                                Relation = AND
+                                                RecommendationsList =
+                                                                     [SimpleUserRecommendation
+                                                                        { ScreeningId =
+                                                                                       "GL.00025"
+                                                                          RecommendationId =
+                                                                                            "Z29.3"
+                                                                          Type =
+                                                                                Simple
+                                                                          Title =
+                                                                                 "Fluoride Supplementation"
+                                                                          OneLiner =
+                                                                                    "Children living in communities with fluoridated tap water have fewer cavities than children whose water is not fluoridated. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
+                                                                          Category =
+                                                                                    Treatment
+                                                                          Importance =
+                                                                                      WellBeing
+                                                                          Description =
+                                                                                       "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years."
+                                                                          Why =
+                                                                               "It is recommended that primary care clinicians
+prescribe oral fluoride supplementation starting at age 6 months for children whose water supply is deficient in fluoride."
+                                                                          What =
+                                                                                "Oral fluoride supplementation."
+                                                                          When =
+                                                                                16-Jul-21 6:55:12 PM
+                                                                          Where =
+                                                                                 { Longitude =
+                                                                                              -74.006058
+                                                                                   Latitude =
+                                                                                             40.712772 }
+                                                                          ScreeningRisks =
+                                                                                          "There is adequate evidence that oral fluoride supplementation, also known as dietary fluoride supplementation, in children who have low levels of fluoride in their water and application of fluoride varnish to the primary teeth of all children can each provide moderate benefit in preventing dental caries."
+                                                                          ScreeningBenefits =
+                                                                                             ""
+                                                                          Grade =
+                                                                                 GradeB
+                                                                          Periodicity =
+                                                                                       Nothing };
+                                                                      SimpleUserRecommendation
+                                                                        { ScreeningId =
+                                                                                       "GL.00025"
+                                                                          RecommendationId =
+                                                                                            "R.00020"
+                                                                          Type =
+                                                                                Simple
+                                                                          Title =
+                                                                                 "Fluoride Varnish"
+                                                                          OneLiner =
+                                                                                    "Fluoride varnish can prevent about one-third (33%) of cavities in the primary (baby) teeth. <a href="https://www.cdc.gov/oralhealth/basics/childrens-oral-health/" target="_blank"><i>CDC</i></a>."
+                                                                          Category =
+                                                                                    Treatment
+                                                                          Importance =
+                                                                                      WellBeing
+                                                                          Description =
+                                                                                       "Dental caries is the most common chronic disease in childrenin the United States. According to the 1999–2004 National Health and Nutrition Examination Survey (NHANES), ∼42% of children ages 2 to 11 years have dental caries in their primary teeth. After decreasing from the early 1970s to the mid-1990s, the prevalence of dental caries in children has been increasing, particularly in young children ages 2 to 5 years."
+                                                                          Why =
+                                                                               "It is recommended that primary care clinicians
 apply fluoride varnish to the primary teeth of all infants and children starting at the age of primary tooth eruption."
-                                                What =
-                                                      "Fluoride varnish. The techniques for application are simple and easy to learn, and fluoride varnish does not require specialized equipment or personnel and can be applied quickly."
-                                                When = 15-Jul-21 2:09:24 PM
-                                                Where = { Longitude = -74.006058
-                                                          Latitude = 40.712772 }
-                                                ScreeningRisks =
-                                                                "Studies found that fluoride varnish was associated with a decreased risk for dental caries after 2 years."
-                                                ScreeningBenefits =
-                                                                   "There is adequate evidence of a link between early childhood exposure to systemic fluoride and enamel fluorosis, a visible change in the appearance of the enamel due to altered mineralization. No studies specifically reported on the risk for fluorosis with fluoride varnish; however, compared with other topical fluoride interventions, systematic exposure to fluoride is low after varnish application. It is important to consider a child’s overall systemic exposure to fluoride from multiple sources (eg, water fluoridation, toothpaste, supplements, and/or varnish), but in the United States, enamel fluorosis presents as mild cosmetic changes in 0.99% of cases."
-                                                Grade = GradeB
-                                                Periodicity =
-                                                             Repeated
-                                                               "Periodically, according to the schedule recommended by your care provider." }] };
+                                                                          What =
+                                                                                "Fluoride varnish. The techniques for application are simple and easy to learn, and fluoride varnish does not require specialized equipment or personnel and can be applied quickly."
+                                                                          When =
+                                                                                16-Jul-21 6:55:12 PM
+                                                                          Where =
+                                                                                 { Longitude =
+                                                                                              -74.006058
+                                                                                   Latitude =
+                                                                                             40.712772 }
+                                                                          ScreeningRisks =
+                                                                                          "Studies found that fluoride varnish was associated with a decreased risk for dental caries after 2 years."
+                                                                          ScreeningBenefits =
+                                                                                             "There is adequate evidence of a link between early childhood exposure to systemic fluoride and enamel fluorosis, a visible change in the appearance of the enamel due to altered mineralization. No studies specifically reported on the risk for fluorosis with fluoride varnish; however, compared with other topical fluoride interventions, systematic exposure to fluoride is low after varnish application. It is important to consider a child’s overall systemic exposure to fluoride from multiple sources (eg, water fluoridation, toothpaste, supplements, and/or varnish), but in the United States, enamel fluorosis presents as mild cosmetic changes in 0.99% of cases."
+                                                                          Grade =
+                                                                                 GradeB
+                                                                          Periodicity =
+                                                                                       Repeated
+                                                                                         "Periodically, according to the schedule recommended by your care provider." }] }] };
                     { GuidelineInfo =
                                      { ID = "GL.00026"
                                        Name =
@@ -657,7 +718,7 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                      "The recommendation applies to all asymptomatic adults (including pregnant persons) aged 18 to 79 years without known liver disease. The most important risk factor for hepatitis C infection is past or current injection drug use."
                                                 What =
                                                       "Screening with anti-hepatitis C antibody testing followed by polymerase chain reaction testing for hepatitis C RNA is accurate for identifying patients with chronic hepatitis C infection. Currently, diagnostic evaluations are often performed with various noninvasive tests that have lower risk for harm than liver biopsy for diagnosing fibrosis stage or cirrhosis in persons who screen positive."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -703,7 +764,7 @@ For some people, hepatitis C is a short-term illness, but for more than half of 
                                                      "Persons with fair skin types (ivory or pale skin, light eye color, red or blond hair, freckles, those who sunburn easily) are at increased risk of skin cancer and should be counseled. Other factors that further increase risk include a history of sunburns, previous use of indoor tanning beds, and a family or personal history of skin cancer. Persons with an increased number of nevi and atypical nevi are at increased risk of melanoma. Persons with a compromised immune system (eg, persons living with HIV, persons who have received an organ transplant) are at increased risk of skin cancer."
                                                 What =
                                                       "Counsel about minimizing exposure to UV radiation. Behavioral counseling interventions target sun protection behaviors to reduce UV radiation exposure, including use of broad-spectrum sunscreen with a sun-protection factor of 15 or greater; wearing hats, sunglasses, or sun-protective clothing; avoiding sun exposure; seeking shade during midday hours (10 AM to 4 PM); and avoiding indoor tanning use."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Where = { Longitude = -74.006058
                                                           Latitude = 40.712772 }
                                                 ScreeningRisks =
@@ -770,7 +831,7 @@ reassurance of protection from sunscreen use."
                                                           "Excessive alcohol use led to approximately 95,000 deaths and 2.8 million years of potential life lost (YPLL) each year in the United States from 2011 – 2015. <a href="https://www.cdc.gov/alcohol/fact-sheets/alcohol-use.htm" target="_blank"><i>CDC</i></a>."
                                                 Description =
                                                              "Two screening methods with best accuracy for assessing unhealthy alcohol use in adults 18 years or older include the abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C) and the NIAAA-recommended Single Alcohol Screening Question (SASQ)."
-                                                When = 15-Jul-21 2:09:24 PM
+                                                When = 16-Jul-21 6:55:12 PM
                                                 Relation = OR
                                                 RecommendationsList =
                                                                      [SimpleUserRecommendation
@@ -798,7 +859,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           What =
                                                                                 "The abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C). The test has good sensitivity and specificity for detecting the full spectrum of unhealthy alcohol use across multiple populations. The AUDIT-C has 3 questions about frequency of alcohol use, typical amount of alcohol use, and occasions of heavy use, and takes 1 to 2 minutes to administer. The USAUDIT and USAUDIT-C are based on US standards."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
@@ -837,7 +898,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                           What =
                                                                                 "The NIAAA-recommended Single Alcohol Screening Question (SASQ). The SASQ also has adequate sensitivity and specificity across the unhealthy alcohol use spectrum and requires less than 1 minute to administer, asking “How many times in the past year have you had 5 [for men] or 4 [for women and all adults older than 65 years] or more drinks in a day?”."
                                                                           When =
-                                                                                15-Jul-21 2:09:24 PM
+                                                                                16-Jul-21 6:55:12 PM
                                                                           Where =
                                                                                  { Longitude =
                                                                                               -74.006058
