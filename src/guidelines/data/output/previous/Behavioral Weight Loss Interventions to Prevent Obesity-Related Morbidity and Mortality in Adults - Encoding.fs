@@ -49,7 +49,7 @@ Decision
                                                                       What =
                                                                             "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                       ScreeningRisks =
-                                                                                      "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                      "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                       ScreeningBenefits =
                                                                                          ""
                                                                       Grade =
@@ -96,7 +96,7 @@ Decision
                                                                                           What =
                                                                                                 "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
                                                                                           ScreeningRisks =
-                                                                                                          "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                                          "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                           ScreeningBenefits =
                                                                                                              ""
                                                                                           Grade =
@@ -125,7 +125,7 @@ Decision
                                                                                          What =
                                                                                                "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                                          ScreeningRisks =
-                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                                         "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                          ScreeningBenefits =
                                                                                                             ""
                                                                                          Grade =
@@ -202,7 +202,7 @@ Decision
                                                                                           What =
                                                                                                 "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
                                                                                           ScreeningRisks =
-                                                                                                          "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                                          "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                           ScreeningBenefits =
                                                                                                              ""
                                                                                           Grade =
@@ -231,7 +231,7 @@ Decision
                                                                                          What =
                                                                                                "The decision to pursue behavioral interventions for weight loss should be individualized. We recommend that you talk to your care provider."
                                                                                          ScreeningRisks =
-                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                                         "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                          ScreeningBenefits =
                                                                                                             ""
                                                                                          Grade =
@@ -269,7 +269,7 @@ Decision
                                                                                          What =
                                                                                                "Behavioral weight loss interventions. Most of the intensive interventions last for 1 to 2 years, and the majority have 12 or more sessions in the first year. Most behavioral interventions encourage self-monitoring of weight and provide tools to support weight loss or weight loss maintenance (eg, pedometers, food scales, or exercise videos) and use various delivery methods (group, individual, mixed, and technology- or print-based). The interventionists can be highly diverse and include primary care clinicians, behavioral therapists, psychologists, registered dietitians, exercise physiologists, lifestyle coaches, and other staff."
                                                                                          ScreeningRisks =
-                                                                                                         "The is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
+                                                                                                         "There is adequate evidence that intensive, multicomponent behavioral interventions in adults with obesity can lead to clinically significant improvements in weight status and reduce the incidence of type 2 diabetes among adults with obesity and elevated plasma glucose levels."
                                                                                          ScreeningBenefits =
                                                                                                             ""
                                                                                          Grade =

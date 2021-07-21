@@ -49,6 +49,7 @@ module Parser =
             |> Map.ofList            
             
         let findRecommendationDestination initialSource =
+            logger.debug("findRecommendationDestination()")
             let mutable isDestinationGradeOrInformation = true       
             let mutable currentSource = initialSource
             
@@ -63,6 +64,7 @@ module Parser =
             currentSource
             
         let findRecommendationSource initialDestination =
+            logger.debug("findRecommendationSource()")
             let mutable isSourceGradeOrInformation = true       
             let mutable currentDestination= initialDestination
             
@@ -79,6 +81,7 @@ module Parser =
             currentDestination            
             
         let extractRecommendationId text =
+            logger.debug("extractRecommendationId()")
             let icd = parseICD text
             
             match icd with
@@ -89,6 +92,7 @@ module Parser =
                    else
                        ""            
         let extractRecommendationIdFromNode currentNodeId =
+            logger.debug("extractRecommendationIdFromNode()")
             let getTokenValue (SimpleToken tokenValue) = tokenValue
             
             let currentNodeText = ROWS_MAP.[NodeIndex currentNodeId].``Text Area 1``
@@ -134,7 +138,8 @@ module Parser =
             |> List.groupBy (fun relation -> relation.ParentId)
             |> Map.ofList             
                        
-        member this.parseComparator (s: string) =    
+        member this.parseComparator (s: string) =
+            logger.debug("parseComparator()")
             let availableComparators = [ (">=", GreaterThanOrEqual); ("<=", LowerThanOrEqual); (">", GreaterThan); ("<", LowerThan) ]
             let foundComparator = availableComparators |> List.tryFind(fun (comparatorSymbol, _) -> s.Contains comparatorSymbol)
             match foundComparator with
@@ -162,16 +167,11 @@ module Parser =
                 | "score score", score, None -> Score(SCORE, comparatorCaseIdentifier, score) |> Some
                 | "frax", score, None -> Score(FRAX, comparatorCaseIdentifier, score) |> Some
                 | biometricTypeRaw, biometricValue, biometricUoM ->
-                    let biometricType =
-                        match biometricTypeRaw with
-                        | "sbp" | "systolic blood pressure" -> BiometricType.SBP 
-                        | "dbp" -> BiometricType.DBP
-                        | "diastolic blood pressure" | "glycemia" -> BiometricType.DBP
-                        | other -> BiometricType.Specified (other.ToUpper()) 
-                    
+                    let biometricType = BiometricType.FromString biometricTypeRaw
                     Biometric(biometricType, comparatorCaseIdentifier, { Value = biometricValue; UoM = biometricUoM}) |> Some
 
         member this.parseSex (s: string) =
+            logger.debug("parseSex()")
             match s |> trimlow |> fun x -> x.StartsWith "sex" with
             | true when s.Contains(EQUAL_SIGN) ->
                 let sex = s.Split(EQUAL_SIGN).[1] |> trimlow
@@ -182,19 +182,22 @@ module Parser =
             | _ -> None
         
         member this.parseMedicalCondition (s: string) =
+            logger.debug("parseMedicalCondition()")
             match s with
             | x when x.Contains(LEFT_BRACKET) && x.Contains(RIGHT_BRACKET) && x.Contains(ICD_DELIMITER) ->
                 let [|code; description|] = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "").Split(ICD_DELIMITER)
-                MedicalCondition (ICD {Code = code; Description = description |> trim}) |> Some
+                MedicalCondition (ICD {Code = code; Description = description |> firstLetterUp |> trim }) |> Some
             | x ->
                 let description = x.Replace(LEFT_BRACKET, "").Replace(RIGHT_BRACKET, "") |> trim
-                MedicalCondition (MedicalCondition.Other description) |> Some
+                MedicalCondition (MedicalCondition.Other (description |> firstLetterUp |> trim)) |> Some
 
         member this.parseBiometricRule (s: string) =
+            logger.debug("parseBiometricRule()")
             let parsers = seq { this.parseComparator; this.parseSex; this.parseMedicalCondition }
             parsers |> Seq.map (fun f -> f s) |> Seq.filter Option.isSome |> Seq.head |> Option.get
              
         member this.parseGuidelineSkeleton() =
+            logger.debug("parseGuidelineSkeleton()")
             let rec makeSkeleton (currentNodeId: int) (previousNodeId: int) =
                 
                 let currentNode = NODES.[currentNodeId]
@@ -229,14 +232,14 @@ module Parser =
                     
             let connectionSources = CONNECTIONS |> List.map (fun (source, _, _) -> source) |> List.distinct
             let connectionDestinations = CONNECTIONS |> List.map (fun (_, destination, _) -> destination) |> List.distinct
-            let originNode = connectionSources |> List.find (fun source -> connectionDestinations |> List.contains source |> not)
-            
-            logger.debug("parseGuidelineSkeleton", [originNode], "Origin")
+            let originNode = connectionSources |> List.find (fun source -> connectionDestinations |> List.contains source |> not) 
             
             makeSkeleton originNode -1
 
 
         member this.parseDecision (tokens: Token list) =
+            logger.debug("parseDecision()")
+            
             let detokenize token =
                 match token with
                 | SimpleToken tkn -> tkn
@@ -268,6 +271,8 @@ module Parser =
             hfun tokens
         
         member this.parseGrade (s: string) =
+            logger.debug("parseGrade()")
+            
             match s |> toTitleCase |> trim with
             | "Grade A" -> GradeA
             | "Grade B" -> GradeB
@@ -280,6 +285,8 @@ module Parser =
                 failwith ("Unmatched Grade: " + (unmatchedGrade |> string))
 
         member this.parseSingleRecommendationDetails (id: String) =
+            logger.debug("parseSingleRecommendationDetails()")
+            
             let noDetails = {|
                             Title = ""
                             OneLiner = ""
@@ -311,6 +318,7 @@ module Parser =
                                  |}
                        
         member this.parseSimpleRecommendationContent (text: String) (periodicity: String) (grade: Grade): SimpleRecommendation =
+            logger.debug("parseSimpleRecommendationContent()")
             
             let icd = parseICD text
             
@@ -319,7 +327,7 @@ module Parser =
             let period =
                 match periodicity |> trimlow with
                 | "1-time screening" -> OneTime
-                | x when x.StartsWith "repeated -" -> Repeated (firstLetterUpperCase (x.Replace("repeated -", "").Trim()))
+                | x when x.StartsWith "repeated -" -> Repeated (firstLetterUp (x.Replace("repeated -", "").Trim()))
                 | x when x.StartsWith "every" && x.EndsWith "years" -> 
                     let y = x.Replace("every", "").Replace("years", "") |> int
                     EveryXYears y
@@ -347,6 +355,7 @@ module Parser =
             }
         
         member this.parseSimpleRecommendationTokens (tokens: Token list) (grade: Grade) =
+            logger.debug("parseSimpleRecommendationTokens()")
             match tokens with
             | [SimpleToken tkn] 
             | SimpleToken tkn::[ Empty ] ->
@@ -359,10 +368,12 @@ module Parser =
                 logger.error("parseSimpleRecommendationTokens", [tokens], "Unmatched token")
                 failwith ("Unmatched token in parseSimpleRecommendationTokens() : " + (tokens |> string))
         
-        member this.parseSimpleRecommendation (recommendationContent: String) (grade: Grade)=
+        member this.parseSimpleRecommendation (recommendationContent: String) (grade: Grade) =
+            logger.debug("parseSimpleRecommendation()")
             this.parseSimpleRecommendationTokens (recommendationContent.Trim() |> tokenize) grade
             
         member this.parseNonSimpleRecommendationDetails (id: String) =
+            logger.debug("parseNonSimpleRecommendationDetails()")
             let noDetails = {|
                             Title = ""
                             OneLiner = ""
@@ -384,6 +395,7 @@ module Parser =
                                  |}
                                  
         member this.parseComposedRecommendationContent (text: String) (relation: RecommendationRelation) =
+            logger.debug("parseComposedRecommendationContent()")
             let id = extractRecommendationId text
             let details = this.parseNonSimpleRecommendationDetails id
             
@@ -398,6 +410,7 @@ module Parser =
             }
             
         member this.parseComposedRecommendationTokens (tokens: Token list) (relation: RecommendationRelation) (grade: Grade) =
+            logger.debug("parseComposedRecommendationTokens()")
             match tokens with
             | SimpleToken tkn::ComposedToken tkns::[Empty] ->
                 let composedRecommendationPartial = this.parseComposedRecommendationContent tkn relation
@@ -423,11 +436,13 @@ module Parser =
                 failwith ("Unmatched token: " + (tokens |> string))                
                 
         member this.parseComposedRecommendation (recommendationContent: String) (relation: RecommendationRelation) (grade: Grade) =
+            logger.debug("parseComposedRecommendation()")
             let guidelineRecommendation = this.parseComposedRecommendationTokens (recommendationContent.Trim() |> tokenize) relation grade
             guidelineRecommendation.Head
             
             
         member this.parseNestedRecommendationContent (text: String) =
+            logger.debug("parseNestedRecommendationContent()")
             let id = extractRecommendationId text
             let details = this.parseNonSimpleRecommendationDetails id
             
@@ -442,6 +457,7 @@ module Parser =
             }        
             
         member this.parseSequentialRecommendationContent (text: String) =
+            logger.debug("parseSequentialRecommendationContent()")
             let id = extractRecommendationId text
             let details = this.parseNonSimpleRecommendationDetails id
             
@@ -456,6 +472,7 @@ module Parser =
             }
             
         member this.parseNestedRecommendation nodeIndex destinationShapes =
+            logger.debug("parseNestedRecommendation()")
             let currentNodeRow = ROWS_MAP.[nodeIndex]
             let nestedRecommendationPartial = this.parseNestedRecommendationContent currentNodeRow.``Text Area 1``
             
@@ -468,7 +485,8 @@ module Parser =
             
             {nestedRecommendationPartial with NestedRelations = nestedRelations; RecommendationsList = recommendations}
             
-        member this.parseSequentialRecommendation nodeIndex destinationShapes=
+        member this.parseSequentialRecommendation nodeIndex destinationShapes =
+            logger.debug("parseSequentialRecommendation()")
             let currentNodeRow = ROWS_MAP.[nodeIndex]
             let sequentialRecommendationPartial = this.parseSequentialRecommendationContent currentNodeRow.``Text Area 1``
             let recommendations = destinationShapes |> List.map (function destinationShape -> this.parseRecommendations destinationShape)
@@ -476,6 +494,7 @@ module Parser =
             {sequentialRecommendationPartial with SequentialRelations = SEQUENTIAL_RELATIONS.[sequentialRecommendationPartial.ID]; RecommendationsList = recommendations}
             
         member this.parseRecommendations (shape: ShapeData) =
+            logger.debug("parseRecommendations()")
             match shape with
             | SimpleRecommendationShape(nodeIndex) ->
                 this.parseSimpleRecommendation ROWS_MAP.[nodeIndex].``Text Area 1`` NoGrade
@@ -501,6 +520,7 @@ module Parser =
                 failwith ("Unmatched Shape in parseRecommendations(): " + (shape |> string))  
             
         member this.parseGuideline() =
+            logger.debug("parseGuideline()")
             let guidelineSkeleton = this.parseGuidelineSkeleton()
             
             let rec parseSelectionRules (shape: ShapeData) =

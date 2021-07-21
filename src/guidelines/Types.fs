@@ -41,11 +41,11 @@ module Types =
     } with
     
         override this.ToString() =  
-            this.Code + " " + this.Description
+            this.Code + " " + (this.Description |> firstLetterUp)
             
         static member FromString (s: string) =
             let tokens = (s |> trim).Split(" ")
-            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> trim}
+            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> firstLetterUp |> trim }
             
         static member JsonObjCodec =
             fun cd desc -> {
@@ -53,7 +53,7 @@ module Types =
                 Description = desc                
             }
             <!> jreq "Code" (Some << fun x -> x.Code)
-            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Description" (Some << fun x -> x.Description |> firstLetterUp)
 
     type RecommendationCategory =
         | Screening
@@ -427,31 +427,85 @@ module Types =
                 logger.error("Comparator.OfJson()", [j], "Jstring expected in Comparator:")
                 Error (Uncategorized (sprintf "Jstring expected in: %A" j))
 
+    [<CustomEquality; CustomComparison>]
     type MedicalCondition =
         | ICD of ICD
         | Other of string
     with
+    
         override this.ToString() =
             match this with
             | ICD icd -> "ICD " + icd.ToString()
-            | Other s -> "Other " + s
+            | Other s -> "Other " + (s |> firstLetterUp)
         
         static member FromString (s: string) =
             let ts = s |> trim
             match ts with
             | _ when ts.StartsWith("ICD") ->
-                MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "").Trim()))
+                MedicalCondition.ICD (ICD.FromString (ts.Replace("ICD ", "").Trim() |> firstLetterUp))
             | _ when ts.StartsWith("Other") ->
                 let otherRegex = Regex(Regex.Escape("Other "));
-                MedicalCondition.Other (firstLetterUpperCase (otherRegex.Replace(ts, "", 1).Trim()))
+                MedicalCondition.Other (otherRegex.Replace(ts, "", 1).Trim() |> firstLetterUp)
             | _ ->
                 logger.error("MedicalCondition.FromString()", [s], "Invalid MedicalCondition:")
                 failwith (sprintf "Invalid MedicalCondition: %s" ts)
             
         static member JsonObjCodec =
             ICD <!> jreq "ICD" (function ICD v -> Some v | _ -> None)            
-            <|> (Other <!> jreq "Other" (function Other v -> Some v | _ -> None))
+            <|> (Other <!> jreq "Other" (function Other v -> Some (firstLetterUp v) | _ -> None))
+            
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? MedicalCondition as nextMedicalCondition ->
+                match nextMedicalCondition with
+                | ICD nextICD ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower() = nextICD.ToString().ToLower()
+                    | Other _ -> false
+                | Other nextOther ->
+                    match this with
+                    | ICD _ -> false
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower() = nextOther.ToString().ToLower()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? MedicalCondition as nextMedicalCondition ->
+                match nextMedicalCondition with
+                | ICD nextICD ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower().CompareTo (nextICD.ToString().ToLower())
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower().CompareTo (nextICD.ToString().ToLower())
+                | Other nextOther ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower().CompareTo (nextOther.ToString().ToLower())
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower().CompareTo (nextOther.ToString().ToLower())
+            | _ -> -1            
+            
+        interface IEquatable<MedicalCondition> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<MedicalCondition> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next
  
+    [<CustomEquality; CustomComparison>]
     type ScoreType =
         | BMI
         | OST
@@ -490,7 +544,60 @@ module Types =
             | _ ->
                 logger.error("ScoreType.OfJson()", [j], "Jstring expected in ScoreType:")
                 Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+                
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+                
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? ScoreType as nextScoreType ->
+                match nextScoreType with
+                | Other nextOther ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToLower() = nextOther.ToLower()
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX -> false
+                | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                    match this with
+                    | Other _ -> false
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                        this.ToString() = next.ToString()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? ScoreType as nextScoreType ->
+                match nextScoreType with
+                | Other nextOther ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToString().CompareTo (nextOther.ToString())
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX -> 
+                        this.ToString().CompareTo (nextOther.ToString())
+                | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToString().CompareTo (next.ToString())
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                        this.ToString().CompareTo (next.ToString())
+            | _ -> -1
+        
+        interface IEquatable<ScoreType> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<ScoreType> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next                       
 
+    [<CustomEquality; CustomComparison>]
     type BiometricType =
         | SBP
         | DBP
@@ -501,15 +608,15 @@ module Types =
             match this with
             | SBP -> "SBP"
             | DBP -> "DBP"
-            | Glycemia -> "GLYCEMIA"
-            | Specified s -> s.ToUpper()
+            | Glycemia -> "Glycemia"
+            | Specified s -> s |> firstLetterUp
             
         static member FromString (s:String) =
             match s.Trim().ToUpper() with
             | "SBP" | "SYSTOLIC BLOOD PRESSURE" -> SBP
             | "DBP" | "DIASTOLIC BLOOD PRESSURE" -> DBP
             | "GLYCEMIA" -> Glycemia
-            | _ -> Specified s
+            | _ -> Specified (s |> firstLetterUp)
                     
         static member ToJson t =
             JString (t.ToString())
@@ -520,6 +627,57 @@ module Types =
             | _ ->
                 logger.error("BiometricType.OfJson()", [j], "Jstring expected in BiometricType:")
                 Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+                
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? BiometricType as nextBiometricType ->
+                match nextBiometricType with
+                | Specified nextSpecified ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToLower() = nextSpecified.ToLower()
+                    | SBP | DBP | Glycemia -> false
+                | SBP | DBP | Glycemia ->
+                    match this with
+                    | Specified _ -> false
+                    | SBP | DBP | Glycemia ->
+                        this.ToString() = next.ToString()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? BiometricType as nextBiometricType ->
+                match nextBiometricType with
+                | Specified nextSpecified ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToString().CompareTo (nextSpecified.ToString())
+                    | SBP | DBP | Glycemia -> 
+                        this.ToString().CompareTo (nextSpecified.ToString())
+                | SBP | DBP | Glycemia ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToString().CompareTo (next.ToString())
+                    | SBP | DBP | Glycemia ->
+                        this.ToString().CompareTo (next.ToString())
+            | _ -> -1
+        
+        interface IEquatable<BiometricType> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<BiometricType> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next        
 
     type ScoreMeasure = decimal
     
@@ -616,7 +774,7 @@ module Types =
         | MedicalCondition of MedicalCondition
         | Score of ScoreType * Comparator * ScoreMeasure
     with
-   
+
         override this.ToString() =
             match this with
             | Age (comparator, ageMeasure) -> "Age " + comparator.ToString() + " " + ageMeasure.ToString()
@@ -625,6 +783,9 @@ module Types =
             | Sex (sexMeasure) -> "Sex " + sexMeasure.ToString()
             | MedicalCondition (medicalCondition) -> "MedicalCondition " + medicalCondition.ToString()
             | Score (scoreType, comparator, scoreMeasure) -> "Score " + scoreType.ToString() + " " + comparator.ToString() + " " + scoreMeasure.ToString()
+            
+        member this.ToComparingString() =
+            this.ToString().Trim().ToLower()
             
         static member private comparatorInitialPossibleChar = ['<'; '>'; '='] |> List.toArray
         

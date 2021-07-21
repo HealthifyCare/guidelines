@@ -9,7 +9,7 @@ Decision
                        { LogicalRules =
                                        Singlet
                                          (Biometric
-                                            (Specified "PACK-YEAR",
+                                            (Specified "Pack-year",
                                              GreaterThanOrEqual, { Value = 20M
                                                                    UoM = None }))
                          Branches =
@@ -35,7 +35,7 @@ Decision
                                                                   Singlet
                                                                     (Biometric
                                                                        (Specified
-                                                                          "DURATION OF [F7.211: NICOTINE DEPENDENCE, CIGARETTES, IN REMISSION]",
+                                                                          "Duration of [f7.211: nicotine dependence, cigarettes, in remission]",
                                                                         LowerThanOrEqual,
                                                                         { Value =
                                                                                  15M

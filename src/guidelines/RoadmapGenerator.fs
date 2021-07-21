@@ -8,7 +8,6 @@ module RoadmapGenerator =
     open Types
     open GuidelinesGlobal
     open GeneratorsUtils
-    open Fleece.Newtonsoft
     open Logger
     
     type RoadmapGenerator(user: User) =
@@ -17,7 +16,7 @@ module RoadmapGenerator =
         member this.makeUserRecommendationForGuideline (guidelineInfo: GuidelineInfo) (guidelineRecommendation: GuidelineRecommendation) = 
             match guidelineRecommendation with
             | GuidelineRecommendation.SimpleRecommendation simpleRecommendation ->
-                logger.debug("makeUserRecommendationForGuideline", [simpleRecommendation], "simpleRecommendation")
+                logger.debug("makeUserRecommendationForGuideline()", [], "simpleRecommendation")
                 GuidelineUserRecommendation.SimpleUserRecommendation  {
                                             ScreeningId = guidelineInfo.ID
                                             RecommendationId = simpleRecommendation.ID
@@ -38,7 +37,7 @@ module RoadmapGenerator =
                                         }
                 
             | GuidelineRecommendation.ComposedRecommendation composedRecommendation ->
-                logger.debug("makeUserRecommendationForGuideline", [composedRecommendation], "composedRecommendation")
+                logger.debug("makeUserRecommendationForGuideline()", [], "composedRecommendation")
                 let composedRecommendationType =
                     match composedRecommendation.Relation with
                     | RecommendationRelation.AND ->
@@ -60,7 +59,7 @@ module RoadmapGenerator =
                                             }
                 
             | GuidelineRecommendation.NestedRecommendation nestedRecommendation ->
-                logger.debug("makeUserRecommendationForGuideline", [nestedRecommendation], "nestedRecommendation")
+                logger.debug("makeUserRecommendationForGuideline()", [], "nestedRecommendation")
                 GuidelineUserRecommendation.NestedUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = nestedRecommendation.ID
@@ -75,7 +74,7 @@ module RoadmapGenerator =
                                             }
                 
             | GuidelineRecommendation.SequentialRecommendation sequentialRecommendation ->
-                logger.debug("makeUserRecommendationForGuideline", [sequentialRecommendation], "sequentialRecommendation")
+                logger.debug("makeUserRecommendationForGuideline()", [], "sequentialRecommendation")
                 GuidelineUserRecommendation.SequentialUserRecommendation {
                                                 ScreeningId = guidelineInfo.ID
                                                 RecommendationId = sequentialRecommendation.ID
@@ -94,15 +93,14 @@ module RoadmapGenerator =
                 failwith ("Invalid GuidelineRecommendation")
 
         member this.makeUserRecommendationsForGuideline (guidelineInfo: GuidelineInfo) (validGuidelineRecommendations: GuidelineRecommendation list) =
-            logger.debug("makeUserRecommendationsForGuideline", [guidelineInfo, validGuidelineRecommendations], "guidelineInfo, validGuidelineRecommendations")
+            logger.debug("makeUserRecommendationsForGuideline()")
             let userRecommendations = validGuidelineRecommendations |> List.map (this.makeUserRecommendationForGuideline guidelineInfo)
-            logger.debug("makeUserRecommendationsForGuideline", [userRecommendations], "userRecommendations")
             
             { GuidelineInfo = guidelineInfo
               UserRecommendations = userRecommendations }
                 
         member this.getValidRecommendationsForGuideline (selectionRules: SelectionRules) =
-            logger.debug("getValidRecommendationsForGuideline", [selectionRules], "selectionRules")
+            logger.debug("getValidRecommendationsForGuideline()")
             match selectionRules with
             | Decision decision -> 
                 match compareLogicalRule user decision.LogicalRules with
@@ -110,30 +108,26 @@ module RoadmapGenerator =
                 | false -> this.getValidRecommendationsForGuideline decision.Branches.No
             | Rejection _ -> []
             | Delay -> []
-            | GuidelineProposal r ->
-                logger.debug("getValidRecommendationsForGuideline", [r], "recommendation")
-                [r]
+            | GuidelineProposal r -> [r]
             
         member this.getGenericRecommendationsForGuideline (selectionRules: SelectionRules) =
-            logger.debug("getGenericRecommendationsForGuideline", [selectionRules], "selectionRules")
+            logger.debug("getGenericRecommendationsForGuideline()")
             match selectionRules with
             | Decision decision -> 
                 (this.getGenericRecommendationsForGuideline decision.Branches.Yes) @ (this.getGenericRecommendationsForGuideline decision.Branches.No)
             | Rejection _ -> []
             | Delay -> []
-            | GuidelineProposal r ->
-                logger.debug("getGenericRecommendationsForGuideline", [r], "recommendation")
-                [r]                
+            | GuidelineProposal r -> [r]                
         
-        member this.retrieveUserValidGuidelinesRecommendations =
-            logger.debug("retrieveUserValidGuidelinesRecommendations")
+        member this.retrieveUserValidGuidelinesRecommendations() =
+            logger.debug("retrieveUserValidGuidelinesRecommendations()")
             GUIDELINES_DATA
             |> Seq.map (fun guidelineData -> {| GuidelineInfo = guidelineData.Info; ValidRecommendations = guidelineData.Guideline |> this.getValidRecommendationsForGuideline  |}) 
             |> Seq.map (fun guidelineAndRecommendations -> this.makeUserRecommendationsForGuideline guidelineAndRecommendations.GuidelineInfo guidelineAndRecommendations.ValidRecommendations)
             |> Seq.toList
             
-        member this.retrieveGenericGuidelinesRecommendations =
-            logger.debug("retrieveGenericGuidelinesRecommendations")
+        member this.retrieveGenericGuidelinesRecommendations() =
+            logger.debug("retrieveGenericGuidelinesRecommendations()")
             GUIDELINES_DATA
             |> Seq.map (fun guidelineData ->
                 {| GuidelineInfo = guidelineData.Info; ValidRecommendations = guidelineData.Guideline |> this.getGenericRecommendationsForGuideline |> List.distinct  |}) 
@@ -146,27 +140,27 @@ module RoadmapGenerator =
             | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/output/%s" fileName          
         
         member this.retrieveUserRoadmap =
-            logger.debug("retrieveUserRoadmap")
+            logger.debug("retrieveUserRoadmap()")
+            
             let roadmap = {
                 UserId = user.Id
                 Status = user.RoadmapStatus
-                Recommendations = this.retrieveUserValidGuidelinesRecommendations
+                Recommendations = this.retrieveUserValidGuidelinesRecommendations()
             }
-            logger.debug("retrieveUserRoadmap", [roadmap], "roadmap")
             
 //            File.WriteAllText(this.makeOutputPath "William - Encoding.fs", sprintf "%A" roadmap)
 //            File.WriteAllText(this.makeOutputPath "William - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             roadmap
             
         member this.retrieveGenericRoadmap =
-            logger.debug("retrieveGenericRoadmap")
+            logger.debug("retrieveGenericRoadmap()")
+            
             let roadmap = {
                 UserId = user.Id
                 Status = user.RoadmapStatus
-                Recommendations = this.retrieveGenericGuidelinesRecommendations
+                Recommendations = this.retrieveGenericGuidelinesRecommendations()
             }
             
-            logger.debug("retrieveGenericRoadmap", [roadmap], "roadmap")
 //            File.WriteAllText(this.makeOutputPath "Generic - Encoding.fs", sprintf "%A" roadmap)
 //            File.WriteAllText(this.makeOutputPath "Generic - Json.json", sprintf "%A" ((toJson roadmap).ToString()) )
             

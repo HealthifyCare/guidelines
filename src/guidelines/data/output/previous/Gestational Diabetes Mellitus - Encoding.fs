@@ -31,7 +31,7 @@ Decision
                                                            Singlet
                                                              (Biometric
                                                                 (Specified
-                                                                   "WEEKS OF GESTATION",
+                                                                   "Weeks of gestation",
                                                                  GreaterThan,
                                                                  { Value = 24M
                                                                    UoM =
@@ -97,7 +97,7 @@ Decision
                                                                                                      Singlet
                                                                                                        (Biometric
                                                                                                           (Specified
-                                                                                                             "WEEKS OF GESTATION",
+                                                                                                             "Weeks of gestation",
                                                                                                            LowerThan,
                                                                                                            { Value =
                                                                                                                     28M

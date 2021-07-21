@@ -22,7 +22,7 @@ Decision
                                                                        "Age-related osteoporosis without current pathological fracture" }))),
                                              Singlet
                                                (MedicalCondition
-                                                  (Other "community-dwelling"))))
+                                                  (Other "Community-dwelling"))))
                          Branches =
                                    { Yes =
                                           Decision
@@ -46,7 +46,7 @@ Decision
                                                                   Singlet
                                                                     (Biometric
                                                                        (Specified
-                                                                          "TUG TEST",
+                                                                          "Tug test",
                                                                         GreaterThanOrEqual,
                                                                         { Value =
                                                                                  13.5M

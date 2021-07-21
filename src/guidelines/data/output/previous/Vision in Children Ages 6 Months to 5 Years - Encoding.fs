@@ -1,9 +1,7 @@
 Decision
   { LogicalRules =
-                  AND
-                    (Singlet (MedicalCondition (Other "Have kids")),
-                     Singlet
-                       (MedicalCondition (Other "Have kids between 3 and 5")))
+                  Singlet
+                    (MedicalCondition (Other "Have children between 3 and 5"))
     Branches =
               { Yes =
                      GuidelineProposal

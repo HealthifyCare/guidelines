@@ -239,6 +239,13 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         Assert.Equal(previousGuideline, currentGuideline)
         
     [<Fact>]
+    let ``Testing - Prostate Cancer`` () =
+        
+        let previousGuideline, currentGuideline = testNewGuideline "Prostate Cancer" currentDir
+        
+        Assert.Equal(previousGuideline, currentGuideline)        
+        
+    [<Fact>]
     let ``Testing - Rh(D) Incompatibility`` () =
         
         let previousGuideline, currentGuideline = testNewGuideline "Rh(D) Incompatibility" currentDir
@@ -268,6 +275,7 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - Skin Cancer`` () =
+        
         
         let previousGuideline, currentGuideline = testNewGuideline "Skin Cancer" currentDir
         

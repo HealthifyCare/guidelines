@@ -29,6 +29,7 @@ module BaseConverters =
         let logger = Logger.Logger("BaseToConverter()")
         
         member this.convertToBiometricMeasure (biometricMeasure:BiometricMeasure) =
+            logger.debug("convertToBiometricMeasure()")
             let extractedBiometric = Dictionary<string, Object>()
             
             match biometricMeasure.UoM with
@@ -44,6 +45,7 @@ module BaseConverters =
             timestamp.ToProto()
             
         member this.convertToBiometrics (biometrics: BiometricStore list) =
+            logger.debug("convertToBiometrics()")
             let convertToBiometric (biometric: BiometricStore) =
                 let extractedBiometric = Dictionary<string, Object>( )
                 extractedBiometric.Add(K_BiometricMeasure, this.convertToBiometricMeasure biometric.BiometricMeasure)
@@ -58,6 +60,7 @@ module BaseConverters =
         
         let logger = Logger.Logger("BaseFromConverter()")
         member this.convertFromNumber (rawValue:Object) =
+            logger.debug("convertFromNumber()")
             try
                 match rawValue with
                 | :? Double ->
@@ -72,6 +75,7 @@ module BaseConverters =
                 failwith("Error in convertFromNumber in BaseFromConverter")
                 
         member  this.convertFromBiometricMeasure (dict: Dictionary<string,Object>) =
+            logger.debug("convertFromBiometricMeasure()")
             let value = this.convertFromNumber dict.[K_Value] 
             let uoM = 
                 match dict.[K_UoM] with
@@ -81,6 +85,7 @@ module BaseConverters =
             {Value = value; UoM = uoM}
             
         member  this.convertFromTimestamp (rawDate:Object) =
+            logger.debug("convertFromTimestamp()")
             try   
                 match rawDate with
                     | :? Int64 ->
@@ -100,7 +105,7 @@ module BaseConverters =
                 failwith("Error in convertFromTimestamp in BaseFromConverter")
             
         member  this.convertFromBiometrics (biometrics: Object list) =
-            
+            logger.debug("convertFromBiometrics()")
             let extractBiometric (biometricObject : Object) =
                 
                 let biometricDict = biometricObject :?> Dictionary<string, Object>

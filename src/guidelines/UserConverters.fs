@@ -38,7 +38,7 @@ module UserConverters =
         let logger = Logger.Logger("UserToConverter")
         
         member this.convertToMedicalConditions (medicalConditions: MedicalConditionStore list ) =
-            logger.debug("convertToMedicalConditions()", [medicalConditions], "medicalConditions")
+            logger.debug("convertToMedicalConditions()", [], "medicalConditions")
             
             let convertToMedicalCondition (medicalCondition: MedicalConditionStore) =
                 let convertedMedicalCondition = Dictionary<string, Object>( )
@@ -50,7 +50,7 @@ module UserConverters =
             medicalConditions |> List.map convertToMedicalCondition
                  
         member this.convertToRejectedMedicalConditions (medicalConditions: RejectedMedicalConditionStore list ) =
-            logger.debug("convertToRejectedMedicalConditions()", [medicalConditions], "medicalConditions")
+            logger.debug("convertToRejectedMedicalConditions()", [], "medicalConditions")
             
             let convertToRejectedMedicalCondition (medicalCondition: RejectedMedicalConditionStore) =
                 let convertedMedicalCondition = Dictionary<string, Object>( )
@@ -62,7 +62,7 @@ module UserConverters =
             medicalConditions |> List.map convertToRejectedMedicalCondition
             
         member this.convertToScores (scores: ScoreStore list) =
-            logger.debug("convertToScores()", [scores], "scores")
+            logger.debug("convertToScores()", [], "scores")
             
             let convertToScore (score: ScoreStore ) =
                 let convertedScore = Dictionary<string, Object>( )
@@ -80,7 +80,7 @@ module UserConverters =
         let logger = Logger.Logger("UserFromConverter")
         
         member this.convertFromMedicalConditions (medicalConditions: Object list) =                    
-            logger.debug("convertFromMedicalConditions()", [medicalConditions], "medicalConditions")
+            logger.debug("convertFromMedicalConditions()", [], "medicalConditions")
             
             let extractMedicalCondition (medicalConditionObject : Object) =
                 
@@ -99,7 +99,7 @@ module UserConverters =
             medicalConditions |> List.map extractMedicalCondition
             
         member this.convertFromRejectedMedicalConditions (medicalConditions: Object list) =
-            logger.debug("convertFromRejectedMedicalConditions()", [medicalConditions], "medicalConditions")
+            logger.debug("convertFromRejectedMedicalConditions()", [], "medicalConditions")
             
             let extractMedicalCondition (medicalConditionObject : Object) =
                 
@@ -118,7 +118,7 @@ module UserConverters =
             medicalConditions |> List.map extractMedicalCondition
             
         member this.convertFromScores (scores: Object list) =
-            logger.debug("convertFromScores()", [scores], "scores")
+            logger.debug("convertFromScores()", [], "scores")
             
             let extractScore (scoreObject : Object) =
                 
@@ -146,26 +146,26 @@ module UserConverters =
         member private this.tc = UserToConverter()
         
         member this.toFirestore simpleQuestion =
-            logger.debug("toFirestore()", [simpleQuestion], "simpleQuestion")
+            logger.debug("toFirestore()")
             (this :> IFirestoreConverter<User>).ToFirestore simpleQuestion
             
         member this.fromFirestore (dictionary:Dictionary<string, Object>) =
-            logger.debug("fromFirestore()", [dictionary], "dictionary")
+            logger.debug("fromFirestore()")
             (this :> IFirestoreConverter<User>).FromFirestore dictionary
             
         member this.fromFirestore (dictionary: Result<Dictionary<string, Object>, string>) =
-            logger.debug("fromFirestore()", [dictionary], "resultWithDictionary")
+            logger.debug("fromFirestore()")
             
             match dictionary with
             | FlowTypes.Success dict -> 
                  (this :> IFirestoreConverter<User>).FromFirestore dict
             | FlowTypes.Failure f ->
-                logger.error("fromFirestore()", [f], "Could not process user dictionary:")
+                logger.error("fromFirestore()", [f], "Could not process user dictionary")
                 failwith "fromFirestore - Could not process user dictionary."
                    
         interface IFirestoreConverter<User> with
             member this.ToFirestore user =
-                logger.debug("IFirestoreConverter.ToFirestore()", [user], "user")
+                logger.debug("IFirestoreConverter.ToFirestore()", [user.Id], "userId")
                 
                 let convertedUser = Dictionary<string, Object>( )
                 convertedUser.Add(K_LastProcessedGuidelineId, int64(user.LastProcessedGuidelineId))
@@ -185,7 +185,7 @@ module UserConverters =
                 convertedUser
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
-                logger.debug("IFirestoreConverter.FromFirestore()", [dict], "dict")
+                logger.debug("IFirestoreConverter.FromFirestore()", [], "dict")
                 
                 try     
                     let dateOfBirthOffset = DateTimeOffset.FromUnixTimeSeconds (this.fc.convertFromTimestamp dict.[K_DateOfBirth])

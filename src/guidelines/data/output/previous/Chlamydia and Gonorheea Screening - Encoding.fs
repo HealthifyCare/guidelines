@@ -55,17 +55,17 @@ Rectal and pharyngeal swabs can be collected from persons who engage in anal and
                                                                                   (Singlet
                                                                                      (MedicalCondition
                                                                                         (Other
-                                                                                           "partner with concurrent partners")),
+                                                                                           "Partner with concurrent partners")),
                                                                                    OR
                                                                                      (Singlet
                                                                                         (MedicalCondition
                                                                                            (Other
-                                                                                              "new sex partners")),
+                                                                                              "New sex partners")),
                                                                                       OR
                                                                                         (Singlet
                                                                                            (MedicalCondition
                                                                                               (Other
-                                                                                                 "multiple sex partners")),
+                                                                                                 "Multiple sex partners")),
                                                                                          OR
                                                                                            (Singlet
                                                                                               (MedicalCondition
@@ -78,22 +78,22 @@ Rectal and pharyngeal swabs can be collected from persons who engage in anal and
                                                                                               (Singlet
                                                                                                  (MedicalCondition
                                                                                                     (Other
-                                                                                                       "history of sexually transmitted infections within the past year")),
+                                                                                                       "History of sexually transmitted infections within the past year")),
                                                                                                OR
                                                                                                  (AND
                                                                                                     (Not
                                                                                                        (Singlet
                                                                                                           (MedicalCondition
                                                                                                              (Other
-                                                                                                                "in mutually monogamous relationship"))),
+                                                                                                                "In mutually monogamous relationship"))),
                                                                                                      Singlet
                                                                                                        (MedicalCondition
                                                                                                           (Other
-                                                                                                             "inconsistent condom use"))),
+                                                                                                             "Inconsistent condom use"))),
                                                                                                   Singlet
                                                                                                     (MedicalCondition
                                                                                                        (Other
-                                                                                                          "transactional sex"))))))))
+                                                                                                          "Transactional sex"))))))))
                                                                   Branches =
                                                                             { Yes =
                                                                                    GuidelineProposal

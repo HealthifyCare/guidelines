@@ -90,7 +90,7 @@ TB is a potentially serious condition, but it can be cured if it's treated with 
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "has lived in high risk TB congregate settings"))
+                                                                   "Has lived in high risk TB congregate settings"))
                                              Branches =
                                                        { Yes =
                                                               GuidelineProposal

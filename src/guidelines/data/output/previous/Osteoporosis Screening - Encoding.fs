@@ -14,12 +14,12 @@ Decision
                                                               (Singlet
                                                                  (MedicalCondition
                                                                     (Other
-                                                                       "metabolic bone disease")),
+                                                                       "Metabolic bone disease")),
                                                                OR
                                                                  (Singlet
                                                                     (MedicalCondition
                                                                        (Other
-                                                                          "untreated hyperthyroidism")),
+                                                                          "Untreated hyperthyroidism")),
                                                                   OR
                                                                     (Any
                                                                        [Singlet
@@ -229,12 +229,12 @@ than central DXA measurement."
                                                                                                                 (Singlet
                                                                                                                    (MedicalCondition
                                                                                                                       (Other
-                                                                                                                         "prior low-impact fracture")),
+                                                                                                                         "Prior low-impact fracture")),
                                                                                                                  Not
                                                                                                                    (Singlet
                                                                                                                       (MedicalCondition
                                                                                                                          (Other
-                                                                                                                            "prior low-impact fracture")))),
+                                                                                                                            "Prior low-impact fracture")))),
                                                                                                               Singlet
                                                                                                                 (Score
                                                                                                                    (OSIRIS,
@@ -284,7 +284,7 @@ than central DXA measurement."
                                                                                                                          (Singlet
                                                                                                                             (Biometric
                                                                                                                                (Specified
-                                                                                                                                  "NONTRAUMATIC RIB/WRIST/HIP FRACTURES",
+                                                                                                                                  "Nontraumatic rib/wrist/hip fractures",
                                                                                                                                 GreaterThanOrEqual,
                                                                                                                                 { Value =
                                                                                                                                          0M
@@ -313,12 +313,12 @@ than central DXA measurement."
                                                                                                                             (Singlet
                                                                                                                                (MedicalCondition
                                                                                                                                   (Other
-                                                                                                                                     "metabolic bone disease")),
+                                                                                                                                     "Metabolic bone disease")),
                                                                                                                              OR
                                                                                                                                (Singlet
                                                                                                                                   (MedicalCondition
                                                                                                                                      (Other
-                                                                                                                                        "untreated hyperthyroidism")),
+                                                                                                                                        "Untreated hyperthyroidism")),
                                                                                                                                 OR
                                                                                                                                   (Any
                                                                                                                                      [Singlet

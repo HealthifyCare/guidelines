@@ -61,7 +61,11 @@ module Utils =
 
     let toTitleCase = Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase
     
-    let firstLetterUpperCase (s:string) = (s.[0] |> string).ToUpper() + s.[1..]
+    let firstLetterUp (s:string) =
+        if s.Length > 0 then
+            (s.[0] |> string).ToUpper() + s.[1..]
+        else
+            s
     
     let isICD10_CM input =
         RegularExpressions.Regex.Match(trim input, ICD10_CM_PATTERN).Success

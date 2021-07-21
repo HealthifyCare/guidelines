@@ -16,7 +16,7 @@ Decision
                                                             Singlet
                                                               (Biometric
                                                                  (Specified
-                                                                    "TIME PASSED FROM LAST Z12.5 SCREENING",
+                                                                    "Time passed from last z12.5 screening",
                                                                   GreaterThanOrEqual,
                                                                   { Value = 2M
                                                                     UoM =
@@ -33,7 +33,7 @@ Decision
                                                                       OneLiner =
                                                                                 "Aside from skin cancer, prostate cancer is the most common cancer among men in the United States. <i>CDC</i>"
                                                                       Category =
-                                                                            Screening
+                                                                                Screening
                                                                       Importance =
                                                                                   LifeSaving
                                                                       Description =

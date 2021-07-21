@@ -24,7 +24,7 @@ Decision
                                                                  Singlet
                                                                    (MedicalCondition
                                                                       (Other
-                                                                         "man who has sex with men"))),
+                                                                         "Man who has sex with men"))),
                                                               OR
                                                                 (Singlet
                                                                    (MedicalCondition
@@ -45,7 +45,7 @@ Decision
                                                                       (Singlet
                                                                          (MedicalCondition
                                                                             (Other
-                                                                               "transactional sex")),
+                                                                               "Transactional sex")),
                                                                        AND
                                                                          (Singlet
                                                                             (Sex
@@ -63,7 +63,7 @@ Decision
                                                                                   (Singlet
                                                                                      (MedicalCondition
                                                                                         (Other
-                                                                                           "man who has sex with men")),
+                                                                                           "Man who has sex with men")),
                                                                                    Singlet
                                                                                      (MedicalCondition
                                                                                         (ICD

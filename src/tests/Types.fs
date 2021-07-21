@@ -92,7 +92,7 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         
         let inputs = [GradeA; GradeB; GradeC; GradeD; GradeI; NoGrade]
         
-        let expected = ["GradeA"; "GradeB"; "GradeC"; "GradeD"; "GradeI"; "NA"]
+        let expected = ["Grade A"; "Grade B"; "Grade C"; "Grade D"; "Grade I"; "No Grade"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -104,7 +104,7 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Grade.FromString`` () =
         
-        let inputs = ["GradeA"; "GradeB"; "GradeC"; "GradeD"; "GradeI"; "NA"]
+        let inputs = ["Grade A"; "Grade B"; "Grade C"; "Grade D"; "Grade I"; "No Grade"]
         
         let expected = [GradeA; GradeB; GradeC; GradeD; GradeI; NoGrade]
         let actuals = inputs |> List.map (fun s -> Grade.FromString s)
@@ -119,7 +119,7 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         
         let inputs = [Nothing; OneTime; Repeated ("AB"); EveryXYears 2;]
         
-        let expected = ["NA"; "OneTime"; "Repeated: AB"; "Every 2 Years"]
+        let expected = ["NA"; "OneTime"; "Repeated - AB"; "Every 2 Years"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -131,7 +131,7 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - Periodicity.FromString`` () =
         
-        let inputs = ["NA"; "OneTime"; "Repeated: AB"; "Every 2 Years"]
+        let inputs = ["NA"; "OneTime"; "Repeated - AB"; "Every 2 Years"]
         
         let expected = [Nothing; OneTime; Repeated("AB"); EveryXYears 2;]
         let actuals = inputs |> List.map (fun s -> Periodicity.FromString s)
@@ -225,6 +225,58 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         Assert.Equal(thirdExpected, thirdActual)
         
     [<Fact>]
+    let ``Testing - MedicalCondition.Equal`` () =
+        
+        let md0 = ICD({Code = "z83.3"; Description = "first text"})
+        let md1 = ICD({Code = "Z83.3"; Description = "First text"})
+        let md2 = ICD({Code = "Z83.3"; Description = "first text"})
+        let md3 = ICD({Code = "Z83.4"; Description = "First text"})
+        let md4 = ICD({Code = "Z93.4"; Description = "first text"})
+        
+        
+        let md5 = MedicalCondition.Other "First text"
+        let md6 = MedicalCondition.Other "Second text"
+        let md7 = MedicalCondition.Other "first text"
+        
+        Assert.Equal(md0, md1)
+        Assert.Equal(md1, md2)
+        Assert.NotEqual(md2, md3)
+        Assert.NotEqual(md1, md4)
+        Assert.NotEqual(md1, md3)
+  
+        Assert.NotEqual(md1, md5)
+        Assert.NotEqual(md4, md5)
+
+        Assert.NotEqual(md5, md4)
+        Assert.NotEqual(md5, md6)
+        Assert.Equal(md5, md7)
+        
+        
+    [<Fact>]
+    let ``Testing - MedicalCondition.CompareTo`` () =
+        
+        let md0 = ICD({Code = "z83.3"; Description = "first text"})
+        let md1 = ICD({Code = "Z83.3"; Description = "First text"})
+        let md2 = ICD({Code = "Z83.3"; Description = "first text"})
+        let md3 = ICD({Code = "Z83.4"; Description = "First text"})
+        let md4 = ICD({Code = "Z93.4"; Description = "first text"})
+        
+        
+        let md5 = MedicalCondition.Other "First text"
+        let md6 = MedicalCondition.Other "Second text"
+        let md7 = MedicalCondition.Other "first text"
+
+        let expectedMdList = [md5; md7; md6; md0; md1; md2; md3; md4]
+                
+        let inputMdList = [md2; md0; md1; md4; md3; md5; md6; md7]
+        let actualMdList = inputMdList |> List.sort
+
+        writeExpected expectedMdList
+        writeActual actualMdList
+        
+        Assert.True((actualMdList = expectedMdList))        
+        
+    [<Fact>]
     let ``Testing - ScoreType.ToString`` () =
         
         let firstInput = BMI
@@ -266,13 +318,65 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         Assert.Equal(firstExpected, firstActual)
         Assert.Equal(secondExpected, secondActual)
         
+    [<Fact>]
+    let ``Testing - ScoreType.Equal`` () =
+        
+        let st1 = BMI
+        let st2 = OST
+        let st3 = ORAI
+        let st4 = OSIRIS
+        let st5 = SCORE
+        let st6 = FRAX
+        let st7 = ScoreType.Other "Other"
+        let st8 = ScoreType.Other "other"
+        let st9 = ScoreType.Other "Score"
+        let st10 = BMI
+        
+        Assert.Equal(st1, st10)
+        Assert.Equal(st2, st2)
+        Assert.Equal(st7, st8)
+        Assert.Equal(st7, st7)
+        Assert.NotEqual(st1, st2)
+        Assert.NotEqual(st2, st3)
+        Assert.NotEqual(st3, st4)
+        Assert.NotEqual(st4, st5)
+        Assert.NotEqual(st5, st6)
+        Assert.NotEqual(st6, st7)
+        Assert.NotEqual(st7, st9)
+        Assert.NotEqual(st8, st9)
+
+        
+    [<Fact>]
+    let ``Testing - ScoreType.CompareTo`` () =
+        
+        let st1 = BMI
+        let st2 = OST
+        let st3 = ORAI
+        let st4 = OSIRIS
+        let st5 = SCORE
+        let st6 = FRAX
+        let st7 = ScoreType.Other "Other"
+        let st8 = ScoreType.Other "other"
+        let st9 = ScoreType.Other "Score"
+        let st10 = BMI
+
+        let expectedStList = [st1; st10; st6; st3; st4; st2; st8; st7; st9; st5; ]
+                
+        let inputStList = [st1; st2; st3; st4; st5; st6; st8; st7; st10; st9;]
+        let actualStList = inputStList |> List.sort
+
+        writeExpected expectedStList
+        writeActual actualStList
+        
+        Assert.True((actualStList = expectedStList))             
+        
         
     [<Fact>]
     let ``Testing - BiometricType.ToString`` () =
         
-        let inputs = [SBP; DBP; BiometricType.Glycemia; Specified "SPECIFIED";]
+        let inputs = [SBP; DBP; BiometricType.Glycemia; Specified "Specified";]
         
-        let expected = ["SBP"; "DBP"; "GLYCEMIA"; "SPECIFIED"]
+        let expected = ["SBP"; "DBP"; "Glycemia"; "Specified"]
         
         let actuals = inputs |> List.map (fun r -> r.ToString())
         
@@ -284,15 +388,58 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - BiometricType.FromString`` () =
         
-        let inputs = ["SBP"; "DBP"; "Glycemia"; "SPECIFIED"]
+        let inputs = ["SBP"; "DBP"; "Glycemia"; "Specified"]
         
-        let expected = [SBP; DBP; BiometricType.Glycemia; Specified "SPECIFIED";]
+        let expected = [SBP; DBP; BiometricType.Glycemia; Specified "Specified";]
         let actuals = inputs |> List.map (fun s -> BiometricType.FromString s)
         
         writeExpected expected
         writeActual actuals        
 
         Assert.True((expected = actuals))
+        
+    [<Fact>]
+    let ``Testing - BiometricType.Equal`` () =
+        
+        let bt1 = SBP
+        let bt2 = DBP
+        let bt3 = BiometricType.Glycemia
+        let bt4 = Specified "Specified"
+        let bt5 = Specified "specified"
+        let bt6 = Specified "Another"
+        
+        Assert.Equal(bt1, bt1)
+        Assert.Equal(bt2, bt2)
+        Assert.Equal(bt4, bt5)
+        Assert.Equal(bt3, bt3)
+        Assert.NotEqual(bt1, bt2)
+        Assert.NotEqual(bt2, bt3)
+        Assert.NotEqual(bt1, bt3)
+        Assert.NotEqual(bt1, bt4)
+        Assert.NotEqual(bt1, bt5)
+        Assert.NotEqual(bt1, bt6)
+        Assert.NotEqual(bt4, bt6)
+        Assert.NotEqual(bt5, bt6)
+        
+    [<Fact>]
+    let ``Testing - BiometricType.CompareTo`` () =
+        
+        let bt1 = SBP
+        let bt2 = DBP
+        let bt3 = BiometricType.Glycemia
+        let bt4 = Specified "Specified"
+        let bt5 = Specified "specified"
+        let bt6 = Specified "Another"
+
+        let expectedBtList = [bt6; bt2; bt3; bt1; bt4; bt5]
+                
+        let inputBtList = [bt1; bt2; bt3; bt4; bt5; bt6]
+        let actualBtList = inputBtList |> List.sort
+
+        writeExpected expectedBtList
+        writeActual actualBtList
+        
+        Assert.True((actualBtList = expectedBtList))                
         
     [<Fact>]
     let ``Testing - BiometricMeasure.ToString`` () =
@@ -417,12 +564,12 @@ type TypesStringConversionTests(output: ITestOutputHelper) =
         let expectedGlycemiaSecond = "Glycemia <= 50"
         let expectedBiometricFirst = "Biometric SBP < 127 mmHg"
         let expectedBiometricSecond = "Biometric DBP < 330 mmHg"
-        let expectedBiometricThird = "Biometric GLYCEMIA < 127 mmHg"
+        let expectedBiometricThird = "Biometric Glycemia < 127 mmHg"
         let expectedBiometricFourth = "Biometric SPECIFIED < 127"
         let expectedBiometricFifth = "Biometric TWO WORDS < 127 mmHg"
         let expectedBiometricSixth = "Biometric THREE NAME WORDS < 127"
         let expectedSex = "Sex Female"
-        let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 description"
+        let expectedMedicalConditionFirst = "MedicalCondition ICD Z10 Description"
         let expectedMedicalConditionSecond = "MedicalCondition Other Medical Condition"
         let expectedScoreRuleFirst = "Score BMI >= 2.3"
         let expectedScoreRuleSecond = "Score OtherScoreType = 2.3"
