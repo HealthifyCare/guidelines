@@ -11,7 +11,7 @@ Decision
                                        Singlet
                                          (MedicalCondition
                                             (Other
-                                               "water supply deficient in fluoride"))
+                                               "Water supply deficient in fluoride"))
                          Branches =
                                    { Yes =
                                           Decision
@@ -19,7 +19,7 @@ Decision
                                                             Singlet
                                                               (MedicalCondition
                                                                  (Other
-                                                                    "primary tooth eruption"))
+                                                                    "Primary tooth eruption"))
                                               Branches =
                                                         { Yes =
                                                                GuidelineProposal
@@ -138,7 +138,7 @@ prescribe oral fluoride supplementation starting at age 6 months for children wh
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "primary tooth eruption"))
+                                                                   "Primary tooth eruption"))
                                              Branches =
                                                        { Yes =
                                                               GuidelineProposal

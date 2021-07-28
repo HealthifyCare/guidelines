@@ -1,10 +1,15 @@
 namespace Guidelines
 
+open Logger
+
 module GeneratorsUtils =
     
     open Types
+    
+    let logger = Logger.Logger("GeneratorsUtils")
 
     let compareValues (comparator: Comparator) x y =
+        logger.debug("compareValues()")
         match comparator with
         | GreaterThan -> x > y
         | LowerThan -> x < y
@@ -13,6 +18,8 @@ module GeneratorsUtils =
         | LowerThanOrEqual -> x <= y
         
     let compareBiometricRule (user: User) (biometricRules: BiometricRules) =
+        logger.debug("compareBiometricRule()")
+        
         match biometricRules with
         | Age(comparator, ageMeasure) -> Some (compareValues comparator user.Age ageMeasure)
         | Glycemia(comparator, biometricMeasure) ->
@@ -41,6 +48,8 @@ module GeneratorsUtils =
             | Some scoreStore -> Some(compareValues comparator scoreStore.ScoreMeasure scoreMeasure)
     
     let rec compareLogicalRule (user: User) (logicalRules: LogicalRules) =
+        logger.debug("compareLogicalRule()")
+        
         match logicalRules with
         | Singlet biometricRules -> 
             match compareBiometricRule user biometricRules with

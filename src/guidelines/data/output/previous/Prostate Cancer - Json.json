@@ -34,7 +34,7 @@
                 "LogicalRules": {
                   "Singlet": {
                     "Biometric": [
-                      "TIME PASSED FROM LAST Z12.5 SCREENING",
+                      "Time passed from last z12.5 screening",
                       ">=",
                       {
                         "Value": 2.0,

@@ -111,7 +111,7 @@ treatment of HIV infection would result in substantial benefits."
                                                             (Singlet
                                                                (MedicalCondition
                                                                   (Other
-                                                                     "new sex partners")),
+                                                                     "New sex partners")),
                                                              OR
                                                                (AND
                                                                   (Singlet
@@ -119,7 +119,7 @@ treatment of HIV infection would result in substantial benefits."
                                                                    Singlet
                                                                      (MedicalCondition
                                                                         (Other
-                                                                           "man who has sex with men"))),
+                                                                           "Man who has sex with men"))),
                                                                 OR
                                                                   (Singlet
                                                                      (MedicalCondition
@@ -132,7 +132,7 @@ treatment of HIV infection would result in substantial benefits."
                                                                      (Singlet
                                                                         (MedicalCondition
                                                                            (Other
-                                                                              "anal intercourse without a condom")),
+                                                                              "Anal intercourse without a condom")),
                                                                       OR
                                                                         (AND
                                                                            (Singlet
@@ -141,12 +141,12 @@ treatment of HIV infection would result in substantial benefits."
                                                                             Singlet
                                                                               (MedicalCondition
                                                                                  (Other
-                                                                                    "vaginal intercourse without a condom and with more than 1 partner whose HIV status is unknown"))),
+                                                                                    "Vaginal intercourse without a condom and with more than 1 partner whose HIV status is unknown"))),
                                                                          OR
                                                                            (Singlet
                                                                               (MedicalCondition
                                                                                  (Other
-                                                                                    "transactional sex")),
+                                                                                    "Transactional sex")),
                                                                             OR
                                                                               (Singlet
                                                                                  (MedicalCondition
@@ -167,12 +167,12 @@ treatment of HIV infection would result in substantial benefits."
                                                                                     (Singlet
                                                                                        (MedicalCondition
                                                                                           (Other
-                                                                                             "sex partner who is living with HIV")),
+                                                                                             "Sex partner who is living with HIV")),
                                                                                      OR
                                                                                        (Singlet
                                                                                           (MedicalCondition
                                                                                              (Other
-                                                                                                "sex partner at high-risk category of sexually transmitted infections")),
+                                                                                                "Sex partner at high-risk category of sexually transmitted infections")),
                                                                                         Singlet
                                                                                           (MedicalCondition
                                                                                              (Other

@@ -11,7 +11,7 @@ Decision
                                           OR
                                             (Singlet
                                                (MedicalCondition
-                                                  (Other "history of sunburns")),
+                                                  (Other "History of sunburns")),
                                              OR
                                                (Singlet
                                                   (MedicalCondition
@@ -30,7 +30,7 @@ Decision
                                                      (Singlet
                                                         (MedicalCondition
                                                            (Other
-                                                              "increased number of nevi")),
+                                                              "Increased number of nevi")),
                                                       Singlet
                                                         (MedicalCondition
                                                            (ICD

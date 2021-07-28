@@ -34,48 +34,47 @@ module RequestProcessor =
                 match msg with                  
                 | RetrieveNextSimpleQuestion (userState, channel) ->
                     
-                    logger.debug("RetrieveNextSimpleQuestion", [userState])
+                    logger.debug("RetrieveNextSimpleQuestion", [userState.Id])
                     // Retrieve Next Question
                     let nextQuestionStoreContextOption =
                         try 
                             getNextQuestionStoreContext userState userState.LastProcessedGuidelineId;
                         with 
                         | :? Exception as e ->
+                            logger.error("RetrieveNextSimpleQuestion", [userState, e], "Failed to getNextQuestionStoreContext")
                             failwith (sprintf "Failed to getNextQuestionStoreContext: %A. \n \n Error: \n %A" userState e)
-                    
-                    logger.debug("RetrieveNextSimpleQuestion", [nextQuestionStoreContextOption], "nextQuestionStoreContextOption")
                     
                     match nextQuestionStoreContextOption with
                     (* 1. New Question Exists *)
                     | Some questionStoreContext ->
-                        logger.debug("RetrieveNextSimpleQuestion", [questionStoreContext], "Some questionStoreContext")
+                        logger.debug("RetrieveNextSimpleQuestion", [], "Some questionStoreContext")
                         // Return QuestionStore and User
                         channel.Reply (Success({NextQuestionStore = Some(questionStoreContext.NextQuestionStore); UserState = Some(userState) }))                        
                         return! loop()
                     (* 1. No New Question *)
                     | None ->
-                        logger.debug("RetrieveNextSimpleQuestion", [userState], "Roadmap Completed for user:")
+                        logger.debug("RetrieveNextSimpleQuestion", [], "Roadmap Completed for user:")
                         // Update User Locally
                         let updatedUser = {userState with RoadmapStatus = Complete}
                         // Save Updated User
                         let writtenUser = userConnector.saveUser updatedUser
-                        logger.debug("RetrieveNextSimpleQuestion", [writtenUser], "Roadmap Complete: writtenUser")
+                        logger.debug("RetrieveNextSimpleQuestion", [], "Roadmap Complete: writtenUser")
                         // Return User
                         channel.Reply (Success({ NextQuestionStore = None; UserState = Some(writtenUser) }))
                         return! loop()
                     
                 | PostAnsweredSimpleQuestion (userState, newQuestionStore, channel) ->
                     // Update User Locally
-                    logger.debug("PostAnsweredSimpleQuestion", [userState, newQuestionStore], "Posting Answer")
+                    logger.debug("PostAnsweredSimpleQuestion", [], "Posting Answer")
                     let updatedUser = updateUserFromAnswer userState userState.QuestionsStore newQuestionStore
                     // Save Updated User
                     let writtenUser = userConnector.saveUser updatedUser
-                    logger.debug("PostAnsweredSimpleQuestion", [writtenUser], "Saved updated user")
+                    logger.debug("PostAnsweredSimpleQuestion", [], "Saved updated user")
                     channel.Reply (Success(writtenUser))         
                     return! loop()
                 
                 | RetrieveRoadmap (userState, onlyValidRecommendations, channel) ->
-                    logger.debug("RetrieveRoadmap", [userState], "Retrieving Roadmap")
+                    logger.debug("RetrieveRoadmap", [], "Retrieving Roadmap")
                     match userState.RoadmapStatus with
                     | Complete ->
                         // Retrieve User Roadmap
@@ -83,7 +82,7 @@ module RequestProcessor =
                             match onlyValidRecommendations with
                             | true -> RoadmapGenerator(userState).retrieveUserRoadmap
                             | false -> RoadmapGenerator(userState).retrieveGenericRoadmap 
-                        logger.debug("RetrieveRoadmap", [userRoadmap], "Retrieved Roadmap")
+                        logger.debug("RetrieveRoadmap", [], "Retrieved Roadmap")
                         // TODO Save Roadmap if wanted
     //                    let writtenUser = userConnector.saveRoadmap userRoadmap
                         channel.Reply (Success(userRoadmap))
@@ -102,6 +101,7 @@ module RequestProcessor =
             userConnector.readUser userId
         
         member private this.tryAnswerQuestion (userState:User) (nextQuestionPayloadOptionResult:Result<NextQuestionPayload,string>): Result<NextQuestionPayload,string> =
+            logger.debug("tryAnswerQuestion()", [userState.Id], "With userId")
             match nextQuestionPayloadOptionResult with
             | Success nextQuestionPayloadOption ->
                 match nextQuestionPayloadOption.NextQuestionStore with
@@ -114,24 +114,26 @@ module RequestProcessor =
                         match writtenUserOption with
                         | Success writtenUser -> 
                             this.NextSimpleQuestion writtenUser
-                        | Failure f -> failwith f
+                        | Failure f ->
+                            logger.error("tryAnswerQuestion()", [userState, nextQuestionPayloadOptionResult, f], "Failure")
+                            failwith f
                     | _ -> 
                         // Question is Other. Return QuestionStore and User
                         Success({NextQuestionStore = Some(nextQuestionStore); UserState = Some(userState) })
                 | None -> nextQuestionPayloadOptionResult
-            | Failure f -> failwith f
+            | Failure f ->
+                logger.error("tryAnswerQuestion()", [userState, nextQuestionPayloadOptionResult, f], "Failure")
+                failwith f
             
         member this.NextSimpleQuestion (userId:UserId):Result<NextQuestionPayload , string>=
             (* Retrieve User *)
             logger.debug("NextSimpleQuestion()", [userId], "With userId")
             let userResult = userConnector.readUser userId
             
-            logger.debug("NextSimpleQuestion()", [userResult], "userResult")
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
-                
-                logger.debug("NextSimpleQuestion()", [userState], "Successful userState")
+                logger.debug("NextSimpleQuestion()", [], "Successful userState")
                 
                 let nextQuestionPayloadOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
                 this.tryAnswerQuestion userState nextQuestionPayloadOptionResult
@@ -141,18 +143,18 @@ module RequestProcessor =
                 Failure(sprintf "Failed to retrieve user with Id: %s" userId)
                 
         member this.NextSimpleQuestion (userState:User):Result<NextQuestionPayload , string>=
-            logger.debug("NextSimpleQuestion()", [userState], "With userState")
+            logger.debug("NextSimpleQuestion()", [], "With userState")
             let nextQuestionOptionResult = agent.PostAndReply (fun channel -> RetrieveNextSimpleQuestion(userState, channel))
             this.tryAnswerQuestion userState nextQuestionOptionResult
 
         member this.PostAnsweredSimpleQuestion (userId:UserId, newQuestionStore:QuestionStore):Result<User, string> =
             (* Retrieve User *)
-            logger.debug("PostAnsweredSimpleQuestion()", [userId, newQuestionStore])
+            logger.debug("PostAnsweredSimpleQuestion()", [userId])
             let userResult = userConnector.readUser userId
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
-                logger.debug("PostAnsweredSimpleQuestion()", [userId, newQuestionStore])
+                logger.debug("PostAnsweredSimpleQuestion()", [])
                 agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))
             (* Retrieve User Failure *)
             | Failure f ->
@@ -167,11 +169,10 @@ module RequestProcessor =
             logger.debug("RetrieveRoadmap()", [userId], "With userId")
             let userResult = userConnector.readUser userId
             
-            logger.debug("RetrieveRoadmap()", [userResult], "userResult")
             match userResult with
             (* Continue Only If User Exists *)
             | Success userState ->
-                logger.debug("RetrieveRoadmap()", [userState], "Successful userState")
+                logger.debug("RetrieveRoadmap()", [], "Successful userState")
                 agent.PostAndReply (fun channel -> RetrieveRoadmap(userState, onlyValidRecommendations, channel))
             (* Retrieve User Failure *)
             | Failure f ->

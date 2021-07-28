@@ -14,10 +14,10 @@ Decision
                                           AND
                                             (Singlet
                                                (MedicalCondition
-                                                  (Other "postpartum")),
+                                                  (Other "Postpartum")),
                                              Singlet
                                                (Biometric
-                                                  (Specified "POSTPARTUM",
+                                                  (Specified "Postpartum",
                                                    LowerThan,
                                                    { Value = 1M
                                                      UoM = Some "years" }))))
@@ -56,7 +56,7 @@ Decision
                                                                                         (Singlet
                                                                                            (MedicalCondition
                                                                                               (Other
-                                                                                                 "current depressive symptoms")),
+                                                                                                 "Current depressive symptoms")),
                                                                                          OR
                                                                                            (Singlet
                                                                                               (MedicalCondition

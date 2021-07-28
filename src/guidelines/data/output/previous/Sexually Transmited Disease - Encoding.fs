@@ -43,16 +43,16 @@ Advice includes: abstinence, correct and consistent condom use, and limiting the
                                         (Singlet
                                            (MedicalCondition
                                               (Other
-                                                 "partner with concurrent partners")),
+                                                 "Partner with concurrent partners")),
                                          OR
                                            (Singlet
                                               (MedicalCondition
-                                                 (Other "new sex partners")),
+                                                 (Other "New sex partners")),
                                             OR
                                               (Singlet
                                                  (MedicalCondition
                                                     (Other
-                                                       "multiple sex partners")),
+                                                       "Multiple sex partners")),
                                                OR
                                                  (Singlet
                                                     (MedicalCondition
@@ -64,27 +64,27 @@ Advice includes: abstinence, correct and consistent condom use, and limiting the
                                                     (Singlet
                                                        (MedicalCondition
                                                           (Other
-                                                             "history of sexually transmitted infections within the past year")),
+                                                             "History of sexually transmitted infections within the past year")),
                                                      OR
                                                        (AND
                                                           (Not
                                                              (Singlet
                                                                 (MedicalCondition
                                                                    (Other
-                                                                      "in mutually monogamous relationship"))),
+                                                                      "In mutually monogamous relationship"))),
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "inconsistent condom use"))),
+                                                                   "Inconsistent condom use"))),
                                                         Any
                                                           [Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "persons who seek STD testing"));
+                                                                   "Persons who seek STD testing"));
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "persons who attend STD clinics"));
+                                                                   "Persons who attend STD clinics"));
                                                            Singlet
                                                              (MedicalCondition
                                                                 (ICD
@@ -102,11 +102,11 @@ Advice includes: abstinence, correct and consistent condom use, and limiting the
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "transactional sex"));
+                                                                   "Transactional sex"));
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other
-                                                                   "entered correctional facilities"));
+                                                                   "Entered correctional facilities"));
                                                            Singlet
                                                              (MedicalCondition
                                                                 (Other

@@ -27,45 +27,56 @@ let UserFactory = UserFactory()
 //     fun next ctx ->
 //         json (generateRealisticRoadmap()) next ctx
 
+let logger = Logger.Logger("Handlers")
+
 let indexHandler =
+    logger.debug("indexHandler()")
     let greetings = sprintf "Welcome to Roadmap Generation API"
     let model     = {| Root = greetings |}
     fun (next : HttpFunc) (ctx : HttpContext) ->
         json model next ctx
 
 let isUpHandler =
+    logger.debug("isUpHandler()")
     let greetings = sprintf "Welcome to Roadmap Generation API"
     let model     = {| Status = "Healthify API is up and running!" |}
     fun (next : HttpFunc) (ctx : HttpContext) ->
         json model next ctx
 
 let handleRandomUser =
+    logger.debug("handleRandomUser()")
     fun next ctx ->
         json (User.RandomUser()) next ctx
 
 let handleGenerateUserSeed =
+    logger.debug("handleGenerateUserSeed()")
     fun next ctx ->
         json (generateUserSeed()) next ctx
         
 let handleRetrieveAllUsers =
+    logger.debug("handleRetrieveAllUsers()")
     fun next ctx ->
         json (UserFactory.RetrieveAllUsers) next ctx    
 
 let handleGuidelines =
+    logger.debug("handleGuidelines()")
     fun next ctx ->
         json (GUIDELINES) next ctx
 
 let handleUserState (guid: string) =
+    logger.debug("handleUserState()", [guid], "guid")
     let userState = UserFactory.RetrieveUserState (guid)
     fun next ctx -> json userState next ctx
 
 let handleNextQuestion (guid: string) =
+    logger.debug("handleNextQuestion()", [guid], "guid")
     let nextQuestion = UserFactory.NextSimpleQuestion (guid)
     match nextQuestion with
     | Some q -> fun next ctx -> json q next ctx
     | None -> fun next ctx -> json {| RoadmapStatus = "complete" |} next ctx
 
 let handleRoadmap (guid: string) =
+    logger.debug("handleRoadmap()", [guid], "guid")    
     let roadmap = UserFactory.RetrieveRoadmap (guid)
     match roadmap with
     | Some r -> fun next ctx -> json r next ctx
@@ -79,8 +90,8 @@ let handleNewUser : HttpHandler =
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
             // Binds a JSON payload to a User object
-            let! user = ctx.BindJsonAsync<UserSeed>()            
-            printfn "Creating user %A" user 
+            let! user = ctx.BindJsonAsync<UserSeed>()
+            logger.debug("handleNewUser()", [user], "Creating user")                
 
             UserFactory.NewUser user
             let userState = UserFactory.RetrieveUserState user.Id
@@ -94,6 +105,7 @@ let handleDeleteUser : HttpHandler =
             // Binds a JSON payload to a User object
             let! userId = ctx.BindJsonAsync<UserID>() 
             
+            logger.debug("handleDeleteUser()", [userId], "Requested to delete user with userId")    
             printfn "Requested to delete user with userId = %A" userId  
 
             UserFactory.DeleteUser userId
@@ -104,8 +116,8 @@ let handleUpdateUser : HttpHandler =
     fun (next : HttpFunc) (ctx : HttpContext) ->
         task {
             // Binds a JSON payload to a User object
-            let! user = ctx.BindJsonAsync<UserSeed>()            
-            printfn "Updating user with /n %A" user 
+            let! user = ctx.BindJsonAsync<UserSeed>()
+            logger.debug("handleUpdateUser()", [user], "Updating user with")    
 
             UserFactory.UpdateUser user
             let userState = UserFactory.RetrieveUserState user.Id

@@ -41,17 +41,17 @@ Decision
                                                                        Singlet
                                                                          (MedicalCondition
                                                                             (Other
-                                                                               "man who has sex with men"))),
+                                                                               "Man who has sex with men"))),
                                                                     OR
                                                                       (Singlet
                                                                          (MedicalCondition
                                                                             (Other
-                                                                               "household contact of person with HBV")),
+                                                                               "Household contact of person with HBV")),
                                                                        OR
                                                                          (Singlet
                                                                             (MedicalCondition
                                                                                (Other
-                                                                                  "sexual partner of person with HBV")),
+                                                                                  "Sexual partner of person with HBV")),
                                                                           OR
                                                                             (Singlet
                                                                                (MedicalCondition
@@ -155,7 +155,7 @@ Decision
                                                                                Singlet
                                                                                  (MedicalCondition
                                                                                     (Other
-                                                                                       "born in the USA"))
+                                                                                       "Born in the USA"))
                                                                  Branches =
                                                                            { Yes =
                                                                                   Decision
@@ -169,7 +169,7 @@ Decision
                                                                                                        Singlet
                                                                                                          (MedicalCondition
                                                                                                             (Other
-                                                                                                               "parents born in country with hepatitis B prevalence greater than or equal to 8%")))
+                                                                                                               "Parents born in country with hepatitis B prevalence greater than or equal to 8%")))
                                                                                       Branches =
                                                                                                 { Yes =
                                                                                                        GuidelineProposal
@@ -261,7 +261,7 @@ Decision
                                                                                                    Singlet
                                                                                                      (MedicalCondition
                                                                                                         (Other
-                                                                                                           "born in country with hepatitis B prevalence greater than or equal to 2%"))
+                                                                                                           "Born in country with hepatitis B prevalence greater than or equal to 2%"))
                                                                                      Branches =
                                                                                                { Yes =
                                                                                                       GuidelineProposal

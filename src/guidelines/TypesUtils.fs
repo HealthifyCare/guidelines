@@ -25,6 +25,7 @@ module TypesUtils =
     let METER_TO_FOOT_RATIO = Decimal(3.28084)
     
     let getAge' (d_now : DateTime) (d_input : DateTime) =
+        logger.debug("getAge()", [d_now, d_input], "d_now, d_input")
         match d_now > d_input with
         | true ->
             let months = 12 * (d_now.Year - d_input.Year) + (d_now.Month - d_input.Month)
@@ -45,9 +46,10 @@ module TypesUtils =
         
     let getAge = getAge' getDateTimeNow
     
-    let parseICD (s: string) =
+    let parseICD (string: string) =
+        logger.debug("parseICD()", [string], "string")
         try
-            match s with
+            match string with
             | t when t.Contains(LEFT_BRACKET) && t.Contains(RIGHT_BRACKET) ->
                 match t with
                 | c ->
@@ -65,55 +67,80 @@ module TypesUtils =
                         None
             | _ -> None
         with
-        | ICD10ParsingError str -> printfn "\n---> Exception! %s " str; None
+        | ICD10ParsingError str ->
+            logger.error("parseICD()", [str], "ICD10ParsingError:")
+            None
     
     let toLbs (biometricMeasure:BiometricMeasure) =
-            match biometricMeasure.UoM with
-            | Some "lbs" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "lbs"}
-            | Some "kg" ->
-                {Value = Math.Round(biometricMeasure.Value * KG_TO_POUND_RATIO, 2); UoM = Some "lbs"}
-            | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
-            | None -> failwith (sprintf "No Unit of Measurement")
+        logger.debug("toLbs()", [biometricMeasure], "biometricMeasure")
+        match biometricMeasure.UoM with
+        | Some "lbs" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "lbs"}
+        | Some "kg" ->
+            {Value = Math.Round(biometricMeasure.Value * KG_TO_POUND_RATIO, 2); UoM = Some "lbs"}
+        | Some other ->
+            logger.error("toLbs()", [other], "Invalid Unit of Measurement:")
+            failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None ->
+            logger.error("toLbs()", [], "No Unit of Measurement")
+            failwith (sprintf "No Unit of Measurement")
     
     let toKg (biometricMeasure:BiometricMeasure) =
-            match biometricMeasure.UoM with
-            | Some "kg" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "kg"}
-            | Some "lbs" ->
-                {Value = Math.Round(biometricMeasure.Value * POUND_TO_KG_RATIO, 2); UoM = Some "kg"}
-            | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
-            | None -> failwith (sprintf "No Unit of Measurement")
+        logger.debug("toKg()'", [biometricMeasure], "biometricMeasure")
+        match biometricMeasure.UoM with
+        | Some "kg" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "kg"}
+        | Some "lbs" ->
+            {Value = Math.Round(biometricMeasure.Value * POUND_TO_KG_RATIO, 2); UoM = Some "kg"}
+        | Some other ->
+            logger.error("toKg()", [other], "Invalid Unit of Measurement:")
+            failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None ->
+            logger.error("toKg()", [], "No Unit of Measurement")
+            failwith (sprintf "No Unit of Measurement")
         
     let toFeet (biometricMeasure:BiometricMeasure) =
+        logger.debug("toFeet()'", [biometricMeasure], "biometricMeasure")
         match biometricMeasure.UoM with
         | Some "ft" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "ft"}
         | Some "m" ->
             {Value = Math.Round(biometricMeasure.Value * METER_TO_FOOT_RATIO, 2); UoM = Some "ft"}
         | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_FOOT_RATIO, 2); UoM = Some "ft"}
         | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_FOOT_RATIO, 2); UoM = Some "ft"}
-        | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
-        | None -> failwith (sprintf "No Unit of Measurement")
+        | Some other ->
+            logger.error("toFeet()", [other], "Invalid Unit of Measurement:")
+            failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None ->
+            logger.error("toFeet()", [], "No Unit of Measurement")
+            failwith (sprintf "No Unit of Measurement")
         
     let toMeters (biometricMeasure:BiometricMeasure) =
+        logger.debug("toMeters()'", [biometricMeasure], "biometricMeasure")
         match biometricMeasure.UoM with
         | Some "m" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "m"}
         | Some "ft" ->
             {Value = Math.Round(biometricMeasure.Value * FOOT_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
-        | Some other -> failwith (sprintf "Invalid Unit of Measurement: %s" other)
-        | None -> failwith (sprintf "No Unit of Measurement")
+        | Some other ->
+            logger.error("toMeters()", [other], "Invalid Unit of Measurement:")
+            failwith (sprintf "Invalid Unit of Measurement: %s" other)
+        | None ->
+            logger.error("toMeters()", [], "No Unit of Measurement")
+            failwith (sprintf "No Unit of Measurement")
         
     let ageToYears (age:AgeMeasure) =
+        logger.debug("ageToYears()'", [age], "age")
         match age with
         | Years y -> Math.Round(y, 1, MidpointRounding.AwayFromZero)
         | Months m -> Math.Round(m / 12M, 1, MidpointRounding.AwayFromZero)
         | Weeks w -> Math.Round(w / 4M / 12M, 1, MidpointRounding.AwayFromZero)
         
     let ageToMonths (age:AgeMeasure) =
+        logger.debug("ageToMonths()'", [age], "age")
         match age with
         | Years y -> Math.Round(y * 12M, 1, MidpointRounding.AwayFromZero)
         | Months m -> Math.Round(m, 1, MidpointRounding.AwayFromZero)
         | Weeks w -> Math.Round (w / 4M, 1, MidpointRounding.AwayFromZero)
         
     let getFirstDigit (number:decimal) =
+        logger.debug("getFirstDigit()'", [number], "number")
         Decimal.Parse (number.ToString().Substring(0, 1)) 

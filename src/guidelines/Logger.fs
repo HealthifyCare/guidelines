@@ -22,29 +22,29 @@ module Logger =
         
         member private this.printContext =
                 Console.ForegroundColor <- ConsoleColor.Magenta
-                printfn "\n\n ------------> %s <------------ " this.loggerContext
+                printf "\n\n %s." this.loggerContext
                 Console.ResetColor()
                 
         member private this.printMethod message =
                 Console.ForegroundColor <- ConsoleColor.Yellow
-                printfn "\n --------> %s" message
+                printf "%s: " message
                 Console.ResetColor()
                 
         member private this.printMessage message =
-                Console.ForegroundColor <- ConsoleColor.DarkYellow
-                printfn "\n --------> %s" message
+                Console.ForegroundColor <- ConsoleColor.Green
+                printf "%s " message
                 Console.ResetColor()                
                 
         member private this.printParam (param:Object) =
                 Console.ForegroundColor <- this.consoleColor
                 
                 match param with
-                | :? string -> printfn "\n ----> %A" param
+                | :? string -> printfn "%A" param
                 | :? IEnumerable as seq ->
                         for sequenceElement in seq do
                                 this.printParam sequenceElement
                                 
-                | _ -> printfn "\n ----> %A" param
+                | _ -> printfn "%A" param
                 Console.ResetColor()
             
         member private this.writeContent method parameters message = 
@@ -57,10 +57,12 @@ module Logger =
                             match parameters with
                             | Some parameterList -> 
                                 parameterList |> List.iter this.printParam
+                            | None -> ()
                     | None ->
                             match parameters with
                             | Some parameterList -> 
                                 parameterList |> List.iter this.printParam
+                            | None -> ()
                 )
                 
         member this.debug(method, ?parameters, ?message) =
@@ -73,6 +75,7 @@ module Logger =
                 this.consoleColor <- ConsoleColor.Red;
                 match this.logLevel with
                 | Error | Debug -> this.writeContent method parameters message
+                | _ -> ()
                 
         member this.info(method, ?parameters, ?message) = 
                 this.consoleColor <- ConsoleColor.Green;

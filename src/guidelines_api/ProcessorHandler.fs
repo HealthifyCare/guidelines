@@ -11,8 +11,11 @@ open FSharp.Control.Tasks.V2.ContextInsensitive
 open FlowTypes
 open Json
 open Fleece.Newtonsoft
+open Logger
 
 let Processor = ProcessorPool(10)
+
+let logger = Logger.Logger("ProcessorHandler")
 
 let isUpHandler =
     let greetings = sprintf "Welcome to Roadmap Generation API"         
@@ -31,7 +34,6 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
         // TODO implement entire algorithm for questions generation if previous question answered.
         
         let! requestBody = ctx.ReadBodyFromRequestAsync()
-        printfn "Read Body Request: \n %s" requestBody
         
         if requestBody.Length > 0 then
             try
@@ -52,6 +54,7 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                                     | Some _ ->                     
                                         return! json nextQuestionResponse next ctx
                                     | None ->
+                                        logger.error("handleNextQuestion()", [guid], "Failed to Retrieve User with Next Question:")
                                         return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
                             // Send User with Roadmap Complete
                             | None ->
@@ -59,17 +62,20 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                                     | Some _ ->                     
                                         return! json nextQuestionResponse next ctx
                                     | None ->
+                                        logger.error("handleNextQuestion()", [guid], "Failed to Update User after Roadmap Completed:")
                                         return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User after Roadmap Completed: %s" guid) next ctx
                         | Failure f ->
+                            logger.error("handleNextQuestion()", [f], "Failed to retrieve nextQuestionAndUserResult")
                             return! ServerErrors.INTERNAL_ERROR (f) next ctx
                     | Failure f ->
+                        logger.error("handleNextQuestion()", [guid, f], "Failed to Update User from Question Answer:")
                         return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User from Question Answer: %s \n \n %s" guid f) next ctx
                 | Result.Error e ->
-                    printf "Error reading Payload: %A" e
+                    logger.error("handleNextQuestion()", [e], "Error reading Payload:")
                     return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to read body: %s \n" guid) next ctx                        
             with
             | :? Exception as e ->
-                printf "Error: %A" e
+                logger.error("handleNextQuestion()", [e, guid], "Failed to decode NextQuestionPayload from REST for Guid:")
                 return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to decode NextQuestionPayload from REST for Guid: %s" guid) next ctx
         else
             // Generate Next Question and Updated User
@@ -80,10 +86,10 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                 // Send Next Question and Updated User
                 | Some _ ->
                     match nextQuestionResponse.UserState with
-                        | Some _ ->
-                            printf "\n \n ------> RESPONDING WITH <------ \n \n %A" nextQuestionResponse                     
+                        | Some _ ->           
                             return! json nextQuestionResponse next ctx
                         | None ->
+                            logger.error("handleNextQuestion()", [guid], "Failed to Retrieve User with Next Question:")
                             return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User with Next Question: %s" guid) next ctx
                 // Send User with Roadmap Complete
                 | None ->
@@ -91,8 +97,10 @@ let handleNextQuestion (guid: UserId) : HttpHandler =
                         | Some _ ->                     
                             return! json nextQuestionResponse next ctx
                         | None ->
+                            logger.error("handleNextQuestion()", [guid], "Failed to Update User with Roadmap Complete:")
                             return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Update User with Roadmap Complete: %s" guid) next ctx
             | Failure f ->
+                logger.error("handleNextQuestion()", [f], "f")
                 return! ServerErrors.INTERNAL_ERROR (f) next ctx
         }
         
@@ -104,6 +112,7 @@ let handleUserRoadmap (guid: UserId) : HttpHandler =
             | Success roadmap ->
                 return! json roadmap next ctx
             | Failure f ->
+                logger.error("handleUserRoadmap()", [guid, f], "Failed to Retrieve User Roadmap for User:")
                 return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve User Roadmap for User: %s \n \n %s" guid f) next ctx
         }
         
@@ -115,5 +124,6 @@ let handleGenericRoadmap (guid: UserId) : HttpHandler =
             | Success roadmap ->
                 return! json roadmap next ctx
             | Failure f ->
+                logger.error("handleUserRoadmap()", [guid, f], "Failed to Retrieve Generic Roadmap for User:")
                 return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve Generic Roadmap for User: %s \n \n %s" guid f) next ctx
         }        

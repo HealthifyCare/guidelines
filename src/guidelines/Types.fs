@@ -7,7 +7,10 @@ module Types =
     open Fleece.Newtonsoft.Operators
     open Questions
     open System.Text.RegularExpressions
+    open Logger
 
+    let logger = Logger.Logger("Types")
+    
     type WeightStatus = 
     | UnderWeight
     | NormalWeight
@@ -28,7 +31,9 @@ module Types =
             | "Normalweight" -> NormalWeight
             | "Overweight" -> OverWeight
             | "Obese" -> Obese
-            | _ -> failwith (sprintf "Invalid WeightStatus: %s" s)
+            | _ ->
+                logger.error("WeightStatus.FromString()", [s], "Invalid WeightStatus:")
+                failwith (sprintf "Invalid WeightStatus: %s" s)
             
     type ICD = {
         Code: string
@@ -36,11 +41,11 @@ module Types =
     } with
     
         override this.ToString() =  
-            this.Code + " " + this.Description
+            this.Code + " " + (this.Description |> firstLetterUp)
             
         static member FromString (s: string) =
             let tokens = (s |> trim).Split(" ")
-            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> trim}
+            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> firstLetterUp |> trim }
             
         static member JsonObjCodec =
             fun cd desc -> {
@@ -48,7 +53,7 @@ module Types =
                 Description = desc                
             }
             <!> jreq "Code" (Some << fun x -> x.Code)
-            <*> jreq "Description" (Some << fun x -> x.Description)
+            <*> jreq "Description" (Some << fun x -> x.Description |> firstLetterUp)
 
     type RecommendationCategory =
         | Screening
@@ -78,7 +83,9 @@ module Types =
             | "Genetic" -> Genetic
             | "Intervention" -> Intervention
             | "NoCategory" -> NoCategory
-            | _ -> failwith (sprintf "Invalid RecommendationCategory: %s" s)
+            | _ ->
+                logger.error("RecommendationCategory.FromString()", [s], "Invalid RecommendationCategory:")
+                failwith (sprintf "Invalid RecommendationCategory: %s" s)
             
     type RecommendationImportance =
         | LifeSaving
@@ -99,7 +106,9 @@ module Types =
             | "PersonalChoice" -> PersonalChoice
             | "WellBeing" -> WellBeing
             | "" -> NoImportance
-            | _ -> failwith (sprintf "Invalid RecommendationImportance: %s" s)            
+            | _ ->
+                logger.error("RecommendationImportance.FromString()", [s], "Invalid RecommendationImportance:")
+                failwith (sprintf "Invalid RecommendationImportance: %s" s)            
             
     type Grade =
         | GradeA
@@ -126,7 +135,9 @@ module Types =
             | "Grade D" -> GradeD
             | "Grade I" -> GradeI
             | "No Grade" -> NoGrade
-            | _ -> failwith (sprintf "Invalid Grade: %s" s)
+            | _ ->
+                logger.error("Grade.FromString()", [s], "Invalid Grade:")
+                failwith (sprintf "Invalid Grade: %s" s)
             
         static member ToJson grade =
             JString (grade.ToString())
@@ -134,7 +145,9 @@ module Types =
         static member OfJson grade =
             match grade with
             | JString s -> Ok (Grade.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in Grade: %A" grade))            
+            | _ ->
+                logger.error("Grade.OfJson()", [grade], "Jstring expected in Grade:")
+                Error (Uncategorized (sprintf "Jstring expected in Grade: %A" grade))            
     
     type Periodicity =
         | Nothing
@@ -159,9 +172,13 @@ module Types =
                 Repeated (s.Replace("Repeated -", "").Trim())
             | _ when s.StartsWith("Every") && s.EndsWith("Years") ->
                 match Int32.TryParse(s.Replace("Every", "").Replace("Years", "")) with
-                | false, _ -> failwith (sprintf "Invalid Periodicity[Years]: %s" s)
+                | false, _ ->
+                    logger.error("Periodicity.FromString()", [s], "Invalid Periodicity[Years]:")
+                    failwith (sprintf "Invalid Periodicity[Years]: %s" s)
                 | true, period -> EveryXYears period 
-            | _ -> failwith (sprintf "Invalid Periodicity: %s" s) 
+            | _ -> 
+                logger.error("Periodicity.FromString()", [s], "Invalid Periodicity:")
+                failwith (sprintf "Invalid Periodicity: %s" s) 
             
     type SimpleRecommendation = {
         ID: string
@@ -227,7 +244,9 @@ module Types =
             match s with
             | "AND" -> AND
             | "OR" -> OR
-            | _ -> failwith (sprintf "Invalid RecommendationRelation: %s" s)
+            | _ ->
+                logger.error("RecommendationRelation.FromString()", [s], "Invalid RecommendationRelation:")
+                failwith (sprintf "Invalid RecommendationRelation: %s" s)
             
         static member ToJson t =
             JString (t.ToString())
@@ -235,7 +254,9 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (RecommendationRelation.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("RecommendationRelation.OfJson()", [j], "Jstring expected in RecommendationRelation:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
             
     type NestedRecommendationRelation = {
         ParentId: string
@@ -392,7 +413,9 @@ module Types =
             | ">=" -> GreaterThanOrEqual
             | "<=" -> LowerThanOrEqual
             | "=" -> EqualTo
-            | _ -> failwith (sprintf "Invalid Comparator: %s" s) 
+            | _ ->
+                logger.error("Comparator.FromString()", [s], "Invalid Comparator:")
+                failwith (sprintf "Invalid Comparator: %s" s) 
             
         static member ToJson t =
             JString (t.ToString())
@@ -400,31 +423,89 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (Comparator.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("Comparator.OfJson()", [j], "Jstring expected in Comparator:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
 
+    [<CustomEquality; CustomComparison>]
     type MedicalCondition =
         | ICD of ICD
         | Other of string
     with
+    
         override this.ToString() =
             match this with
             | ICD icd -> "ICD " + icd.ToString()
-            | Other s -> "Other " + s
+            | Other s -> "Other " + (s |> firstLetterUp)
         
         static member FromString (s: string) =
             let ts = s |> trim
             match ts with
             | _ when ts.StartsWith("ICD") ->
-                MedicalCondition.ICD(ICD.FromString (ts.Replace("ICD ", "")))
+                MedicalCondition.ICD (ICD.FromString (ts.Replace("ICD ", "").Trim() |> firstLetterUp))
             | _ when ts.StartsWith("Other") ->
                 let otherRegex = Regex(Regex.Escape("Other "));
-                MedicalCondition.Other (otherRegex.Replace(ts, "", 1))
-            | _ -> failwith (sprintf "Invalid MedicalCondition: %s" ts)
+                MedicalCondition.Other (otherRegex.Replace(ts, "", 1).Trim() |> firstLetterUp)
+            | _ ->
+                logger.error("MedicalCondition.FromString()", [s], "Invalid MedicalCondition:")
+                failwith (sprintf "Invalid MedicalCondition: %s" ts)
             
         static member JsonObjCodec =
             ICD <!> jreq "ICD" (function ICD v -> Some v | _ -> None)            
-            <|> (Other <!> jreq "Other" (function Other v -> Some v | _ -> None))
+            <|> (Other <!> jreq "Other" (function Other v -> Some (firstLetterUp v) | _ -> None))
+            
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? MedicalCondition as nextMedicalCondition ->
+                match nextMedicalCondition with
+                | ICD nextICD ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower() = nextICD.ToString().ToLower()
+                    | Other _ -> false
+                | Other nextOther ->
+                    match this with
+                    | ICD _ -> false
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower() = nextOther.ToString().ToLower()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? MedicalCondition as nextMedicalCondition ->
+                match nextMedicalCondition with
+                | ICD nextICD ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower().CompareTo (nextICD.ToString().ToLower())
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower().CompareTo (nextICD.ToString().ToLower())
+                | Other nextOther ->
+                    match this with
+                    | ICD thisICD ->
+                        thisICD.ToString().ToLower().CompareTo (nextOther.ToString().ToLower())
+                    | Other thisOther ->
+                        thisOther.ToString().ToLower().CompareTo (nextOther.ToString().ToLower())
+            | _ -> -1            
+            
+        interface IEquatable<MedicalCondition> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<MedicalCondition> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next
  
+    [<CustomEquality; CustomComparison>]
     type ScoreType =
         | BMI
         | OST
@@ -460,8 +541,63 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (ScoreType.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("ScoreType.OfJson()", [j], "Jstring expected in ScoreType:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+                
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+                
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? ScoreType as nextScoreType ->
+                match nextScoreType with
+                | Other nextOther ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToLower() = nextOther.ToLower()
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX -> false
+                | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                    match this with
+                    | Other _ -> false
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                        this.ToString() = next.ToString()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? ScoreType as nextScoreType ->
+                match nextScoreType with
+                | Other nextOther ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToString().CompareTo (nextOther.ToString())
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX -> 
+                        this.ToString().CompareTo (nextOther.ToString())
+                | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                    match this with
+                    | Other thisOther ->
+                        thisOther.ToString().CompareTo (next.ToString())
+                    | BMI | OST | ORAI | OSIRIS | SCORE | FRAX ->
+                        this.ToString().CompareTo (next.ToString())
+            | _ -> -1
+        
+        interface IEquatable<ScoreType> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<ScoreType> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next                       
 
+    [<CustomEquality; CustomComparison>]
     type BiometricType =
         | SBP
         | DBP
@@ -472,15 +608,15 @@ module Types =
             match this with
             | SBP -> "SBP"
             | DBP -> "DBP"
-            | Glycemia -> "GLYCEMIA"
-            | Specified s -> s.ToUpper()
+            | Glycemia -> "Glycemia"
+            | Specified s -> s |> firstLetterUp
             
         static member FromString (s:String) =
             match s.Trim().ToUpper() with
             | "SBP" | "SYSTOLIC BLOOD PRESSURE" -> SBP
             | "DBP" | "DIASTOLIC BLOOD PRESSURE" -> DBP
             | "GLYCEMIA" -> Glycemia
-            | _ -> Specified s
+            | _ -> Specified (s |> firstLetterUp)
                     
         static member ToJson t =
             JString (t.ToString())
@@ -488,7 +624,60 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (BiometricType.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("BiometricType.OfJson()", [j], "Jstring expected in BiometricType:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+                
+        override this.GetHashCode() = this.ToString().GetHashCode()
+        
+        member private this.InternalEqual (next: Object) = 
+            match next with
+            | :? BiometricType as nextBiometricType ->
+                match nextBiometricType with
+                | Specified nextSpecified ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToLower() = nextSpecified.ToLower()
+                    | SBP | DBP | Glycemia -> false
+                | SBP | DBP | Glycemia ->
+                    match this with
+                    | Specified _ -> false
+                    | SBP | DBP | Glycemia ->
+                        this.ToString() = next.ToString()
+            | _ -> false
+            
+        member private this.InternalCompareTo (next: Object) = 
+            match next with
+            | :? BiometricType as nextBiometricType ->
+                match nextBiometricType with
+                | Specified nextSpecified ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToString().CompareTo (nextSpecified.ToString())
+                    | SBP | DBP | Glycemia -> 
+                        this.ToString().CompareTo (nextSpecified.ToString())
+                | SBP | DBP | Glycemia ->
+                    match this with
+                    | Specified thisSpecified ->
+                        thisSpecified.ToString().CompareTo (next.ToString())
+                    | SBP | DBP | Glycemia ->
+                        this.ToString().CompareTo (next.ToString())
+            | _ -> -1
+        
+        interface IEquatable<BiometricType> with
+            member this.Equals next =
+                this.InternalEqual next
+        
+        override this.Equals next =
+            this.InternalEqual next
+            
+        interface IComparable<BiometricType> with
+            member this.CompareTo next =
+                this.InternalCompareTo next
+            
+        interface IComparable with
+            member this.CompareTo next =
+                this.InternalCompareTo next        
 
     type ScoreMeasure = decimal
     
@@ -508,7 +697,9 @@ module Types =
             match tokens.Length with
             | 2 -> {Value = Decimal.Parse(tokens.[0]); UoM = Some tokens.[1]}
             | 1 -> {Value = Decimal.Parse(tokens.[0]); UoM = None}
-            | _ -> failwith (sprintf "Invalid BiometricMeasure: %s" s)
+            | _ ->
+                logger.error("BiometricMeasure.FromString()", [s], "Invalid BiometricMeasure:")
+                failwith (sprintf "Invalid BiometricMeasure: %s" s)
             
         static member JsonObjCodec =
             fun va uom -> {
@@ -534,7 +725,9 @@ module Types =
             | _ when s.EndsWith("Years") -> Years (Decimal.Parse(s.Replace("Years", "")))
             | _ when s.EndsWith("Months") -> Months (Decimal.Parse(s.Replace("Months", "")))
             | _ when s.EndsWith("Weeks") -> Weeks (Decimal.Parse(s.Replace("Weeks", "")))
-            | _ -> failwith (sprintf "Invalid AgeMeasure: %s" s)
+            | _ ->
+                logger.error("AgeMeasure.FromString()", [s], "Invalid AgeMeasure:")
+                failwith (sprintf "Invalid AgeMeasure: %s" s)
         
         static member ToJson t =
             JString (t.ToString())
@@ -542,7 +735,9 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (AgeMeasure.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("AgeMeasure.OfJson()", [j], "Jstring expected in AgeMeasure:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type SexMeasure =
         | Female
@@ -567,7 +762,9 @@ module Types =
         static member OfJson j =
             match j with
             | JString s -> Ok (SexMeasure.FromString s)
-            | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+            | _ ->
+                logger.error("SexMeasure.OfJson()", [j], "Jstring expected in SexMeasure:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type BiometricRules =
         | Age of Comparator * AgeMeasure
@@ -577,7 +774,7 @@ module Types =
         | MedicalCondition of MedicalCondition
         | Score of ScoreType * Comparator * ScoreMeasure
     with
-   
+
         override this.ToString() =
             match this with
             | Age (comparator, ageMeasure) -> "Age " + comparator.ToString() + " " + ageMeasure.ToString()
@@ -586,6 +783,9 @@ module Types =
             | Sex (sexMeasure) -> "Sex " + sexMeasure.ToString()
             | MedicalCondition (medicalCondition) -> "MedicalCondition " + medicalCondition.ToString()
             | Score (scoreType, comparator, scoreMeasure) -> "Score " + scoreType.ToString() + " " + comparator.ToString() + " " + scoreMeasure.ToString()
+            
+        member this.ToComparingString() =
+            this.ToString().Trim().ToLower()
             
         static member private comparatorInitialPossibleChar = ['<'; '>'; '='] |> List.toArray
         
@@ -618,7 +818,9 @@ module Types =
             | _ when s.StartsWith("Score ") ->
                 let scoreType, scoreComparator, scoreMeasure = BiometricRules.extractComponents s "Score "
                 Score(ScoreType.FromString scoreType, Comparator.FromString scoreComparator, Decimal.Parse scoreMeasure)
-            | _ -> failwith (sprintf "Invalid BiometricRules: %s" s)
+            | _ ->
+                logger.error("BiometricRules.FromString()", [s], "Invalid BiometricRules:")
+                failwith (sprintf "Invalid BiometricRules: %s" s)
             
         static member JsonObjCodec =
             [Age <!> jreq "Age" (function Age (comp, ageMeasure) -> Some (comp, ageMeasure) | _ -> None)
@@ -644,7 +846,9 @@ module Types =
                 match toTitleCase s with
                 | "Complete" -> Complete
                 | "Incomplete" -> Incomplete
-                | _ -> failwith (sprintf "Invalid RoadmapStatus: %s" s)
+                | _ ->
+                    logger.error("RoadmapStatus.FromString()", [s], "Invalid RoadmapStatus:")
+                    failwith (sprintf "Invalid RoadmapStatus: %s" s)
                 
             static member ToJson t =
                 JString (t.ToString())
@@ -652,7 +856,9 @@ module Types =
             static member OfJson j =
                 match j with
                 | JString s -> Ok (RoadmapStatus.FromString s)
-                | _ -> Error (Uncategorized (sprintf "Jstring expected in: %A" j))
+                | _ ->
+                    logger.error("RoadmapStatus.OfJson()", [j], "Jstring expected in RoadmapStatus:")
+                    Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type QuestionStore = {
         QuestionId: string
@@ -785,7 +991,9 @@ module Types =
             | "Or" -> Or                 
             | "Nested" -> Nested
             | "Sequential" -> Sequential       
-            | _ -> failwith (sprintf "Invalid RecommendationType: %s" s)
+            | _ ->
+                logger.error("RecommendationType.FromString()", [s], "Invalid RecommendationType:")
+                failwith (sprintf "Invalid RecommendationType: %s" s)
         
     type GuidelineUserRecommendation =
         | SimpleUserRecommendation of SimpleUserRecommendation

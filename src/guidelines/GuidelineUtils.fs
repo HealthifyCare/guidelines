@@ -1,5 +1,7 @@
 namespace Guidelines
 
+open Logger
+
 module GuidelineUtils =
     
     open System
@@ -8,7 +10,11 @@ module GuidelineUtils =
     open Deedle
     open TypesUtils
     
+    let logger = Logger.Logger("GuidelineUtils")
+    
     let calculateBMI (weight:BiometricMeasure) (height:BiometricMeasure) =
+        logger.debug("calculateBMI()")
+        
         let weight = toKg weight
         let height = toMeters height
         
@@ -23,7 +29,8 @@ module GuidelineUtils =
        https://www.uspreventiveservicestaskforce.org/uspstf/document/RecommendationStatementFinal/obesity-in-children-and-adolescents-screening
        https://www.cdc.gov/growthcharts/html_charts/bmiagerev.htm
     *)
-    let assessWeightStatus (userBMI:Decimal) (age:AgeMeasure) (sex:SexMeasure) =   
+    let assessWeightStatus (userBMI:Decimal) (age:AgeMeasure) (sex:SexMeasure) =
+        logger.debug("assessWeightStatus()")
         
         let ageInMonths = ageToMonths age
         
@@ -35,7 +42,9 @@ module GuidelineUtils =
                     DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Male.csv"
                 | Female ->
                     DATA_DIR + "US Weight Status - BMI Percentiles (2 to 20 years) - Female.csv"
-                | _ -> failwith "User Sex does not match."
+                | _ ->
+                    logger.error("ageToMonths", [], "User Sex does not match.")
+                    failwith "User Sex does not match."
                     
             let childrenPercentiles = Frame.ReadCsv(dataPath).IndexRows<decimal>("Age (in months)")
             let matchingRow = childrenPercentiles |> Frame.lookupRow ageInMonths Lookup.ExactOrSmaller
@@ -71,6 +80,7 @@ module GuidelineUtils =
                                                    (hasRheumatoidArthritis:bool) //M06.9: Rheumatoid arthritis, unspecified
                                                    (neverReceivedEstrogen:bool) //Z79.890 Ever estrogen use
                                                    (numberOfNonTraumaticFracturesAfter45:int) = //Biometric Specified "Nontraumatic rib/wrist/hip fractures"
+        logger.debug("simpleCalculatedOsteoporosisRiskEstimation()")
             
         let notBlackScore = if isNotBlack then 5 else 0
         let rheumatoidArthritisScore = if hasRheumatoidArthritis then 4 else 0
@@ -132,6 +142,7 @@ module GuidelineUtils =
                                 (weight:BiometricMeasure)
                                 (currentEstrogenUse:bool)
                                 (priorLowImpactFracture:bool)= //Other "prior low-impact fracture"
+        logger.debug("osteoporosisIndexOfRisk()")
         
         let ageInYears = ageToYears age
         let weightInKg = toKg weight
@@ -156,7 +167,8 @@ module GuidelineUtils =
     Threshold: totalScore < 2
     *)
     let osteoporosisSelfAssessmentTool (age:AgeMeasure)
-                                (weight:BiometricMeasure) =         
+                                (weight:BiometricMeasure) =
+        logger.debug("osteoporosisSelfAssessmentTool()")
         
         let ageInYears = ageToYears age
         let weightInKg = toKg weight

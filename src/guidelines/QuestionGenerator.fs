@@ -14,6 +14,7 @@ module QuestionGenerator =
     let logger = Logger.Logger("QuestionGenerator")
             
     let rec getNextQuestionTopicOrAnswer (user: User) (logicalRules: LogicalRules) =
+        logger.debug("getNextQuestionTopicOrAnswer()", [user.Id], "userId, logicalRules")
         match logicalRules with
         | Singlet biometricRule ->
             match compareBiometricRule user biometricRule with
@@ -81,26 +82,26 @@ module QuestionGenerator =
                 | false -> { NextQuestionTopic = Some biometricRules; NextQuestionAnswer = None }
          
     let rec getNextQuestionStore (guidelineId: int) (user: User) (selectionRules: SelectionRules) =
-        logger.debug("getNextQuestionStore()", [user, guidelineId], "user, guidelineId")
+        logger.debug("getNextQuestionStore()", [user.Id, guidelineId], "userId, guidelineId")
         match selectionRules with
         // TODO: Shouldn't we use Delay in the Processing ?.
         | Decision decision ->
-            logger.debug("getNextQuestionStore()", [guidelineId, decision], "Matched Decision in Current Guideline")
+            logger.debug("getNextQuestionStore()", [guidelineId], "Matched Decision in Current Guideline")
             let nextQuestionTopicOrAnswerOption = getNextQuestionTopicOrAnswer user decision.LogicalRules
             match nextQuestionTopicOrAnswerOption with
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && topicOrAnswer.NextQuestionAnswer.Value ->
-                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Going Branch Yes")
+                logger.debug("getNextQuestionStore()", [guidelineId], "Going Branch Yes")
                 getNextQuestionStore guidelineId user decision.Branches.Yes 
             | topicOrAnswer when topicOrAnswer.NextQuestionAnswer.IsSome && not topicOrAnswer.NextQuestionAnswer.Value ->
-                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Going Branch No")
+                logger.debug("getNextQuestionStore()", [guidelineId], "Going Branch No")
                 getNextQuestionStore guidelineId user decision.Branches.No 
             | topicOrAnswer ->
                 
-                logger.debug("getNextQuestionStore()", [guidelineId, topicOrAnswer], "Generating Question")
+                logger.debug("getNextQuestionStore()", [guidelineId], "Generating Question")
                 match topicOrAnswer.NextQuestionTopic.Value with
                 | [biometricRule] ->
                     
-                    logger.debug("getNextQuestionStore()", [guidelineId, biometricRule], "Matched Single Biometric Rule")
+                    logger.debug("getNextQuestionStore()", [guidelineId], "Matched Single Biometric Rule")
                     // TODO: Where do we generate these?
                     let qid = generateRandomID() |> string
                     Some 
@@ -111,7 +112,7 @@ module QuestionGenerator =
                             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
                         }
                 | biometricRules ->
-                    logger.debug("getNextQuestionStore()", [guidelineId, biometricRules], "Matched List of Biometric Rules")
+                    logger.debug("getNextQuestionStore()", [guidelineId], "Matched List of Biometric Rules")
                     // TODO: Where do we generate these?
                     let qid = generateRandomID() |> string
                     Some 
@@ -128,11 +129,11 @@ module QuestionGenerator =
             logger.debug("getNextQuestionStore()", [], "Finished Current Guideline with Delay")
             None
         | GuidelineProposal guidelineRecommendation  ->
-            logger.debug("getNextQuestionStore()", [guidelineId, guidelineRecommendation], "Finished Current Guideline with GuidelineProposal")
+            logger.debug("getNextQuestionStore()", [guidelineId], "Finished Current Guideline with GuidelineProposal")
             None               
 
     let rec getNextQuestionStoreContext (user: User) (guidelineId: int) =
-        logger.debug("getNextQuestionStoreContext()", [user, guidelineId])
+        logger.debug("getNextQuestionStoreContext()", [guidelineId], "guidelineId")
         match guidelineId with
         // All Guidelines Were Processed
         | _ when guidelineId >= GUIDELINES_DATA.Length ->
@@ -148,5 +149,5 @@ module QuestionGenerator =
                 getNextQuestionStoreContext user (guidelineId + 1)
             // New Question Generated
             | Some nextQuestionStore ->
-                logger.debug("getNextQuestionStoreContext()", [nextQuestionStore], "New Question Generated")
+                logger.debug("getNextQuestionStoreContext()", [], "New Question Generated")
                 Some { NextQuestionStore = nextQuestionStore; CurrentGuidelineId = guidelineId }   

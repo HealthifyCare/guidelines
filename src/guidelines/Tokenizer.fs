@@ -1,48 +1,58 @@
 namespace Guidelines
 module Tokenizer =
     open System
+    open Logger
 
     type Token =
         | SimpleToken of string
         | ComposedToken of Token list
         | Empty
+        
+    let logger = Logger.Logger("Tokenizer")
 
-    let rec extractMatching (x: string) (left: char) (right: char) =    
+    let rec extractMatching (string: string) (left: char) (right: char) =
+        logger.debug("extractMatching", [string, left, right], "string, left, right")
         let rec hfun cpos matches =
-            if cpos = x.Length then failwith ("EOS - matching failed: " + x)
-            match x.[cpos] with
+            if cpos = string.Length then
+                logger.error("extractMatching", [string], "EOS - matching failed:")
+                failwith ("EOS - matching failed: " + string)
+            match string.[cpos] with
             | c when c = left -> hfun (cpos + 1) (matches + 1)
             | c when c = right && matches = 1 -> cpos
             | c when c = right -> hfun (cpos + 1) (matches - 1)
             | _ -> hfun (cpos + 1) matches
         let endIndex = hfun 0 0
-        {|Token = x.[..endIndex] |> trim; Rest = x.[endIndex + 1..] |> trim|}
+        {|Token = string.[..endIndex] |> trim; Rest = string.[endIndex + 1..] |> trim|}
 
-    let extract (s: string)(endStr: string) =
-        let endIndex = s.IndexOf(endStr)
-        let token = s.[..endIndex]
-        let rest = s.[endIndex + 1 ..]
+    let extract (string: string)(endStr: string) =
+        logger.debug("extract", [string, endStr], "string, endStr")
+        let endIndex = string.IndexOf(endStr)
+        let token = string.[..endIndex]
+        let rest = string.[endIndex + 1 ..]
         {|Token = token |> trim; Rest = rest |> trim|}
         
-    let extractSegment (s: string) (startStr: string) (endStr: string) =
-        let endIndex = s.IndexOf(endStr)
-        let startIndex = s.IndexOf(startStr)
-        s.[startIndex..endIndex].Trim()
+    let extractSegment (string: string) (startStr: string) (endStr: string) =
+        logger.debug("extractSegment", [string, startStr, endStr], "string, startStr, endStr")
+        let endIndex = string.IndexOf(endStr)
+        let startIndex = string.IndexOf(startStr)
+        string.[startIndex..endIndex].Trim()
         
-    let extractToNextToken (s: String) =
+    let extractToNextToken (string: String) =
+        logger.debug("extractToNextToken", [string], "string")
         let validPredefined = ["NOT"; " AND "; " OR "; "~"]
         let nextTokensIndex = 
             validPredefined
-            |> List.map s.IndexOf
+            |> List.map string.IndexOf
             |> List.filter (fun i -> i > 0)        
         match nextTokensIndex with
-        | [] -> {|Token = s; Rest = "" |}
+        | [] -> {|Token = string; Rest = "" |}
         | xs ->
             let i = xs |> List.min
-            {| Token = s.[..i-1] |> trim; Rest = s.[i..] |> trim |}
+            {| Token = string.[..i-1] |> trim; Rest = string.[i..] |> trim |}
 
-    let rec tokenize (s: string) =
-        match s |> trim with
+    let rec tokenize (string: string) =
+        logger.debug("tokenize", [string], "string")
+        match string |> trim with
         | "" -> [Empty]
         | x when x.StartsWith("NOT") -> (SimpleToken "NOT")::(tokenize x.[3..])
         | x when x.StartsWith("[") ->

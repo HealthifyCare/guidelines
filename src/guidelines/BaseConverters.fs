@@ -5,6 +5,7 @@ open System.Collections.Generic
 open FSharpPlus
 open FSharpPlus.Data
 open Guidelines.Types
+open Logger
 
 (* TO Converters: Convert from Types TO Firestore
 FROM Converters: Convert FROM Firestore to Types *)
@@ -25,7 +26,10 @@ module BaseConverters =
         abstract member FromFirestore: Dictionary<string, Object> -> 'T
         
     type BaseToConverter() =
+        let logger = Logger.Logger("BaseToConverter()")
+        
         member this.convertToBiometricMeasure (biometricMeasure:BiometricMeasure) =
+            logger.debug("convertToBiometricMeasure()")
             let extractedBiometric = Dictionary<string, Object>()
             
             match biometricMeasure.UoM with
@@ -41,6 +45,7 @@ module BaseConverters =
             timestamp.ToProto()
             
         member this.convertToBiometrics (biometrics: BiometricStore list) =
+            logger.debug("convertToBiometrics()")
             let convertToBiometric (biometric: BiometricStore) =
                 let extractedBiometric = Dictionary<string, Object>( )
                 extractedBiometric.Add(K_BiometricMeasure, this.convertToBiometricMeasure biometric.BiometricMeasure)
@@ -52,7 +57,10 @@ module BaseConverters =
             biometrics |> List.map convertToBiometric
             
     type BaseFromConverter() =
+        
+        let logger = Logger.Logger("BaseFromConverter()")
         member this.convertFromNumber (rawValue:Object) =
+            logger.debug("convertFromNumber()")
             try
                 match rawValue with
                 | :? Double ->
@@ -63,10 +71,11 @@ module BaseConverters =
                     Decimal.MaxValue
             with
             | :? InvalidCastException as ex ->
-                printfn "Exception! %s " (ex.Message);
-                Decimal (-infinity)
+                logger.error("convertFromNumber", [rawValue, ex], "rawValue, exception")
+                failwith("Error in convertFromNumber in BaseFromConverter")
                 
         member  this.convertFromBiometricMeasure (dict: Dictionary<string,Object>) =
+            logger.debug("convertFromBiometricMeasure()")
             let value = this.convertFromNumber dict.[K_Value] 
             let uoM = 
                 match dict.[K_UoM] with
@@ -76,6 +85,7 @@ module BaseConverters =
             {Value = value; UoM = uoM}
             
         member  this.convertFromTimestamp (rawDate:Object) =
+            logger.debug("convertFromTimestamp()")
             try   
                 match rawDate with
                     | :? Int64 ->
@@ -87,15 +97,15 @@ module BaseConverters =
                     | :? String  ->
                         (DateTimeOffset (DateTime.Parse(rawDate :?> string, System.Globalization.CultureInfo.InvariantCulture))).ToUnixTimeSeconds()
                     | _ ->
-                        printf "convertFromTimestamp() - Error converting %A to timestamp." rawDate
-                        DateTimeOffset.MinValue.ToUnixTimeSeconds()
+                        logger.error("convertFromTimestamp", [rawDate], "rawDate")
+                        failwith("Error in convertFromTimestamp in BaseFromConverter")
              with 
              | :? FormatException as ex ->
-                printfn "Format Exception for convertFromTimestamp: %s " (ex.Message)
-                DateTimeOffset.MinValue.ToUnixTimeSeconds()
+                logger.error("convertFromTimestamp", [ex], "exception")
+                failwith("Error in convertFromTimestamp in BaseFromConverter")
             
         member  this.convertFromBiometrics (biometrics: Object list) =
-            
+            logger.debug("convertFromBiometrics()")
             let extractBiometric (biometricObject : Object) =
                 
                 let biometricDict = biometricObject :?> Dictionary<string, Object>

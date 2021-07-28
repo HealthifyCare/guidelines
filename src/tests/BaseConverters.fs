@@ -91,7 +91,7 @@ type BaseToConverterTests(output: ITestOutputHelper) =
         
         let thirdExpectedBiometric = Dictionary<string, Object>( )
         thirdExpectedBiometric.Add(K_BiometricMeasure, baseToConverter.convertToBiometricMeasure inputBiometrics.[2].BiometricMeasure)
-        thirdExpectedBiometric.Add(K_BiometricType, "GLYCEMIA")
+        thirdExpectedBiometric.Add(K_BiometricType, "Glycemia")
         thirdExpectedBiometric.Add(K_LastMod, baseToConverter.convertToTimestamp inputBiometrics.[2].LastMod)
         
         let fourthExpectedBiometric = Dictionary<string, Object>( )
@@ -204,24 +204,18 @@ type BaseFromConverterTests(output: ITestOutputHelper) =
         let googleTimestampInput = (Google.Cloud.Firestore.Timestamp.FromDateTimeOffset timestamp) :> Object
         let googleProtobufTimestampInput = (Google.Protobuf.WellKnownTypes.Timestamp.FromDateTimeOffset timestamp) :> Object
         let stringInput = "04/22/1990" :> Object
-        let errorInput = None :> Object
 
         let expectedTimestamp = timestamp.ToUnixTimeSeconds()
-        let expectedErrorTimestamp = DateTimeOffset.MinValue.ToUnixTimeSeconds()
         
         let actualTimestamp = baseFromConverter.convertFromTimestamp timestampInput
         let actualGoogleTimestamp = baseFromConverter.convertFromTimestamp googleTimestampInput
         let actualGoogleProtobufTimestamp = baseFromConverter.convertFromTimestamp googleProtobufTimestampInput
         let actualStringTimestamp = baseFromConverter.convertFromTimestamp stringInput
-        let actualErrorTimestamp = baseFromConverter.convertFromTimestamp errorInput
         
-        
-
         Assert.Equal(expectedTimestamp, actualTimestamp)
         Assert.Equal(expectedTimestamp, actualGoogleTimestamp)
         Assert.Equal(expectedTimestamp, actualGoogleProtobufTimestamp)
         Assert.Equal(expectedTimestamp, actualStringTimestamp)
-        Assert.Equal(expectedErrorTimestamp, actualErrorTimestamp)
        
     [<Fact>]
     let ``Testing - BaseFromConverter.convertFromBiometrics`` () =

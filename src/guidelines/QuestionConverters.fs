@@ -33,8 +33,11 @@ module QuestionConverters =
     type SimpleQuestionToConverter() =
         inherit BaseToConverter()
         
+        let logger = Logger.Logger("SimpleQuestionToConverter")
+        
         // TODO: Move the converters and keyNames in the Types as members?
-        member this.convertToValidation (validation: Interval list) =                    
+        member this.convertToValidation (validation: Interval list) =
+            logger.debug("convertToValidation()")
             let extractInterval (interval : Interval) =
                 let extractedInterval = Dictionary<string, Object>( )
                 extractedInterval.Add(K_UoM, interval.UoM)
@@ -46,6 +49,7 @@ module QuestionConverters =
             List.map extractInterval validation
             
         member this.addConvertedAnswerContent (dict: Dictionary<string, Object>) (answerContent: AnswerContent) =
+            logger.debug("addConvertedAnswerContent()")
             let contentKey = K_Content
             match answerContent with
             | NA (s) -> dict.Add(contentKey, s)
@@ -56,7 +60,7 @@ module QuestionConverters =
             | MultipleSelect (list) -> dict.Add(contentKey, list) 
             
         member this.convertToAnswerRecipient (simpleQuestion: SimpleQuestion) =
-            
+            logger.debug("convertToAnswerRecipient()")
             let answer = simpleQuestion.AnswerRecipient
             
             let convertedAnswer = Dictionary<string, Object>( )
@@ -75,7 +79,7 @@ module QuestionConverters =
             convertedAnswer
             
         member this.convertToQuestionContent (questionContent: QuestionContent) =
-            
+            logger.debug("convertToQuestionContent()")
             let convertedQuestionContent = Dictionary<string, Object>( )
             convertedQuestionContent.Add(K_Content, questionContent.Content)
             convertedQuestionContent.Add(K_Explanation, questionContent.Explanation)
@@ -85,8 +89,10 @@ module QuestionConverters =
     type SimpleQuestionFromConverter() =
         inherit BaseFromConverter()
         
+        let logger = Logger.Logger("SimpleQuestionFromConverter")
+        
         member this.convertFromValidation (validations: Object list) =                    
-            
+            logger.debug("convertFromValidation()")
             let extractInterval (intervalObject : Object) =
                 
                 let interval = intervalObject :?> Dictionary<string, Object>
@@ -101,17 +107,15 @@ module QuestionConverters =
             validations |> List.map extractInterval
             
         member this.convertFromAnswerContent (content: Object) =
-            
+            logger.debug("convertFromAnswerContent()")
             match content with
             | :? bool ->
                 let value = content :?> bool;
                 Bool value 
             | :? float ->
-                printf "Float"
                 let value = content :?> float;
                 Float value 
             | :? int64 ->
-                printf "int64"
                 let value = int32(content :?> int64);
                 Count value
             | :? string ->
@@ -121,15 +125,17 @@ module QuestionConverters =
                 let values = content :?> List<Object> |> List.ofSeq |> List.map (fun c -> c |> string)
                 MultipleSelect values
             | _ ->
-                printf "Error converting %A to AnswerContent" content
+                logger.error("convertFromAnswerContent", [content], (sprintf "Error converting %A to AnswerContent" content))
                 NA ""
                 
-        member this.convertFromAnswerUoM(uomRaw: Object) =   
+        member this.convertFromAnswerUoM(uomRaw: Object) =
+            logger.debug("convertFromAnswerUoM()")
             match uomRaw with
             | null -> None
             | _ -> Some (uomRaw :?> string)
             
         member this.convertFromQuestionContent (dict:Dictionary<string, Object>) =
+            logger.debug("convertFromQuestionContent()")
             let content = dict.[K_Content] :?> string
             let explanation = dict.[K_Explanation] :?> string
             
@@ -141,10 +147,11 @@ module QuestionConverters =
         member private this.tc = SimpleQuestionToConverter()
         
         member this.toFirestore simpleQuestion =
+            logger.debug("toFirestore()")
             (this :> IFirestoreConverter<SimpleQuestion>).ToFirestore simpleQuestion
             
         member this.questionStoreToFirestore (simpleStoreQuestion: QuestionStore) =
-            
+            logger.debug("questionStoreToFirestore()")
             let convertedQuestion = (this :> IFirestoreConverter<SimpleQuestion>).ToFirestore simpleStoreQuestion.Question
             convertedQuestion.Add(K_BiometricRules, simpleStoreQuestion.BiometricRules |> List.map (fun biometric -> biometric.ToString()))
             convertedQuestion.Add(K_SourceGuidelineId, simpleStoreQuestion.SourceGuidelineId)
@@ -152,28 +159,25 @@ module QuestionConverters =
             
             convertedQuestion
           
-        member this.fromFirestore dictionary:SimpleQuestion =
-            printf "fromFirestore() dictionary:SimpleQuestion %A \n \n" dictionary
-            (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dictionary
+        member this.fromFirestore simpleQuestionDict:SimpleQuestion =
+            logger.debug("fromFirestore()")
+            (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore simpleQuestionDict
             
         member this.questionStoreFromFirestore dict =
             logger.debug("questionStoreFromFirestore()", [dict])
             
             let simpleQuestion = (this :> IFirestoreConverter<SimpleQuestion>).FromFirestore dict
-            logger.debug("questionStoreFromFirestore()", [simpleQuestion], "simpleQuestion")
             
-            logger.debug("questionStoreFromFirestore()", [dict.[K_BiometricRules]], "K_BiometricRules")
             // Don't have this saved - I need to save one first
             let biometricRules = dict.[K_BiometricRules] :?> ResizeArray<Object> |> Seq.toList |> List.map (fun m -> BiometricRules.FromString (m :?> string))
             let sourceGuidelineId = int(dict.[K_SourceGuidelineId] :?> int64)
             let lastMod = this.fc.convertFromTimestamp dict.[K_LastMod]
             
-            logger.debug("questionStoreFromFirestore()", [biometricRules, sourceGuidelineId, lastMod], "biometricRules, sourceGuidelineId, lastMod")
             { QuestionId = simpleQuestion.Id; SourceGuidelineId = sourceGuidelineId; Question = simpleQuestion; BiometricRules = biometricRules; LastMod = lastMod }
             
         interface IFirestoreConverter<SimpleQuestion> with
             member this.ToFirestore simpleQuestion =
-                
+                logger.debug("IFirestoreConverter.ToFirestore()")
                 let convertedQuestion = Dictionary<string, Object>( )
                 convertedQuestion.Add(K_Id, simpleQuestion.Id)
                 convertedQuestion.Add(K_QuestionTitle, simpleQuestion.QuestionTitle)
@@ -188,8 +192,7 @@ module QuestionConverters =
                 convertedQuestion
                 
             member this.FromFirestore (dict:Dictionary<string, Object>)  =
-                
-                printf "QuestionConverter From Firestore: Question Id  %A \n \n" dict.[K_Id]
+                logger.debug("IFirestoreConverter.FromFirestore()")
                 
                 try
                     let validations = dict.[K_Validation] :?> ResizeArray<Object> |> Seq.toList
@@ -230,6 +233,7 @@ module QuestionConverters =
                     
                 with 
                     | :? Exception as e ->
+                        logger.error("FromFirestore", [e, dict], (sprintf "Failed to decode Question from Firestore: %A. \n \n Error: \n %A" dict e))
                         failwith (sprintf "Failed to decode Question from Firestore: %A. \n \n Error: \n %A" dict e)
                                             
                         

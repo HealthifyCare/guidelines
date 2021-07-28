@@ -43,21 +43,21 @@ type MultipleQuestionContentTests(output: ITestOutputHelper) =
         
         writeActual (output)
 
-        Assert.True((output.[0].SelectOptions = ["Crohn's disease"; "ulcerative colitis"]))
-        Assert.True((output.[1].SelectOptions = ["Lynch syndrome or familial adenomatous polyposis"; "colorectal cancer"]))
-        Assert.True((output.[2].SelectOptions = ["gestational diabetes"; "polycystic ovarian syndrome"]))
-        Assert.True((output.[3].SelectOptions = ["vascular aneurysms"; "coronary atherosclerosis";
-                                                 "any disease involving your brain vessels"; "atherosclerosis";
-                                                 "high levels of cholesterol in your blood";
-                                                 "high blood pressure"]))
+        Assert.True((output.[0].SelectOptions = ["Crohn's disease"; "Ulcerative colitis"]))
+        Assert.True((output.[1].SelectOptions = ["Lynch syndrome or familial adenomatous polyposis"; "Colorectal cancer"]))
+        Assert.True((output.[2].SelectOptions = ["Gestational diabetes"; "Polycystic ovarian syndrome"]))
+        Assert.True((output.[3].SelectOptions = ["Vascular aneurysms"; "Coronary atherosclerosis";
+                                                 "Any disease involving your brain vessels"; "Atherosclerosis";
+                                                 "High levels of cholesterol in your blood";
+                                                 "High blood pressure"]))
         Assert.True((output.[4].SelectOptions = ["Lynch Syndrome";
-                                                 "benign neoplasm of colon, rectum, anus and anal canal";
-                                                 "malignant neoplasm of large intestine";
-                                                 "malignant neoplasm of rectum, rectosigmoid junction, and anus";
-                                                 "malignant neoplasm of colon";
-                                                 "malignant neoplasm of rectosigmoid junction";
-                                                 "malignant neoplasm of rectum";
-                                                 "malignant neoplasm of anus and anal canal"]))
+                                                 "Benign neoplasm of colon, rectum, anus and anal canal";
+                                                 "Malignant neoplasm of large intestine";
+                                                 "Malignant neoplasm of rectum, rectosigmoid junction, and anus";
+                                                 "Malignant neoplasm of colon";
+                                                 "Malignant neoplasm of rectosigmoid junction";
+                                                 "Malignant neoplasm of rectum";
+                                                 "Malignant neoplasm of anus and anal canal"]))
         
     [<Fact>]
     let ``Testing - Check all multiple select questions`` () =

@@ -12,7 +12,7 @@ Decision
                        { LogicalRules =
                                        Singlet
                                          (MedicalCondition
-                                            (Other "first prenatal visit done"))
+                                            (Other "First prenatal visit done"))
                          Branches =
                                    { Yes =
                                           Decision
@@ -28,7 +28,7 @@ Decision
                                                                Singlet
                                                                  (MedicalCondition
                                                                     (Other
-                                                                       "unsensitized")))
+                                                                       "Unsensitized")))
                                               Branches =
                                                         { Yes =
                                                                Decision
@@ -48,7 +48,7 @@ Decision
                                                                                                        (Singlet
                                                                                                           (Biometric
                                                                                                              (Specified
-                                                                                                                "WEEKS OF GESTATION",
+                                                                                                                "Weeks of gestation",
                                                                                                               GreaterThanOrEqual,
                                                                                                               { Value =
                                                                                                                        24M
@@ -58,7 +58,7 @@ Decision
                                                                                                         Singlet
                                                                                                           (Biometric
                                                                                                              (Specified
-                                                                                                                "WEEKS OF GESTATION",
+                                                                                                                "Weeks of gestation",
                                                                                                               LowerThanOrEqual,
                                                                                                               { Value =
                                                                                                                        28M

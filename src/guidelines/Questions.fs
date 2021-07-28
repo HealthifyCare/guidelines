@@ -1,11 +1,14 @@
 namespace Guidelines
 
 open System
+open Logger
 
 module Questions =
     
     open FSharpPlus
     open Fleece.Newtonsoft.Operators
+    
+    let logger = Logger.Logger("Questions")
 
     type QuestionType =
         | YesNo
@@ -25,7 +28,9 @@ module Questions =
             | "MultipleSelect" -> MultipleSelect
             | "Complex" -> Complex
             | "AutoSolve" -> AutoSolve
-            | _ -> failwith ("Question Type Invalid! Value: " + s)
+            | _ ->
+                logger.error("QuestionType |> FromString", [s], "Question Type Invalid! Value:")
+                failwith ("Question Type Invalid! Value: " + s)
         override this.ToString() = 
             match this with
             | YesNo -> "YesNo"
@@ -54,7 +59,9 @@ module Questions =
             | "SingleSelect" -> SingleSelect
             | "MultipleSelect" -> MultipleSelect
             | "Score" -> Score
-            | _ -> "Invalid AnswerType. Value: " + s |> failwith
+            | _ ->
+                logger.error("AnswerType |> FromString", [s], "AnswerType Invalid! Value:")
+                "Invalid AnswerType. Value: " + s |> failwith
         override this.ToString() =
             match this with
             | Float -> "Float"
@@ -120,7 +127,9 @@ module Questions =
                 let valuesList = List.ofArray(s.Replace("MultipleSelect ", "").Split(AnswerContent.splitToken))
                 let filteredList = valuesList |> List.filter (fun s -> s.Length > 0)
                 MultipleSelect (filteredList)
-            | _ -> "Invalid AnswerContent Case: " + s |> failwith
+            | _ ->
+                logger.error("AnswerContent |> FromString", [s], "AnswerContent Invalid! Value:")
+                "Invalid AnswerContent Case: " + s |> failwith
 
     
     type Answer = {
