@@ -44,7 +44,7 @@ Decision
                                                { ID = "R.00001"
                                                  Title = "Skin Cancer"
                                                  OneLiner =
-                                                           "Skin cancer is the most commonexternal icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
+                                                           "Skin cancer is the most common external icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
                                                  Category = Behavior
                                                  Importance = WellBeing
                                                  Description =
@@ -74,7 +74,7 @@ reassurance of protection from sunscreen use."
                                               { ID = "R.00001"
                                                 Title = "Skin Cancer"
                                                 OneLiner =
-                                                          "Skin cancer is the most commonexternal icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
+                                                          "Skin cancer is the most common external icon form of cancer in the United States. <a href="https://www.cdc.gov/cancer/skin/statistics/index.htm" target="_blank"><i>CDC</i></a>."
                                                 Category = Behavior
                                                 Importance = WellBeing
                                                 Description =

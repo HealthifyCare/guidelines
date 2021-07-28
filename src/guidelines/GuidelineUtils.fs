@@ -70,14 +70,14 @@ module GuidelineUtils =
                                                    (isNotBlack:bool) //Other "Black"
                                                    (hasRheumatoidArthritis:bool) //M06.9: Rheumatoid arthritis, unspecified
                                                    (neverReceivedEstrogen:bool) //Z79.890 Ever estrogen use
-                                                   (numberOfNonTraumaticFracturesAfter45:int) = //Biometric Specified "nontraumatic rib/wrist/hip fractures"
+                                                   (numberOfNonTraumaticFracturesAfter45:int) = //Biometric Specified "Nontraumatic rib/wrist/hip fractures"
             
         let notBlackScore = if isNotBlack then 5 else 0
         let rheumatoidArthritisScore = if hasRheumatoidArthritis then 4 else 0
         let historyOfFracturesScore = Math.Min(numberOfNonTraumaticFracturesAfter45 * 4, 12)
         let ageScore = int(3M * getFirstDigit (ageToYears age))
         let estrogenScore = if neverReceivedEstrogen then 1 else 0
-        let weightScore = int(-1M * (toKg weight).Value / 10M) 
+        let weightScore = int(-1M * (toLbs weight).Value / 10M)
         
         let totalScore = notBlackScore + rheumatoidArthritisScore + historyOfFracturesScore + ageScore
                          + estrogenScore + weightScore
@@ -108,9 +108,9 @@ module GuidelineUtils =
         
         let weightScore =
             match weightInKg with
-            | _ when ageInYears < 60M -> 9
-            | _ when ageInYears >= 60M && ageInYears <= 69M -> 3
-            | _ when ageInYears >= 70M -> 0
+            | _ when weightInKg.Value <  60M -> 9
+            | _ when weightInKg.Value >= 60M && weightInKg.Value <= 69M -> 3
+            | _ when weightInKg.Value >= 70M -> 0
 
         let estrogenScore = if noCurrentEstrogenUse then 2 else 0
         
