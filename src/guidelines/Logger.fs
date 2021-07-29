@@ -12,7 +12,7 @@ module Logger =
     
     type Logger(loggerContext) =
         
-        member val private logLevel: LogLevel = LogLevel.Error
+        member val private logLevel: LogLevel = LogLevel.Debug
         
         member val private loggerContext = loggerContext with get, set
         

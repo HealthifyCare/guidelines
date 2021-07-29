@@ -54,7 +54,7 @@ Decision
                                                                           Title =
                                                                                  "Counseling for healthy diet"
                                                                           OneLiner =
-                                                                                    "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
+                                                                                    "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the US."
                                                                           Category =
                                                                                     Behavior
                                                                           Importance =
@@ -90,13 +90,13 @@ intake, salt intake, and physical activity levels. Behavioral counseling interve
                                                                           Title =
                                                                                  "Counseling for physical activity"
                                                                           OneLiner =
-                                                                                    "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the United States."
+                                                                                    "Cardiovascular disease, which includes heart attack and stroke, is the leading cause of death in the US."
                                                                           Category =
                                                                                     Behavior
                                                                           Importance =
                                                                                       WellBeing
                                                                           Description =
-                                                                                       "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. National guidelines suggest that United States adults should perform at least 150 minutes of moderate-intensityor at least 75 minutesof vigorous-intensity physical activity per week, or an equivalent combination of moderate- and vigorous- intensity physical activity, and also should perform strengthening activities at least twice per week. Physical activity messages used in behavioral interventions emphasize gradually increasing aerobic activities to recommended levels, with many
+                                                                                       "All persons, regardless of their CVD risk status, benefit from appropriate physical activity. National guidelines suggest that United States adults should perform at least 150 minutes of moderate-intensity or at least 75 minutes of vigorous-intensity physical activity per week, or an equivalent combination of moderate- and vigorous- intensity physical activity, and also should perform strengthening activities at least twice per week. Physical activity messages used in behavioral interventions emphasize gradually increasing aerobic activities to recommended levels, with many
 studies emphasizing walking."
                                                                           Why =
                                                                                "This recommendation applies to adults 18 years or older who are of normalweight or overweight. It does not apply to persons who have known CVD risk factors (hypertension, dyslipidemia, abnormal blood glucose levels, or diabetes) or persons with obesity or who are underweight."

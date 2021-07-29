@@ -23,7 +23,7 @@ Medical Condition	ICD10	F17.200 Nicotine dependence, unspecified, uncomplicated	
 Medical Condition	vocabulary	new sex partners	New Sex Partners	Have you had one or more new sex partners?		HIV - HIV.tsv	
 Medical Condition	vocabulary	man who has sex with men	Male Sexual Intercourse	Have you had sexual intercourse with another male? 		HIV - HIV.tsv	Only applies to male.
 Medical Condition	vocabulary	anal intercourse without a condom	Inconsistent Condom Use	Have you had anal intercourse without a condom?		HIV - HIV.tsv	
-Medical Condition	vocabulary	vaginal intercourse without a condom and with more than 1 partner whose HIV status is unknown	Unknown HIV Status Partner	Have you ever had vaginal sexual intercourse without a condom with one or more partners whose HIV status in unkown?		HIV - HIV.tsv	Only applies to females.
+Medical Condition	vocabulary	vaginal intercourse without a condom and with more than 1 partner whose HIV status is unknown	Unknown HIV Status Partner	Have you ever had vaginal sexual intercourse without a condom with one or more partners whose HIV status is unkown?		HIV - HIV.tsv	Only applies to females.
 Medical Condition	vocabulary	transactional sex	Transactional Sex	Have you offered sex in exchange for gifts, money, drugs, or other services?		HIV - HIV.tsv	
 Medical Condition	vocabulary	history of sexually transmitted infections	Sexually Transmitted Infections	Have you ever suffered from a sexually transmited infection?	Infections such as chlamydia, gonorrhea, genital herpes, syphilis, etc.	HIV - HIV.tsv	
 Medical Condition	ICD10	Z20.2 Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission	Sexual Intercourse with Infected Partner	Have you had sex with someone suffering from a sexually transmited infection?	Infections such as chlamydia, gonorrhea, genital herpes, syphilis, etc.	HIV - HIV.tsv	
@@ -124,3 +124,5 @@ Medical Condition	ICD10	F10.10 Alcohol abuse, diagnosis	Alcohol Abuse	Have you b
 Medical Condition	ICD10	Z71.4 Alcohol abuse counseling and surveillance	Unhealthy Alcohol Use Counseling	Are you receiving counseling to reduce unhealthy alcohol use?		Unhealthy Alcohol Use	
 Medical Condition	vocabulary	Have kids between 0.5 and 5	Children's age	Do you have any children aged between 6 months and 5 years old?		Prevention of Dental Caries	
 Medical Condition	vocabulary	Ever drink	Drinking habits	Do you ever drink alcohol?		Unhealthy Alcohol Use	
+Medical Condition	vocabulary	Hispanic	Ethnic Background	Are you of Hispanic, Latino, or Spanish origin?		Screening for Depression in Children and Adolescents	
+Medical Condition	ICD10	A64 Unspecified sexually transmitted disease					

@@ -18,9 +18,9 @@ module SingleQuestionContent =
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description
     
-    let getQuestionTitleOther description =
+    let getQuestionTitleOther (description: string) =
         logger.debug("getQuestionTitleOther", [description], "description")
-        let found = questionsMap.TryFind (description)
+        let found = questionsMap.TryFind (description.ToLower())
         match found with
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description

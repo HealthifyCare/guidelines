@@ -152,31 +152,23 @@ treatment of HIV infection would result in substantial benefits."
                                                                                  (MedicalCondition
                                                                                     (ICD
                                                                                        { Code =
-                                                                                               "A64"
+                                                                                               "Z20.2"
                                                                                          Description =
-                                                                                                      "Unspecified sexually transmitted disease" })),
+                                                                                                      "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
                                                                                OR
                                                                                  (Singlet
                                                                                     (MedicalCondition
-                                                                                       (ICD
-                                                                                          { Code =
-                                                                                                  "Z20.2"
-                                                                                            Description =
-                                                                                                         "Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission" })),
+                                                                                       (Other
+                                                                                          "Sex partner who is living with HIV")),
                                                                                   OR
                                                                                     (Singlet
                                                                                        (MedicalCondition
                                                                                           (Other
-                                                                                             "Sex partner who is living with HIV")),
-                                                                                     OR
-                                                                                       (Singlet
-                                                                                          (MedicalCondition
-                                                                                             (Other
-                                                                                                "Sex partner at high-risk category of sexually transmitted infections")),
-                                                                                        Singlet
-                                                                                          (MedicalCondition
-                                                                                             (Other
-                                                                                                "Person who requests testing for sexually transmitted infections"))))))))))))
+                                                                                             "Sex partner at high-risk category of sexually transmitted infections")),
+                                                                                     Singlet
+                                                                                       (MedicalCondition
+                                                                                          (Other
+                                                                                             "Person who requests testing for sexually transmitted infections")))))))))))
                                             Branches =
                                                       { Yes =
                                                              GuidelineProposal
