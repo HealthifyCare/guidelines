@@ -86,27 +86,28 @@ module UserUpdater =
              failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)
       
     let updateMedicalCondition user selectedOptions lastMod newQuestionStore =
-        logger.debug("updateMedicalCondition()")
+        logger.debug(sprintf "updateMedicalCondition() - newQuestionStore: %A" newQuestionStore)
+        logger.debug(sprintf "updateMedicalCondition() - selectedOptions: %A" selectedOptions)
         let processedSelectedOptions = selectedOptions |> List.map (fun (option: string) -> option.Trim() |> firstLetterUp)
         
         // 1. Transform all options in MedicalConditions
         let UserAnswerToMedicalCondition = transformOptionsToMedicalConditions newQuestionStore
         let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition
         
-        // 2. Delete all medical conditions that were answer options from MedicalConditions and RejectedMedicalConditions
+        // 2. Delete from MedicalConditions and RejectedMedicalConditions all medical conditions that were answer options 
         let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun userMedicalConditionStore ->  not (List.contains userMedicalConditionStore.MedicalCondition questionMedicalConditions))
         let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun userRejectedMedicalConditionStore ->  not (List.contains userRejectedMedicalConditionStore.RejectedMedicalCondition questionMedicalConditions))
-          
+        
         // 3. Create selected medical condition store
         let selectedConditions = processedSelectedOptions |> List.map (fun currentSelectedOption -> {MedicalCondition = UserAnswerToMedicalCondition currentSelectedOption; LastMod = lastMod }) 
-
+        
         // 4. Create rejected medical condition stores
         let rejectedOptions = newQuestionStore.Question.SelectOptions |> List.filter (fun option -> processedSelectedOptions |> (List.contains (option.Trim() |> firstLetterUp) >> not))
         let rejectedConditions = rejectedOptions |> List.map (fun rejectedOption -> { RejectedMedicalCondition = UserAnswerToMedicalCondition rejectedOption; LastMod = lastMod })
         
         // 5. Update User
         { user with MedicalConditions =  selectedConditions @ updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
-    
+        
     let updateSingleSelectMedicalCondition user (answer: Answer) newQuestionStore =
         logger.debug("updateSingleSelectMedicalCondition()")
         match answer.Content with

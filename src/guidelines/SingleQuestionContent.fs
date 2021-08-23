@@ -11,9 +11,9 @@ module SingleQuestionContent =
     
     let logger = Logger.Logger("SingleQuestionContent")
     
-    let getQuestionTitleICD icd description =
+    let getQuestionTitleICD (icd: string) (description: string) =
         logger.debug("getQuestionTitleICD", [icd, description], "icd, description")
-        let found = questionsMap.TryFind (icd + " " + description)
+        let found = questionsMap.TryFind (icd.ToLower() + " " + description.ToLower())
         match found with
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description

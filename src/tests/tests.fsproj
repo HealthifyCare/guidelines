@@ -11,6 +11,7 @@
         <Compile Include="NewGuidelines.fs" />
         <Compile Include="ExportAllGuidelineEncodings.fs" />
         <Compile Include="QuestionResponder.fs" />
+        <Compile Include="UserUpdater.fs" />
         <Compile Include="QuestionConverters.fs" />
         <Compile Include="UserConverters.fs" />
         <Compile Include="FirestoreIntegration.fs" />
