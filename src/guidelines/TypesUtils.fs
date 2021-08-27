@@ -115,11 +115,11 @@ module TypesUtils =
     let toMeters (biometricMeasure:BiometricMeasure) =
         logger.debug("toMeters()'", [biometricMeasure], "biometricMeasure")
         match biometricMeasure.UoM with
-        | Some "m" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "m"}
-        | Some "ft" ->
+        | Some "m" | Some "meters" -> {Value = Math.Round(biometricMeasure.Value, 2); UoM = Some "m"}
+        | Some "ft" | Some "feet" ->
             {Value = Math.Round(biometricMeasure.Value * FOOT_TO_METER_RATIO, 2); UoM = Some "m"}
-        | Some "cm" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_METER_RATIO, 2); UoM = Some "m"}
-        | Some "in" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
+        | Some "cm" | Some "centimeters" -> {Value = Math.Round(biometricMeasure.Value * CM_TO_METER_RATIO, 2); UoM = Some "m"}
+        | Some "in" | Some "inches" -> {Value = Math.Round(biometricMeasure.Value * INCH_TO_METER_RATIO, 2); UoM = Some "m"}
         | Some other ->
             logger.error("toMeters()", [other], "Invalid Unit of Measurement:")
             failwith (sprintf "Invalid Unit of Measurement: %s" other)
