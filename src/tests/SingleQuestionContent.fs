@@ -14,6 +14,7 @@ open GuidelinesGlobal
 [<Trait("Category", "UnitTest")>]
 type SingleQuestionContentTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
+    let writeObject object = output.WriteLine (sprintf "%A" object)
     
     [<Fact>]
     let ``Testing - contentMedicalConditionICD`` () =
@@ -58,8 +59,29 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
                     getProblemIndices after ((idx+lastIndex+1)::acc) (idx+lastIndex+1)
             | [] -> failwith "Questions list is empty"
         
-        let idList = [ for condition in MEDICAL_CONDITIONS -> "someID" ]
-        let biometricRules = List.map (fun condition -> BiometricRules.MedicalCondition(condition)) MEDICAL_CONDITIONS
+        let rec extractConditions (lr: LogicalRules) =
+            let rec hfun lr =
+                match lr with
+                | AND (a, b) -> (hfun a) @ (hfun b) 
+                | OR (a, b) -> (hfun a) @ (hfun b)
+                | Any rules -> []
+                | All rules -> []
+                | Not rule -> hfun rule
+                | Singlet rule ->
+                    match rule with
+                    | MedicalCondition mc -> [mc]
+                    | Age (c, am) -> []
+                    | Glycemia (c, bm) -> []
+                    | Biometric (b, c, bm) -> []
+                    | Sex s -> []
+                    | Score (st, c, sm) -> []
+            
+            lr |> hfun
+        
+        let medConditionsSimpleQuestions = LOGICAL_RULES |> List.collect extractConditions
+        let idList = [ for condition in medConditionsSimpleQuestions -> "someID" ]
+        
+        let biometricRules = List.map (fun condition -> BiometricRules.MedicalCondition(condition)) medConditionsSimpleQuestions
         
         let generatedQuestions = List.map2 biometricRuleToSingleQuestion idList biometricRules
         let generatedQuestionsContent = List.map (fun question -> question.QuestionContent.Content) generatedQuestions
@@ -68,24 +90,23 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         
         let questionProblems = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
         
-        //Check which medical conditions pose a problem after excluding those from Multiple Select Questions
-        let problemMedicalConditions = [for idx in problemIndices -> MEDICAL_CONDITIONS.[idx]]
-            //get all entries in MSQ table into a list
-        let acc = []
-        let msqTable = [ for row in MultiSelectQuestions_Backend -> [row::acc]]
-        let msqConditions = msqTable
-                            |> List.concat |> List.concat
-                            |> List.map (fun tuple ->
-                                [(Microsoft.FSharp.Reflection.FSharpValue.GetTupleFields tuple |> Array.toList)::acc])
-                            |> List.concat |> List.concat |> List.concat
-                            |> List.map (fun item -> item.ToString())
-            //Check if there are questions that were not generated properly for medical conditions other than the ones
-            //involved in the Multiple Select Questions                    
-        let f = fun (condition: MedicalCondition) -> List.contains (condition.ToString()) msqConditions
-        let remainingConditions = problemMedicalConditions |> List.filter f
+        let problemMedicalConditions = [for idx in problemIndices -> medConditionsSimpleQuestions.[idx]]
+        let problemQuestions = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
        
-        writeActual problemMedicalConditions 
+        writeActual problemMedicalConditions
         
-        Assert.True((remainingConditions.Length = 0))
+        Assert.True((problemMedicalConditions.Length <= 1))
         
+    [<Fact>]
+    let ``Testing - getQuestionTitleOther`` () =
+        
+        let inputDecription = ["Man who has sex with men"]
+        
+        let actualResult = List.map getQuestionTitleOther inputDecription
+
+        let expectedResult = ["Male Sexual Intercourse"]
+        
+        writeActual actualResult
+        
+        Assert.True((actualResult = expectedResult))
         

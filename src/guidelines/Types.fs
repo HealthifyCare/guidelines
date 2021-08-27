@@ -928,7 +928,7 @@ module Types =
         LastMod: UTCTick
         RoadmapStatus: RoadmapStatus
         LastProcessedGuidelineId: int
-        QuestionsStore: QuestionStore list 
+        QuestionsStore: QuestionStore list
         MedicalConditions: MedicalConditionStore list
         RejectedMedicalConditions: RejectedMedicalConditionStore list
         Scores: ScoreStore list

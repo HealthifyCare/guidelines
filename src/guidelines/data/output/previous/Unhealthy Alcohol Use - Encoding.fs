@@ -59,7 +59,7 @@ to 64 years can be attributed to excessive alcohol use."
                                                                                                Description =
                                                                                                             "Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck).
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions.
-Unhealthy alcohol use is the third leading preventable cause of death. Alcohol use during pregnancy can result in preterm birth and low birthweight. It is amajor preventable cause of birth defects and developmental disabilities. <a href="https://www.cdc.gov/ncbddd/fasd/facts.html" target="_blank">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
+Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href="https://www.cdc.gov/ncbddd/fasd/facts.html" target="_blank">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
                                                                                                Why =
                                                                                                     "The recommendation applies to adults 18 years or older, including pregnant women."
                                                                                                What =
@@ -67,7 +67,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                                                ScreeningRisks =
                                                                                                                ""
                                                                                                ScreeningBenefits =
-                                                                                                                  "Possible harms mai include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship."
+                                                                                                                  "Possible harms may include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship."
                                                                                                Grade =
                                                                                                       GradeB
                                                                                                Periodicity =
@@ -89,7 +89,7 @@ to 64 years can be attributed to excessive alcohol use."
                                                                                                Description =
                                                                                                             "Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck).
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions.
-Unhealthy alcohol use is the third leading preventable cause of death. Alcohol use during pregnancy can result in preterm birth and low birthweight. It is amajor preventable cause of birth defects and developmental disabilities. <a href="https://www.cdc.gov/ncbddd/fasd/facts.html" target="_blank">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
+Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href="https://www.cdc.gov/ncbddd/fasd/facts.html" target="_blank">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
                                                                                                Why =
                                                                                                     "The recommendation applies to adults 18 years or older, including pregnant women."
                                                                                                What =
@@ -97,7 +97,7 @@ Unhealthy alcohol use is the third leading preventable cause of death. Alcohol
                                                                                                ScreeningRisks =
                                                                                                                ""
                                                                                                ScreeningBenefits =
-                                                                                                                  "Possible harms mai include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship."
+                                                                                                                  "Possible harms may include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship."
                                                                                                Grade =
                                                                                                       GradeB
                                                                                                Periodicity =
