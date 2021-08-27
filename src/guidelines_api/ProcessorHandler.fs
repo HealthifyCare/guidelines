@@ -17,7 +17,7 @@ let Processor = ProcessorPool(10)
 
 let logger = Logger.Logger("ProcessorHandler")
 
-let isUpHandler =
+let isUpHandler: HttpHandler =
     let greetings = sprintf "Welcome to Roadmap Generation API"         
     let model     = {| Status = "Healthify API is up and running!" |}
     fun (next : HttpFunc) (ctx : HttpContext) ->
