@@ -25,9 +25,15 @@ Decision
                                           Singlet
                                             (MedicalCondition
                                                (ICD
-                                                  { Code = "R73.09"
+                                                  { Code = "R73"
                                                     Description =
-                                                                 "Other abnormal glucose" }));
+                                                                 "Elevated blood glucose level" }));
+                                          Singlet
+                                            (MedicalCondition
+                                               (ICD
+                                                  { Code = "E16.2"
+                                                    Description =
+                                                                 "Hypoglycemia, unspecified" }));
                                           Singlet
                                             (MedicalCondition
                                                (ICD

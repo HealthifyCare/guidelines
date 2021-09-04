@@ -2,7 +2,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 1,Page,,,,,,,,,Page 1,,,,,,,,,
 2,Decision,Flowchart Shapes,1,,,,,,,Age >= 18 AND (BMI >= 18.5 AND BMI <= 30) ,,,,,,,,,
 3,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-4,Decision,Flowchart Shapes,1,,,,,,,"{|MS| - 009 - Personal history for diet and exercise recommendation without CVD risk ~ [I10: Essential (primary) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR [R73.09: Other abnormal glucose] OR [E08-E13: Diabetes mellitus]}",,,,,,,,,
+4,Decision,Flowchart Shapes,1,,,,,,,"{|MS| - 009 - Personal history for diet and exercise recommendation without CVD risk ~ [I10: Essential (primary) hypertension] OR [E78.5: Hyperlipidemia, unspecified] OR [R73: Elevated blood glucose level] OR [E16.2: Hypoglycemia, unspecified] OR [E08-E13: Diabetes mellitus]}",,,,,,,,,
 5,Paper Tape,Flowchart Shapes,1,,,,,,,Grade C,,,,,,,,,
 6,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
 7,Preparation,Flowchart Shapes,1,,,,,,,[AR.00006: CVD Prevention] ([Z71.3: Dietary counseling and surveillance] AND [Z71.82: Exercise counseling]),,,,,,,,,

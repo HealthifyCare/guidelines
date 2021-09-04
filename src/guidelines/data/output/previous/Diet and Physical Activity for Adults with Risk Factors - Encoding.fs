@@ -42,16 +42,24 @@ Decision
                                                                     (MedicalCondition
                                                                        (ICD
                                                                           { Code =
-                                                                                  "R73.09"
+                                                                                  "R73"
                                                                             Description =
-                                                                                         "Other abnormal glucose" })),
-                                                                  Singlet
-                                                                    (MedicalCondition
-                                                                       (ICD
-                                                                          { Code =
-                                                                                  "Z72.0"
-                                                                            Description =
-                                                                                         "Tobacco use" }))))
+                                                                                         "Elevated blood glucose level" })),
+                                                                  OR
+                                                                    (Singlet
+                                                                       (MedicalCondition
+                                                                          (ICD
+                                                                             { Code =
+                                                                                     "E16.2"
+                                                                               Description =
+                                                                                            "Hypoglycemia, unspecified" })),
+                                                                     Singlet
+                                                                       (MedicalCondition
+                                                                          (ICD
+                                                                             { Code =
+                                                                                     "Z72.0"
+                                                                               Description =
+                                                                                            "Tobacco use" })))))
                                               Branches =
                                                         { Yes =
                                                                Rejection NoGrade

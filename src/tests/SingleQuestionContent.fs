@@ -24,7 +24,7 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         let actualResult = List. map2 getContentMedicalConditionICD inputICD inputDecription
 
         let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
-                              {Content = "Has any of your first-degree relatives been diagnosed with breast cancer?"; Explanation = "First-degree relatives include parent, child, or sibling."}]
+                              {Content = "Has any of your first-degree relatives ever been diagnosed with breast cancer?"; Explanation = "First-degree relatives include parent, child, or sibling."}]
         
         writeActual actualResult
         
@@ -38,7 +38,7 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         let actualResult = List.map getContentMedicalConditionOther inputDecription
 
         let expectedResult = [{Content = "Does the following apply to you: bambam"; Explanation = ""};
-                              {Content = "Has any of your first-degree relatives suffered from peritoneal cancer?"; Explanation = ""}]
+                              {Content = "Has any of your first-degree relatives ever suffered from peritoneal cancer?"; Explanation = "First-degree relatives include parent, child, or sibling."}]
         
         writeActual actualResult
         
