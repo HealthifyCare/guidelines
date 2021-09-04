@@ -33,38 +33,13 @@ let validateApiKey (ctx : HttpContext) =
     | Some key -> apiKey.Equals key
     | None     -> false
     
-// TODO: Firebase storing and getting user state
-// TODO: token only per request. 
+// TODO: Firebase storing and getting user state 
+// TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
 
-let validateToken (ctx: HttpContext) =
-    match ctx.TryGetRequestHeader "Authorization" with
-    | Some token -> 
-        try
-            let tokenCode = (token.Split ' ').[1]
-            async {
-                let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
-                return true
-            } 
-            |> Async.RunSynchronously           
-        with 
-            | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken ->
-                logger.error("validateToken()", [e], "FirebaseAuthException")
-                false
-            | _ ->
-                logger.error("validateToken()", [], "Failed to retrieve token from Firestore!")
-                false
-    | _ ->
-        logger.error("validateToken()", [], "Authorization Field not present in Header!")
-        false
-    //TODO: When debugging for invalid token, it was throwing an exception that matching cases are missing. Check if all | cases are properly treated.
-
-let accessDeniedKey   = setStatusCode 401 >=> text "Access Denied - Invalid Key."
-let accessDeniedToken   = setStatusCode 401 >=> text "Access Denied - Invalid Firebase Token."
-
-let requiresValidToken = authorizeRequest validateToken accessDeniedToken
+let accessDeniedKey = setStatusCode 401 >=> text "Access Denied - Invalid Key."
 let requiresApiKey = authorizeRequest validateApiKey accessDeniedKey
   
-let getUserId (handleUserState : string -> HttpHandler) =
+let requiresUserId (handleUserState : string -> HttpHandler) =
     fun (next: HttpFunc) (ctx: HttpContext) ->
         task {
             match ctx.TryGetRequestHeader "Authorization" with
@@ -75,27 +50,35 @@ let getUserId (handleUserState : string -> HttpHandler) =
                     let! decodedToken = FirebaseAuth.DefaultInstance.VerifyIdTokenAsync(tokenCode, true) |> Async.AwaitTask
                     return! handleUserState decodedToken.Uid next ctx 
                 with 
+                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.ExpiredIdToken ->
+                        logger.error("getUserId()", [token, e], "Access Denied - Expired ID Token")
+                        return! RequestErrors.UNAUTHORIZED "Access Denied" "Healthify" "Expired ID Token" next ctx
                     | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.RevokedIdToken ->
-                        logger.error("getUserId()", [token, e], "AuthErrorCode.RevokedIdToken")
-                        return None
+                        logger.error("getUserId()", [token, e], "Access Denied - Revoked ID Token")
+                        return! RequestErrors.UNAUTHORIZED "Access Denied" "Healthify" "Revoked ID Token" next ctx
+                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.InvalidIdToken ->
+                        logger.error("getUserId()", [token, e], "Access Denied - Invalid ID Token")
+                        return! RequestErrors.UNAUTHORIZED "Access Denied" "Healthify" "Revoked ID Token" next ctx
+                    | :? FirebaseAuthException as e when e.AuthErrorCode.Value = AuthErrorCode.UserNotFound ->
+                        logger.error("getUserId()", [token, e], "Access Denied!")
+                        return! RequestErrors.UNAUTHORIZED "Access Denied!" "Healthify" e.Message next ctx
                     | :? Exception as e ->
-                        
                         // TODO We need to send error to the frontend here
                         logger.error("getUserId()", [e], "Caught Error in Application!!")
-                        return None
+                        return! RequestErrors.UNAUTHORIZED "Access Denied!" "Healthify" e.Message next ctx
             | None ->
                 logger.error("getUserId()", [], "Authorization Field not present in Header")
-                return None
+                return! RequestErrors.UNAUTHORIZED "Access Denied!" "Healthify" "Authorization Field not present in Header" next ctx
         }
 
 // TODO: Get token only once
 let webApp =
     choose [       
-        requiresApiKey >=> requiresValidToken >=> choose [
+        requiresApiKey >=> choose [
                 GET >=> choose [route "/isUp" >=> isUpHandler]
-                POST >=> choose [route "/nextQuestion" >=> getUserId handleNextQuestion]
-                GET >=> choose [route "/roadmap" >=> getUserId handleUserRoadmap]
-                GET >=> choose [route "/genericRoadmap" >=> getUserId handleGenericRoadmap]
+                POST >=> choose [route "/nextQuestion" >=> requiresUserId handleNextQuestion]
+                GET >=> choose [route "/roadmap" >=> requiresUserId handleUserRoadmap]
+                GET >=> choose [route "/genericRoadmap" >=> requiresUserId handleGenericRoadmap]
         ]
         RequestErrors.NOT_FOUND "Not Found" ]
 
