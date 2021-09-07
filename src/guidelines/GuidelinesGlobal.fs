@@ -84,6 +84,18 @@ module GuidelinesGlobal =
     let MEDICAL_CONDITIONS =
         LOGICAL_RULES
         |> List.collect extractMedicalConditions
+        
+    [<Literal>]
+    let SpecifiedBiometricsQuestionsTemplate = DATA_DIR + "Questions Formulation - Specified Biometrics.tsv"
+    
+    type SpecifiedBiometricsQuestionsData = FSharp.Data.CsvProvider<SpecifiedBiometricsQuestionsTemplate, "\t">
+    
+    let specifiedBiometricsMap = 
+        SpecifiedBiometricsQuestionsData.GetSample()
+        |> fun x -> x.Rows
+        |> Seq.toList
+        |> List.map (fun row -> row.Content.Substring(0,1).ToUpper() + row.Content.Substring(1).ToLower(), (row.Title, row.Question, row.Explanation))
+        |> Map.ofList
     
     [<Literal>]
     let QuestionsTemplate = DATA_DIR + "Questions Formulation - Single Select.tsv"

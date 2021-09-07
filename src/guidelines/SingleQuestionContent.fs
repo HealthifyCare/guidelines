@@ -25,6 +25,13 @@ module SingleQuestionContent =
         | Some (title, _, _) -> toTitleCase title
         | None -> toTitleCase description
         
+    let getQuestionTitleSpecifiedBiometric (biometric: string) =
+        logger.debug("getQuestionTitleSpecifiedBiometric", [biometric], "Biometric")
+        let found = specifiedBiometricsMap.TryFind (biometric)
+        match found with
+        | Some (title, _, _) -> toTitleCase title
+        | None -> toTitleCase biometric
+        
     let getContentMedicalConditionICD (icd: string) (description: string) =
         logger.debug("getContentMedicalConditionICD", [icd, description], "description, icd")
         let found = questionsMap.TryFind (icd.ToLower() + " " + description.ToLower())
@@ -38,6 +45,13 @@ module SingleQuestionContent =
         match found with
         | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
         | None -> {Content = "Does the following apply to you: " + description; Explanation = ""}
+        
+    let getContentSpecifiedBiometric (biometric: string) =
+        logger.debug("getContentSpecifiedBiometric", [biometric], "Biometric")
+        let found = specifiedBiometricsMap.TryFind (biometric)
+        match found with
+        | Some (_, content, explanation) -> {Content = content; Explanation = explanation}
+        | None -> {Content = sprintf "Please indicate your most recent value for %s." biometric; Explanation = ""}
         
     let generateSpecifiedBiometricQuestionContent (Biometric(Specified biometric, comparator, measure)) content qID =
         logger.debug("generateSpecifiedBiometricQuestionContent", [biometric, measure], "biometric, measure")
@@ -159,41 +173,26 @@ module SingleQuestionContent =
                         UoM = Some "mmHg"
                     }
             }
-        | Biometric(Specified s, comparator, biometricMeasure) ->             
-            match s with
-            | "weeks of gestation" ->
-                    let content = "How many weeks pregnant are you?"
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "pack-year" ->
-                    let content = "What is your smoking history expressed in pack-years?
-                        The pack-year is calculated by multiplying the number of packs of cigarettes smoked per day by
-                        the number of years the person has smoked. For example, 1 pack-year is equal to smoking 1 pack
-                        per day for 1 year, or 2 packs per day for half a year, and so on."
-                    //TODO: separate the explanation after git pull to see what the type is. 
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "duration of [f7.211: nicotine dependence, cigarettes, in remission]" ->
-                    let content = "How many years ago did you quit smoking?"
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "postpartum" ->
-                    let content = "How long has it been since you gave birth?"
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "progeny age" ->
-                    let content = "How old is your youngest child?"
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "TUG test" ->
-                    let content = "What is your TUG test score?" //TODO: add explanation of TUG test
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "Time passed from last Z12.5 screening" ->
-                    let content = "How long has it been since your last prostate cancer screening?"
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | "nontraumatic rib/wrist/hip fractures" ->
-                    let content = "How many nontraumatic rib/wrist/hip fractures have you had?    
-                                   Nontraumatic fractures are those occurring spontaneously or from modest trauma (eg, fall from a standing height)."
-                    //TODO: separate the explanation after git pull to see what the type is.
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
-            | _ ->
-                    let content = sprintf "Please indicate your most recent value for %s." s
-                    generateSpecifiedBiometricQuestionContent (Biometric(Specified s, comparator, biometricMeasure)) content questionId
+        | Biometric(Specified biometric, comparator, biometricMeasure) ->             
+            logger.debug("generateSpecifiedBiometricQuestionContent", [biometric, biometricMeasure], "biometric, measure")
+            {
+                Id = questionId
+                QuestionTitle = getQuestionTitleSpecifiedBiometric biometric
+                QuestionType = QuestionType.Numerical
+                QuestionContent = getContentSpecifiedBiometric biometric
+                AnswerType = AnswerType.Float
+                UoMs = if biometricMeasure.UoM.IsSome then [biometricMeasure.UoM.Value] else []
+                Validation = [ ]
+                SelectOptions = []
+                AnswerRecipient = 
+                    { 
+                        Id = generateRandomID() |> string
+                        SourceQuestionId = questionId
+                        LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
+                        Content = NA ""
+                        UoM = if biometricMeasure.UoM.IsSome then Some biometricMeasure.UoM.Value else None
+                    }
+            }
                             
         | MedicalCondition(ICD{Code = code; Description = desc}) ->            
             {

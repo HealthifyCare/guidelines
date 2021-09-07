@@ -98,6 +98,60 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         Assert.True((problemMedicalConditions.Length <= 1))
         
     [<Fact>]
+    let ``Testing - Check all specified biometric questions`` () =
+        let rec getProblemIndices strings acc lastIndex =
+            match strings with
+            | stringsList ->
+                let idxProblem = stringsList
+                                 |> List.tryFindIndex (fun (question: string) ->
+                                     question.Contains("Please indicate your most recent value for")) 
+                match idxProblem with
+                | None -> acc
+                | Some idx ->
+                    let after = stringsList.[idx+1..]
+                    getProblemIndices after ((idx+lastIndex+1)::acc) (idx+lastIndex+1)
+            | [] -> failwith "Questions list is empty"
+        
+        let rec extractBiometrics (lr: LogicalRules) =
+            let rec hfun lr =
+                match lr with
+                | AND (a, b) -> (hfun a) @ (hfun b) 
+                | OR (a, b) -> (hfun a) @ (hfun b)
+                | Any rules -> []
+                | All rules -> []
+                | Not rule -> hfun rule
+                | Singlet rule ->
+                    match rule with
+                    | MedicalCondition mc -> []
+                    | Age (c, am) -> []
+                    | Glycemia (c, bm) -> []
+                    | Biometric (BiometricType.Specified b, c, bm) -> [(BiometricType.Specified b, c, bm)]
+                    | Biometric (b, c, bm) -> []
+                    | Sex s -> []
+                    | Score (st, c, sm) -> []
+            
+            lr |> hfun
+        
+        let allSpecifiedBiometrics = LOGICAL_RULES |> List.collect extractBiometrics
+        let idList = [ for biometric in allSpecifiedBiometrics -> "someID" ]
+        
+        let biometricRules = List.map (fun (b, c, bm) -> BiometricRules.Biometric((b, c, bm))) allSpecifiedBiometrics
+        
+        let generatedQuestions = List.map2 biometricRuleToSingleQuestion idList biometricRules
+        let generatedQuestionsContent = List.map (fun question -> question.QuestionContent.Content) generatedQuestions
+
+        let problemIndices = getProblemIndices generatedQuestionsContent [] -1
+        
+        let questionProblems = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
+        
+        let problemBiometrics = [for idx in problemIndices -> allSpecifiedBiometrics.[idx]]
+        let problemQuestions = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
+       
+        writeActual problemBiometrics
+        
+        Assert.True((problemBiometrics.Length <= 1))
+        
+    [<Fact>]
     let ``Testing - getQuestionTitleOther`` () =
         
         let inputDecription = ["Man who has sex with men"]
