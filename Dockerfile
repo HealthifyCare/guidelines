@@ -44,6 +44,7 @@ WORKDIR /api
 # Copying from STAGE 1 (build-env) the build output (compiled application) to current directory in CONTAINER
 COPY --from=build-env /api/src/guidelines_api/out .
 COPY --from=build-env /api/src/guidelines/data/prod ./src/guidelines/data/prod/
+# Replace with proper JSON for PROD or DEV
 COPY src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json ./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
 
 # Expose port
@@ -54,6 +55,7 @@ ENV ASPNETCORE_URLS=http://*:8081
 
 # Setting GOOGLE_APPLICATION_CREDENTIALS environment variable
 # required for storing the path to credentials for Firebase Application Authentication
+# Replace with proper JSON for PROD or DEV
 ENV GOOGLE_APPLICATION_CREDENTIALS "./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json"
 
 # Needs to be transferred to secret

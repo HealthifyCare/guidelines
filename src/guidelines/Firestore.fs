@@ -25,6 +25,7 @@ module Firestore =
         let logger = Logger.Logger("FirestoreConnector")
         
         static member private PROJECT_ID = "healthify-care-dev"
+//        static member private PROJECT_ID = "healthify-production"
         static member private EMU_ENDPOINT_NAME = "FIRESTORE_EMULATOR_HOST"
         static member private EMU_ENDPOINT_VAL = "localhost:8080"
         

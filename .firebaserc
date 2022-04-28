@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "healthify-care-dev"
+    "default": "healthify-care-dev",
+    "prod": "healthify-production"
   }
 }
