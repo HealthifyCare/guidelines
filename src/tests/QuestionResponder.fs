@@ -1,15 +1,12 @@
 module Tests.QuestionResponder
 
 open System
-open System.IO
-open FSharpPlus.Internals
-open Guidelines.Parser
+open Guidelines
 open Guidelines.Questions
 open Guidelines.Types
+open BasicTypes
 open Xunit
 open Xunit.Abstractions
-open Fleece.Newtonsoft
-open Guidelines
 
 [<Trait("Category", "UnitTest")>]
 type QuestionResponderTests(output: ITestOutputHelper) =
@@ -19,10 +16,21 @@ type QuestionResponderTests(output: ITestOutputHelper) =
     
     let userSeed: User = {
                     Id = "user1"
-                    DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+                    DateOfBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                     Country = "Romania"
                     Age = Years 34M
-                    Sex = Male
+                    SexAtBirth = Male
+                    State = "State"
+                    EthnicBackground = "EthnicBackground"
+                    Education = "Education"
+                    Occupation = "Occupation"
+                    Nationality = "Nationality"
+                    SexualOrientation = "SexualOrientation"
+                    RelationshipStatus = "RelationshipStatus"
+                    Children = 3
+                    Phone = 123123123 |> int64
+                    Email = "Email"
+                    RegistrationCompleted = false
                     Weight = {
                         Value = Decimal 100
                         UoM = Some "kg"
@@ -66,105 +74,6 @@ type QuestionResponderTests(output: ITestOutputHelper) =
             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         }
         
-    [<Fact>]
-    let ``Testing - Obesity`` () =
-        
-        let user1 = userSeed
-        let user2 = {userSeed with Age = Years 3M
-                                   Weight = {
-                                                Value = Decimal 40
-                                                UoM = Some "kg"
-                                            }
-                                   Height = {
-                                                Value = Decimal 1
-                                                UoM = Some "m"
-                                            }}
-        
-        let userList = [user1; user2]
-        let questionStoreList = [questionStore; questionStore]
-        
-        let questionResponderObj = QuestionResponder.QuestionResponder()
-        
-        let response = List.map2 questionResponderObj.respondToQuestion userList questionStoreList
-        
-        writeActual response
-        
-        let answer1 = response.[0].Question
-        Assert.Equal(answer1.AnswerRecipient.Content, Bool false)
-        let answer2 = response.[1].Question
-        Assert.Equal(answer2.AnswerRecipient.Content, Bool true)
-        
-    [<Fact>]
-    let ``Testing - BMI`` () =
-        
-        let user1 = userSeed
-        let questionStore1 = {questionStore with BiometricRules = [BiometricRules.Score(BMI, LowerThan, Decimal 18)]
-                                                 Question = {
-                                                        Id = "Some Question ID"
-                                                        QuestionTitle = "Some Question Title"
-                                                        QuestionType = QuestionType.AutoSolve
-                                                        QuestionContent = {Content = "What is your BMI?"; Explanation = "BMI is a ratio between..."}
-                                                        AnswerType = AnswerType.Float
-                                                        Validation =[]
-                                                        UoMs = []
-                                                        SelectOptions = []
-                                                        AnswerRecipient = {
-                                                            Id = "Answer ID"
-                                                            SourceQuestionId = "Some Question ID"
-                                                            LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-                                                            Content = AnswerContent.SingleSelect "Ce ar tb sa fie asta?"
-                                                            UoM = None
-                                                        }
-                                                 }
-                              }
-        
-        let userList = [user1]
-        let questionStoreList = [questionStore1]
-        
-        let questionResponderObj = QuestionResponder.QuestionResponder()
-        
-        let response = List.map2 questionResponderObj.respondToQuestion userList questionStoreList
-        
-        writeActual response
-        
-        let answer1 = response.[0].Question
-        Assert.Equal(answer1.AnswerRecipient.Content, Float 26.8)
-        
-    [<Fact>]
-        let ``Testing - OST`` () =
-            
-            let user1 = userSeed
-            let questionStore1 = {questionStore with BiometricRules = [BiometricRules.Score(OST, LowerThan, Decimal 18)]
-                                                     Question = {
-                                                        Id = "Some Question ID"
-                                                        QuestionTitle = "Some Question Title"
-                                                        QuestionType = QuestionType.AutoSolve
-                                                        QuestionContent = {Content = "What is your OST score?"; Explanation = "OST is ..."}
-                                                        AnswerType = AnswerType.Float
-                                                        Validation =[]
-                                                        UoMs = []
-                                                        SelectOptions = []
-                                                        AnswerRecipient = {
-                                                            Id = "Answer ID"
-                                                            SourceQuestionId = "Some Question ID"
-                                                            LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()
-                                                            Content = AnswerContent.SingleSelect "Ce ar tb sa fie asta?"
-                                                            UoM = None
-                                                        }
-                                                 }}
-            
-            let userList = [user1]
-            let questionStoreList = [questionStore1]
-            
-            let questionResponderObj = QuestionResponder.QuestionResponder()
-            
-            let response = List.map2 questionResponderObj.respondToQuestion userList questionStoreList
-            
-            writeActual response
-            
-            let answer1 = response.[0].Question
-            Assert.Equal(answer1.AnswerRecipient.Content, Float 13.0)
-            
     [<Fact>]
         let ``Testing - SCORE`` () =
             

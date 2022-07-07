@@ -27,7 +27,7 @@ module GeneratorsUtils =
             match glycemiaOption with
             | None -> None
             | Some biometricStore -> Some (compareValues comparator biometricStore.BiometricMeasure biometricMeasure) // TODO - make sure you create convertor for uoms
-        | Sex sexMeasure -> Some (user.Sex = sexMeasure)
+        | Sex sexMeasure -> Some (user.SexAtBirth = sexMeasure)
         | MedicalCondition medicalCondition -> 
             let medicalConditionOption = user.MedicalConditions |> List.exists (fun medicalConditionStore -> medicalConditionStore.MedicalCondition = medicalCondition)
             match medicalConditionOption with

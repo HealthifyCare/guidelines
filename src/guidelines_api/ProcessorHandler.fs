@@ -126,4 +126,35 @@ let handleGenericRoadmap (guid: UserId) : HttpHandler =
             | Failure f ->
                 logger.error("handleUserRoadmap()", [guid, f], "Failed to Retrieve Generic Roadmap for User:")
                 return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Retrieve Generic Roadmap for User: %s \n \n %s" guid f) next ctx
-        }        
+        }
+        
+let handleUserRegistrationData (guid: UserId) : HttpHandler =
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {
+            
+            let! requestBody = ctx.ReadBodyFromRequestAsync()
+            
+            if requestBody.Length > 0 then
+                try
+                    match parseJson requestBody with
+                    | Ok (user: User) ->
+                        logger.debug("handleUserRegistrationData()", [user], "user")
+                        
+                        let userUpdatedStatusResponse = Processor.getWorker.SaveRegistrationData user
+                        match userUpdatedStatusResponse with
+                        | Success userUpdatedStatus ->     
+                            return! json userUpdatedStatus next ctx
+                        | Failure f ->
+                            logger.error("handleUserRegistrationData()", [guid], "Failed to Save User with Registration Derived Medical Data: ")
+                            return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Save User with Registration Derived Medical Data: %s" guid) next ctx
+                    | Error e ->
+                        return! ServerErrors.INTERNAL_ERROR (e.ToString()) next ctx
+                        
+                with
+                | :? Exception as e ->
+                    logger.error("handleUpdateUser()", [e, guid], "Failed to Save User with Registration Derived Medical Data for Guid:")
+                    return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Save User with Registration Derived Medical Data: %s" guid) next ctx
+            else
+                logger.error("handleNextQuestion()", [requestBody.Length], "Request Body length is <= 0")
+                return! ServerErrors.INTERNAL_ERROR (sprintf "Request Body length is <= 0 for user id: %s" guid) next ctx
+        }     

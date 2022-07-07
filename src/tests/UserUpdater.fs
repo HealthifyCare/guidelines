@@ -1,9 +1,10 @@
 module Tests.UserUpdater
 
 open System
+open Guidelines
 open Guidelines.Questions
 open Guidelines.Types
-open Tests
+open BasicTypes
 open Xunit
 open Xunit.Abstractions
 open Guidelines.UserUpdater
@@ -16,10 +17,21 @@ type UserUpdaterTests(output: ITestOutputHelper) =
     
     let userSeed: User = {
                     Id = "user1"
-                    DateBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
+                    DateOfBirth = DateTime.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture)
                     Country = "Romania"
                     Age = Years 34M
-                    Sex = Male
+                    SexAtBirth = Male
+                    State = "State"
+                    EthnicBackground = "EthnicBackground"
+                    Education = "Education"
+                    Occupation = "Occupation"
+                    Nationality = "Nationality"
+                    SexualOrientation = "SexualOrientation"
+                    RelationshipStatus = "RelationshipStatus"
+                    Children = 3
+                    Phone = 123123123 |> int64
+                    Email = "Email"
+                    RegistrationCompleted = false
                     Weight = {
                         Value = Decimal 100
                         UoM = Some "kg"

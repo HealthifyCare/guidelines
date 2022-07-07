@@ -5,7 +5,8 @@ open Logger
 module GuidelineUtils =
     
     open System
-    open Guidelines    
+    open Guidelines
+    open BasicTypes
     open Types
     open Deedle
     open TypesUtils
@@ -173,6 +174,6 @@ module GuidelineUtils =
         let ageInYears = ageToYears age
         let weightInKg = toKg weight
         
-        int((weightInKg.Value - ageInYears) * 0.2M)
+        (weightInKg.Value - ageInYears) * 0.2M
 
 

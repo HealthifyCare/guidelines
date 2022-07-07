@@ -96,6 +96,54 @@ module GuidelinesGlobal =
         |> Seq.toList
         |> List.map (fun row -> row.Content.Substring(0,1).ToUpper() + row.Content.Substring(1).ToLower(), (row.Title, row.Question, row.Explanation))
         |> Map.ofList
+        
+    // Section for building the Ontology Dictionary 
+    let getConditionsListFromString (conditionsDescription:string) processingMethod =
+        match conditionsDescription.Length with
+        | length when length > 0 ->
+            conditionsDescription.Split(" | ") |> List.ofArray |> List.map processingMethod
+        | _ ->
+            []
+
+    let processOntologyRow (rowType:string) (rowDescription:string) (yesToAccepted:string) (yesToRejected:string) (noToAccepted:string) (noToRejected:string) = 
+        match rowType with
+        | "MedicalCondition" ->
+            let yesToMCList = getConditionsListFromString yesToAccepted MedicalConditionStore.FromString
+            let yesToRMCList = getConditionsListFromString yesToRejected RejectedMedicalConditionStore.FromString
+            let noToMCList = getConditionsListFromString noToAccepted MedicalConditionStore.FromString
+            let noToRMCList = getConditionsListFromString noToRejected RejectedMedicalConditionStore.FromString
+            
+            let conditionAsKey = MedicalCondition.FromString rowDescription
+            
+            conditionAsKey, (yesToMCList, yesToRMCList, noToMCList, noToRMCList)
+        | _ ->
+            failwith "Unsupported conditions. Currently we support only MedicalConditions."
+        
+    [<Literal>]
+    let OntologyTemplate = DATA_DIR + "Ontology.tsv"
+    
+    type OntologyDataProvider = FSharp.Data.CsvProvider<OntologyTemplate, "\t">
+       
+    let ONTOLOGY_MAP = 
+        OntologyDataProvider.Load(OntologyTemplate).Cache()
+        |> fun x -> x.Rows
+        |> Seq.toList
+        |> List.map (fun row -> (processOntologyRow row.Type row.Description row.YesToMC row.YesToRMC row.NoToMC row.NoToRMC))
+        |> Map.ofList
+        
+    
+    // Ontology used for testing
+    [<Literal>]
+    let TEST_OntologyTemplate = TEST_DIR + "Test Ontology.tsv"
+    
+    type TEST_OntologyDataProvider = FSharp.Data.CsvProvider<TEST_OntologyTemplate, "\t">
+       
+    let TEST_ONTOLOGY_MAP = 
+        TEST_OntologyDataProvider.Load(TEST_OntologyTemplate).Cache()
+        |> fun x -> x.Rows
+        |> Seq.toList
+        |> List.map (fun row -> (processOntologyRow row.Type row.Description row.YesToMC row.YesToRMC row.NoToMC row.NoToRMC))
+        |> Map.ofList        
     
     [<Literal>]
     let QuestionsTemplate = DATA_DIR + "Questions Formulation - Single Select.tsv"

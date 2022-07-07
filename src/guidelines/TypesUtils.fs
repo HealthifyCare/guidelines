@@ -3,8 +3,8 @@ namespace Guidelines
 module TypesUtils =
     
     open System
-    open Guidelines    
-    open Types
+    open Guidelines
+    open BasicTypes
     open ShapeDataHelper
     open Logger
     

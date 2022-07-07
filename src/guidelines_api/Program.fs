@@ -77,6 +77,7 @@ let webApp =
         requiresApiKey >=> choose [
                 GET >=> choose [route "/isUp" >=> isUpHandler]
                 POST >=> choose [route "/nextQuestion" >=> requiresUserId handleNextQuestion]
+                POST >=> choose [route "/updateUser" >=> requiresUserId handleUserRegistrationData]
                 GET >=> choose [route "/roadmap" >=> requiresUserId handleUserRoadmap]
                 GET >=> choose [route "/genericRoadmap" >=> requiresUserId handleGenericRoadmap]
         ]

@@ -8,7 +8,7 @@ open Xunit.Abstractions
 
 open Guidelines
 open TypesUtils
-open Types
+open BasicTypes
 
 [<Trait("Category", "UnitTest")>]
 type TypesUtilsTests(output: ITestOutputHelper) =

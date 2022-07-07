@@ -6,6 +6,9 @@ module FileUtils =
 
     [<Literal>]
     let DATA_DIR = __SOURCE_DIRECTORY__ + @"/data/prod/"
+    
+    [<Literal>]
+    let TEST_DIR = __SOURCE_DIRECTORY__ + @"/data/test/"    
 
     [<Literal>]
     let GuidelineTemplatePath = DATA_DIR + "Guideline Template.csv"

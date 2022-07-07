@@ -6,6 +6,7 @@ open GuidelinesGlobal
 open Logger
 open Types
 open Questions
+open UserDataExtender
 
 module UserUpdater =
     
@@ -72,41 +73,53 @@ module UserUpdater =
         let updatedBiometricsList = user.Biometrics |> List.filter (fun biometricStore -> biometricStore.BiometricType <> questionBiometricType)         
         let biometricStore = { BiometricType = questionBiometricType; BiometricMeasure = {Value = retrieveDecimalFromAnswer answer |> Option.get; UoM = answer.UoM}; LastMod = answer.LastMod }    
         {user with Biometrics = biometricStore::(updatedBiometricsList)}
-            
+        
+    let updateUser user startingConditionsStore answer =
+        logger.debug("updateUser()")
+        
+         // 1. Derive new data from answer
+        let derivedMedicalConditions, derivedRejectedMedicalConditions = deriveMedicalConditionsFromAnswer ONTOLOGY_MAP startingConditionsStore answer
+        
+         // 2. Update user's Medical Conditions and Rejected Medical Conditions
+        { user with MedicalConditions = derivedMedicalConditions @ user.MedicalConditions; RejectedMedicalConditions = derivedRejectedMedicalConditions @ user.RejectedMedicalConditions }
+        
     let updateYesNoMedicalCondition user answer questionMedicalCondition =
          logger.debug("updateYesNoMedicalCondition()")
-         let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun medicalConditionStore -> medicalConditionStore.MedicalCondition <> questionMedicalCondition)
-         let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun rejectedMedicalConditionStore -> rejectedMedicalConditionStore.RejectedMedicalCondition <> questionMedicalCondition)
          
-         match retrieveBoolFromAnswer answer with
-         | Some true -> { user with MedicalConditions = { MedicalCondition = questionMedicalCondition; LastMod = answer.LastMod }::updatedMedicalConditionsList }
-         | Some false -> { user with RejectedMedicalConditions = { RejectedMedicalCondition = questionMedicalCondition; LastMod = answer.LastMod }::updatedRejectedMedicalConditionsList }
+         let userAnswer = retrieveBoolFromAnswer answer
+        
+         match userAnswer with
+         | Some answerValue when answerValue = true ->
+            // We start with a MedicalCondition
+            updateUser user (Choice1Of2 [{ MedicalCondition = questionMedicalCondition; LastMod = answer.LastMod }]) answerValue
+         | Some answerValue when answerValue = false ->
+            // We start with a RejectedMedicalCondition
+            updateUser user (Choice2Of2 [{ RejectedMedicalCondition = questionMedicalCondition; LastMod = answer.LastMod}]) answerValue
          | _ ->
-             logger.error("updateYesNoMedicalCondition()", [], "Invalid Parsing of MedicalCondition Bool")
-             failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)
-      
+            logger.error("updateYesNoMedicalCondition()", [], "Invalid Parsing of MedicalCondition Bool")
+            failwith (sprintf "Invalid Parsing of MedicalCondition Bool: %A" questionMedicalCondition)                  
+             
     let updateMedicalCondition user selectedOptions lastMod newQuestionStore =
         logger.debug(sprintf "updateMedicalCondition() - newQuestionStore: %A" newQuestionStore)
         logger.debug(sprintf "updateMedicalCondition() - selectedOptions: %A" selectedOptions)
+        
         let processedSelectedOptions = selectedOptions |> List.map (fun (option: string) -> option.Trim() |> firstLetterUp)
         
         // 1. Transform all options in MedicalConditions
         let UserAnswerToMedicalCondition = transformOptionsToMedicalConditions newQuestionStore
-        let questionMedicalConditions = newQuestionStore.Question.SelectOptions |> List.map UserAnswerToMedicalCondition
-        
-        // 2. Delete from MedicalConditions and RejectedMedicalConditions all medical conditions that were answer options 
-        let updatedMedicalConditionsList = user.MedicalConditions |> List.filter (fun userMedicalConditionStore ->  not (List.contains userMedicalConditionStore.MedicalCondition questionMedicalConditions))
-        let updatedRejectedMedicalConditionsList = user.RejectedMedicalConditions |> List.filter (fun userRejectedMedicalConditionStore ->  not (List.contains userRejectedMedicalConditionStore.RejectedMedicalCondition questionMedicalConditions))
-        
-        // 3. Create selected medical condition store
+       
+        // 2. Create selected medical condition store
         let selectedConditions = processedSelectedOptions |> List.map (fun currentSelectedOption -> {MedicalCondition = UserAnswerToMedicalCondition currentSelectedOption; LastMod = lastMod }) 
         
-        // 4. Create rejected medical condition stores
+        // 3. Create rejected medical condition stores
         let rejectedOptions = newQuestionStore.Question.SelectOptions |> List.filter (fun option -> processedSelectedOptions |> (List.contains (option.Trim() |> firstLetterUp) >> not))
         let rejectedConditions = rejectedOptions |> List.map (fun rejectedOption -> { RejectedMedicalCondition = UserAnswerToMedicalCondition rejectedOption; LastMod = lastMod })
         
         // 5. Update User
-        { user with MedicalConditions =  selectedConditions @ updatedMedicalConditionsList; RejectedMedicalConditions = rejectedConditions @ updatedRejectedMedicalConditionsList }
+        // 5.1 First derive conditions based on selected conditions
+        let updatedUser = updateUser user (Choice1Of2 selectedConditions) true
+        // 5.2 Then derive conditions based on rejected conditions
+        updateUser updatedUser (Choice2Of2 rejectedConditions) false
         
     let updateSingleSelectMedicalCondition user (answer: Answer) newQuestionStore =
         logger.debug("updateSingleSelectMedicalCondition()")

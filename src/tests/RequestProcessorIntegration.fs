@@ -35,10 +35,21 @@ type RequestProcessorIntegrationTests(output: ITestOutputHelper) =
         // User After Sign Up
         let mutable userState = {
             Id = "WilliamRichardOanta"
-            DateBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
+            DateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
             Country = "Romania";
             Age = getAge(DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime());
-            Sex = Male;
+            SexAtBirth = Male
+            State = "State"
+            EthnicBackground = "EthnicBackground"
+            Education = "Education"
+            Occupation = "Occupation"
+            Nationality = "Nationality"
+            SexualOrientation = "SexualOrientation"
+            RelationshipStatus = "RelationshipStatus"
+            Children = 3
+            Phone = 123123123 |> int64
+            Email = "Email"
+            RegistrationCompleted = false
             Weight = {Value = Decimal 82; UoM = Some "kg"};
             Height = {Value = Decimal 182; UoM = Some "cm"};
             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds();

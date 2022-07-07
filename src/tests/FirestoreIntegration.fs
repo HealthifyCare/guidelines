@@ -12,6 +12,7 @@ open TypesUtils
 open Firestore
 open Types
 open FlowTypes
+open BasicTypes
 
 [<Trait("Category", "FirestoreIntegrationTest")>]
 type FirestoreIntegrationTests(output: ITestOutputHelper) =
@@ -40,9 +41,9 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         let medicalConditions = [{ MedicalCondition = ICD({Code = "Z80.3";
                                                            Description =  "Family history of malignant neoplasm of breast"});
                                                            LastMod = lastMod};
-                                { MedicalCondition = MedicalCondition.Other "family history of peritoneal cancer";
+                                { MedicalCondition = MedicalCondition.Other "Family history of peritoneal cancer";
                                                            LastMod = lastMod};
-                                { MedicalCondition = MedicalCondition.Other "family history of  BRCA 1/2 gene mutations";
+                                { MedicalCondition = MedicalCondition.Other "Family history of  BRCA 1/2 gene mutations";
                                                            LastMod = lastMod}]
         let rejectedMedicalConditions = [{ RejectedMedicalCondition = ICD({Code = "I10";
                                                            Description = "Essential (primary) hypertension"});
@@ -63,10 +64,21 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         let user = {
             Id = id;
-            DateBirth = dateOfBirth;
+            DateOfBirth = dateOfBirth;
             Country = country;
-            Age = age;
-            Sex = sex;
+            Age = age
+            State = "State"
+            EthnicBackground = "EthnicBackground"
+            Education = "Education"
+            Occupation = "Occupation"
+            Nationality = "Nationality"
+            SexualOrientation = "SexualOrientation"
+            RelationshipStatus = "RelationshipStatus"
+            Children = 3
+            Phone = 123123123 |> int64
+            Email = "Email"
+            RegistrationCompleted = false
+            SexAtBirth = sex;
             Weight = weight;
             Height = height;
             LastMod = lastMod;

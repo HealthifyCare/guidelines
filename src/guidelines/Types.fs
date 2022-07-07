@@ -3,13 +3,43 @@ namespace Guidelines
 module Types =
     open System
     open FSharpPlus
+    open BasicTypes
     open Fleece.Newtonsoft
     open Fleece.Newtonsoft.Operators
     open Questions
     open System.Text.RegularExpressions
     open Logger
+    open TypesUtils  
 
     let logger = Logger.Logger("Types")
+    
+    type UserUpdatedStatus =
+    | UserUpdateSuccess
+    | UserUpdateFailure of string
+    with
+        override this.ToString() =
+            match this with
+            | UserUpdateSuccess -> "UserUpdateSuccess"
+            | UserUpdateFailure error -> "UserUpdateFailure: " + error
+            
+        static member FromString (s: string) =
+            match s with
+            | "UserUpdateSuccess" -> UserUpdateSuccess
+            | _ when s.StartsWith("UserUpdateFailure: ") ->
+                UserUpdateFailure (s.Trim())
+            | _ -> 
+                logger.error("UserUpdatedStatus.FromString()", [s], "Invalid UserUpdatedStatus:")
+                failwith (sprintf "Invalid UserUpdatedStatus: %s" s)
+                
+        static member ToJson t =
+            JString (t.ToString())
+        
+        static member OfJson j =
+            match j with
+            | JString s -> Ok (UserUpdatedStatus.FromString s)
+            | _ ->
+                logger.error("UserUpdatedStatus.OfJson()", [j], "Jstring expected in UserUpdatedStatus:")
+                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
     
     type WeightStatus = 
     | UnderWeight
@@ -34,26 +64,6 @@ module Types =
             | _ ->
                 logger.error("WeightStatus.FromString()", [s], "Invalid WeightStatus:")
                 failwith (sprintf "Invalid WeightStatus: %s" s)
-            
-    type ICD = {
-        Code: string
-        Description: string
-    } with
-    
-        override this.ToString() =  
-            this.Code + " " + (this.Description |> firstLetterUp)
-            
-        static member FromString (s: string) =
-            let tokens = (s |> trim).Split(" ")
-            {Code = tokens.[0].ToUpper() |> trim ; Description = s.Replace(tokens.[0], "") |> firstLetterUp |> trim }
-            
-        static member JsonObjCodec =
-            fun cd desc -> {
-                Code = cd
-                Description = desc                
-            }
-            <!> jreq "Code" (Some << fun x -> x.Code)
-            <*> jreq "Description" (Some << fun x -> x.Description |> firstLetterUp)
 
     type RecommendationCategory =
         | Screening
@@ -472,7 +482,7 @@ module Types =
                         thisOther.ToString().ToLower() = nextOther.ToString().ToLower()
             | _ -> false
             
-        member private this.InternalCompareTo (next: Object) = 
+        member this.CompareTo (next: Object) = 
             match next with
             | :? MedicalCondition as nextMedicalCondition ->
                 match nextMedicalCondition with
@@ -497,13 +507,14 @@ module Types =
         override this.Equals next =
             this.InternalEqual next
             
-        interface IComparable<MedicalCondition> with
-            member this.CompareTo next =
-                this.InternalCompareTo next
-            
         interface IComparable with
-            member this.CompareTo next =
-                this.InternalCompareTo next
+            member this.CompareTo other =
+                match other with
+                | :? MedicalCondition as mc -> (this :> IComparable<_>).CompareTo mc
+                | _ -> -1
+                
+        interface IComparable<MedicalCondition> with
+            member this.CompareTo other = this.CompareTo other
  
     [<CustomEquality; CustomComparison>]
     type ScoreType =
@@ -564,7 +575,7 @@ module Types =
                         this.ToString() = next.ToString()
             | _ -> false
             
-        member private this.InternalCompareTo (next: Object) = 
+        member this.CompareTo (next: Object) = 
             match next with
             | :? ScoreType as nextScoreType ->
                 match nextScoreType with
@@ -589,14 +600,15 @@ module Types =
         override this.Equals next =
             this.InternalEqual next
             
-        interface IComparable<ScoreType> with
-            member this.CompareTo next =
-                this.InternalCompareTo next
-            
         interface IComparable with
-            member this.CompareTo next =
-                this.InternalCompareTo next                       
-
+            member this.CompareTo other =
+                match other with
+                | :? ScoreType as st -> (this :> IComparable<_>).CompareTo st
+                | _ -> -1            
+            
+        interface IComparable<ScoreType> with
+            member this.CompareTo other = this.CompareTo other
+                
     [<CustomEquality; CustomComparison>]
     type BiometricType =
         | SBP
@@ -646,7 +658,7 @@ module Types =
                         this.ToString() = next.ToString()
             | _ -> false
             
-        member private this.InternalCompareTo (next: Object) = 
+        member this.CompareTo (next: Object) = 
             match next with
             | :? BiometricType as nextBiometricType ->
                 match nextBiometricType with
@@ -671,73 +683,16 @@ module Types =
         override this.Equals next =
             this.InternalEqual next
             
-        interface IComparable<BiometricType> with
-            member this.CompareTo next =
-                this.InternalCompareTo next
-            
         interface IComparable with
-            member this.CompareTo next =
-                this.InternalCompareTo next        
+            member this.CompareTo other =
+                match other with
+                | :? BiometricType as bt -> (this :> IComparable<_>).CompareTo bt
+                | _ -> -1                
+            
+        interface IComparable<BiometricType> with
+            member this.CompareTo other = this.CompareTo other
 
     type ScoreMeasure = decimal
-    
-    type BiometricMeasure = {
-        Value: decimal
-        UoM: string option
-    } with
-    
-        override this.ToString() =
-            match this.UoM with
-            | Some uom -> this.Value.ToString() + " " + this.UoM.Value
-            | None -> this.Value.ToString()
-        
-        static member FromString (s:string) =
-            let tokens = s.Split(" ")
-            
-            match tokens.Length with
-            | 2 -> {Value = Decimal.Parse(tokens.[0]); UoM = Some tokens.[1]}
-            | 1 -> {Value = Decimal.Parse(tokens.[0]); UoM = None}
-            | _ ->
-                logger.error("BiometricMeasure.FromString()", [s], "Invalid BiometricMeasure:")
-                failwith (sprintf "Invalid BiometricMeasure: %s" s)
-            
-        static member JsonObjCodec =
-            fun va uom -> {
-                Value = va
-                UoM = if uom = "NA" then None else Some uom
-            }
-            <!> jreq "Value" (Some << fun bm -> bm.Value)
-            <*> jreq "UoM" (Some << fun bm -> if bm.UoM |> Option.isNone then "NA" else bm.UoM |> Option.get)
-    
-    type AgeMeasure =
-        | Years of decimal
-        | Months of decimal
-        | Weeks of decimal
-    with
-        override this.ToString() =
-            match this with
-            | Years y -> string y + " Years"
-            | Months m -> string m + " Months"
-            | Weeks w -> string w + " Weeks"
-            
-        static member FromString (s: string) =
-            match toTitleCase s with
-            | _ when s.EndsWith("Years") -> Years (Decimal.Parse(s.Replace("Years", "")))
-            | _ when s.EndsWith("Months") -> Months (Decimal.Parse(s.Replace("Months", "")))
-            | _ when s.EndsWith("Weeks") -> Weeks (Decimal.Parse(s.Replace("Weeks", "")))
-            | _ ->
-                logger.error("AgeMeasure.FromString()", [s], "Invalid AgeMeasure:")
-                failwith (sprintf "Invalid AgeMeasure: %s" s)
-        
-        static member ToJson t =
-            JString (t.ToString())
-        
-        static member OfJson j =
-            match j with
-            | JString s -> Ok (AgeMeasure.FromString s)
-            | _ ->
-                logger.error("AgeMeasure.OfJson()", [j], "Jstring expected in AgeMeasure:")
-                Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
     type SexMeasure =
         | Female
@@ -860,6 +815,7 @@ module Types =
                     logger.error("RoadmapStatus.OfJson()", [j], "Jstring expected in RoadmapStatus:")
                     Error (Uncategorized (sprintf "Jstring expected in: %A" j))
         
+    [<CustomEquality; CustomComparison>]        
     type QuestionStore = {
         QuestionId: string
         SourceGuidelineId: int
@@ -874,7 +830,31 @@ module Types =
             <*> jreq "Question" (Some << fun x -> x.Question)
             <*> jreq "BiometricRules" (Some << fun x -> x.BiometricRules)
             <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+            
+        interface IEquatable<QuestionStore> with
+            member this.Equals other =
+                other.QuestionId.Equals this.QuestionId &&
+                other.SourceGuidelineId.Equals this.SourceGuidelineId &&
+                other.Question.Equals this.Question &&
+                other.BiometricRules.Equals this.BiometricRules
+                
+        interface IComparable with
+            member this.CompareTo other =
+                match other with
+                | :? QuestionStore as qs -> (this :> IComparable<_>).CompareTo qs
+                | _ -> -1                   
+            
+        interface IComparable<QuestionStore> with
+            member this.CompareTo other = other.QuestionId.CompareTo this.QuestionId          
+            
+        override this.Equals other =
+            match other with
+            | :? QuestionStore as qs -> (this :> IEquatable<_>).Equals qs
+            | _ -> false
+        
+        override this.GetHashCode () = this.GetHashCode()                    
     
+    [<CustomEquality; CustomComparison>]  
     type MedicalConditionStore = {
         MedicalCondition: MedicalCondition
         LastMod: UTCTick
@@ -883,7 +863,33 @@ module Types =
             (fun mc l -> {MedicalCondition = mc; LastMod = l;})
             <!> jreq "MedicalCondition" (Some << fun x -> x.MedicalCondition)
             <*> jreq "LastMod" (Some << fun x -> x.LastMod)
-    
+            
+        static member FromString (s: string) =
+            { MedicalCondition = MedicalCondition.FromString s;
+              LastMod = DateTimeOffset.Now.ToUnixTimeSeconds() }
+            
+        interface IEquatable<MedicalConditionStore> with
+            member this.Equals other =
+                other.MedicalCondition.Equals this.MedicalCondition
+            
+        override this.Equals other =
+            match other with
+            | :? MedicalConditionStore as mcs -> (this :> IEquatable<_>).Equals mcs
+            | _ -> false
+        
+        override this.GetHashCode () = this.MedicalCondition.GetHashCode()
+        
+        interface IComparable with
+            member this.CompareTo other =
+                match other with
+                | :? MedicalConditionStore as mcs -> (this :> IComparable<_>).CompareTo mcs
+                | _ -> -1
+
+        interface IComparable<MedicalConditionStore> with
+            member this.CompareTo other = other.MedicalCondition.CompareTo this.MedicalCondition          
+                    
+
+    [<CustomEquality; CustomComparison>]  
     type RejectedMedicalConditionStore = {
         RejectedMedicalCondition: MedicalCondition
         LastMod: UTCTick
@@ -892,7 +898,37 @@ module Types =
             (fun rmc l -> {RejectedMedicalCondition = rmc; LastMod = l;})
             <!> jreq "RejectedMedicalCondition" (Some << fun x -> x.RejectedMedicalCondition)
             <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+            
+        static member FromString (s: string) =
+            {RejectedMedicalCondition = MedicalCondition.FromString s;
+             LastMod = DateTimeOffset.Now.ToUnixTimeSeconds()}      
+             
+        interface IEquatable<RejectedMedicalConditionStore> with
+            member this.Equals other =
+                other.RejectedMedicalCondition.Equals this.RejectedMedicalCondition
+            
+        override this.Equals other =
+            match other with
+            | :? RejectedMedicalConditionStore as rmcs -> (this :> IEquatable<_>).Equals rmcs
+            | _ -> false
+        
+        override this.GetHashCode () = this.RejectedMedicalCondition.GetHashCode()
+        
+        interface IComparable with
+            member this.CompareTo other =
+                match other with
+                | :? RejectedMedicalConditionStore as rmcs -> (this :> IComparable<_>).CompareTo rmcs
+                | _ -> -1
+
+        interface IComparable<RejectedMedicalConditionStore> with
+            member this.CompareTo other = other.RejectedMedicalCondition.CompareTo this.RejectedMedicalCondition                           
+            
+    type GeneralMedicalConditionStore =
+        | AsMedicalConditionStore of MedicalConditionStore
+        | AsRejectedMedicalConditionStore of RejectedMedicalConditionStore
+        | AsNoMedicalCondition         
     
+    [<CustomEquality; CustomComparison>]      
     type ScoreStore = {
         ScoreType: ScoreType
         ScoreMeasure: ScoreMeasure
@@ -903,7 +939,29 @@ module Types =
             <!> jreq "ScoreType" (Some << fun x -> x.ScoreType)
             <*> jreq "ScoreMeasure" (Some << fun x -> x.ScoreMeasure)
             <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+             
+        interface IEquatable<ScoreStore> with
+            member this.Equals other =
+                other.ScoreType.Equals this.ScoreType &&
+                other.ScoreMeasure.Equals this.ScoreMeasure
+            
+        override this.Equals other =
+            match other with
+            | :? ScoreStore as ss -> (this :> IEquatable<_>).Equals ss
+            | _ -> false
+        
+        override this.GetHashCode () = this.ToString().GetHashCode()
+        
+        interface IComparable with
+            member this.CompareTo other =
+                match other with
+                | :? ScoreStore as ss -> (this :> IComparable<_>).CompareTo ss
+                | _ -> -1
+
+        interface IComparable<ScoreStore> with
+            member this.CompareTo other = other.ScoreType.CompareTo this.ScoreType           
     
+    [<CustomEquality; CustomComparison>]       
     type BiometricStore = {
         BiometricType: BiometricType
         BiometricMeasure: BiometricMeasure
@@ -914,15 +972,47 @@ module Types =
             <!> jreq "BiometricType" (Some << fun x -> x.BiometricType)
             <*> jreq "BiometricMeasure" (Some << fun x -> x.BiometricMeasure)
             <*> jreq "LastMod" (Some << fun x -> x.LastMod)
+            
+        interface IEquatable<BiometricStore> with
+            member this.Equals other =
+                other.BiometricType.Equals this.BiometricType &&
+                other.BiometricMeasure.Equals this.BiometricMeasure
+            
+        override this.Equals other =
+            match other with
+            | :? BiometricStore as bs -> (this :> IEquatable<_>).Equals bs
+            | _ -> false
+            
+        override this.GetHashCode () = this.ToString().GetHashCode()
+
+        interface IComparable with
+            member this.CompareTo other =
+                match other with
+                | :? BiometricStore as bs -> (this :> IComparable<_>).CompareTo bs
+                | _ -> -1
+
+        interface IComparable<BiometricStore> with
+            member this.CompareTo other = other.BiometricType.CompareTo this.BiometricType              
     
     type UserId = string
     
     type User = {
         Id: UserId
-        DateBirth: DateTime
+        DateOfBirth: DateTime
         Country: string
+        State: string
+        SexAtBirth: SexMeasure
+        EthnicBackground: string // TODO: Change as Type in the future
+        Education: string // TODO: Change as Type in the future
+        Occupation: string // TODO: Change as Type in the future
+        Nationality: string // TODO: Change as Type in the future
+        SexualOrientation: string // TODO: Change as Type in the future
+        RelationshipStatus: string // TODO: Change as Type in the future
+        Children: int
+        Phone: int64
+        Email: string
+        RegistrationCompleted: bool
         Age: AgeMeasure
-        Sex: SexMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
         LastMod: UTCTick
@@ -933,18 +1023,33 @@ module Types =
         RejectedMedicalConditions: RejectedMedicalConditionStore list
         Scores: ScoreStore list
         Biometrics: BiometricStore list
-    } with
-      static member JsonObjCodec =
-        (fun id db co ag se we he lm rs lid qs mc rmc sc bi ->
-          {Id = id; DateBirth = db; Country = co; Age = ag; Sex = se;  Weight = we; Height = he;
+    } with 
+        
+        static member JsonObjCodec =
+        (fun id db co st se eb educ occup nat sexo rels chi pho ema regc ag we he lm rs lid qs mc rmc sc bi ->
+          {Id = id; DateOfBirth = db; Country = co; State = st; SexAtBirth = se; EthnicBackground = eb; 
+           Education = educ; Occupation = occup; Nationality = nat; SexualOrientation = sexo; 
+           RelationshipStatus = rels; Children = chi; Phone = pho; Email = ema
+           RegistrationCompleted = regc; Age = getAge(db); Weight = we; Height = he;
            LastMod = lm; RoadmapStatus = rs; LastProcessedGuidelineId = lid; QuestionsStore = qs;
            MedicalConditions = mc; RejectedMedicalConditions = rmc; Scores = sc; Biometrics = bi })
             
         <!> jreq "Id" (Some << fun x -> x.Id)
-        <*> jreq "DateBirth" (Some << fun x -> x.DateBirth)
+        <*> jreq "DateOfBirth" (Some << fun x -> x.DateOfBirth)
         <*> jreq "Country" (Some << fun x -> x.Country)
-        <*> jreq "Age" (Some << fun x -> x.Age)
-        <*> jreq "Sex" (Some << fun x -> x.Sex)
+        <*> jreq "State" (Some << fun x -> x.State)
+        <*> jreq "SexAtBirth" (Some << fun x -> x.SexAtBirth)
+        <*> jreq "EthnicBackground" (Some << fun x -> x.EthnicBackground)
+        <*> jreq "Education" (Some << fun x -> x.Education)
+        <*> jreq "Occupation" (Some << fun x -> x.Occupation)
+        <*> jreq "Nationality" (Some << fun x -> x.Nationality)                                
+        <*> jreq "SexualOrientation" (Some << fun x -> x.SexualOrientation)                                        
+        <*> jreq "RelationshipStatus" (Some << fun x -> x.RelationshipStatus)                                                
+        <*> jreq "Children" (Some << fun x -> x.Children)                                                        
+        <*> jreq "Phone" (Some << fun x -> x.Phone)                                                                
+        <*> jreq "Email" (Some << fun x -> x.Email)                                                                        
+        <*> jreq "RegistrationCompleted" (Some << fun x -> x.RegistrationCompleted)                                                                         
+        <*> jreq "Age" (Some << fun x -> getAge(x.DateOfBirth))
         <*> jreq "Weight" (Some << fun x -> x.Weight)
         <*> jreq "Height" (Some << fun x -> x.Height)
         <*> jreq "LastMod" (Some << fun x -> x.LastMod)
@@ -954,7 +1059,7 @@ module Types =
         <*> jreq "MedicalConditions" (Some << fun x -> x.MedicalConditions)
         <*> jreq "RejectedMedicalConditions" (Some << fun x -> x.RejectedMedicalConditions)
         <*> jreq "Scores" (Some << fun x -> x.Scores)
-        <*> jreq "Biometrics" (Some << fun x -> x.Biometrics)
+        <*> jreq "Biometrics" (Some << fun x -> x.Biometrics)    
     
     type Coordinates = {
         Longitude: float

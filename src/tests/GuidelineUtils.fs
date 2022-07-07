@@ -9,6 +9,7 @@ open Xunit.Abstractions
 open Guidelines
 open GuidelineUtils
 open Types
+open BasicTypes
 
 [<Trait("Category", "UnitTest")>]
 type GuidelineUtilsTests(output: ITestOutputHelper) =
@@ -39,6 +40,20 @@ type GuidelineUtilsTests(output: ITestOutputHelper) =
         writeExpected expectedBMI
         
         Assert.True((actualsBMI = expectedBMI))
+        
+    [<Fact>]
+    let ``Testing - osteoporosisSelfAssessmentTool`` () =
+        let inputWeights = [{Value = Decimal (83.00); UoM = Some "kg"};]                   
+        let inputAges = [ Years 55M; ]
+
+        let expectedOST = [5.6M;]
+        
+        let actualOST = (List.zip inputAges inputWeights) |> List.map (fun (age, weight) -> osteoporosisSelfAssessmentTool age weight) 
+        
+        writeActual actualOST
+        writeExpected expectedOST
+        
+        Assert.True((actualOST = expectedOST))        
         
     [<Fact>]
     let ``Testing - assessWeightStatus - Adults`` () =

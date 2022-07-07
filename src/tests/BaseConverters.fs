@@ -2,10 +2,12 @@ module Tests.BaseConverters
 
 open System
 open System.Collections.Generic
+open Guidelines
 open Microsoft.FSharp.Collections
 open FSharpPlus
 open FSharpPlus.Data
 open Guidelines.Types
+open BasicTypes
 open Xunit
 open Xunit.Abstractions
 

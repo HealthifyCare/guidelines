@@ -10,9 +10,11 @@
     <Compile Include="FileUtils.fs" />
     <Compile Include="Utils.fs" />
     <Compile Include="FlowTypes.fs" />
+    <Compile Include="DBKeys.fs" />
     <Compile Include="Questions.fs" />
-    <Compile Include="Types.fs" />
+    <Compile Include="BasicTypes.fs" />
     <Compile Include="TypesUtils.fs" />
+    <Compile Include="Types.fs" />
     <Compile Include="GuidelineUtils.fs" />
     <Compile Include="BaseConverters.fs" />
     <Compile Include="QuestionConverters.fs" />
@@ -23,6 +25,7 @@
     <Compile Include="GuidelinesGlobal.fs" />    
     <Compile Include="RandomEntityGenerator.fs" />
     <Compile Include="RoadmapGeneratorUtils.fs" />
+    <Compile Include="UserDataExtender.fs" />
     <Compile Include="UserUpdater.fs" />
     <Compile Include="RoadmapGenerator.fs" />
     <Compile Include="MultipleQuestionContent.fs" />

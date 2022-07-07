@@ -13,10 +13,12 @@ module RequestProcessor =
     open Firestore
     open FlowTypes
     open RoadmapGenerator
+    open UserDataExtender
     
     type RequestProcessorMessages =
         | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
         | PostAnsweredSimpleQuestion of User * QuestionStore * AsyncReplyChannel<Result<User, string>>
+        | PostSaveRegistrationData of User * AsyncReplyChannel<Result<UserUpdatedStatus, string>>
         | RetrieveRoadmap of User * Boolean * AsyncReplyChannel<Result<Roadmap, string>>
         | KillRequestProcessor
     
@@ -72,7 +74,18 @@ module RequestProcessor =
                     logger.debug("PostAnsweredSimpleQuestion", [], "Saved updated user")
                     channel.Reply (Success(writtenUser))         
                     return! loop()
-                
+                    
+                | PostSaveRegistrationData (userState, channel) ->
+                    logger.debug("PostSaveRegistrationData", [], "Posting Data")
+                        
+                    
+                    let updatedUser = deriveDataFromRegistration userState
+                    userConnector.saveUser updatedUser |> ignore
+                    
+                    logger.debug("PostSaveRegistrationData", [], "Saved updated user")
+                    channel.Reply(Success(UserUpdateSuccess))
+                    return! loop()
+                    
                 | RetrieveRoadmap (userState, onlyValidRecommendations, channel) ->
                     logger.debug("RetrieveRoadmap", [], "Retrieving Roadmap")
                     match userState.RoadmapStatus with
@@ -164,6 +177,10 @@ module RequestProcessor =
         member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =
             agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))    
         
+        member this.SaveRegistrationData (userState: User): Result<UserUpdatedStatus, string> =
+            logger.debug("SaveRegistrationData()", [userState], "With userState")
+            agent.PostAndReply (fun channel -> PostSaveRegistrationData(userState, channel))
+            
         member this.RetrieveRoadmap (userId:UserId, onlyValidRecommendations:Boolean):Result<Roadmap,string>=
             (* Retrieve User *)
             logger.debug("RetrieveRoadmap()", [userId], "With userId")

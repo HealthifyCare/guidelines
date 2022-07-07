@@ -121,10 +121,21 @@ type JsonTests(output: ITestOutputHelper) =
         
     let userSeed = {
                     Id = "yUViWZldgSMrSLHM5AK5wPaOVnS2";
-                    DateBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime();
+                    DateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime();
                     Country = "Romania";
                     Age = getAge (DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime());
-                    Sex = Male;
+                    SexAtBirth = Male
+                    State = "State";
+                    EthnicBackground = "EthnicBackground";
+                    Education = "Education";
+                    Occupation = "Occupation";
+                    Nationality = "Nationality";
+                    SexualOrientation = "SexualOrientation";
+                    RelationshipStatus = "RelationshipStatus";
+                    Children = 3;
+                    Phone = 123123123 |> int64;
+                    Email = "Email";
+                    RegistrationCompleted = false;                        
                     Weight = {Value = Decimal 100; UoM = Some "kg"};
                     Height = {Value = Decimal 193; UoM = Some "cm"};
                     LastMod = DateTimeOffset.Now.ToUnixTimeSeconds();
@@ -197,10 +208,10 @@ type JsonTests(output: ITestOutputHelper) =
                         },
                         "UserState": {
                           "Id": "xOivH997vkM4IVVL3VML4aetvjE3",
-                          "DateBirth": "1990-04-21T22:00:00.000Z",
+                          "DateOfBirth": "1990-04-21T22:00:00.000Z",
                           "Country": "Romania",
                           "Age": "31.01 Years",
-                          "Sex": "Male",
+                          "SexAtBirth": "Male",
                           "Weight": {
                             "Value": 80.0,
                             "UoM": "kg"

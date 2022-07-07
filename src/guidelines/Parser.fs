@@ -5,6 +5,7 @@ open FSharpPlus
 open Microsoft.FSharp.Reflection
 
 module Parser =
+    open BasicTypes
     open Types
     open System
     open ShapeDataHelper

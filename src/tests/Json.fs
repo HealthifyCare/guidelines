@@ -8,6 +8,8 @@ open Xunit.Abstractions
 open Guidelines
 open Types
 open Questions
+open BasicTypes
+open TypesUtils
 
 [<Trait("Category", "UnitTest")>]
 type TypesJsonConversionTests(output: ITestOutputHelper) =
@@ -1891,10 +1893,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let inputs = 
             [{ Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateBirth = DateTime(1990, 04, 22);
+              DateOfBirth = DateTime(1990, 04, 22);
               Country = "Country";
-              Age = Years 44M;
-              Sex = SexMeasure.Female;
+              Age = getAge(DateTime(1990, 04, 22));
+              SexAtBirth = SexMeasure.Female;
+              State = "State";
+              EthnicBackground = "EthnicBackground";
+              Education = "Education";
+              Occupation = "Occupation";
+              Nationality = "Nationality";
+              SexualOrientation = "SexualOrientation";
+              RelationshipStatus = "RelationshipStatus";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "Email";
+              RegistrationCompleted = false;                       
               Weight = {Value = 82M; UoM = Some "kg";};
               Height = {Value = 182M; UoM = Some "cm";};
               LastMod = 1619159481L;
@@ -1907,10 +1920,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
               Biometrics = biometrics}]       
         
         let expected = ["""{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                            "DateBirth":"1990-04-22T00:00:00.000Z",
+                            "DateOfBirth":"1990-04-22T00:00:00.000Z",
                             "Country":"Country",
-                            "Age":"44 Years",
-                            "Sex":"Female",
+                            "State":"State",
+                            "SexAtBirth":"Female",
+                            "EthnicBackground":"EthnicBackground",
+                            "Education":"Education",
+                            "Occupation":"Occupation",
+                            "Nationality":"Nationality",
+                            "SexualOrientation":"SexualOrientation",
+                            "RelationshipStatus":"RelationshipStatus",
+                            "Children":3,
+                            "Phone":123123123,
+                            "Email":"Email",
+                            "RegistrationCompleted":false,                            
+                            "Age":"32.16 Years",
                             "Weight":{"Value":82.0,"UoM":"kg"},
                             "Height":{"Value":182.0,"UoM":"cm"},
                             "LastMod":1619159481,
@@ -1971,7 +1995,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                       {"ScoreType":"OtherScoreType","ScoreMeasure":32.0,"LastMod":1619109051}],
                             "Biometrics":[{"BiometricType":"SBP","BiometricMeasure":{"Value":33.0,"UoM":"unitOne"},"LastMod":1619109051},
                                           {"BiometricType":"DBP","BiometricMeasure":{"Value":33.0,"UoM":"unitTwo"},"LastMod":1619109051},
-                                          {"BiometricType":"GLYCEMIA","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051},
+                                          {"BiometricType":"Glycemia","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051},
                                           {"BiometricType":"OTHERBIOMETRIC","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051}]}"""] |> List.map cleanSpace
         
         let actual = inputs |> List.map (fun currentInput -> cleanSpace ((toJson currentInput).ToString()))
@@ -1982,6 +2006,76 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         Assert.True((actual = expected))
         
     [<Fact>]
+    let ``Testing - UserTesting.FromJson`` () =
+        
+        let getType json = 
+            match parseJson json with
+            | Ok result -> result
+            | Error e -> failwith (e.ToString())
+        
+        let inputs = """{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
+                            "DateOfBirth":"1990-04-22T00:00:00.000Z",
+                            "Country":"Country",
+                            "State":"State",
+                            "SexAtBirth":"Female",
+                            "EthnicBackground":"EthnicBackground",
+                            "Education":"Education",
+                            "Occupation":"Occupation",
+                            "Nationality":"Nationality",
+                            "SexualOrientation":"SexualOrientation",
+                            "RelationshipStatus":"RelationshipStatus",
+                            "Children":3,
+                            "Phone":123123123,
+                            "Email":"Email",
+                            "RegistrationCompleted":false,   
+                            "Age":"44 Years",
+                            "Weight":{"Value":82.0,"UoM":"kg"},
+                            "Height":{"Value":182.0,"UoM":"cm"},
+                            "LastMod":1619159481,
+                            "RoadmapStatus":"Complete",
+                            "LastProcessedGuidelineId":1,
+                            "QuestionsStore":[],
+                            "MedicalConditions":[],
+                            "RejectedMedicalConditions":[],
+                            "Scores":[],
+                            "Biometrics":[]}""" |> cleanSpace
+ 
+        
+        let expected = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
+              DateOfBirth = DateTime(1990, 04, 22);
+              Country = "Country";
+              Age = getAge(DateTime(1990, 04, 22));
+              SexAtBirth = SexMeasure.Female;
+              State = "State";
+              EthnicBackground = "EthnicBackground";
+              Education = "Education";
+              Occupation = "Occupation";
+              Nationality = "Nationality";
+              SexualOrientation = "SexualOrientation";
+              RelationshipStatus = "RelationshipStatus";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "Email";
+              RegistrationCompleted = false;                  
+              Weight = {Value = 82M; UoM = Some "kg";};
+              Height = {Value = 182M; UoM = Some "cm";};
+              LastMod = 1619159481L;
+              RoadmapStatus = Complete;
+              LastProcessedGuidelineId = 1;
+              QuestionsStore = [];
+              MedicalConditions = [];
+              RejectedMedicalConditions = [];
+              Scores = [];
+              Biometrics = []}
+        
+        let actual = inputs |> getType
+        
+        writeExpected expected
+        writeActual actual
+        
+        Assert.True((actual = expected))                      
+        
+    [<Fact>]
     let ``Testing - User.FromJson`` () =
         
         let getType json = 
@@ -1990,10 +2084,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Error e -> failwith (e.ToString())
         
         let inputs = ["""{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                            "DateBirth":"1990-04-22T00:00:00.000Z",
+                            "DateOfBirth":"1990-04-22T00:00:00.000Z",
                             "Country":"Country",
+                            "State":"State",
+                            "SexAtBirth":"Female",
+                            "EthnicBackground":"EthnicBackground",
+                            "Education":"Education",
+                            "Occupation":"Occupation",
+                            "Nationality":"Nationality",
+                            "SexualOrientation":"SexualOrientation",
+                            "RelationshipStatus":"RelationshipStatus",
+                            "Children":3,
+                            "Phone":123123123,
+                            "Email":"Email",
+                            "RegistrationCompleted":false,   
                             "Age":"44 Years",
-                            "Sex":"Female",
                             "Weight":{"Value":82.0,"UoM":"kg"},
                             "Height":{"Value":182.0,"UoM":"cm"},
                             "LastMod":1619159481,
@@ -2054,7 +2159,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                       {"ScoreType":"OtherScoreType","ScoreMeasure":32.0,"LastMod":1619109051}],
                             "Biometrics":[{"BiometricType":"SBP","BiometricMeasure":{"Value":33.0,"UoM":"unitOne"},"LastMod":1619109051},
                                           {"BiometricType":"DBP","BiometricMeasure":{"Value":33.0,"UoM":"unitTwo"},"LastMod":1619109051},
-                                          {"BiometricType":"GLYCEMIA","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051},
+                                          {"BiometricType":"Glycemia","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051},
                                           {"BiometricType":"OTHERBIOMETRIC","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051}]}"""] |> List.map cleanSpace
         
         let firstQuestion = {
@@ -2107,10 +2212,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         
         let expected = 
             [{ Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateBirth = DateTime(1990, 04, 22);
+              DateOfBirth = DateTime(1990, 04, 22);
               Country = "Country";
-              Age = Years 44M;
-              Sex = SexMeasure.Female;
+              Age = getAge(DateTime(1990, 04, 22));
+              SexAtBirth = SexMeasure.Female;
+              State = "State";
+              EthnicBackground = "EthnicBackground";
+              Education = "Education";
+              Occupation = "Occupation";
+              Nationality = "Nationality";
+              SexualOrientation = "SexualOrientation";
+              RelationshipStatus = "RelationshipStatus";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "Email";
+              RegistrationCompleted = false;                  
               Weight = {Value = 82M; UoM = Some "kg";};
               Height = {Value = 182M; UoM = Some "cm";};
               LastMod = 1619159481L;
@@ -2536,11 +2652,13 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                        "Description":"Description",
                                                        "Multistage":true,
                                                        "Stages":["firstStage","secondStage"]},
-                                                       "UserRecommendations":[{"ScreeningId":"ScreeningId",
+                                                       "UserRecommendations":[{"SimpleUserRecommendation":
+                                                                              {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
                                                                                "Title": "ReccName",
                                                                                "OneLiner": "One Liner",
-                                                                               "Type":"Genetic",
+                                                                               "Category":"Genetic",
                                                                                "Importance":"LifeSaving",
                                                                                "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
@@ -2549,13 +2667,16 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
                                                                                "ScreeningRisks": "firstRisk",
                                                                                "ScreeningBenefits":"firstBenefit",
-                                                                               "Periodicity":"Every 1 Years"},
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}},
                                                                                
+                                                                               {"SimpleUserRecommendation":
                                                                                {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
                                                                                "Title": "ReccName",
                                                                                "OneLiner": "One Liner",
-                                                                               "Type":"Genetic",
+                                                                               "Category":"Genetic",
                                                                                "Importance":"LifeSaving",
                                                                                "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
@@ -2564,18 +2685,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
                                                                                "ScreeningRisks": "firstRisk",
                                                                                "ScreeningBenefits":"firstBenefit",
-                                                                               "Periodicity":"Every 1 Years"}]},
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}}]},
                                                     {"GuidelineInfo":{"ID":"id",
                                                     "Name":"Name",
                                                     "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
                                                     "Description":"Description",
                                                     "Multistage":true,
                                                     "Stages":["firstStage","secondStage"]},
-                                                    "UserRecommendations":[{"ScreeningId":"ScreeningId",
+                                                    "UserRecommendations":[{"SimpleUserRecommendation":
+                                                                              {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
                                                                                "Title": "ReccName",
                                                                                "OneLiner": "One Liner",
-                                                                               "Type":"Genetic",
+                                                                               "Category":"Genetic",
                                                                                "Importance":"LifeSaving",
                                                                                "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
@@ -2584,13 +2708,15 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
                                                                                "ScreeningRisks": "firstRisk",
                                                                                "ScreeningBenefits":"firstBenefit",
-                                                                               "Periodicity":"Every 1 Years"},
-                                                                               
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}},
+                                                                              {"SimpleUserRecommendation":
                                                                                {"ScreeningId":"ScreeningId",
                                                                                "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
                                                                                "Title": "ReccName",
                                                                                "OneLiner": "One Liner",
-                                                                               "Type":"Genetic",
+                                                                               "Category":"Genetic",
                                                                                "Importance":"LifeSaving",
                                                                                "Description":"Long Description - the text user will see",
                                                                                "Why":"Why",
@@ -2599,7 +2725,8 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                                "Where":{"Longitude":-74.006058,"Latitude":40.712772},
                                                                                "ScreeningRisks": "firstRisk",
                                                                                "ScreeningBenefits":"firstBenefit",
-                                                                               "Periodicity":"Every 1 Years"}]}]}"""
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}}]}]}"""
                                                                     
         let actual = cleanSpace ((toJson input).ToString())
         
@@ -2642,10 +2769,10 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                           {"MedicalCondition":{"Other":"Other"}},{"Score":["BMI",">=",26.0]},
                                                                           {"Score":["Score","<=",100.0]}],"LastMod":1619109051},
                                                         "UserState":{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                                                                     "DateBirth":"1990-04-22T00:00:00.000Z",
+                                                                     "DateOfBirth":"1990-04-22T00:00:00.000Z",
                                                                      "Country":"Country",
                                                                      "Age":"44 Years",
-                                                                     "Sex":"Female",
+                                                                     "SexAtBirth":"Female",
                                                                      "Weight":{"Value":82.0,"UoM":"kg"},
                                                                      "Height":{"Value":182.0,"UoM":"cm"},
                                                                      "LastMod":1619159481,
@@ -2812,10 +2939,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let questionsStore = [questionStore; questionStore]
         
         let userState = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateBirth = DateTime(1990, 04, 22);
+              DateOfBirth = DateTime(1990, 04, 22);
               Country = "Country";
-              Age = Years 44M;
-              Sex = SexMeasure.Female;
+              Age = Years 32.16M;
+              SexAtBirth = SexMeasure.Female;              
+              State = "State";
+              EthnicBackground = "EthnicBackground";
+              Education = "Education";
+              Occupation = "Occupation";
+              Nationality = "Nationality";
+              SexualOrientation = "SexualOrientation";
+              RelationshipStatus = "RelationshipStatus";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "Email";
+              RegistrationCompleted = false;                  
               Weight = {Value = 82M; UoM = Some "kg";};
               Height = {Value = 182M; UoM = Some "cm";};
               LastMod = 1619159481L;
@@ -2859,10 +2997,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                           {"MedicalCondition":{"Other":"Other"}},{"Score":["BMI",">=",26.0]},
                                                                           {"Score":["Score","<=",100.0]}],"LastMod":1619109051},
                                                         "UserState":{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                                                                     "DateBirth":"1990-04-22T00:00:00.000Z",
+                                                                     "DateOfBirth":"1990-04-22T00:00:00.000Z",
                                                                      "Country":"Country",
-                                                                     "Age":"44 Years",
-                                                                     "Sex":"Female",
+                                                                     "State":"State",
+                                                                     "SexAtBirth":"Female",
+                                                                     "EthnicBackground":"EthnicBackground",
+                                                                     "Education":"Education",
+                                                                     "Occupation":"Occupation",
+                                                                     "Nationality":"Nationality",
+                                                                     "SexualOrientation":"SexualOrientation",
+                                                                     "RelationshipStatus":"RelationshipStatus",
+                                                                     "Children":3,
+                                                                     "Phone":123123123,
+                                                                     "Email":"Email",
+                                                                     "RegistrationCompleted":false,                                                                       
+                                                                     "Age":"32.16 Years",
                                                                      "Weight":{"Value":82.0,"UoM":"kg"},
                                                                      "Height":{"Value":182.0,"UoM":"cm"},
                                                                      "LastMod":1619159481,
@@ -2963,10 +3112,22 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                               {"Score":["Score","<=",100.0]}],
                             "LastMod":1619109051},
                                        "UserState": {"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                            "DateBirth":"1990-04-22T00:00:00.000Z",
+                            "DateOfBirth":"1990-04-22T00:00:00.000Z",
                             "Country":"Country",
-                            "Age":"44 Years",
-                            "Sex":"Female",
+                            "State":"State",
+                            "SexAtBirth":"Female",
+                            "EthnicBackground":"EthnicBackground",
+                            "Education":"Education",
+                            "Occupation":"Occupation",
+                            "Nationality":"Nationality",
+                            "SexualOrientation":"SexualOrientation",
+                            "RelationshipStatus":"RelationshipStatus",
+                            "Children":3,
+                            "Phone":123123123,
+                            "Email":"Email",
+                            "RegistrationCompleted":false,                              
+                            "Age":"32.16 Years",
+                            "SexAtBirth":"Female",
                             "Weight":{"Value":82.0,"UoM":"kg"},
                             "Height":{"Value":182.0,"UoM":"cm"},
                             "LastMod":1619159481,
@@ -3096,10 +3257,21 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         let questionsStore = [questionStore; questionStore]
         
         let userState = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateBirth = DateTime(1990, 04, 22);
+              DateOfBirth = DateTime(1990, 04, 22);
               Country = "Country";
-              Age = Years 44M;
-              Sex = SexMeasure.Female;
+              Age = Years 32.16M;
+              SexAtBirth = SexMeasure.Female;
+              State = "State";
+              EthnicBackground = "EthnicBackground";
+              Education = "Education";
+              Occupation = "Occupation";
+              Nationality = "Nationality";
+              SexualOrientation = "SexualOrientation";
+              RelationshipStatus = "RelationshipStatus";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "Email";
+              RegistrationCompleted = false;                  
               Weight = {Value = 82M; UoM = Some "kg";};
               Height = {Value = 182M; UoM = Some "cm";};
               LastMod = 1619159481L;

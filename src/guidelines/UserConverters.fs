@@ -2,6 +2,7 @@ namespace Guidelines
 
 open System
 open System.Collections.Generic
+open DBKeys
 open FlowTypes
 open Logger
 open TypesUtils
@@ -14,24 +15,7 @@ open BaseConverters
 FROM Converters: Convert FROM Firestore to Types *)
 
 module UserConverters =
-    
-    let K_MedicalCondition = "MedicalCondition"
-    let K_RejectedMedicalCondition = "RejectedMedicalCondition"
-    let K_ScoreMeasure = "ScoreMeasure"
-    let K_ScoreType = "ScoreType"
-    let K_LastProcessedGuidelineId = "LastProcessedGuidelineId"
-    let K_RoadmapStatus = "RoadmapStatus"
-    let K_Biometrics = "Biometrics"
-    let K_Height = "Height"
-    let K_Weight = "Weight"
-    let K_MedicalConditions = "MedicalConditions"
-    let K_RejectedMedicalConditions = "RejectedMedicalConditions"
-    let K_Scores = "Scores"
-    let K_DateOfBirth = "DateOfBirth"
-    let K_SexAtBirth = "SexAtBirth"
-    let K_Country = "Country"
-    
-                
+       
     type UserToConverter() =
         inherit BaseToConverter()
         
@@ -177,9 +161,20 @@ module UserConverters =
                 convertedUser.Add(K_RejectedMedicalConditions, this.tc.convertToRejectedMedicalConditions user.RejectedMedicalConditions)
                 convertedUser.Add(K_Scores, this.tc.convertToScores user.Scores)
                 convertedUser.Add(K_Weight, this.tc.convertToBiometricMeasure user.Weight)
-                convertedUser.Add(K_DateOfBirth, this.tc.convertToTimestamp (DateTimeOffset(user.DateBirth).ToUnixTimeSeconds()))
-                convertedUser.Add(K_SexAtBirth, user.Sex.ToString())
+                convertedUser.Add(K_DateOfBirth, this.tc.convertToTimestamp (DateTimeOffset(user.DateOfBirth).ToUnixTimeSeconds()))
+                convertedUser.Add(K_SexAtBirth, user.SexAtBirth.ToString())
                 convertedUser.Add(K_Country, user.Country)
+                convertedUser.Add(K_State, user.State)
+                convertedUser.Add(K_EthnicBackground, user.EthnicBackground)
+                convertedUser.Add(K_Education, user.Education)
+                convertedUser.Add(K_Occupation, user.Occupation)
+                convertedUser.Add(K_Nationality, user.Nationality)
+                convertedUser.Add(K_SexualOrientation, user.SexualOrientation)
+                convertedUser.Add(K_RelationshipStatus, user.RelationshipStatus)
+                convertedUser.Add(K_Children, int64(user.Children))
+                convertedUser.Add(K_Phone, int64(user.Phone))
+                convertedUser.Add(K_Email, user.Email)
+                convertedUser.Add(K_RegistrationCompleted, user.RegistrationCompleted)
                 convertedUser.Add(K_Id, user.Id)
                 
                 convertedUser
@@ -197,8 +192,20 @@ module UserConverters =
                     let scores = dict.[K_Scores] :?> ResizeArray<Object> |> Seq.toList
                     let biometrics = dict.[K_Biometrics] :?> ResizeArray<Object> |> Seq.toList
                     
-                    let id = dict.[K_Id] :?> string;
+                    let id = dict.[K_Id] :?> string
                     let country = dict.[K_Country] :?> string;
+                    let state = dict.[K_State] :?> string
+                    let ethnicBackground = dict.[K_EthnicBackground] :?> string
+                    let education = dict.[K_Education] :?> string
+                    let occupation = dict.[K_Occupation] :?> string
+                    let nationality = dict.[K_Nationality] :?> string
+                    let sexualOrientation = dict.[K_SexualOrientation] :?> string
+                    let relationshipStatus = dict.[K_RelationshipStatus] :?> string
+                    let children = int (dict.[K_Children] :?> int64)
+                    let phone = dict.[K_Phone] :?> int64
+                    let email = dict.[K_Email] :?> string
+                    let registrationCompleted = dict.[K_RegistrationCompleted] :?> bool
+                    
                     let sex = SexMeasure.FromString(dict.[K_SexAtBirth] :?> string);
                     let weight = this.fc.convertFromBiometricMeasure weight
                     let height = this.fc.convertFromBiometricMeasure height
@@ -213,9 +220,20 @@ module UserConverters =
                     
                     {
                         Id = id
-                        DateBirth = dateBirth;
+                        DateOfBirth = dateBirth;
                         Country = country
-                        Sex = sex
+                        State = state
+                        SexAtBirth = sex
+                        EthnicBackground = ethnicBackground
+                        Education = education
+                        Occupation = occupation
+                        Nationality = nationality
+                        SexualOrientation = sexualOrientation
+                        RelationshipStatus = relationshipStatus
+                        Children = children
+                        Phone = phone
+                        Email = email
+                        RegistrationCompleted = registrationCompleted
                         Weight = weight
                         Height = height
                         RoadmapStatus = roadmapStatus

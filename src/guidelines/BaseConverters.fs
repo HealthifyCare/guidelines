@@ -5,6 +5,7 @@ open System.Collections.Generic
 open FSharpPlus
 open FSharpPlus.Data
 open Guidelines.Types
+open BasicTypes
 open Logger
 
 (* TO Converters: Convert from Types TO Firestore

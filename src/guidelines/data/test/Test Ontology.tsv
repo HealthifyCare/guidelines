@@ -1,0 +1,8 @@
+Type	Description	YesToMC	YesToRMC	NoToMC	NoToRMC
+MedicalCondition	ICD Z72.0 Tobacco use	Other A	ICD F7.211 Nicotine dependence, cigarettes, in remission	Other B	Other C
+MedicalCondition	ICD F7.211 Nicotine dependence, cigarettes, in remission	ICD F10.10 Alcohol abuse, uncomplicated | Other D | Other E | ICD Z72.0 Tobacco use	Other F	ICD Z73.6 Limitation of activities due to disability | Other G | Other H	Other X | Other Y Test MC | Other Z
+MedicalCondition	Other Woman after birth	ICD F10.10 Alcohol abuse, uncomplicated	ICD Z72.0 Tobacco use	ICD Z73.6 Limitation of activities due to disability	Other C
+MedicalCondition	ICD F10.10 Alcohol abuse, uncomplicated	Other I | Other J Test MC | Other K	Other L	Other M	Other N | Other O | Other P
+MedicalCondition	Other G	Other Q | Other AB	Other R	Other S	Other T
+MedicalCondition	ICD Z73.6 Limitation of activities due to disability	Other L | Other M Test MC | Other N	Other I | Other J Test MC | Other K	Other U	Other V
+MedicalCondition	Other AB	Other AC | Other AD Test AD | Other AE	Other BC | Other BD Test BD | Other BE		

@@ -13,6 +13,8 @@ open Guidelines
 open UserConverters
 open TypesUtils
 open BaseConverters
+open BasicTypes
+open DBKeys
 
 [<Trait("Category", "UnitTest")>]
 type UserToConverterTests(output: ITestOutputHelper) =
@@ -298,9 +300,20 @@ type UserConverterTests(output: ITestOutputHelper) =
         let dateOfBirth = DateTime.Parse("04/22/1990", System.Globalization.CultureInfo.InvariantCulture).ToUniversalTime()
         let country = "Romania"
         let age = getAge dateOfBirth
+        let state = "State"
+        let ethnicBackground = "EthnicBackground"
+        let education = "Education"
+        let occupation = "Occupation"
+        let nationality = "Nationality"
+        let sexualOrientation = "SexualOrientation"
+        let relationshipStatus = "RelationshipStatus"
+        let children = 3
+        let phone = 123123123
+        let email = "Email"
+        let registrationCompleted = false        
         let sex = Male
-        let weight = {Value = Decimal 82; UoM = Some "kg"}
-        let height = {Value = Decimal 182; UoM = Some "cm"}
+        let weight = { Value = Decimal 82; UoM = Some "kg"}
+        let height = { Value = Decimal 182; UoM = Some "cm"}
         let lastSeedMod = DateTimeOffset.Now.ToUnixTimeSeconds()
         let roadmapStatus = Incomplete
         let lastProcessedGuidelineId = 0
@@ -332,10 +345,21 @@ type UserConverterTests(output: ITestOutputHelper) =
         
         {
             Id = id;
-            DateBirth = dateOfBirth;
+            DateOfBirth = dateOfBirth;
             Country = country;
             Age = age;
-            Sex = sex;
+            SexAtBirth = sex     
+            State = state
+            EthnicBackground = ethnicBackground
+            Education = education
+            Occupation = occupation
+            Nationality = nationality
+            SexualOrientation = sexualOrientation
+            RelationshipStatus = relationshipStatus
+            Children = children
+            Phone = phone |> int64
+            Email = email
+            RegistrationCompleted = registrationCompleted          
             Weight = weight;
             Height = height;
             LastMod = lastSeedMod;
@@ -359,9 +383,20 @@ type UserConverterTests(output: ITestOutputHelper) =
         userDict.Add(K_RejectedMedicalConditions, tc.convertToRejectedMedicalConditions testUser.RejectedMedicalConditions)
         userDict.Add(K_Scores, tc.convertToScores testUser.Scores)
         userDict.Add(K_Weight, tc.convertToBiometricMeasure testUser.Weight)
-        userDict.Add(K_DateOfBirth, tc.convertToTimestamp (DateTimeOffset(testUser.DateBirth).ToUnixTimeSeconds()))
-        userDict.Add(K_SexAtBirth, testUser.Sex.ToString())
+        userDict.Add(K_DateOfBirth, tc.convertToTimestamp (DateTimeOffset(testUser.DateOfBirth).ToUnixTimeSeconds()))
+        userDict.Add(K_SexAtBirth, testUser.SexAtBirth.ToString())
         userDict.Add(K_Country, testUser.Country)
+        userDict.Add(K_State, testUser.State)
+        userDict.Add(K_EthnicBackground, testUser.EthnicBackground)
+        userDict.Add(K_Education, testUser.Education)
+        userDict.Add(K_Occupation, testUser.Occupation)
+        userDict.Add(K_Nationality, testUser.Nationality)
+        userDict.Add(K_SexualOrientation, testUser.SexualOrientation)
+        userDict.Add(K_RelationshipStatus, testUser.RelationshipStatus)
+        userDict.Add(K_Children, int64(testUser.Children))
+        userDict.Add(K_Phone, int64(testUser.Phone))
+        userDict.Add(K_Email, testUser.Email)
+        userDict.Add(K_RegistrationCompleted, testUser.RegistrationCompleted)        
         userDict.Add(K_Id, testUser.Id)
         
         userDict
@@ -438,6 +473,18 @@ type UserConverterTests(output: ITestOutputHelper) =
         Assert.Equal(actualUser.[K_DateOfBirth], expectedUser.[K_DateOfBirth])
         Assert.Equal(actualUser.[K_LastMod], expectedUser.[K_LastMod])
         Assert.Equal(actualUser.[K_DateOfBirth], expectedUser.[K_DateOfBirth])
+        
+        Assert.Equal(actualUser.[K_State], expectedUser.[K_State])
+        Assert.Equal(actualUser.[K_EthnicBackground], expectedUser.[K_EthnicBackground])
+        Assert.Equal(actualUser.[K_Education], expectedUser.[K_Education])
+        Assert.Equal(actualUser.[K_Occupation], expectedUser.[K_Occupation])
+        Assert.Equal(actualUser.[K_Nationality], expectedUser.[K_Nationality])
+        Assert.Equal(actualUser.[K_SexualOrientation], expectedUser.[K_SexualOrientation])
+        Assert.Equal(actualUser.[K_RelationshipStatus], expectedUser.[K_RelationshipStatus])
+        Assert.Equal(actualUser.[K_Children], expectedUser.[K_Children])
+        Assert.Equal(actualUser.[K_Phone], expectedUser.[K_Phone])
+        Assert.Equal(actualUser.[K_Email], expectedUser.[K_Email])
+        Assert.Equal(actualUser.[K_RegistrationCompleted], expectedUser.[K_RegistrationCompleted])
         
         Assert.Equal(actualWeightMap, expectedWeightMap, MapComparator())
         Assert.Equal(actualHeightMap, expectedHeightMap, MapComparator())
