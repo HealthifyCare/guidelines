@@ -45,7 +45,7 @@ WORKDIR /api
 COPY --from=build-env /api/src/guidelines_api/out .
 COPY --from=build-env /api/src/guidelines/data/prod ./src/guidelines/data/prod/
 # Replace with proper JSON for PROD or DEV
-COPY src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json ./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json
+COPY src/guidelines_api/firebase/healthify-production-9827773de7fd.json ./healthify-production-9827773de7fd.json
 
 # Expose port
 EXPOSE 8081
@@ -56,10 +56,10 @@ ENV ASPNETCORE_URLS=http://*:8081
 # Setting GOOGLE_APPLICATION_CREDENTIALS environment variable
 # required for storing the path to credentials for Firebase Application Authentication
 # Replace with proper JSON for PROD or DEV
-ENV GOOGLE_APPLICATION_CREDENTIALS "./healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json"
+ENV GOOGLE_APPLICATION_CREDENTIALS "./healthify-production-9827773de7fd.json"
 
 # Needs to be transferred to secret
-ENV X_API_KEY "some-secret-key-1234"
+ENV X_API_KEY "3r9fih394nrf7gx34fyevwuhgfvwaieuyfg"
 
 # Start application by providing "dotnet guidelines_api.dll" as an entrypoint command and argument.
 ENTRYPOINT ["dotnet", "guidelines_api.dll"]

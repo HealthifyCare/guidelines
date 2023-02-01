@@ -2076,6 +2076,106 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
         Assert.True((actual = expected))                      
         
     [<Fact>]
+    let ``Testing - User.FromJson - userSeed`` () =
+        
+        let getType json = 
+            match parseJson json with
+            | Ok result -> result
+            | Error e -> failwith (e.ToString())
+                        
+        let userSeed2 = cleanSpace
+                            """{"State":"Alabama",
+                                "DateOfBirth":"2002-06-04T04:00:00.000Z",
+                                "Country":"United States",
+                                "SexAtBirth":"Female",
+                                "EthnicBackground":"Black",
+                                "Education":"No formal education",
+                                "Occupation":"Student",
+                                "Nationality":"Afghan",
+                                "SexualOrientation":"Heterosexual",
+                                "RelationshipStatus":"Single",
+                                "Children":"0",
+                                "Phone":"",
+                                "Weight":{"Value":90,"UoM":"kg"},
+                                "Height":{"Value":1.79,"UoM":"m"},
+                                "MedicalConditions":[],
+                                "RejectedMedicalConditions":[],
+                                "Scores":[],
+                                "Biometrics":[],
+                                "QuestionsStore":[],
+                                "LastMod":1658334813355,
+                                "LastProcessedGuidelineId":0,
+                                "Id":"tvEDZFndpRMvVrJ67pFFo68t7G92",
+                                "Email":"o.a.ntawilliam@gmail.com",
+                                "RoadmapStatus":"Incomplete",
+                                "Age":"55 Years",
+                                "RegistrationCompleted":true}
+"""
+        let userSeed = 
+           cleanSpace """ {"Id":"tvEDZFndpRMvVrJ67pFFo68t7G92",
+             "DateOfBirth":"2002-06-04T04:00:00.000Z",
+             "Country":"United States",
+             "State":"Alabama",
+             "SexAtBirth":"Female",
+             "EthnicBackground":"Black",
+             "Education":"No formal education",
+             "Occupation":"Student",
+             "Nationality":"Afghan",
+             "SexualOrientation":"Heterosexual",
+             "RelationshipStatus":"Single",
+             "Children":"3",
+             "Phone":"123123123",
+             "Email":"o.a.ntawilliam@gmail.com",
+             "RegistrationCompleted":true,
+             "Age":"55 Years",
+             "Weight":{"Value":90,"UoM":"kg"},
+             "Height":{"Value":1.79,"UoM":"m"},
+             "LastMod":1658333548069,
+             "RoadmapStatus":"Incomplete",
+             "LastProcessedGuidelineId":0,
+             "QuestionsStore":[],
+             "MedicalConditions":[],
+             "RejectedMedicalConditions":[],
+             "Scores":[],
+             "Biometrics":[]
+             }"""
+        
+        let expected = { Id = "tvEDZFndpRMvVrJ67pFFo68t7G92";
+              DateOfBirth = DateTime(2002, 06, 04);
+              Country = "United States";
+              Age = getAge(DateTime(2002, 06, 04));
+              SexAtBirth = SexMeasure.Female;
+              State = "Alabama";
+              EthnicBackground = "Black";
+              Education = "No formal education";
+              Occupation = "Student";
+              Nationality = "Afghan";
+              SexualOrientation = "Heterosexual";
+              RelationshipStatus = "Single";
+              Children = 3;
+              Phone = 123123123 |> int64;
+              Email = "o.a.ntawilliam@gmail.com";
+              RegistrationCompleted = true;                  
+              Weight = {Value = 90M; UoM = Some "kg";};
+              Height = {Value = 1.79M; UoM = Some "m";};
+              LastMod = 165833354806L;
+              RoadmapStatus = Incomplete;
+              LastProcessedGuidelineId = 0;
+              QuestionsStore = [];
+              MedicalConditions = [];
+              RejectedMedicalConditions = [];
+              Scores = [];
+              Biometrics = []}
+        
+        let actual = getType userSeed2
+        
+        writeExpected expected
+        writeActual actual
+        
+        Assert.True((actual = expected))
+        
+        
+    [<Fact>]
     let ``Testing - User.FromJson`` () =
         
         let getType json = 

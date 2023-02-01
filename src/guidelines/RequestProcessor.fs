@@ -18,7 +18,7 @@ module RequestProcessor =
     type RequestProcessorMessages =
         | RetrieveNextSimpleQuestion of User * AsyncReplyChannel<Result<NextQuestionPayload,string>>
         | PostAnsweredSimpleQuestion of User * QuestionStore * AsyncReplyChannel<Result<User, string>>
-        | PostSaveRegistrationData of User * AsyncReplyChannel<Result<UserUpdatedStatus, string>>
+        | PostSaveRegistrationData of User * AsyncReplyChannel<Result<User, string>>
         | RetrieveRoadmap of User * Boolean * AsyncReplyChannel<Result<Roadmap, string>>
         | KillRequestProcessor
     
@@ -80,10 +80,10 @@ module RequestProcessor =
                         
                     
                     let updatedUser = deriveDataFromRegistration userState
-                    userConnector.saveUser updatedUser |> ignore
+                    let savedUser = userConnector.saveUser updatedUser
                     
                     logger.debug("PostSaveRegistrationData", [], "Saved updated user")
-                    channel.Reply(Success(UserUpdateSuccess))
+                    channel.Reply(Success savedUser)
                     return! loop()
                     
                 | RetrieveRoadmap (userState, onlyValidRecommendations, channel) ->
@@ -177,7 +177,7 @@ module RequestProcessor =
         member this.PostAnsweredSimpleQuestion (userState:User, newQuestionStore:QuestionStore):Result<User, string> =
             agent.PostAndReply (fun channel -> PostAnsweredSimpleQuestion(userState, newQuestionStore, channel))    
         
-        member this.SaveRegistrationData (userState: User): Result<UserUpdatedStatus, string> =
+        member this.SaveRegistrationData (userState: User): Result<User, string> =
             logger.debug("SaveRegistrationData()", [userState], "With userState")
             agent.PostAndReply (fun channel -> PostSaveRegistrationData(userState, channel))
             

@@ -142,8 +142,8 @@ let handleUserRegistrationData (guid: UserId) : HttpHandler =
                         
                         let userUpdatedStatusResponse = Processor.getWorker.SaveRegistrationData user
                         match userUpdatedStatusResponse with
-                        | Success userUpdatedStatus ->     
-                            return! json userUpdatedStatus next ctx
+                        | Success updatedUser ->     
+                            return! json updatedUser next ctx
                         | Failure f ->
                             logger.error("handleUserRegistrationData()", [guid], "Failed to Save User with Registration Derived Medical Data: ")
                             return! ServerErrors.INTERNAL_ERROR (sprintf "Failed to Save User with Registration Derived Medical Data: %s" guid) next ctx
