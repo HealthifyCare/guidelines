@@ -276,15 +276,15 @@ module Firestore =
             
             logger.debug("readUser()", [userId], "Read User")        
             
-            // Currently commented this features because we do not use it and it takes a lot of time
-//            let userQuestionsOptions = this.questionConnector.readUserQuestions userId
-//            let userQuestions = userQuestionsOptions |> List.choose id
+            // Un-commenting this features so the tests can pass, although it is not used yet, I believe
+            let userQuestionsOptions = this.questionConnector.readUserQuestions userId
+            let userQuestions = userQuestionsOptions |> List.choose id
             
             logger.debug("readUser()", [userId], "Read Questions")
             
             match userData with
             | Success user -> 
-                Success {user with QuestionsStore = [] }
+                Success {user with QuestionsStore = userQuestions }
             | Failure f ->
                 logger.error("readUser()", [userId], sprintf "Failure to readUser with Id: %s; Error Message: %A" userId f)
                 Failure f

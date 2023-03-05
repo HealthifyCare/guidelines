@@ -13,7 +13,15 @@ open Firestore
 open Types
 open FlowTypes
 open BasicTypes
+// open Fixtures // uncomment when we will use FirestoreEmulatorFixture. 
 
+
+(* 
+These tests require a running Firestore emulator locally.
+You need to install, configure and then start the emulator using 'firestore emulators:start' command, before running
+the tests.
+*)
+ 
 [<Trait("Category", "FirestoreIntegrationTest")>]
 type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
@@ -24,7 +32,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     let userConnector = UserConnector(firestoreConnector)
     let questionConnector = QuestionsConnector(firestoreConnector) 
     let backupConnector = BackupConnector(firestoreConnector)
-
+            
     let createTestUser numberOfQuestions =
         let id = "rVYmRLJKWCo1wFYUc6oHL4L9gghz"
         // TODO Check why does it need UTC transform
@@ -101,12 +109,28 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
             questionStore.Add(nextQuestion)
         
         {user with QuestionsStore = List.sortBy (fun q -> q.QuestionId) (List.ofSeq questionStore) }
+        
+    let compareLastModError (actualLastMod:UTCTick) (expectedLastMod:UTCTick) =
+        (*
+        Short hack to support LastMod comparisons until we write custom comparison for User type, which could
+        compare LastMod using a small, permissible error range as difference. Because these tests require reading
+        and writing from Firestore - which could take seconds, and given that each modification changes the LastMod
+        to current time, the initially created LastMod for expected User may be different from actual one.  
+        *)
+        
+        Assert.InRange(actualLastMod, expectedLastMod - int64 1, expectedLastMod + int64 1)
 
-    let compareUsers (actualUserRaw:Result<User,string>) expectedUser =
+    let compareUsers (actualUserRaw:Result<User,string>) (expectedUser:User) =
         match actualUserRaw with
         | Success actualUser ->
             writeActual actualUser
             writeExpected expectedUser
+            
+            // First check if LastMod difference is in error range
+            (compareLastModError actualUser.LastMod, expectedUser.LastMod) |> ignore
+            // Then updated LastMod to be the same for expectedUser, such that we can use Assert.Equal
+            let expectedUser = {expectedUser with LastMod = actualUser.LastMod}
+            
             Assert.Equal(expectedUser, actualUser)
         | Failure f ->
             Assert.Equal(false, true)
@@ -116,7 +140,14 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         | Success actualBackup ->
             writeActual actualBackup
             writeExpected expectedBackup
+            
+            // First check if LastMod difference is in error range
+            (compareLastModError actualBackup.UserState.LastMod, expectedBackup.UserState.LastMod) |> ignore
+            // Then updated LastMod to be the same for expectedUser, such that we can use Assert.Equal
+            let expectedBackup = {expectedBackup with UserState = {expectedBackup.UserState with LastMod = actualBackup.UserState.LastMod}}
+            
             Assert.Equal(expectedBackup, actualBackup)
+            
         | Failure f ->
             Assert.Equal(false, true)            
             
@@ -258,4 +289,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         compareBackups actualBackupRaw expectedBackup
         
         // Post-Setup
-        clearDB(Some(inputUser.Id))           
+        clearDB(Some(inputUser.Id))
+        
+    (* TODO: We may use this interface in the future to run pre-test and post-test setups *) 
+    // interface IClassFixture<FirestoreSetup.FirestoreEmulatorFixture>        

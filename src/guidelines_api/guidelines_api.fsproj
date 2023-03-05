@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>guidelines_api</AssemblyName>
     <OutputType>Exe</OutputType>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <TargetFramework>netcoreapp7.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
     <None Include="app.yaml" CopyToOutputDirectory="Always" />
@@ -22,7 +22,7 @@
     </Content>    
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="FSharpPlus" Version="1.1.1" />
+    <PackageReference Include="FSharpPlus" Version="1.4" />
     <PackageReference Include="FirebaseAdmin" Version="2.0.0" />
     <PackageReference Include="Giraffe" Version="4.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Cors" Version="2.2.0" />

@@ -2,7 +2,7 @@
 
 ### JetBrains Rider
 1. Install Rider.
-2. Install .NET CORE SDK, Version 3.1
+2. Install .NET CORE SDK, Version 7.0.2
 3. Create .NET Core Run Configuration for guidelines_api project and set the following environment variables:
 
 * `GOOGLE_APPLICATION_CREDENTIALS=/{pathToRepo}/guidelines/src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json`
@@ -11,7 +11,7 @@
 4. Run with or without debugging.
 
 ### Command Line
-1. Install .NET CORE SDK, Version 3.1
+1. Install .NET CORE SDK, Version 7.0.2
 2. Set the following environment variables:
 
 * `GOOGLE_APPLICATION_CREDENTIALS=/{pathToRepo}/guidelines/src/guidelines_api/firebase/healthify-care-dev-firebase-adminsdk-o2adh-71d08b77e3.json`

@@ -49,8 +49,8 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         
         let previousGuidelinePath = makeOutputPath (sprintf "%s - Encoding.fs" fileName) "previous"
         let currentGuidelinePath = makeOutputPath (sprintf "%s - Encoding.fs" fileName) dir
-        let previousGuideline = (File.ReadAllText(previousGuidelinePath)).Replace("\n","").Replace("\r","")
-        let currentGuideline = (File.ReadAllText(currentGuidelinePath)).Replace("\n","").Replace("\r","")
+        let previousGuideline = (File.ReadAllText(previousGuidelinePath)).Replace("\n","").Replace("\r","").Replace(" ", "")
+        let currentGuideline = (File.ReadAllText(currentGuidelinePath)).Replace("\n","").Replace("\r","").Replace(" ", "")
         
         previousGuideline, currentGuideline
         

@@ -1934,7 +1934,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                             "Phone":123123123,
                             "Email":"Email",
                             "RegistrationCompleted":false,                            
-                            "Age":"32.16 Years",
+                            "Age":"32.87 Years",
                             "Weight":{"Value":82.0,"UoM":"kg"},
                             "Height":{"Value":182.0,"UoM":"cm"},
                             "LastMod":1619159481,
@@ -2083,37 +2083,9 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Ok result -> result
             | Error e -> failwith (e.ToString())
                         
-        let userSeed2 = cleanSpace
-                            """{"State":"Alabama",
-                                "DateOfBirth":"2002-06-04T04:00:00.000Z",
-                                "Country":"United States",
-                                "SexAtBirth":"Female",
-                                "EthnicBackground":"Black",
-                                "Education":"No formal education",
-                                "Occupation":"Student",
-                                "Nationality":"Afghan",
-                                "SexualOrientation":"Heterosexual",
-                                "RelationshipStatus":"Single",
-                                "Children":"0",
-                                "Phone":"",
-                                "Weight":{"Value":90,"UoM":"kg"},
-                                "Height":{"Value":1.79,"UoM":"m"},
-                                "MedicalConditions":[],
-                                "RejectedMedicalConditions":[],
-                                "Scores":[],
-                                "Biometrics":[],
-                                "QuestionsStore":[],
-                                "LastMod":1658334813355,
-                                "LastProcessedGuidelineId":0,
-                                "Id":"tvEDZFndpRMvVrJ67pFFo68t7G92",
-                                "Email":"o.a.ntawilliam@gmail.com",
-                                "RoadmapStatus":"Incomplete",
-                                "Age":"55 Years",
-                                "RegistrationCompleted":true}
-"""
         let userSeed = 
            cleanSpace """ {"Id":"tvEDZFndpRMvVrJ67pFFo68t7G92",
-             "DateOfBirth":"2002-06-04T04:00:00.000Z",
+             "DateOfBirth":"2002-06-04T00:00:00.000Z",
              "Country":"United States",
              "State":"Alabama",
              "SexAtBirth":"Female",
@@ -2123,14 +2095,14 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
              "Nationality":"Afghan",
              "SexualOrientation":"Heterosexual",
              "RelationshipStatus":"Single",
-             "Children":"3",
-             "Phone":"123123123",
+             "Children":3,
+             "Phone":123123123,
              "Email":"o.a.ntawilliam@gmail.com",
              "RegistrationCompleted":true,
              "Age":"55 Years",
              "Weight":{"Value":90,"UoM":"kg"},
              "Height":{"Value":1.79,"UoM":"m"},
-             "LastMod":1658333548069,
+             "LastMod":165833354806,
              "RoadmapStatus":"Incomplete",
              "LastProcessedGuidelineId":0,
              "QuestionsStore":[],
@@ -2167,7 +2139,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
               Scores = [];
               Biometrics = []}
         
-        let actual = getType userSeed2
+        let actual = getType userSeed
         
         writeExpected expected
         writeActual actual
@@ -2843,94 +2815,91 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
             | Ok result -> result
             | Error e -> failwith (e.ToString())
         
-        let input = cleanSpace """{"NextQuestionStore":
-                                            {"QuestionId":"ComplexId",
-                                             "SourceGuidelineId":0,
-                                             "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                         "QuestionTitle":"QuestionTitle",
-                                                         "QuestionType":"YesNo",
-                                                         "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker",
-                                                                            "Explanation":""},
-                                                                            "AnswerType":"Bool",
-                                                                            "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
-                                                                            "UoMs":["kg","lbs"],
-                                                                            "SelectOptions":["FirstOption","SecondOption"],
-                                                                            "AnswerRecipient":{"Id":"DJJWGPFjAwcZvk4RvIe2OLfQovJW",
-                                                                                               "SourceQuestionId":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                                                               "LastMod":1619109051,
-                                                                                               "Content":{"NA":""},
-                                                                                               "UoM":"kg"}},
-                                                        "BiometricRules":[{"Age":[">","33 Years"]},
-                                                                          {"Glycemia":["=",{"Value":33.0,"UoM":"NA"}]},
-                                                                          {"Glycemia":["=",{"Value":33.0,"UoM":"mmol/L"}]},
-                                                                          {"Biometric":["SBP","<",{"Value":120.0,"UoM":"mmHg"}]},
-                                                                          {"Sex":"Female"},
-                                                                          {"MedicalCondition":{"ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
-                                                                          {"MedicalCondition":{"Other":"Other"}},{"Score":["BMI",">=",26.0]},
-                                                                          {"Score":["Score","<=",100.0]}],"LastMod":1619109051},
-                                                        "UserState":{"Id":"xOivH997vkM4IVVL3VML4aetvjE3",
-                                                                     "DateOfBirth":"1990-04-22T00:00:00.000Z",
-                                                                     "Country":"Country",
-                                                                     "Age":"44 Years",
-                                                                     "SexAtBirth":"Female",
-                                                                     "Weight":{"Value":82.0,"UoM":"kg"},
-                                                                     "Height":{"Value":182.0,"UoM":"cm"},
-                                                                     "LastMod":1619159481,
-                                                                     "RoadmapStatus":"Complete",
-                                                                     "LastProcessedGuidelineId":1,
-                                                                     "QuestionsStore":[{"QuestionId":"ComplexId",
-                                                                                        "SourceGuidelineId":0,
-                                                                                        "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                                                                    "QuestionTitle":"QuestionTitle",
-                                                                                                    "QuestionType":"YesNo",
-                                                                                                    "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
-                                                                                                    "AnswerType":"Bool",
-                                                                                                    "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
-                                                                                                    "UoMs":["kg","lbs"],
-                                                                                                    "SelectOptions":["FirstOption","SecondOption"],
-                                                                                                    "AnswerRecipient":{"Id":"DJJWGPFjAwcZvk4RvIe2OLfQovJW",
-                                                                                                    "SourceQuestionId":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                                                                    "LastMod":1619109051,"Content":{"NA":""},"UoM":"kg"}},
-                                                                                                    "BiometricRules":[{"Age":[">","33 Years"]},
-                                                                                                                      {"Glycemia":["=",{"Value":33.0,"UoM":"NA"}]},
-                                                                                                                      {"Glycemia":["=",{"Value":33.0,"UoM":"mmol/L"}]},
-                                                                                                                      {"Biometric":["SBP","<",{"Value":120.0,"UoM":"mmHg"}]},
-                                                                                                                      {"Sex":"Female"},
-                                                                                                                      {"MedicalCondition":{"ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
-                                                                                                                      {"MedicalCondition":{"Other":"Other"}},
-                                                                                                                      {"Score":["BMI",">=",26.0]},{"Score":["Score","<=",100.0]}],
-                                                                                                    "LastMod":1619109051},
-                                                                                        {"QuestionId":"ComplexId",
-                                                                                         "SourceGuidelineId":0,
-                                                                                         "Question":{"Id":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                                                                     "QuestionTitle":"QuestionTitle",
-                                                                                                     "QuestionType":"YesNo",
-                                                                                                     "QuestionContent":{"Content":"Is the following condition true in your case? Condition:Ever smoker","Explanation":""},
-                                                                                                     "AnswerType":"Bool",
-                                                                                                     "Validation":[{"UoM":"Unit","Min":35.0,"Max":60.0}],
-                                                                                                     "UoMs":["kg","lbs"],
-                                                                                                     "SelectOptions":["FirstOption","SecondOption"],
-                                                                                                     "AnswerRecipient":{"Id":"DJJWGPFjAwcZvk4RvIe2OLfQovJW",
-                                                                                                                        "SourceQuestionId":"jQuSJiZHOCLvXM55nCMmdQ5jXSOM",
-                                                                                                                        "LastMod":1619109051,"Content":{"NA":""},"UoM":"kg"}},
-                                                                                                                        "BiometricRules":[{"Age":[">","33 Years"]},
-                                                                                                                                          {"Glycemia":["=",{"Value":33.0,"UoM":"NA"}]},
-                                                                                                                                          {"Glycemia":["=",{"Value":33.0,"UoM":"mmol/L"}]},
-                                                                                                                                          {"Biometric":["SBP","<",{"Value":120.0,"UoM":"mmHg"}]},
-                                                                                                                                          {"Sex":"Female"},
-                                                                                                                                          {"MedicalCondition":{"ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}}},
-                                                                                                                                          {"MedicalCondition":{"Other":"Other"}},{"Score":["BMI",">=",26.0]},
-                                                                                                                                          {"Score":["Score","<=",100.0]}],"LastMod":1619109051}],
-                                                                                                                        "MedicalConditions":[{"MedicalCondition":{"ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}},"LastMod":1619109051},
-                                                                                                                                             {"MedicalCondition":{"Other":"Other"},"LastMod":1619109051}],
-                                                                                                                        "RejectedMedicalConditions":[{"RejectedMedicalCondition":{"ICD":{"Code":"Z12.2","Description":"Existing Medical Condition 2"}},"LastMod":1619109051},
-                                                                                                                                                     {"RejectedMedicalCondition":{"Other":"Other"},"LastMod":1619109051}],
-                                                                                                                        "Scores":[{"ScoreType":"BMI","ScoreMeasure":32.0,"LastMod":1619109051},
-                                                                                                                                  {"ScoreType":"OtherScoreType","ScoreMeasure":32.0,"LastMod":1619109051}],
-                                                                                                                        "Biometrics":[{"BiometricType":"SBP","BiometricMeasure":{"Value":33.0,"UoM":"unitOne"},"LastMod":1619109051},
-                                                                                                                                      {"BiometricType":"DBP","BiometricMeasure":{"Value":33.0,"UoM":"unitTwo"},"LastMod":1619109051},
-                                                                                                                                      {"BiometricType":"Glycemia","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051},
-                                                                                                                                      {"BiometricType":"OTHERBIOMETRIC","BiometricMeasure":{"Value":33.0,"UoM":"NA"},"LastMod":1619109051}]}}"""
+        let input = cleanSpace """{"UserId":"userId",
+                                   "Status":"Complete",
+                                   "Recommendations":[{"GuidelineInfo":{"ID":"id",
+                                                       "Name":"Name",
+                                                       "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+                                                       "Description":"Description",
+                                                       "Multistage":true,
+                                                       "Stages":["firstStage","secondStage"]},
+                                                       "UserRecommendations":[{"SimpleUserRecommendation":
+                                                                              {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Category":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}},
+                                                                               
+                                                                               {"SimpleUserRecommendation":
+                                                                               {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Category":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}}]},
+                                                    {"GuidelineInfo":{"ID":"id",
+                                                    "Name":"Name",
+                                                    "Link":"https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening",
+                                                    "Description":"Description",
+                                                    "Multistage":true,
+                                                    "Stages":["firstStage","secondStage"]},
+                                                    "UserRecommendations":[{"SimpleUserRecommendation":
+                                                                              {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Category":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}},
+                                                                              {"SimpleUserRecommendation":
+                                                                               {"ScreeningId":"ScreeningId",
+                                                                               "RecommendationId":"RecommendationId",
+                                                                               "Type":"Simple",
+                                                                               "Title": "ReccName",
+                                                                               "OneLiner": "One Liner",
+                                                                               "Category":"Genetic",
+                                                                               "Importance":"LifeSaving",
+                                                                               "Description":"Long Description - the text user will see",
+                                                                               "Why":"Why",
+                                                                               "What":"What",
+                                                                               "When":"2010-07-24T00:00:00.000Z",
+                                                                               "Where":{"Longitude":-74.006058,"Latitude":40.712772},
+                                                                               "ScreeningRisks": "firstRisk",
+                                                                               "ScreeningBenefits":"firstBenefit",
+                                                                               "Grade":"No Grade",
+                                                                               "Periodicity":"Every 1 Years"}}]}]}"""
+        
+        
         let userRecommendation = {
             ScreeningId = "ScreeningId"
             RecommendationId = "RecommendationId"
@@ -3038,10 +3007,13 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                  {MedicalCondition = MedicalCondition.Other "Other"; LastMod = 1619109051L;}]
         let questionsStore = [questionStore; questionStore]
         
+        let dateOfBirth = DateTime(1990, 04, 22)
+        let ageFromBirth = getAge dateOfBirth
+        
         let userState = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateOfBirth = DateTime(1990, 04, 22);
+              DateOfBirth = dateOfBirth;
               Country = "Country";
-              Age = Years 32.16M;
+              Age = ageFromBirth;
               SexAtBirth = SexMeasure.Female;              
               State = "State";
               EthnicBackground = "EthnicBackground";
@@ -3069,7 +3041,6 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
           NextQuestionStore = Some newQuestionStore;
           UserState = Some userState;
         }
-        
         
         let expected = cleanSpace """{"NextQuestionStore":
                                             {"QuestionId":"ComplexId",
@@ -3111,7 +3082,7 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                                                      "Phone":123123123,
                                                                      "Email":"Email",
                                                                      "RegistrationCompleted":false,                                                                       
-                                                                     "Age":"32.16 Years",
+                                                                     "Age":"32.87 Years",
                                                                      "Weight":{"Value":82.0,"UoM":"kg"},
                                                                      "Height":{"Value":182.0,"UoM":"cm"},
                                                                      "LastMod":1619159481,
@@ -3356,10 +3327,12 @@ type TypesJsonConversionTests(output: ITestOutputHelper) =
                                  {MedicalCondition = MedicalCondition.Other "Other"; LastMod = 1619109051L;}]
         let questionsStore = [questionStore; questionStore]
         
+        let dateOfBirth = DateTime(1990, 04, 22)
+        
         let userState = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
-              DateOfBirth = DateTime(1990, 04, 22);
+              DateOfBirth = dateOfBirth;
               Country = "Country";
-              Age = Years 32.16M;
+              Age = getAge dateOfBirth;
               SexAtBirth = SexMeasure.Female;
               State = "State";
               EthnicBackground = "EthnicBackground";

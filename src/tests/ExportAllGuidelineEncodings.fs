@@ -6,6 +6,8 @@ open Xunit.Abstractions
 open Guidelines
 open GuidelinesGlobal
 
+// TODO: Why is this here, and why do we need it?
+
 [<Trait("Category", "UnitTest")>]
 type NewGuidelinesTests(output: ITestOutputHelper) =
     

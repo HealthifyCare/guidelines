@@ -998,7 +998,7 @@ module Types =
     
     type User = {
         Id: UserId
-        DateOfBirth: DateTime
+        DateOfBirth: DateTime // TODO: Should be trimmed to day only, without hour
         Country: string
         State: string
         SexAtBirth: SexMeasure
@@ -1009,13 +1009,13 @@ module Types =
         SexualOrientation: string // TODO: Change as Type in the future
         RelationshipStatus: string // TODO: Change as Type in the future
         Children: int
-        Phone: int64
+        Phone: int64 // TODO: Should be made optional
         Email: string
         RegistrationCompleted: bool
         Age: AgeMeasure
         Weight: BiometricMeasure
         Height: BiometricMeasure
-        LastMod: UTCTick
+        LastMod: UTCTick // TODO: Should be excluded from tests somehow, as value is unique each time. Custom comparator.
         RoadmapStatus: RoadmapStatus
         LastProcessedGuidelineId: int
         QuestionsStore: QuestionStore list

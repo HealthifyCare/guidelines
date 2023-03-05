@@ -20,6 +20,11 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
     
     let MOCKED_DATE = DateTimeOffset.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture).ToUnixTimeSeconds()
         
+    let resetConditionsBetweenTests() =
+      // First, reset conditions. At least between unit tests, they remain populated.
+      PROCESSED_MEDICAL_CONDITIONS <-[]
+      PROCESSED_REJECTED_CONDITIONS <-[]
+      
     [<Fact>]
     let ``Testing - UserDataExtender.generateUserBMI`` () =
         // Testing only type once as the actual algorithms are tested separately
@@ -550,6 +555,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - UserDataExtender.deriveAndAccumulateConditions - Empty Conditions Store`` () =
       
+      resetConditionsBetweenTests()
+      
       let inputEmptyConditionsStore: (MedicalConditionStore list * RejectedMedicalConditionStore list) = [], []
 
       let inputCurrentMedicalCondition = MedicalCondition.Other "G";
@@ -573,6 +580,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
       
     [<Fact>]
     let ``Testing - UserDataExtender.deriveAndAccumulateConditions - Filled Conditions Store`` () =
+      
+      resetConditionsBetweenTests()
   
       let existingMedicalConditions = [ { MedicalCondition = MedicalCondition.Other "Have kids";
                                           LastMod = 1655679042L }  
@@ -631,6 +640,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
       
     [<Fact>]
     let ``Testing - UserDataExtender.deriveAndAccumulateConditions - Multiple, Same Category Conditions `` () =
+      
+      resetConditionsBetweenTests()
   
       let existingMedicalConditions = [ { MedicalCondition = MedicalCondition.Other "Have kids";
                                           LastMod = 1655679042L }  
@@ -791,6 +802,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - UserDataExtender.accumulateConditions`` () =
       
+      resetConditionsBetweenTests()
+      
       let inputCurrentMedicalCondition = [ { MedicalCondition = MedicalCondition.ICD { Code = "Z72.0";
                                                                                  Description = "Tobacco use" };
                                              LastMod = 1655679042L };
@@ -825,6 +838,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
       
     [<Fact>]
     let ``Testing - UserDataExtender.deriveRecursivelyMedicalConditions`` () =
+      
+      resetConditionsBetweenTests()
         
       let inputCurrentMedicalCondition = [ { MedicalCondition = MedicalCondition.ICD { Code = "Z72.0";
                                                                                  Description = "Tobacco use" };

@@ -1,8 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>netcoreapp3.1</TargetFramework>
-
+        <TargetFramework>netcoreapp7.0</TargetFramework>
         <IsPackable>false</IsPackable>
         <GenerateProgramFile>false</GenerateProgramFile>
     </PropertyGroup>
@@ -14,6 +13,7 @@
         <Compile Include="UserUpdater.fs" />
         <Compile Include="QuestionConverters.fs" />
         <Compile Include="UserConverters.fs" />
+        <Compile Include="FirestoreSetup.fs" />
         <Compile Include="FirestoreIntegration.fs" />
         <Compile Include="RequestProcessorIntegration.fs" />
         <Compile Include="TypesUtils.fs" />
@@ -36,10 +36,11 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.5.0" />
         <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="3.1.*" />        
-        <PackageReference Include="xunit" Version="2.4.0" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="2.4.0" />
+        <PackageReference Include="xunit" Version="2.2.0" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.2.0" />
         <PackageReference Include="coverlet.collector" Version="1.2.0" />
         <PackageReference Include="Google.Cloud.Firestore" Version="2.3.0" />
+        <PackageReference Include="Fli" Version="1.0.1" />
     </ItemGroup>
     <ItemGroup>
       <ProjectReference Include="..\guidelines\guidelines.fsproj" />
