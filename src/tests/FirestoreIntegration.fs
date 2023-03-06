@@ -266,6 +266,7 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         // Compare Questions
         match actualQuestionRaw with
         | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
+        | _ -> Assert.Equal(false, true)
         
         // Post-Setup
         clearDB(Some(inputUser.Id))
