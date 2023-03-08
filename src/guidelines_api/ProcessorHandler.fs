@@ -9,7 +9,7 @@ open Microsoft.AspNetCore.Http
 open RequestProcessor
 open FSharp.Control.Tasks.V2.ContextInsensitive
 open FlowTypes
-open Json
+open Api.Json
 open Fleece.Newtonsoft
 open Logger
 
@@ -20,12 +20,16 @@ let logger = Logger.Logger("ProcessorHandler")
 let isUpHandler: HttpHandler =
     let greetings = sprintf "Welcome to Roadmap Generation API"         
     let model     = {| Status = "Healthify API is up and running!" |}
-    fun (next : HttpFunc) (ctx : HttpContext) ->
-        Giraffe.ResponseWriters.json model next ctx
+    fun (next : HttpFunc) (ctx : HttpContext) ->    
+        task {
+            return! ctx.WriteJsonAsync model
+        }
 
 let handleGuidelines =
-    fun next ctx ->
-        Giraffe.ResponseWriters.json (GUIDELINES) next ctx
+    fun (next : HttpFunc) (ctx : HttpContext) ->
+        task {
+            return! ctx.WriteJsonAsync GUIDELINES
+        }
         
 let handleNextQuestion (guid: UserId) : HttpHandler = 
     fun (next : HttpFunc) (ctx : HttpContext) ->
