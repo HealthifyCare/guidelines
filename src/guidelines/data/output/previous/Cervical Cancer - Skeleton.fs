@@ -1,23 +1,26 @@
 DecisionShape
-  (NodeIndex 8,
+  (NodeIndex 36, RejectionShape (NodeIndex 10),
    DecisionShape
-     (NodeIndex 12, GradeShape (NodeIndex 11, RejectionShape (NodeIndex 4)),
+     (NodeIndex 9,
       DecisionShape
-        (NodeIndex 2,
-         DecisionShape
-           (NodeIndex 5, SimpleRecommendationShape (NodeIndex 18),
-            GradeShape (NodeIndex 10, SimpleRecommendationShape (NodeIndex 15))),
+        (NodeIndex 13, GradeShape (NodeIndex 12, RejectionShape (NodeIndex 5)),
          DecisionShape
            (NodeIndex 3,
             DecisionShape
-              (NodeIndex 6, SimpleRecommendationShape (NodeIndex 17),
-               NestedRecommendationShape
-                 (NodeIndex 31,
-                  [GradeShape
-                     (NodeIndex 32, SimpleRecommendationShape (NodeIndex 24));
-                   GradeShape
-                     (NodeIndex 33, SimpleRecommendationShape (NodeIndex 25));
-                   GradeShape
-                     (NodeIndex 34, AndRecommendationShape (NodeIndex 26))])),
-            GradeShape (NodeIndex 11, RejectionShape (NodeIndex 4))))),
-   RejectionShape (NodeIndex 9))
+              (NodeIndex 6, SimpleRecommendationShape (NodeIndex 19),
+               GradeShape
+                 (NodeIndex 11, SimpleRecommendationShape (NodeIndex 16))),
+            DecisionShape
+              (NodeIndex 4,
+               DecisionShape
+                 (NodeIndex 7, SimpleRecommendationShape (NodeIndex 18),
+                  NestedRecommendationShape
+                    (NodeIndex 32,
+                     [GradeShape
+                        (NodeIndex 33, SimpleRecommendationShape (NodeIndex 25));
+                      GradeShape
+                        (NodeIndex 34, SimpleRecommendationShape (NodeIndex 26));
+                      GradeShape
+                        (NodeIndex 35, AndRecommendationShape (NodeIndex 27))])),
+               GradeShape (NodeIndex 12, RejectionShape (NodeIndex 5))))),
+      RejectionShape (NodeIndex 10)))

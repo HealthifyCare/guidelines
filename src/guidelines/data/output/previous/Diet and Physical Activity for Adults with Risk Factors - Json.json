@@ -72,21 +72,35 @@
                           "Singlet": {
                             "MedicalCondition": {
                               "ICD": {
-                                "Code": "R73.09",
-                                "Description": "Other abnormal glucose"
+                                "Code": "R73",
+                                "Description": "Elevated blood glucose level"
                               }
                             }
                           }
                         },
                         {
-                          "Singlet": {
-                            "MedicalCondition": {
-                              "ICD": {
-                                "Code": "Z72.0",
-                                "Description": "Tobacco use"
+                          "OR": [
+                            {
+                              "Singlet": {
+                                "MedicalCondition": {
+                                  "ICD": {
+                                    "Code": "E16.2",
+                                    "Description": "Hypoglycemia, unspecified"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "Singlet": {
+                                "MedicalCondition": {
+                                  "ICD": {
+                                    "Code": "Z72.0",
+                                    "Description": "Tobacco use"
+                                  }
+                                }
                               }
                             }
-                          }
+                          ]
                         }
                       ]
                     }

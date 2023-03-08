@@ -26,7 +26,7 @@
             "Title": "Visual Acuity",
             "OneLiner": "All kids ages 3 to 5 need to have their vision checked at least once. <a href=\"https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/amblyopia-lazy-eye\" target=\"_blank\"><i>NIH</i></a>.",
             "Importance": "WellBeing",
-            "Description": "Screening tests for vision abnormalities in children include visual acuity tests, ocular alignment tests, and stereoacuity tests. For children younger than 3 years, screeningmay include the fixation and follow test (for visual acuity), the red reflex test (for media opacity), and the corneal light reflex test (for strabismus).",
+            "Description": "Screening tests for vision abnormalities in children include visual acuity tests, ocular alignment tests, and stereoacuity tests. For children younger than 3 years, screening may include the fixation and follow test (for visual acuity), the red reflex test (for media opacity), and the corneal light reflex test (for strabismus).",
             "Relation": "AND",
             "RecommendationsList": [
               {
@@ -40,7 +40,7 @@
                   "Why": "All children aged 3 to 5 years are at risk of vision abnormalities and should be screened; specific risk factors include strabismus, refractive errors, and media opacity. Additional risk factors associated with amblyopia, strabismus, or refractive errors include family history in a first-degree relative, prematurity, low birth weight, maternal substance abuse, maternal smoking during pregnancy, and low levels of parental education.",
                   "What": "Visual acuity tests. These tests screen for visual deficits associated with amblyopia and refractive error.",
                   "ScreeningRisks": "Treatment of amblyopia or its risk factors in children aged 3 to 5 years leads to improved visual acuity.",
-                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive rates in low-prevalence populations. False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
+                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive (positive test when the person actually does not have the disease or condition) rates in low-prevalence populations (low proportion of the population with the condition). False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
                   "Grade": "Grade B",
                   "Periodicity": "NA"
                 }
@@ -56,7 +56,7 @@
                   "Why": "All children aged 3 to 5 years are at risk of vision abnormalities and should be screened; specific risk factors include strabismus, refractive errors, and media opacity. Additional risk factors associated with amblyopia, strabismus, or refractive errors include family history in a first-degree relative, prematurity, low birth weight, maternal substance abuse, maternal smoking during pregnancy, and low levels of parental education.",
                   "What": "Ocular alignment tests. These tests screen for strabismus.",
                   "ScreeningRisks": "Treatment of amblyopia or its risk factors in children aged 3 to 5 years leads to improved visual acuity.",
-                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive rates in low-prevalence populations. False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
+                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive (positive test when the person actually does not have the disease or condition) rates in low-prevalence populations (low proportion of the population with the condition). False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
                   "Grade": "Grade B",
                   "Periodicity": "NA"
                 }
@@ -72,7 +72,7 @@
                   "Why": "All children aged 3 to 5 years are at risk of vision abnormalities and should be screened; specific risk factors include strabismus, refractive errors, and media opacity. Additional risk factors associated with amblyopia, strabismus, or refractive errors include family history in a first-degree relative, prematurity, low birth weight, maternal substance abuse, maternal smoking during pregnancy, and low levels of parental education.",
                   "What": "Stereoacuity tests. These tests assess depth perception.",
                   "ScreeningRisks": "Treatment of amblyopia or its risk factors in children aged 3 to 5 years leads to improved visual acuity.",
-                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive rates in low-prevalence populations. False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
+                  "ScreeningBenefits": "Vision screening tests in children aged 3 to 5 years, includes higher false-positive (positive test when the person actually does not have the disease or condition) rates in low-prevalence populations (low proportion of the population with the condition). False-positive screening results may lead to overdiagnosis or unnecessary treatment.",
                   "Grade": "Grade B",
                   "Periodicity": "NA"
                 }

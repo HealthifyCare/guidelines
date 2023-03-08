@@ -1,63 +1,64 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
-1,Page,,,,,,,,,Page 1,,,,,,,,,
-2,MinimalTextBlock,Standard,1,,,,,,,USPSTF,,,,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,Age> 18,,,,,,,,,
-4,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-5,Paper Tape,Flowchart Shapes,1,,,,,,,Grade I,,,,,,,,,
-6,Text,Standard,1,,,,,,,"Benefit of interventions
+1,Document,,,,,,,,,Unhealthy Alcohol Use,,,,,,,,,
+2,Page,,,,,,,,,Page 1,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,USPSTF,,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,Age> 18,,,,,,,,,
+5,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+6,Paper Tape,Flowchart Shapes,2,,,,,,,Grade I,,,,,,,,,
+7,Text,Standard,2,,,,,,,"Benefit of interventions
 
 Brief behavioral counseling interventions in adults , including pregnant women, who screen positive are associated with reduced unhealthy alcohol use
 These can be done online
 
 Interventions can consist in personalized normative feedback sessions,drinking diaries, action plans, alcohol use ""prescriptions"", stress management or problem solving",,,,,,,,,
-7,Text,Standard,1,,,,,,,"Benefits of alcohol reduction and screening for unhealthy alocohol consumption
+8,Text,Standard,2,,,,,,,"Benefits of alcohol reduction and screening for unhealthy alocohol consumption
 Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck)
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions
 Unhealthy alcohol use is the third leading preventable cause of death 
 
- FACTS:-an esti- mated 97 000 students aged 18 to 24 years have reported an alcohol-related sexual assault or date rape; 
+ FACTS:-an estimated 97 000 students aged 18 to 24 years have reported an alcohol-related sexual assault or date rape; 
  96000 students aged 18 to 24 years have been assaulted by another student who was under the influence of alcohol
-Negative academic consequences from drinking : miss-ing class, doing poorly on examinations or papers, falling behind in class, and receiving lower grades.
+Negative academic consequences from drinking : missing class, doing poorly on examinations or papers, falling behind in class, and receiving lower grades.
 
 
 PREGNANT
 
 Alcohol use during pregnancy can result in preterm birth and low birthweight. 
-It is amajor preventable cause of birth defects and developmental disabilities (fetal alcohol spectrum disorders https://www.cdc.gov/ncbddd/fasd/facts.html, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver.
+It is a major preventable cause of birth defects and developmental disabilities (fetal alcohol spectrum disorders https://www.cdc.gov/ncbddd/fasd/facts.html, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver.
 ",,,,,,,,,
-8,Text,Standard,1,,,,,,,"Harm of screening or interventions
-The harms of screening and brief behavioral counseling interventions for unhealthy alcohol use in adults, including pregnantwomen, as small to none, as they are nonivasive, and there are not other reported harms.
+9,Text,Standard,2,,,,,,,"Harm of screening or interventions
+The harms of screening and brief behavioral counseling interventions for unhealthy alcohol use in adults, including pregnant women, as small to none, as they are nonivasive, and there are not other reported harms.
 
-Possible harm mai include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship.
-But you are not alone in this:  An estimated 1 in 4 college stu- dents report negative academic consequences from drinking .One survey shows that 1 in10 pregnantwomen aged 18 to 44 years reported consuming alcohol in thepreviousmonth,and 3.1%participated in bingedrinking.
+Possible harm may include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship.
+But you are not alone in this:  An estimated 1 in 4 college students report negative academic consequences from drinking .One survey shows that 1 in10 pregnant women aged 18 to 44 years reported consuming alcohol in the previousmonth,and 3.1%participated in bingedrinking.
 
 
 ",,,,,,,,,
-9,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-10,Text,Standard,1,,,,,,,"Additional information: 
+10,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+11,Text,Standard,2,,,,,,,"Additional information: 
 -EXTRA Screening tests for Pregnant Women :TWEAK, T-ACE, 4P`S Plus, NET
 -Other guidelines recommend repeating every one year
- -n addition, there may be legal concerns for pregnant womeninsomestates regarding alcohol use screening results",,,,,,,,,
-11,Note,Flowchart Shapes,1,,,,,,,"These recommendations do not apply to
+ -In addition, there may be legal concerns for pregnant womeninsomestates regarding alcohol use screening results",,,,,,,,,
+12,Note,Flowchart Shapes,2,,,,,,,"These recommendations do not apply to
 persons who have a current diagnosis of or who are seeking evaluation
 or treatment for alcohol abuse or dependence.",,,,,,,,,
-12,Decision,Flowchart Shapes,1,,,,,,,"[F10.10: Alcohol abuse, diagnosis] OR [Z71.4: Alcohol abuse counseling and surveillance]",,,,,,,,,
-13,Table,Tables,1,,,,,,,R.00062,Title: AUDIT-C,"OneLiner: One of 10 deaths among adults aged 20
+13,Decision,Flowchart Shapes,2,,,,,,,"[F10.10: Alcohol abuse, diagnosis] OR [Z71.4: Alcohol abuse counseling and surveillance]",,,,,,,,,
+14,Table,Tables,2,,,,,,,R.00062,Title: AUDIT-C,"OneLiner: One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use.",Importance: Wellbeing,Category: Screening,"Why: The recommendation applies to adults 18 years or older, including pregnant women.","What: The abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C). The test has good sensitivity and specificity for detecting the full spectrum of unhealthy alcohol use across multiple populations. The AUDIT-C has 3 questions about frequency of alcohol use, typical amount of alcohol use, and occasions of heavy use, and takes 1 to 2 minutes to administer. The USAUDIT and USAUDIT-C are based on US standards.",ScreeningBenefits:,"ScreeningRisks: Possible harms may include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship.","Description: Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck).
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions.
-Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href=""https://www.cdc.gov/ncbddd/fasd/facts.html"" target=""_blank"">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
-14,Predefined Process,Flowchart Shapes,1,,,,,,,[OR.00012: Unhealthy Alcohol Use] ([R.00062: AUDIT-C] OR [R.00063: SASQ]),,,,,,,,,
-15,Table,Tables,1,,,,,,,OR.00012,Title: Unhealthy Alcohol Use,"OneLiner: Excessive alcohol use led to approximately 95,000 deaths and 2.8 million years of potential life lost (YPLL) each year in the United States from 2011 – 2015. <a href=""https://www.cdc.gov/alcohol/fact-sheets/alcohol-use.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Wellbeing,Description: Two screening methods with best accuracy for assessing unhealthy alcohol use in adults 18 years or older include the abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C) and the NIAAA-recommended Single Alcohol Screening Question (SASQ).,,,,,
-16,Table,Tables,1,,,,,,,R.00063,Title: SASQ,"OneLiner: One of 10 deaths among adults aged 20
+Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href=""https://www.cdc.gov/ncbddd/fasd/facts.html"" target=""_blank"">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine system, gastrointestinal tract, heart, kidney, and liver."
+15,Predefined Process,Flowchart Shapes,2,,,,,,,[OR.00012: Unhealthy Alcohol Use] ([R.00062: AUDIT-C] OR [R.00063: SASQ]),,,,,,,,,
+16,Table,Tables,2,,,,,,,OR.00012,Title: Unhealthy Alcohol Use,"OneLiner: Excessive alcohol use led to approximately 95,000 deaths and 2.8 million years of potential life lost (YPLL) each year in the United States from 2011 – 2015. <a href=""https://www.cdc.gov/alcohol/fact-sheets/alcohol-use.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Wellbeing,Description: Two screening methods with best accuracy for assessing unhealthy alcohol use in adults 18 years or older include the abbreviated Alcohol Use Disorders Identification Test-Consumption (AUDIT-C) and the NIAAA-recommended Single Alcohol Screening Question (SASQ).,,,,,
+17,Table,Tables,2,,,,,,,R.00063,Title: SASQ,"OneLiner: One of 10 deaths among adults aged 20
 to 64 years can be attributed to excessive alcohol use.",Importance: Wellbeing,Category: Screening,"Why: The recommendation applies to adults 18 years or older, including pregnant women.","What: The NIAAA-recommended Single Alcohol Screening Question (SASQ). The SASQ also has adequate sensitivity and specificity across the unhealthy alcohol use spectrum and requires less than 1 minute to administer, asking “How many times in the past year have you had 5 [for men] or 4 [for women and all adults older than 65 years] or more drinks in a day?”.",ScreeningBenefits:,"ScreeningRisks: Possible harms may include stigma, anxiety, labeling, discrimination, privacy concerns, and interference with the patient-clinician relationship.","Description: Reduction in alcohol use lowers your chance of developing disease like alcohol liver disease or cancer (breast, gastrointestinal, mouth, neck).
 More than half of the alcohol leading deaths were due to acute events like motor vehicle collisions.
-Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href=""https://www.cdc.gov/ncbddd/fasd/facts.html"" target=""_blank"">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine sys-tem, gastrointestinal tract, heart, kidney, and liver."
-17,Decision,Flowchart Shapes,1,,,,,,,[Ever drink],,,,,,,,,
-18,Line,,1,,,3,17,None,Arrow,Yes,,,,,,,,,
-19,Line,,1,,,4,14,None,Arrow,,,,,,,,,,
-20,Line,,1,,,3,5,None,Arrow,No,,,,,,,,,
-21,Line,,1,,,5,9,None,Arrow,,,,,,,,,,
-22,Line,,1,,,12,9,None,Arrow,Yes,,,,,,,,,
-23,Line,,1,,,12,4,None,Arrow,No,,,,,,,,,
-24,Line,,1,,,17,12,None,Arrow,Yes,,,,,,,,,
-25,Line,,1,,,17,9,None,Arrow,No,,,,,,,,,
+Unhealthy alcohol use is the third leading preventable cause of death. <br>Alcohol use during pregnancy can result in preterm birth and low birthweight. It is a major preventable cause of birth defects and developmental disabilities. <a href=""https://www.cdc.gov/ncbddd/fasd/facts.html"" target=""_blank"">Fetal alcohol spectrum disorders</a>, affects development of the fetal brain, endocrine system, gastrointestinal tract, heart, kidney, and liver."
+18,Decision,Flowchart Shapes,2,,,,,,,[Ever drink],,,,,,,,,
+19,Line,,2,,,4,18,None,Arrow,Yes,,,,,,,,,
+20,Line,,2,,,5,15,None,Arrow,,,,,,,,,,
+21,Line,,2,,,4,6,None,Arrow,No,,,,,,,,,
+22,Line,,2,,,6,10,None,Arrow,,,,,,,,,,
+23,Line,,2,,,13,10,None,Arrow,Yes,,,,,,,,,
+24,Line,,2,,,13,5,None,Arrow,No,,,,,,,,,
+25,Line,,2,,,18,13,None,Arrow,Yes,,,,,,,,,
+26,Line,,2,,,18,10,None,Arrow,No,,,,,,,,,

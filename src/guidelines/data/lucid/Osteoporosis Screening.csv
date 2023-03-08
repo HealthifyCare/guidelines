@@ -1,0 +1,78 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10,Comments
+1,Document,,,,,,,,,,Osteoporosis Screening,,,,,,,,,,
+2,Page,,,,,,,,,,Page 1,,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,,,,,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,,Sex = F,,,,,,,,,,
+5,Decision,Flowchart Shapes,2,,,,,,,,Age >= 65,,,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,,[N95.1: Menopausal and female climacteric states],,,,,,,,,,
+7,Decision,Flowchart Shapes,2,,,,,,,,"Parental history of hip fracture OR [F10.10: Alcohol abuse, uncomplicated] OR [F17.200: Nicotine dependence, unspecified, uncomplicated] OR BMI <= 18.5",,,,,,,,,,
+8,Decision,Flowchart Shapes,2,,,,,,,,"(([Z79.890: Current estrogen use] OR NOT [Z79.890: Current estrogen use]) AND ORAI score >=9) OR (([prior low-impact fracture] OR NOT [prior low-impact fracture]) AND OSIRIS score < 1) OR (([Black] OR NOT [Black]) AND ([M06.9: Rheumatoid arthritis, unspecified] OR NOT [M06.9: Rheumatoid arthritis, unspecified]) AND ([Z79.890 Ever estrogen use] OR NOT [Z79.890 Ever estrogen use]) AND nontraumatic rib/wrist/hip fractures >= 0 AND SCORE score >= 6) OR OST score < 2 OR FRAX greater than or equal to 9.3",,,,,,,,,,
+9,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+10,Decision,Flowchart Shapes,2,,,,,,,,metabolic bone disease OR untreated hyperthyroidism OR {|MS| - 018 - Medication that may cause secondary osteoporosis ~ [Z79.5: Long term (current) use of steroids] OR [Z79.811: Long term (current) use of aromatase inhibitors] OR [Z79.818: Long term (current) use of other agents affecting estrogen receptors and estrogen levels]} OR [Personal history of low-trauma fractures],,,,,,,,,,
+11,Text,Standard,2,,,,,,,,"Osteoporosis is a condition decreasing the density of bone especially in women after menopause. It can also affect men, progressing with age and reaching significant levels at older ages. 
+The fragility of bones increases the risk of hip fractures which often have complications and increase risk of death. 1 in 3 men who experience a hip fracture will die within 1 year. 
+
+Certain conditions increase the risk of osteoporosis and require special monitoring, therefore this general assessment cannot be used to rule out the need of undergoing osteoporosis screening. These are:
+Metabolic bone disease
+Untreated hyperthyroidism
+Long term use of glucocorticoids
+Long term use of aromatase inhibitors
+Long term use of gonadotropin-releasing hormone agonists
+
+Adopting  a weekly regime of 120-300 minutes of exercise for muscle strengthening and balance significantly reduces the risk of falling and the risk of osteoporotic fractures. 
+Potential harms:
+Overall, the potential harms associated with osteoporosis screening are small. They may be due to false positive and false negatives;
+False positive means receiving a diagnosis of osteoporosis without having it and receiving unnecessary treatment.
+False negative means ruling out osteoporosis while having it and not receiving further treatment. 
+Benefits:
+Diagnosing and treating Osteoporosis is of net benefit for increasing bone density and reducing fractures. 
+Notes: OST, ORAI, OSIRIS SCORE and FRAX are tools used to evaluate the risk of osteoporosis and fracture. Values crossing the treshold for increased osteoporosis risk indicate the requirement of osteoporosis screening.  The  scores can be found in table 2 at: https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening
+
+Central DXA - central dual-energy x-ray absorptiometry (DXA) of the hip and lumbar spine is the most commonly used and most studied screening test to assess the bone mineral density (BMD)  by radiography of the spine and hip. 
+Harms and disadvantages: exposure to radiation; 
+Benefits: most studied and used and therefore a refference test for initiating osteoporosis treatment. Most treatment guidelines define the treatment treshold based on Central DXA measured BMD.
+
+Peripheral DXA -  peripheral dual-energy x-ray absorbtiometry (DXA) is a test using radiography of peripheral sites (lower forearm and heel) to measure BMD. Has similar accuracy to central DXA.
+Harms and disadvantages: exposure to radiation;
+Benefits: measured with portable device making accesibility to test easier;
+
+QUS - quantitative ultrasound  uses ultrasound evaluation of peripheral sites (most commonly calcaneus bone of the heel) to evaluate osteoporosis;
+Harms and disadvantages: does not measure BMD and is not routinely used to determine the treshold for treatment. Additional DXA testing is ususlly required to initiate treatment;
+Benefits: no radiation exposure;  the test is done with a portable device making accesibility to test easier;",,,,,,,,,,
+12,Process,Flowchart Shapes,2,,,,,,,,[Z13.820: Encounter for screening for osteoporosis],,,,,,,,,,
+13,Predefined Process,Flowchart Shapes,2,,,,,,,,[OR.00007: Osteoporosis] ([R.00032: Central DXA] OR [R.00033: Peripheral DXA] OR [R.00034: QUS]),,,,,,,,,,
+14,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B  ,,,,,,,,,,
+15,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade I ,,,,,,,,,,
+16,Note,Flowchart Shapes,2,,,,,,,,"Risk factors for osteoporotic fractures include parental history of hip fracture, smoking, excess alcohol consumption, and low body weight.",,,,,,,,,,
+17,Note,Flowchart Shapes,2,,,,,,,,"This recommendation applies to older adults without a history of low-trauma fractures and without conditions that may cause secondary osteoporosis (such as metabolic bone disease or untreated hyperthyroidism) and patients without conditions that may increase their risk of falls (Figure 2). This recommendation does not apply to persons who take long-term medications that may cause secondary osteoporosis (eg, glucocorticoids, aromatase inhibitors, or gonadotropin-releasing hormone agonists).",,,,,,,,,,
+18,Table,Tables,2,,,,,,,,R.00032,Title: Central DXA,OneLiner: 21% to 30% of patients who experience a hip fracture die within 1 year,Importance: Wellbeing,Category: Screening,"Why: This recommendation applies to older adults without a history of low-trauma fractures and without conditions that may cause secondary osteoporosis (such as metabolic bone disease or untreated hyperthyroidism) and patients without conditions that may increase their risk of falls. This recommendation does not apply to persons who take long-term medications that may cause secondary osteoporosis (eg. glucocorticoids, aromatase inhibitors, or gonadotropin-releasing hormone agonists).","What: Central Dual-energy X-ray
+Absorptiometry (DXA) of the hip and lumbar spine. DXA is the most commonly used test, and compared to other tests, provides measurement of bone mineral density (BMD). Most treatment guidelines use central DXA to define osteoporosis and the threshold at which to start drug therapies to prevent osteoporotic fractures.",ScreeningBenefits:,"ScreeningRisks: Screening does not seem to impact anxiety and quality of life. Additional potential harms of screening for osteoporosis include false-positive test results  (positive test when the person actually does not have the disease or condition) , which can lead to unnecessary treatment, and false-negative test results (negative test when the person actually has the disease or condition).","Description: Osteoporosis is a health condition that weakens bones, making them fragile and more likely to break. It develops slowly over several years and is often only diagnosed when a fall or sudden impact causes a bone to break (fracture). The most common injuries in people with osteoporosis are: broken wrist, broken hip, and broken spinal bones (vertebrae).
+However, breaks can also happen in other bones, such as in the arm or pelvis. Sometimes a cough or sneeze can cause a broken rib or the partial collapse of one of the bones of the spine.
+Osteoporosis is not usually painful until a bone is broken, but broken bones in the spine are a common cause of long-term pain.",
+19,Table,Tables,2,,,,,,,,OR.00007,Title: Osteoporosis,"OneLiner: In the United States, the estimated prevalence of osteoporosis among the community-dwelling population 50 years and older in 2010 was 10.3% (10.2 million adults), based on National Health and Nutrition Examination Survey data.",Importance: Wellbeing,Description: These are the most common bone measurement screening tests for osteoporosis. Advantages of each one are presented in their description.,,,,,,
+20,Table,Tables,2,,,,,,,,R.00033,Title: Peripheral DXA,OneLiner: 21% to 30% of patients who experience a hip fracture die within 1 year,Importance: Wellbeing,Category: Screening,"Why: This recommendation applies to older adults without a history of low-trauma fractures and without conditions that may cause secondary osteoporosis (such as metabolic bone disease or untreated hyperthyroidism) and patients without conditions that may increase their risk of falls. This recommendation does not apply to persons who take long-term medications that may cause secondary osteoporosis (eg. glucocorticoids, aromatase inhibitors, or gonadotropin-releasing hormone agonists).","What: Peripheral Dual-energy X-ray Absorptiometry (DXA). Peripheral DXA measures bone mineral density (BMD) at the lower forearm and heel. While having similar accuracy to that of central DXA, peripheral DXA is measured
+with portable devices and may be less costly and more accessible than central DXA measurement.",ScreeningBenefits:,"ScreeningRisks: Screening does not seem to impact anxiety and quality of life. Additional potential harms of screening for osteoporosis include false-positive test results  (positive test when the person actually does not have the disease or condition) , which can lead to unnecessary treatment, and false-negative test results (negative test when the person actually has the disease or condition).","Description: Osteoporosis is a health condition that weakens bones, making them fragile and more likely to break. It develops slowly over several years and is often only diagnosed when a fall or sudden impact causes a bone to break (fracture). The most common injuries in people with osteoporosis are: broken wrist, broken hip, and broken spinal bones (vertebrae).
+However, breaks can also happen in other bones, such as in the arm or pelvis. Sometimes a cough or sneeze can cause a broken rib or the partial collapse of one of the bones of the spine.
+Osteoporosis is not usually painful until a bone is broken, but broken bones in the spine are a common cause of long-term pain.",
+21,Table,Tables,2,,,,,,,,R.00034,Title: QUS,OneLiner: 21% to 30% of patients who experience a hip fracture die within 1 year,Importance: Wellbeing,Category: Screening,"Why: This recommendation applies to older adults without a history of low-trauma fractures and without conditions that may cause secondary osteoporosis (such as metabolic bone disease or untreated hyperthyroidism) and patients without conditions that may increase their risk of falls. This recommendation does not apply to persons who take long-term medications that may cause secondary osteoporosis (eg. glucocorticoids, aromatase inhibitors, or gonadotropin-releasing hormone agonists).","What: Quantitative Ultrasound (QUS). QUS evaluates peripheral bone sites (most commonly, the calcaneus) and has similar accuracy in predicting fracture risk as DXA, while avoiding the risk of radiation exposure. However, it does not measure bone mineral density (BMD), and cannot be routinely used to initiate treatment without further DXA measurement. QUS is measured with portable devices and may be less costly and more accessible
+than central DXA measurement.",ScreeningBenefits:,"ScreeningRisks: Screening does not seem to impact anxiety and quality of life. Additional potential harms of screening for osteoporosis include false-positive test results  (positive test when the person actually does not have the disease or condition) , which can lead to unnecessary treatment, and false-negative test results (negative test when the person actually has the disease or condition).","Description: Osteoporosis is a health condition that weakens bones, making them fragile and more likely to break. It develops slowly over several years and is often only diagnosed when a fall or sudden impact causes a bone to break (fracture). The most common injuries in people with osteoporosis are: broken wrist, broken hip, and broken spinal bones (vertebrae).
+However, breaks can also happen in other bones, such as in the arm or pelvis. Sometimes a cough or sneeze can cause a broken rib or the partial collapse of one of the bones of the spine.
+Osteoporosis is not usually painful until a bone is broken, but broken bones in the spine are a common cause of long-term pain.",
+22,Decision,Flowchart Shapes,2,,,,,,,,[M81.0: Age-related osteoporosis without current pathological fracture],,,,,,,,,,
+23,Line,,2,,,4,5,None,Arrow,,Yes,,,,,,,,,,
+24,Line,,2,,,5,10,None,Arrow,,Yes,,,,,,,,,,
+25,Line,,2,,,5,6,None,Arrow,,No,,,,,,,,,,
+26,Line,,2,,,6,7,None,Arrow,,Yes,,,,,,,,,,
+27,Line,,2,,,7,8,None,Arrow,,Yes,,,,,,,,,,
+28,Line,,2,,,4,15,None,Arrow,,No,,,,,,,,,,
+29,Line,,2,,,15,9,None,Arrow,,,,,,,,,,,,
+30,Line,,2,,,6,9,None,Arrow,,No,,,,,,,,,,
+31,Line,,2,,,7,9,None,Arrow,,No,,,,,,,,,,
+32,Line,,2,,,8,10,None,Arrow,,Yes,,,,,,,,,,
+33,Line,,2,,,8,9,None,Arrow,,No,,,,,,,,,,
+34,Line,,2,,,10,12,None,Arrow,,No,,,,,,,,,,
+35,Line,,2,,,14,13,None,Arrow,,,,,,,,,,,,
+36,Line,,2,,,12,14,None,Arrow,,,,,,,,,,,,
+37,Line,,2,,,10,9,None,Arrow,,Yes,,,,,,,,,,
+38,Line,,2,,,22,9,None,Arrow,,Yes,,,,,,,,,,
+39,Line,,2,,,22,4,None,Arrow,,No,,,,,,,,,,

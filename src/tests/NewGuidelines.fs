@@ -1,6 +1,5 @@
 module Tests.NewGuidelines
 
-open System
 open System.IO
 open Guidelines.Parser
 open Xunit
@@ -55,6 +54,13 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         previousGuideline, currentGuideline
         
     let currentDir = "current"
+    
+    [<Fact>]
+    let ``Testing - AAAAAAA`` () =
+        
+        let previousGuideline, currentGuideline = testNewGuideline "AAAAAAA" currentDir
+        
+        Assert.Equal(previousGuideline, currentGuideline)    
         
     [<Fact>]
     let ``Testing - Abdominal Aortic Aneurysm`` () =

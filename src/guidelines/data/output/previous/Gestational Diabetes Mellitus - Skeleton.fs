@@ -1,21 +1,21 @@
 DecisionShape
-  (NodeIndex 8,
+  (NodeIndex 9,
    DecisionShape
-     (NodeIndex 9, RejectionShape (NodeIndex 10),
+     (NodeIndex 10, RejectionShape (NodeIndex 11),
       DecisionShape
-        (NodeIndex 11,
+        (NodeIndex 12,
          DecisionShape
-           (NodeIndex 18,
+           (NodeIndex 19,
             DecisionShape
-              (NodeIndex 15,
+              (NodeIndex 16,
                SequentialRecommendationShape
-                 (NodeIndex 30,
+                 (NodeIndex 31,
                   [GradeShape
-                     (NodeIndex 23, SimpleRecommendationShape (NodeIndex 22));
+                     (NodeIndex 24, SimpleRecommendationShape (NodeIndex 23));
                    GradeShape
-                     (NodeIndex 20, SimpleRecommendationShape (NodeIndex 19))]),
+                     (NodeIndex 21, SimpleRecommendationShape (NodeIndex 20))]),
                GradeShape
-                 (NodeIndex 17, SimpleRecommendationShape (NodeIndex 14))),
-            RejectionShape (NodeIndex 10)),
-         GradeShape (NodeIndex 12, RejectionShape (NodeIndex 10)))),
-   RejectionShape (NodeIndex 10))
+                 (NodeIndex 18, SimpleRecommendationShape (NodeIndex 15))),
+            RejectionShape (NodeIndex 11)),
+         GradeShape (NodeIndex 13, RejectionShape (NodeIndex 11)))),
+   RejectionShape (NodeIndex 11))

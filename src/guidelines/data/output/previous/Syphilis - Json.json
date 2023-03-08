@@ -48,7 +48,7 @@
                         {
                           "Singlet": {
                             "MedicalCondition": {
-                              "Other": "man who has sex with men"
+                              "Other": "Man who has sex with men"
                             }
                           }
                         }
@@ -83,7 +83,7 @@
                                 {
                                   "Singlet": {
                                     "MedicalCondition": {
-                                      "Other": "transactional sex"
+                                      "Other": "Transactional sex"
                                     }
                                   }
                                 },
@@ -120,7 +120,7 @@
                           {
                             "Singlet": {
                               "MedicalCondition": {
-                                "Other": "man who has sex with men"
+                                "Other": "Man who has sex with men"
                               }
                             }
                           },

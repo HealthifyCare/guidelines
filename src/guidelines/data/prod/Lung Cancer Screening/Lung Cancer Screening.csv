@@ -1,10 +1,13 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
-1,Page,,,,,,,,,Page 1,,,,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,Age >= 50 AND Age <= 80,,,,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,Pack-year >=20,,,,,,,,,
-4,Decision,Flowchart Shapes,1,,,,,,,"[F17.21: Nicotine dependence, cigarettes] OR ([F7.211: Nicotine dependence, cigarettes, in remission] AND duration of [F7.211: Nicotine dependence, cigarettes, in remission] <= 15 years)",,,,,,,,,
-5,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-6,Text,Standard,1,,,,,,,"Lung cancer is the third cancer responsible for mortality in the US and 85% of them are due to smoking. The critical element for lung cancer prevention is smoking cessation. Various helpful resources for quitting smoking are available at https://www.cdc.gov/tobacco/campaign/tips/.
+1,Document,,,,,,,,,Lung Cancer Screening,,,,,,,,,
+2,Page,,,,,,,,,Page 1,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,"Another study (NELSON) reported 181 lung cancer deaths among participants in the screening group and 242 in the control group, at
+10 years of follow-up.",,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,Age >= 50 AND Age <= 80,,,,,,,,,
+5,Decision,Flowchart Shapes,2,,,,,,,Pack-year >=20,,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,"[Z72.0: Tobacco use] OR ([F17.211: Nicotine dependence, cigarettes, in remission] AND duration of [F17.211: Nicotine dependence, cigarettes, in remission] <= 15 years)",,,,,,,,,
+7,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+8,Text,Standard,2,,,,,,,"Lung cancer is the third cancer responsible for mortality in the US and 85% of them are due to smoking. The critical element for lung cancer prevention is smoking cessation. Various helpful resources for quitting smoking are available at https://www.cdc.gov/tobacco/campaign/tips/.
 Starting at 30 pack-year, the benefit of screening is higher as the pack-year score increases.  
 There are additional risk factors which were not included in this screening eligibility test. However, having any of these risk factors prompts screening even more and the benefits of screening are higher.
 The risk factors are 
@@ -26,17 +29,19 @@ Benefits:
 The benefits of lung cancer screening stem from the early diagnosis of cancer. Most lung cancer cases are diagnosed at a late phase which has a poor prognosis. Survival rates of patients which are diagnosed at a latter phase decrease dramatically whereas in the beginning phases surgical treatment is most often available and has good results. 
 Notes:
 LDCT - Low Dose Computer Tomography is an immagistic test with lower radiation exposure than regular CT scan. Radiation exposure associated with LDCT ranges from 0.61 to 1.5 mSv per scan. To provide context, annual background radiation exposure in the United States averages 2.4 mSv, radiation exposure from mammography is 0.7 mSv, and radiation exposure from head computed tomography is 1.7mSv.",,,,,,,,,
-7,Process,Flowchart Shapes,1,,,,,,,[Z12.2: Encounter for screening for malignant neoplasm of respiratory organs] every 1 years,,,,,,,,,
-8,Terminator,Flowchart Shapes,1,,,,,,,[R.00035: LDCT] every 1 years,,,,,,,,,
-9,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-10,Table,Tables,1,,,,,,,R.00035,Title: Lung Cancer,OneLiner: Lung cancer is the second most common cancer and the leading cause of cancer death in the US.,Importance: Life Saving,Category: Screening,Why: This recommendation applies to adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.,"What: The only recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT). During an LDCT scan, you lie on a table and an X-ray machine uses a low dose (amount) of radiation to make detailed images of your lungs. The scan only takes a few minutes and is not painful.","ScreeningBenefits: One study (NLST) focused on the evaluation of lung cancer screening with LDCT reported a relative risk reduction in lung cancer mortality of 20%. Another study (NELSON) reported 181 lung cancer deaths among participants in the screening group and 242 in the control group, at
-10 years of follow-up.","ScreeningRisks: Harms of screening can include false-positive results leading to unnecessary tests and invasive procedures, overdiagnosis, radiation-induced cancer, incidental findings, and increases in distress or anxiety.","Description: Lung cancer is the leading cause of cancer death and the second most diagnosed cancer in both men and women in the United States. After increasing for decades, lung cancer rates are decreasing nationally, as fewer people smoke cigarettes.
+9,Process,Flowchart Shapes,2,,,,,,,[Z12.2: Encounter for screening for malignant neoplasm of respiratory organs] every 1 years,,,,,,,,,
+10,Terminator,Flowchart Shapes,2,,,,,,,[R.00035: LDCT] every 1 years,,,,,,,,,
+11,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+12,Table,Tables,2,,,,,,,R.00035,Title: Lung Cancer,OneLiner: Lung cancer is the second most common cancer and the leading cause of cancer death in the US.,Importance: Life Saving,Category: Screening,Why: This recommendation applies to adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.,"What: The only recommended screening test for lung cancer is low-dose computed tomography (also called a low-dose CT scan, or LDCT). During an LDCT scan, you lie on a table and an X-ray machine uses a low dose (amount) of radiation to make detailed images of your lungs. The scan only takes a few minutes and is not painful.",ScreeningBenefits: One study (NLST) focused on the evaluation of lung cancer screening with LDCT reported a relative risk reduction in lung cancer mortality of 20%. ,"ScreeningRisks: Harms of screening can include false-positive results (positive test when the person actually does not have the disease or condition) leading to unnecessary tests and invasive procedures, overdiagnosis (findings that are less likely to produce any symptoms during one's lifetime), radiation-induced cancer, incidental findings (findings that are not related to the primary purpose of the CT), and increases in distress or anxiety.","Description: Lung cancer is the leading cause of cancer death and the second most diagnosed cancer in both men and women in the United States. After increasing for decades, lung cancer rates are decreasing nationally, as fewer people smoke cigarettes.
 Cigarette smoking is the number one cause of lung cancer. Lung cancer also can be caused by using other types of tobacco (such as pipes or cigars), breathing secondhand smoke, being exposed to substances such as asbestos or radon at home or work, and having a family history of lung cancer. <a href=""https://www.cdc.gov/cancer/lung/basic_info/"" target=""_blank""><i>CDC</i></a>."
-11,Line,,1,,,2,3,None,Arrow,Yes,,,,,,,,,
-12,Line,,1,,,3,4,None,Arrow,Yes,,,,,,,,,
-13,Line,,1,,,4,7,None,Arrow,Yes,,,,,,,,,
-14,Line,,1,,,2,5,None,Arrow,No,,,,,,,,,
-15,Line,,1,,,3,5,None,Arrow,No,,,,,,,,,
-16,Line,,1,,,4,5,None,Arrow,No,,,,,,,,,
-17,Line,,1,,,7,9,None,Arrow,,,,,,,,,,
-18,Line,,1,,,9,8,None,Arrow,,,,,,,,,,
+13,Decision,Flowchart Shapes,2,,,,,,,[C34: Malignant neoplasm of bronchus and lung],,,,,,,,,
+14,Line,,2,,,4,5,None,Arrow,Yes,,,,,,,,,
+15,Line,,2,,,5,6,None,Arrow,Yes,,,,,,,,,
+16,Line,,2,,,6,9,None,Arrow,Yes,,,,,,,,,
+17,Line,,2,,,4,7,None,Arrow,No,,,,,,,,,
+18,Line,,2,,,5,7,None,Arrow,No,,,,,,,,,
+19,Line,,2,,,6,7,None,Arrow,No,,,,,,,,,
+20,Line,,2,,,9,11,None,Arrow,,,,,,,,,,
+21,Line,,2,,,11,10,None,Arrow,,,,,,,,,,
+22,Line,,2,,,13,7,None,Arrow,Yes,,,,,,,,,
+23,Line,,2,,,13,4,None,Arrow,No,,,,,,,,,

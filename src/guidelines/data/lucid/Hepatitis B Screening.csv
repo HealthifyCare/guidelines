@@ -1,0 +1,56 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10,Comments
+1,Document,,,,,,,,,,Hepatitis B Screening,,,,,,,,,,
+2,Page,,,,,,,,,,Page 1,,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,,A positive HBsAg result indicates chronic or acute infection.,,,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,,Age >=13 ,,,,,,,,,,
+5,Decision,Flowchart Shapes,2,,,,,,,,born in the USA,,,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,,[B20: Human immunodeficiency virus (HIV) disease] OR [F19.10: Injection drug user] OR (sex = M AND man who has sex with men) OR [household contact of person with HBV] OR [sexual partner of person with HBV] OR [Z99.2: Dependence on renal dialysis] OR [Z92.25: Personal history of immunosuppression therapy],,,,,,,,,,
+7,Decision,Flowchart Shapes,2,,,,,,,,NOT [Hepatitis B vaccinated as infant] AND  [parents born in country with hepatitis B prevalence greater than or equal to 8%],,,,,,,,,,
+8,Decision,Flowchart Shapes,2,,,,,,,,born in country with hepatitis B prevalence greater than or equal to 2%,,,,,,,,,,
+9,Decision,Flowchart Shapes,2,,,,,,,,"sex = F AND [Z33.1:Pregnant state, incidental]",,,,,,,,,,
+10,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B,,,,,,,,,,
+11,Text,Standard,2,,,,,,,,"Hepatitis B is a viral disease which very often has a chronic course. It is most prevalent in communities with origins in regions of the world where Hepatitis B is prevalent, or certain communities and settings at high risk. Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer. 
+
+One of the key elements of Hepatits B preventions is vaccination, which is regularly done at birth since the 90’s in most countries. and should be given if living in a high risk envinronment.  
+Potential harms:
+Potential harms are associated with screening and the stigma of being investigated for Hepatitis B. The risks associated with the screening procedures are very low. 
+Benefits:
+The treatment of Hepatits B has net benefits in reducing contagion, complications and mortality associated with the disease.
+
+NOTES:
+Screening test for Hepatitis B infection is based on HBs antigen testing and followed by neutralizing confirmatory test if positive; Antibody testing is an additional panel of tests used to distinguish between infection and immunity wether naturally acquired or by vaccination.  
+List of countries with hepatitis B prevalence >=8%  available in Figure 2. of https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-b-virus-infection-screening or https://wwwnc.cdc.gov/travel/yellowbook/2020/travel-related-infectious-diseases/hepatitis-b#map404
+
+List of countries with hepatitis B prevalence >=2%  available in table 1 of or on https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-b-virus-infection-screening or https://wwwnc.cdc.gov/travel/yellowbook/2020/travel-related-infectious-diseases/hepatitis-b#map404",,,,,,,,,,
+12,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+13,Process,Flowchart Shapes,2,,,,,,,,"Consult: www.uspreventive
+servicestaskforce.org/uspstf/uspshepbpg.htm.",,,,,,,,,,
+14,Process,Flowchart Shapes,2,,,,,,,,[Z11.59: Encounter for screening for other viral diseases] ,,,,,,,,,,
+15,Terminator,Flowchart Shapes,2,,,,,,,,[R.00049: neutralizing confirmatory test for HBV],,,,,,,,,,
+16,Terminator,Flowchart Shapes,2,,,,,,,,[R.00014: screening for HBsAg] ,,,,,,,,,,
+17,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B,,,,,,,,,,
+18,Table,Tables,2,,,,,,,,R.00014,Title: HBsAg Test,"OneLiner: Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer.",Importance: Life Saving,Category: Screening,"Why: This recommendation applies to asymptomatic, nonpregnant adolescents and adults at increased risk for HBV infection, including those who were vaccinated before being screened for HBV infection.","What: The recommendation is to take the hepatitis B surface antigen (HbsAg) test, to be followed by a confirmatory test for initially reactive results. The (HbsAg) tes looks for hepatitis B surface antigens in the blood, and it is used to find out whether a patient has a recent or a long-standing infection from the hepatitis B virus. More <a href=""https://www.cdc.gov/hepatitis/hbv/bfaq.htm#bFAQf01"" target=""_blank"">info</a>.","ScreeningBenefits: The treatment of Hepatits B has net benefits in reducing contagion, complications and mortality associated with the disease.",ScreeningRisks: Potential harms are associated with screening and the stigma of being investigated for Hepatitis B. The risks associated with the screening procedures are very low.,"Description: Hepatitis B is an infection of the liver caused by a virus that's spread through blood and body fluids. It is most prevalent in communities with origins in regions of the world where Hepatitis B is prevalent, or certain communities and settings at high risk. Some people with hepatitis B are sick for only a few weeks (known as “acute” infection), but for others, the disease progresses to a serious, lifelong illness known as chronic hepatitis B.",
+19,Table,Tables,2,,,,,,,,R.00049,Title: Confirmatory Test,"OneLiner: Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer.",Importance: Life Saving,Category: Screening,"Why: This recommendation applies to asymptomatic, nonpregnant adolescents and adults at increased risk for HBV infection, including those who were vaccinated before being screened for HBV infection.","What: A confirmatory test for Hepatitis B should be performed if the initial HbsAg test had reactive results. Talk to your health-care provider to see what tests are available. More <a href=""https://www.cdc.gov/hepatitis/hbv/bfaq.htm#bFAQf01"" target=""_blank"">info</a>.","ScreeningBenefits: The treatment of Hepatits B has net benefits in reducing contagion, complications and mortality associated with the disease.",ScreeningRisks: Potential harms are associated with screening and the stigma of being investigated for Hepatitis B. The risks associated with the screening procedures are very low.,"Description: Hepatitis B is an infection of the liver caused by a virus that's spread through blood and body fluids. It is most prevalent in communities with origins in regions of the world where Hepatitis B is prevalent, or certain communities and settings at high risk. Some people with hepatitis B are sick for only a few weeks (known as “acute” infection), but for others, the disease progresses to a serious, lifelong illness known as chronic hepatitis B.",
+20,Document,Flowchart Shapes,2,,,,,,,,[SR.00003: Hepatitis B],,,,,,,,,,
+21,Table,Tables,2,,,,,,,,SR.00003,Title: Hepatitis B,"OneLiner: Approximately 15%-25% of people suffering of Chronic Hepatitis B die because of the complications of the disease, such as cirrhosis and liver cancer.",Importance: Life Saving,"Description: Screening for hepatitis B should be performed with HBsAg tests approved by the US Food and Drug Administration, followed by a confirmatory test for initially reactive results.",,,,,,
+22,Decision,Flowchart Shapes,2,,,,,,,,[B18.1: Chronic viral hepatitis B without delta-agent],,,,,,,,,,
+23,Line,,2,,,5,7,None,Arrow,,Yes,,,,,,,,,,
+24,Line,,2,,,5,8,None,Arrow,,No,,,,,,,,,,
+25,Line,,2,,,4,9,None,Arrow,,Yes,,,,,,,,,,
+26,Line,,2,,,9,13,None,Arrow,,Yes,,,,,,,,,,
+27,Line,,2,,,9,6,None,Arrow,,No,,,,,,,,,,
+28,Line,,2,,,6,14,None,Arrow,,Yes,,,,,,,,,,
+29,Line,,2,,,6,5,None,Arrow,,No,,,,,,,,,,
+30,Line,,2,,,7,14,None,Arrow,,Yes,,,,,,,,,,
+31,Line,,2,,,8,14,None,Arrow,,Yes,,,,,,,,,,
+32,Line,,2,,,7,12,None,Arrow,,No,,,,,,,,,,
+33,Line,,2,,,4,12,None,Arrow,,No,,,,,,,,,,
+34,Line,,2,,,8,12,None,Arrow,,No,,,,,,,,,,
+35,Line,,2,,,13,12,None,Arrow,,,,,,,,,,,,
+36,Line,,2,,,20,10,None,Arrow,,2,,,,,,,,,,
+37,Line,,2,,,10,15,None,Arrow,,,,,,,,,,,,
+38,Line,,2,,,14,20,None,Arrow,,,,,,,,,,,,
+39,Line,,2,,,17,16,None,Arrow,,,,,,,,,,,,
+40,Line,,2,,,20,17,None,Arrow,,1,,,,,,,,,,
+41,Line,,2,,,22,12,None,Arrow,,Yes,,,,,,,,,,
+42,Line,,2,,,22,4,None,Arrow,,No,,,,,,,,,,

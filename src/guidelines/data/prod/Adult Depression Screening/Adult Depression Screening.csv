@@ -1,7 +1,8 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
-1,Page,,,,,,,,,Page 1,,,,,,,,,
-2,MinimalTextBlock,Standard,1,,,,,,,NHS,,,,,,,,,
-3,Text,Standard,1,,,,,,,"General information about the disease
+1,Document,,,,,,,,,Adult Depression Screening,,,,,,,,,
+2,Page,,,,,,,,,Page 1,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,NHS,,,,,,,,,
+4,Text,Standard,2,,,,,,,"General information about the disease
 
 Depression is among the leading causes of disability in persons 15 years and older. It affects individuals, families, businesses, and society and is common in patients seeking care in the primary care setting. 
 Depression is also common in postpartum and pregnant women and affects not only the woman but her child as well.
@@ -13,7 +14,7 @@ Persons with chronic illnesses, other mental health disorders, or a family histo
 Risk factors in older adults include disability and poor health status related to medical illness, complicated grief, chronic sleep disturbance, loneliness, and history of depression. Risk factors during pregnancy and postpartum include poor self-esteem, child-care stress, prenatal anxiety, life stress, decreased social support, single/unpartnered relationship status, history of depression, difficult infant temperament, previous postpartum depression, lower socioeconomic status, and unintended pregnancy
 
 Risk factors for depression during pregnancy and postpartum include poor self-esteem, child-care stress, prenatal anxiety, life stress, decreased social support, single/unpartnered relationship status, history of depression, difficult infant temperament, previous postpartum depression, lower socioeconomic status, and unintended pregnancy. ",,,,,,,,,
-4,Text,Standard,1,,,,,,,"
+5,Text,Standard,2,,,,,,,"
 Details about screening device
 
 Patient Health Questionnaire 
@@ -23,11 +24,11 @@ Edinburgh Postnatal Depression Scale in postpartum and pregnant women.
 Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.
 
 ",,,,,,,,,
-5,Text,Standard,1,,,,,,,"Benefits and Harms 
+6,Text,Standard,2,,,,,,,"Benefits and Harms 
 Programs combining depression screening with adequate support systems in place improve clinical outcomes(ie,reduction or remission of depression symptoms) in adults, including pregnant and postpartum women. 
 The magnitude of harms of screening for depression in adults is small to none. 
 ",,,,,,,,,
-6,Text,Standard,1,,,,,,,"
+7,Text,Standard,2,,,,,,,"
 Treatment
 Treatment of adults and older adults with depression identified through screening in primary care settings with antidepressants, psychotherapy,or both decreases clinical morbidity. 
 
@@ -42,40 +43,43 @@ Treatment with cognitive behavioral therapy(CBT) improves clinical outcomes in p
    The potential serious fetal harms from pharmacologic treatment of depression in pregnant women,but the likelihood of these serious harms is low.Second-generation antidepressant use during pregnancy may be associated with a small increase in risk of preeclampsia, postpartum hemorrhage, miscarriage, perinatal death, preterm birth, serotonin withdrawal syndrome, respiratory distress, pulmonary hypertension, major malformations,cardiac malformations,and beingsmall for gestational age
 Therefore, the USPSTF concludes that the overall magnitude of harms is small to moderate
 
- Costs on an individual may include emotional suffering, reduced quality of personal relationships, possible adverse effects from treatment,cost of  mental health and medical visits and medications,time away from work and lost wages, and cost oft ransportation",,,,,,,,,
-7,Text,Standard,1,,,,,,,"Recommendations from other 
+ Costs on an individual may include emotional suffering, reduced quality of personal relationships, possible adverse effects from treatment,cost of  mental health and medical visits and medications,time away from work and lost wages, and cost of t ransportation",,,,,,,,,
+8,Text,Standard,2,,,,,,,"Recommendations from other 
 
 
 
 TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers for postpartum depression at the infant’s 1-, 2-, and 4-monthvisits",,,,,,,,,
-8,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-9,Decision,Flowchart Shapes,1,,,,,,,age >= 18 years,,,,,,,,,
-10,Decision,Flowchart Shapes,1,,,,,,,age >= 65 years,,,,,,,,,
-11,Decision,Flowchart Shapes,1,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]",,,,,,,,,
-12,Terminator,Flowchart Shapes,1,,,,,,,[R.00052: Geriatric Depression Scale],,,,,,,,,
-13,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-14,Terminator,Flowchart Shapes,1,,,,,,,[R.00053: Edinburgh Postnatal Depression Scale] ,,,,,,,,,
-15,Predefined Process,Flowchart Shapes,1,,,,,,,[OR.00001: Depression] ([R.00054: Patient Health Questionnaire] OR [R.00055: Hospital Anxiety and Depression Scale]),,,,,,,,,
-16,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-17,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-18,Table,Tables,1,,,,,,,R.00052,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Geriatric Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks: ,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
-19,Decision,Flowchart Shapes,1,,,,,,,sex = F,,,,,,,,,
-20,Table,Tables,1,,,,,,,R.00053,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Edinburgh Postnatal Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
-21,Table,Tables,1,,,,,,,R.00054,Title: Patient Health Questionnaire,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Patient Health Questionnaire or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
-22,Table,Tables,1,,,,,,,R.00055,Title: Hospital Anxiety and Depression Scale,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Hospital Anxiety and Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
-23,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
-24,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
-25,Text,Standard,1,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
-26,Table,Tables,1,,,,,,,OR.00001,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,"Description: Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
+9,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+10,Decision,Flowchart Shapes,2,,,,,,,age >= 18 years,,,,,,,,,
+11,Decision,Flowchart Shapes,2,,,,,,,age >= 65 years,,,,,,,,,
+12,Decision,Flowchart Shapes,2,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]",,,,,,,,,
+13,Terminator,Flowchart Shapes,2,,,,,,,[R.00052: Geriatric Depression Scale],,,,,,,,,
+14,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+15,Terminator,Flowchart Shapes,2,,,,,,,[R.00053: Edinburgh Postnatal Depression Scale] ,,,,,,,,,
+16,Predefined Process,Flowchart Shapes,2,,,,,,,[OR.00001: Depression] ([R.00054: Patient Health Questionnaire] OR [R.00055: Hospital Anxiety and Depression Scale]),,,,,,,,,
+17,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+18,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+19,Table,Tables,2,,,,,,,R.00052,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Geriatric Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks: ,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
+20,Decision,Flowchart Shapes,2,,,,,,,sex = F,,,,,,,,,
+21,Table,Tables,2,,,,,,,R.00053,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Edinburgh Postnatal Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
+22,Table,Tables,2,,,,,,,R.00054,Title: Patient Health Questionnaire,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Patient Health Questionnaire or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
+23,Table,Tables,2,,,,,,,R.00055,Title: Hospital Anxiety and Depression Scale,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,Category: Screening,"Why: Women, young and middle-aged adults, and nonwhite persons have higher rates of depression, as do persons who are undereducated, previously married, or unemployed. Persons with chronic illnesses, other mental health disorders, or a family history of psychiatric disorders are also at increased risk.","What: Hospital Anxiety and Depression Scale or another test according to the doctor's recommendation. Positive screening results should lead to additional assessment that considers severity of depression and comorbid psychological problems, alternate diagnoses, and medical conditions.","ScreeningBenefits: There is convincing evidence that screening improves the accurate identification of adult patients with depression in primary care settings, including pregnant and postpartum women. ",ScreeningRisks:,"Description: Some people think depression is trivial and not a genuine health condition. They're wrong – it is a real illness with real symptoms. Depression is not a sign of weakness or something you can ""snap out of"" by ""pulling yourself together"". The good news is that with the right treatment and support, most people with depression can make a full recovery."
+24,Text,Standard,2,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
+25,Text,Standard,2,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
+26,Text,Standard,2,,,,,,, OR  [Z13.31: Encounter for screening for depression],,,,,,,,,
+27,Table,Tables,2,,,,,,,OR.00001,Title: Depression,"OneLiner: In the US, 4.7% of the adults aged 18 and over have regular feelings of depression. <a href=""https://www.cdc.gov/nchs/fastats/depression.htm"" target=""_blank""><i>CDC</i></a>.",Importance: Life Saving,"Description: Commonly used depression screening instruments include the Patient Health Questionnaire in various forms and the Hospital Anxiety
 and Depression Scales.",,,,,
-27,Line,,1,,,9,8,None,Arrow,No,,,,,,,,,
-28,Line,,1,,,10,13,None,Arrow,Yes,,,,,,,,,
-29,Line,,1,,,10,19,None,Arrow,No,,,,,,,,,
-30,Line,,1,,,11,17,None,Arrow,Yes,,,,,,,,,
-31,Line,,1,,,11,16,None,Arrow,No,,,,,,,,,
-32,Line,,1,,,13,12,None,Arrow,,,,,,,,,,
-33,Line,,1,,,17,14,None,Arrow,,,,,,,,,,
-34,Line,,1,,,16,15,None,Arrow,,,,,,,,,,
-35,Line,,1,,,19,11,None,Arrow,Yes,,,,,,,,,
-36,Line,,1,,,19,16,None,Arrow,No,,,,,,,,,
-37,Line,,1,,,9,10,None,Arrow,Yes,,,,,,,,,
+28,Decision,Flowchart Shapes,2,,,,,,,"[F33: Major depressive disorder, recurrent]",,,,,,,,,
+29,Line,,2,,,10,9,None,Arrow,No,,,,,,,,,
+30,Line,,2,,,11,14,None,Arrow,Yes,,,,,,,,,
+31,Line,,2,,,11,20,None,Arrow,No,,,,,,,,,
+32,Line,,2,,,12,18,None,Arrow,Yes,,,,,,,,,
+33,Line,,2,,,12,17,None,Arrow,No,,,,,,,,,
+34,Line,,2,,,14,13,None,Arrow,,,,,,,,,,
+35,Line,,2,,,18,15,None,Arrow,,,,,,,,,,
+36,Line,,2,,,17,16,None,Arrow,,,,,,,,,,
+37,Line,,2,,,20,12,None,Arrow,Yes,,,,,,,,,
+38,Line,,2,,,20,17,None,Arrow,No,,,,,,,,,
+39,Line,,2,,,10,11,None,Arrow,Yes,,,,,,,,,
+40,Line,,2,,,28,9,None,Arrow,Yes,,,,,,,,,
+41,Line,,2,,,28,10,None,Arrow,No,,,,,,,,,

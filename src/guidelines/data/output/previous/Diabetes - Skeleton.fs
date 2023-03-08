@@ -1,5 +1,5 @@
 DecisionShape
-  (NodeIndex 14, GradeShape (NodeIndex 12, OrRecommendationShape (NodeIndex 15)),
+  (NodeIndex 15, GradeShape (NodeIndex 13, OrRecommendationShape (NodeIndex 16)),
    DecisionShape
-     (NodeIndex 13, SimpleRecommendationShape (NodeIndex 17),
-      RejectionShape (NodeIndex 16)))
+     (NodeIndex 14, SimpleRecommendationShape (NodeIndex 18),
+      RejectionShape (NodeIndex 17)))

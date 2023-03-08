@@ -1,67 +1,71 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
-1,Page,,,,,,,,,Page 1,,,,,,,,,
-2,Decision,Flowchart Shapes,1,,,,,,,age>=21 AND age<=29 ,,,,,,,,,
-3,Decision,Flowchart Shapes,1,,,,,,,age>=30 AND age<=65,,,,,,,,,
-4,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-5,Decision,Flowchart Shapes,1,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR [Diethylstilbestrol treatment]",,,,,,,,,
-6,Decision,Flowchart Shapes,1,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR Diethylstilbestrol treatment",,,,,,,,,
-7,Text,Standard,1,,,,,,,Cervical Cancer,,,,,,,,,
-8,Decision,Flowchart Shapes,1,,,,,,,sex=F,,,,,,,,,
-9,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-10,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
-11,Paper Tape,Flowchart Shapes,1,,,,,,,Grade D,,,,,,,,,
-12,Decision,Flowchart Shapes,1,,,,,,,[Z90.710: Acquired absence of both cervix and uterus],,,,,,,,,
-13,Sticky Note,Standard,1,,,,,,,"Certain risk factors further increase risk for cervical cancer, including HIV infection, a compromised immune system, in utero exposure to diethylstilbestrol, and previous treatment of a high-grade precancerous lesion or cervical cancer. Women with these risk factors should receive individualized follow-up.",,,,,,,,,
-14,Sticky Note,Standard,1,,,,,,,"Benefits: All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.
+1,Document,,,,,,,,,Cervical Cancer,,,,,,,,,
+2,Page,,,,,,,,,Page 1,,,,,,,,,
+3,Decision,Flowchart Shapes,2,,,,,,,age>=21 AND age<=29 ,,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,age>=30 AND age<=65,,,,,,,,,
+5,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR [Diethylstilbestrol treatment]",,,,,,,,,
+7,Decision,Flowchart Shapes,2,,,,,,,"[D84.9: Immunodeficiency, unspecified] OR Diethylstilbestrol treatment",,,,,,,,,
+8,Text,Standard,2,,,,,,,Cervical Cancer,,,,,,,,,
+9,Decision,Flowchart Shapes,2,,,,,,,sex=F,,,,,,,,,
+10,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+11,Paper Tape,Flowchart Shapes,2,,,,,,,Grade A,,,,,,,,,
+12,Paper Tape,Flowchart Shapes,2,,,,,,,Grade D,,,,,,,,,
+13,Decision,Flowchart Shapes,2,,,,,,,[Z90.710: Acquired absence of both cervix and uterus],,,,,,,,,
+14,Sticky Note,Standard,2,,,,,,,"Certain risk factors further increase risk for cervical cancer, including HIV infection, a compromised immune system, in utero exposure to diethylstilbestrol, and previous treatment of a high-grade precancerous lesion or cervical cancer. Women with these risk factors should receive individualized follow-up.",,,,,,,,,
+15,Sticky Note,Standard,2,,,,,,,"Benefits: All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.
 Harms:  diagnostic procedures could include moderate symptoms such as vaginal bleeding, pain, infection, and failure to diagnose.  ",,,,,,,,,
-15,Terminator,Flowchart Shapes,1,,,,,,,[R.00043: Cervical cytology] every 3 years,,,,,,,,,
-16,Process,Flowchart Shapes,1,,,,,,,[Z12.4: Encounter for screening for malignant neoplasm of cervix],,,,,,,,,
-17,Terminator,Flowchart Shapes,1,,,,,,,[R.00008: Individualized follow-up],,,,,,,,,
-18,Terminator,Flowchart Shapes,1,,,,,,,[R.00008: Individualized follow-up],,,,,,,,,
-19,Table,Tables,1,,,,,,,R.00043,Title: Pap Test,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who
+16,Terminator,Flowchart Shapes,2,,,,,,,[R.00043: Cervical cytology] every 3 years,,,,,,,,,
+17,Process,Flowchart Shapes,2,,,,,,,[Z12.4: Encounter for screening for malignant neoplasm of cervix],,,,,,,,,
+18,Terminator,Flowchart Shapes,2,,,,,,,[R.00008: Individualized follow-up],,,,,,,,,
+19,Terminator,Flowchart Shapes,2,,,,,,,[R.00008: Individualized follow-up],,,,,,,,,
+20,Table,Tables,2,,,,,,,R.00043,Title: Pap Test,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who
 have been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.","What: Cervical cytology, also known as Pap test/smear. During the Pap test, the doctor will use a plastic or metal instrument, called a speculum, to widen your vagina. This helps the doctor examine the vagina and the cervix, and collect a few cells and mucus from the cervix and the area around it. The cells are sent to a laboratory to be checked to see if they look normal. If your result is normal, your doctor may tell you that you can wait three years until your next screening test if you take the Pap test alone, or five years if it is part of a cotesting strategy. ","ScreeningBenefits: The Pap test (or Pap smear) looks for precancers, cell changes on the cervix that might become cervical cancer if they are not treated appropriately. Finding these changes early means that you can be monitored and treated so they do not get a chance to turn into cervical cancer.","ScreeningRisks: You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:
 treating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.","Description: Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina). Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.<br> Cancer of the cervix often has no symptoms in its early stages. If you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.<br> Abnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out."
-20,Table,Tables,1,,,,,,,R.00044,Title: Primary hrHPV Testing,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who
-have been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.","What: Primary HPV testing. If your result is normal, your doctor may tell you that you can wait five years until your next screening test. ","ScreeningBenefits: Cervical screening checks a sample of cells from your cervix for certain types of human papillomavirus (HPV). These types of HPV can cause abnormal changes to the cells in your cervix and are called ""high risk"" types of HPV. If these types of HPV are found during screening (an HPV positive result), the sample of cells is then checked for abnormal changes. If abnormal cells are not treated, they may turn into cervical cancer.","ScreeningRisks: You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:
+21,Table,Tables,2,,,,,,,R.00044,Title: Primary hrHPV Testing,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: This recommendation applies to all asymptomatic individuals with a cervix, regardless of their sexual history. It does not apply to women who
+have been diagnosed with a high-grade precancerous cervical lesion or cervical cancer, women with in utero exposure to diethylstilbestrol, or women who have a compromised immune system.","What: Primary HPV testing. If your result is normal, your doctor may tell you that you can wait five years until your next screening test. The test detects the presence of the HPV, the Human Papiloma Virus, that causes cervical cancer.","ScreeningBenefits: Cervical screening checks a sample of cells from your cervix for certain types of human papillomavirus (HPV). These types of HPV can cause abnormal changes to the cells in your cervix and are called ""high risk"" types of HPV. If these types of HPV are found during screening (an HPV positive result), the sample of cells is then checked for abnormal changes. If abnormal cells are not treated, they may turn into cervical cancer.","ScreeningRisks: You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:
 treating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.","Description: Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina). Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.<br> Cancer of the cervix often has no symptoms in its early stages. If you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.<br> Abnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out."
-21,Table,Tables,1,,,,,,,R.00008,Title: Cervical Cancer,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: In cases when women had an in utero exposure to diethylstilbestrol or have a compromised immune system, it is recommended to see the doctor for a personalized recommendation.",What: Check with the doctor for an individualized recommendation.,"ScreeningBenefits: Finding early cell changes on the cervix that might become cervical cancer, or certain types of human papillomavirus (HPV) means that you can be monitored and treated to prevent cervical cancer.","ScreeningRisks: You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:
+22,Table,Tables,2,,,,,,,R.00008,Title: Cervical Cancer,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,Category: Screening,"Why: In cases when women had an in utero exposure to diethylstilbestrol or have a compromised immune system, it is recommended to see the doctor for a personalized recommendation.",What: Check with the doctor for an individualized recommendation.,"ScreeningBenefits: Finding early cell changes on the cervix that might become cervical cancer, or certain types of human papillomavirus (HPV) means that you can be monitored and treated to prevent cervical cancer.","ScreeningRisks: You may have some light bleeding or spotting after cervical screening. This should stop within a few hours. If abnormal cells are found and you need treatment, there are some risks, such as:
 treating cells that may have gone back to normal on their own, bleeding or an infection, you may be more likely to have a baby early if you get pregnant in the future, but this is rare.","Description: Cervical cancer develops in a woman's cervix (the entrance to the womb from the vagina). Almost all cases of cervical cancer are caused by HPV, which is a very common virus that can be passed on through any type of sexual contact with a man or a woman.<br> Cancer of the cervix often has no symptoms in its early stages. If you do have symptoms, the most common is abnormal vaginal bleeding, which can occur during or after sex, in between periods, or new bleeding after you have been through the menopause.<br> Abnormal bleeding does not mean you have cervical cancer, but you should see a doctor as soon as possible to get it checked out."
-22,Sticky Note,Standard,1,,,,,,,"Harms and Benefits of Screening
+23,Sticky Note,Standard,2,,,,,,,"Harms and Benefits of Screening
 Harms of screening for cervical cancer in women younger than 21 years are moderate. screening for cervical cancer in women who have had a hysterectomy with removal of the cervix and do not have a history of a high-grade precancerous lesion or cervical cancer is associated with harms. All 3 screening strategies offer substantial benefit in terms of reducing cancer incidence and mortality compared with no screening.",,,,,,,,,
-23,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+24,Sticky Note,Standard,2,,,,,,,"Screening Methods and Treatment
 There are 3 screening methods: cervical cytology alone, high-risk human papillomavirus testing alone or high-risk human papillomavirus testing and cervical cytology. High-grade cervical lesions may be treated with excisional and ablative therapies. Early-stage cervical cancer may be treated with surgery (hysterectomy) or chemotherapy. Treatment of precancerous lesions is less invasive than treatment of cancer.",,,,,,,,,
-24,Terminator,Flowchart Shapes,1,,,,,,,[R.00043: Cervical cytology] every 3 years ,,,,,,,,,
-25,Terminator,Flowchart Shapes,1,,,,,,,[R.00044: High-risk human papillomavirus testing] every 5 years,,,,,,,,,
-26,Preparation,Flowchart Shapes,1,,,,,,,[AR.00004: Cotesting] ([R.00044: High-risk human papillomavirus testing] every 5 years AND [R.00043: Cervical cytology] every 5 years),,,,,,,,,
-27,Table,Tables,1,,,,,,,AR.00004,Title: Cotesting,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,"Description: In the cotesting strategy, the recommendation is to repeat the tests every 5 years.",,,,,
-28,Sticky Note,Standard,1,,,,,,,Importance and Prevalence: All women aged 21 to 65 years are at risk for cervical cancer because of potential exposure to high-risk HPV types (hrHPV) through sexual intercourse and should be screened. Strategies that aim to ensure that all women are appropriately screened and receive adequate follow-up are most likely to succeed in further reducing cervical cancer incidence and mortality in the United States. ,,,,,,,,,
-29,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+25,Terminator,Flowchart Shapes,2,,,,,,,[R.00043: Cervical cytology] every 3 years ,,,,,,,,,
+26,Terminator,Flowchart Shapes,2,,,,,,,[R.00044: High-risk human papillomavirus testing] every 5 years,,,,,,,,,
+27,Preparation,Flowchart Shapes,2,,,,,,,[AR.00004: Cotesting] ([R.00044: High-risk human papillomavirus testing] every 5 years AND [R.00043: Cervical cytology] every 5 years),,,,,,,,,
+28,Table,Tables,2,,,,,,,AR.00004,Title: Cotesting,OneLiner: Cervical screening is one of the best ways to protect yourself from cervical cancer.,Importance: Life Saving,"Description: In the cotesting strategy, the recommendation is to repeat the tests every 5 years.",,,,,
+29,Sticky Note,Standard,2,,,,,,,Importance and Prevalence: All women aged 21 to 65 years are at risk for cervical cancer because of potential exposure to high-risk HPV types (hrHPV) through sexual intercourse and should be screened. Strategies that aim to ensure that all women are appropriately screened and receive adequate follow-up are most likely to succeed in further reducing cervical cancer incidence and mortality in the United States. ,,,,,,,,,
+30,Sticky Note,Standard,2,,,,,,,"Disease Risk Factors
 High-risk HPV infection is associated with nearly all cases of cervical cancer, and women are exposed to hrHPV through sexual intercourse",,,,,,,,,
-30,Table,Tables,1,,,,,,,NR.00001,Title: Cervical Cancer,"OneLiner: The number of deaths from cervical cancer in the US has decreased substantially since the implementation of widespread cervical cancer screening and has declined from 2.8 to 2.3 deaths per 100,000 women from 2000 to 2015.",Importance: Life Saving,"Description: Screening with Pap test alone, hrHPV testing alone, and cotesting offer a reasonable balance between benefits and harms for women aged 30 to 65 years. Women in this age group should discuss with their health care professional which testing strategy is best for them.",,,,,
-31,Connector,Flowchart Shapes,1,,,,,,,[NR.00001: Cervical Cancer],,,,,,,,,
-32,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
-33,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
-34,Paper Tape,Flowchart Shapes,1,,,,,,,Grade A,,,,,,,,,
-35,Line,,1,,,3,11,None,Arrow,No,,,,,,,,,
-36,Line,,1,,,5,10,None,Arrow,No,,,,,,,,,
-37,Line,,1,,,5,18,None,Arrow,Yes,,,,,,,,,
-38,Line,,1,,,6,17,None,Arrow,Yes,,,,,,,,,
-39,Line,,1,,,6,16,None,Arrow,No,,,,,,,,,
-40,Line,,1,,,16,31,None,Arrow,,,,,,,,,,
-41,Line,,1,,,8,9,None,Arrow,No,,,,,,,,,
-42,Line,,1,,,10,15,None,Arrow,,,,,,,,,,
-43,Line,,1,,,11,4,None,Arrow,,,,,,,,,,
-44,Line,,1,,,2,5,None,Arrow,Yes,,,,,,,,,
-45,Line,,1,,,3,6,None,Arrow,Yes,,,,,,,,,
-46,Line,,1,,,2,3,None,Arrow,No,,,,,,,,,
-47,Line,,1,,,8,12,None,Arrow,Yes,,,,,,,,,
-48,Line,,1,,,12,2,None,Arrow,No,,,,,,,,,
-49,Line,,1,,,12,11,None,Arrow,Yes,,,,,,,,,
-50,Line,,1,,,24,25,None,Arrow,OR,,,,,,,,,
-51,Line,,1,,,25,26,None,Arrow,OR,,,,,,,,,
-52,Line,,1,,,32,24,None,Arrow,,,,,,,,,,
-53,Line,,1,,,31,32,None,Arrow,,,,,,,,,,
-54,Line,,1,,,33,25,None,Arrow,,,,,,,,,,
-55,Line,,1,,,31,33,None,Arrow,,,,,,,,,,
-56,Line,,1,,,34,26,None,Arrow,,,,,,,,,,
-57,Line,,1,,,31,34,None,Arrow,,,,,,,,,,
+31,Table,Tables,2,,,,,,,NR.00001,Title: Cervical Cancer,"OneLiner: The number of deaths from cervical cancer in the US has decreased substantially since the implementation of widespread cervical cancer screening and has declined from 2.8 to 2.3 deaths per 100,000 women from 2000 to 2015.",Importance: Life Saving,"Description: Screening with Pap test alone, hrHPV testing alone, and cotesting offer a reasonable balance between benefits and harms for women aged 30 to 65 years. Women in this age group should discuss with their health care professional which testing strategy is best for them.",,,,,
+32,Connector,Flowchart Shapes,2,,,,,,,[NR.00001: Cervical Cancer],,,,,,,,,
+33,Paper Tape,Flowchart Shapes,2,,,,,,,Grade A,,,,,,,,,
+34,Paper Tape,Flowchart Shapes,2,,,,,,,Grade A,,,,,,,,,
+35,Paper Tape,Flowchart Shapes,2,,,,,,,Grade A,,,,,,,,,
+36,Decision,Flowchart Shapes,2,,,,,,,"[C53.9: Malignant neoplasm of cervix uteri, unspecified]",,,,,,,,,
+37,Line,,2,,,4,12,None,Arrow,No,,,,,,,,,
+38,Line,,2,,,6,11,None,Arrow,No,,,,,,,,,
+39,Line,,2,,,6,19,None,Arrow,Yes,,,,,,,,,
+40,Line,,2,,,7,18,None,Arrow,Yes,,,,,,,,,
+41,Line,,2,,,7,17,None,Arrow,No,,,,,,,,,
+42,Line,,2,,,17,32,None,Arrow,,,,,,,,,,
+43,Line,,2,,,9,10,None,Arrow,No,,,,,,,,,
+44,Line,,2,,,11,16,None,Arrow,,,,,,,,,,
+45,Line,,2,,,12,5,None,Arrow,,,,,,,,,,
+46,Line,,2,,,3,6,None,Arrow,Yes,,,,,,,,,
+47,Line,,2,,,4,7,None,Arrow,Yes,,,,,,,,,
+48,Line,,2,,,3,4,None,Arrow,No,,,,,,,,,
+49,Line,,2,,,9,13,None,Arrow,Yes,,,,,,,,,
+50,Line,,2,,,13,3,None,Arrow,No,,,,,,,,,
+51,Line,,2,,,13,12,None,Arrow,Yes,,,,,,,,,
+52,Line,,2,,,25,26,None,Arrow,OR,,,,,,,,,
+53,Line,,2,,,26,27,None,Arrow,OR,,,,,,,,,
+54,Line,,2,,,33,25,None,Arrow,,,,,,,,,,
+55,Line,,2,,,32,33,None,Arrow,,,,,,,,,,
+56,Line,,2,,,34,26,None,Arrow,,,,,,,,,,
+57,Line,,2,,,32,34,None,Arrow,,,,,,,,,,
+58,Line,,2,,,35,27,None,Arrow,,,,,,,,,,
+59,Line,,2,,,32,35,None,Arrow,,,,,,,,,,
+60,Line,,2,,,36,10,None,Arrow,Yes,,,,,,,,,
+61,Line,,2,,,36,9,None,Arrow,No,,,,,,,,,

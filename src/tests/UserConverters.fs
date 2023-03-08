@@ -87,7 +87,7 @@ type UserToConverterTests(output: ITestOutputHelper) =
                                              { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
                                                 LastMod = lastSeedMod};
                                             { RejectedMedicalCondition = ICD ({ Code = "B20";
-                                                                         Description = "Human immunodeficiency virus HIV disease"});
+                                                                         Description = "Human immunodeficiency virus (HIV) disease"});
                                                 LastMod = lastSeedMod};]
                
         let firstExpected = Dictionary<string, Object>( )
@@ -222,7 +222,7 @@ type UserFromConverterTests(output: ITestOutputHelper) =
                                              { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
                                                 LastMod = lastSeedMod};
                                             { RejectedMedicalCondition = ICD ({ Code = "B20";
-                                                                         Description = "Human immunodeficiency virus HIV disease"});
+                                                                         Description = "Human immunodeficiency virus (HIV) disease"});
                                                 LastMod = lastSeedMod};]
                
         let firstInput = Dictionary<string, Object>( )
@@ -332,7 +332,7 @@ type UserConverterTests(output: ITestOutputHelper) =
                                          { RejectedMedicalCondition = MedicalCondition.Other "Non-African Americans";
                                                            LastMod = lastSeedMod};
                                         { RejectedMedicalCondition = ICD ({ Code = "B20";
-                                                                     Description = "Human immunodeficiency virus HIV disease"});
+                                                                     Description = "Human immunodeficiency virus (HIV) disease"});
                                                                      LastMod = lastSeedMod};]
         
         let scores = [{ScoreType = BMI; ScoreMeasure = Decimal 100; LastMod = lastSeedMod; };

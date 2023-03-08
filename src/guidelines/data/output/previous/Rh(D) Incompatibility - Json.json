@@ -25,7 +25,7 @@
           "LogicalRules": {
             "Singlet": {
               "MedicalCondition": {
-                "Other": "first prenatal visit done"
+                "Other": "First prenatal visit done"
               }
             }
           },
@@ -47,7 +47,7 @@
                     {
                       "Singlet": {
                         "MedicalCondition": {
-                          "Other": "unsensitized"
+                          "Other": "Unsensitized"
                         }
                       }
                     }
@@ -74,7 +74,7 @@
                                 {
                                   "Singlet": {
                                     "Biometric": [
-                                      "WEEKS OF GESTATION",
+                                      "Weeks of gestation",
                                       ">=",
                                       {
                                         "Value": 24.0,
@@ -86,7 +86,7 @@
                                 {
                                   "Singlet": {
                                     "Biometric": [
-                                      "WEEKS OF GESTATION",
+                                      "Weeks of gestation",
                                       "<=",
                                       {
                                         "Value": 28.0,

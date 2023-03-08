@@ -1,0 +1,31 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10,Comments
+1,Document,,,,,,,,,,Cancer (Genetic testing),,,,,,,,,,
+2,Page,,,,,,,,,,Page 1,,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,, https://www.timeofcare.com/the-referral-screening-tool/. https://www.timeofcare.com/pedigree-assessment-tool/. https://www.timeofcare.com/ontario-family-history-assessment-tool/ https://www.timeofcare.com/the-fhs-7-tool/  https://www.timeofcare.com/breast-cancer-screening-and-prevention/,,,,,,,,,,
+4,Text,Standard,2,,,,,,,,Cancer (Genetic testing),,,,,,,,,,
+5,Decision,Flowchart Shapes,2,,,,,,,,{|MS| - 003 - Family history for Cancer Genetic Testing ~ [Z80.3: Family history of malignant neoplasm of breast] OR Family history of peritoneal cancer OR Family history of BRCA 1/2 gene mutations} OR {|MS| - 016 - Personal history for Cancer Genetic Testing ~ [Z85.43: Personal or family history of malignant neoplasm of ovary] OR [Z85.44: Personal or family history of malignant neoplasm of other female genital organs]} ,,,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,,sex = F,,,,,,,,,,
+7,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+8,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade D,,,,,,,,,,
+9,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B,,,,,,,,,,
+10,Terminator,Flowchart Shapes,2,,,,,,,,[Z71.83: Encounter for nonprocreative genetic counseling],,,,,,,,,,
+11,Sticky Note,Standard,2,,,,,,,,If indicated after counseling proceed to genetic testing.,,,,,,,,,,
+12,Sticky Note,Standard,2,,,,,,,,"Prevalence and Importance
+Potentially harmful mutations of theBRCA1/2 genes are associated with increased risk for breast, ovarian, fallopian tube, and peritoneal cancer..",,,,,,,,,,
+13,Sticky Note,Standard,2,,,,,,,,"Benefits of Screening
+The benefits of risk assessment, genetic counseling, and genetic testing are moderate in women whose family history is associated with an increased risk for harmful mutations in the BRCA1/2genes",,,,,,,,,,
+14,Sticky Note,Standard,2,,,,,,,,"Disease Risk Factors
+In general, these brief familial risk assessment tools include factors associated with increased likelihood of potentially harmful BRCA1/2 mutations.",,,,,,,,,,
+15,Sticky Note,Standard,2,,,,,,,,"Screening Methods
+The type of mutation analysis required depends on family history. Individuals from families with known mutations or from ancestry groups in which certain mutations are more common can be tested for these specific mutations.Tests for BRCA1/2 mutations are highly sensitive and specific for known mutations.",,,,,,,,,,
+16,Table,Tables,2,,,,,,,,Z71.83,Title: Genetic Testing,"OneLiner: Cancer is not usually inherited, but some types – mainly breast, ovarian, colorectal and prostate cancer – can be strongly influenced by genes and can run in families.",Importance: Life Saving,Category: Screening,"Why: Risk assessment is recommended to women who have family members with breast, ovarian,
+tubal, or peritoneal cancer or have a personal history of these types of cancer.","What: The BRCA-related cancer risk assessment can be performed using a brief familial risk assessment tool (such as the Ontario Family History Assessment Tool, Manchester Scoring System, Referral Screening Tool, Pedigree Assessment Tool, 7-Question Family History Screening Tool, International Breast Cancer Intervention Study instrument (Tyrer-Cuzick), and brief versions of BRCAPRO).  Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing.","ScreeningBenefits: A positive result means you can take steps to manage your risk of developing cancer.
+You can make certain lifestyle changes to lower your risk, have regular screening and have preventative treatment.","ScreeningRisks: The results of some genetic tests are inconclusive. This means doctors may identify a variation in a gene, but not know what effect it may have.  A positive result may cause permanent anxiety. Some people would rather not know about their risk and only want to be told if they actually develop cancer.","Description: We all carry certain genes that are normally protective against cancer. These genes correct any DNA damage that naturally happens when cells divide.
+Inheriting faulty versions or ""variants"" of these genes significantly raises your risk of developing cancer, because the altered genes cannot repair the damaged cells, which can build up and form a tumour. 
+BRCA1 and BRCA2 are examples of genes that raise your cancer risk if they become altered. Having a variant BRCA gene greatly increases a woman's chance of developing breast cancer and ovarian cancer. They also increase a man's chance of developing male breast cancer and prostate cancer. ",
+17,Line,,2,,,6,5,None,Arrow,,Yes,,,,,,,,,,
+18,Line,,2,,,6,7,None,Arrow,,No,,,,,,,,,,
+19,Line,,2,,,5,8,None,Arrow,,No,,,,,,,,,,
+20,Line,,2,,,8,7,None,Arrow,,,,,,,,,,,,
+21,Line,,2,,,5,9,None,Arrow,,Yes,,,,,,,,,,
+22,Line,,2,,,9,10,None,Arrow,,,,,,,,,,,,

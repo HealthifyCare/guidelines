@@ -21,27 +21,11 @@
                 }
               },
               {
-                "AND": [
-                  {
-                    "Singlet": {
-                      "MedicalCondition": {
-                        "Other": "postpartum"
-                      }
-                    }
-                  },
-                  {
-                    "Singlet": {
-                      "Biometric": [
-                        "POSTPARTUM",
-                        "<",
-                        {
-                          "Value": 1.0,
-                          "UoM": "years"
-                        }
-                      ]
-                    }
+                "Singlet": {
+                  "MedicalCondition": {
+                    "Other": "Postpartum less than 1 year"
                   }
-                ]
+                }
               }
             ]
           },
@@ -91,7 +75,7 @@
                                   {
                                     "Singlet": {
                                       "MedicalCondition": {
-                                        "Other": "current depressive symptoms"
+                                        "Other": "Current depressive symptoms"
                                       }
                                     }
                                   },
@@ -159,7 +143,7 @@
                             "ComposedRecommendation": {
                               "Id": "OR.00008",
                               "Title": "Perinatal Depression",
-                              "OneLiner": "Perinatal depression is the occurrence of adepressive disorder during pregnancy or following childbirth.",
+                              "OneLiner": "Perinatal depression is depression that occurs during pregnancy or following childbirth.",
                               "Importance": "WellBeing",
                               "Description": "Counseling interventions to prevent perinatal depression mainly include cognitive behavioral therapy and interpersonal therapy.",
                               "Relation": "OR",
@@ -168,7 +152,7 @@
                                   "SimpleRecommendation": {
                                     "Id": "GZ58ZZZ",
                                     "Title": "Cognitive-Behavioral Therapy",
-                                    "OneLiner": "As many as 1 in 7 women are affected by perinatal depression, which is the occurrence of a depressive disorder during pregnancy or following childbirth.",
+                                    "OneLiner": "As many as 1 in 7 women are affected by perinatal depression.",
                                     "Category": "Screening",
                                     "Importance": "WellBeing",
                                     "Description": "Perinatal depression is the occurrence of a depressive disorder during pregnancy or following childbirth, and is one of the most common complications of pregnancy and the postpartum period. It is well established that perinatal depression can result in adverse short- and long-term effects on both the woman and child.",
@@ -188,7 +172,7 @@
                                   "SimpleRecommendation": {
                                     "Id": "GZ53ZZZ",
                                     "Title": "Interpersonal Therapy",
-                                    "OneLiner": "As many as 1 in 7 women are affected by perinatal depression, which is the occurrence of a depressive disorder during pregnancy or following childbirth.",
+                                    "OneLiner": "As many as 1 in 7 women are affected by perinatal depression.",
                                     "Category": "Screening",
                                     "Importance": "WellBeing",
                                     "Description": "Perinatal depression is the occurrence of a depressive disorder during pregnancy or following childbirth, and is one of the most common complications of pregnancy and the postpartum period. It is well established that perinatal depression can result in adverse short- and long-term effects on both the woman and child.",

@@ -54,7 +54,7 @@
               {
                 "Singlet": {
                   "MedicalCondition": {
-                    "Other": "partner with concurrent partners"
+                    "Other": "Partner with concurrent partners"
                   }
                 }
               },
@@ -63,7 +63,7 @@
                   {
                     "Singlet": {
                       "MedicalCondition": {
-                        "Other": "new sex partners"
+                        "Other": "New sex partners"
                       }
                     }
                   },
@@ -72,7 +72,7 @@
                       {
                         "Singlet": {
                           "MedicalCondition": {
-                            "Other": "multiple sex partners"
+                            "Other": "Multiple sex partners"
                           }
                         }
                       },
@@ -93,7 +93,7 @@
                               {
                                 "Singlet": {
                                   "MedicalCondition": {
-                                    "Other": "history of sexually transmitted infections within the past year"
+                                    "Other": "History of sexually transmitted infections within the past year"
                                   }
                                 }
                               },
@@ -105,7 +105,7 @@
                                         "Not": {
                                           "Singlet": {
                                             "MedicalCondition": {
-                                              "Other": "in mutually monogamous relationship"
+                                              "Other": "In mutually monogamous relationship"
                                             }
                                           }
                                         }
@@ -113,7 +113,7 @@
                                       {
                                         "Singlet": {
                                           "MedicalCondition": {
-                                            "Other": "inconsistent condom use"
+                                            "Other": "Inconsistent condom use"
                                           }
                                         }
                                       }
@@ -124,14 +124,14 @@
                                       {
                                         "Singlet": {
                                           "MedicalCondition": {
-                                            "Other": "persons who seek STD testing"
+                                            "Other": "Persons who seek STD testing"
                                           }
                                         }
                                       },
                                       {
                                         "Singlet": {
                                           "MedicalCondition": {
-                                            "Other": "persons who attend STD clinics"
+                                            "Other": "Persons who attend STD clinics"
                                           }
                                         }
                                       },
@@ -158,14 +158,14 @@
                                       {
                                         "Singlet": {
                                           "MedicalCondition": {
-                                            "Other": "transactional sex"
+                                            "Other": "Transactional sex"
                                           }
                                         }
                                       },
                                       {
                                         "Singlet": {
                                           "MedicalCondition": {
-                                            "Other": "entered correctional facilities"
+                                            "Other": "Entered correctional facilities"
                                           }
                                         }
                                       },

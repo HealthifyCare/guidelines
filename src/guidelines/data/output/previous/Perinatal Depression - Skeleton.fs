@@ -1,11 +1,11 @@
 DecisionShape
-  (NodeIndex 2,
+  (NodeIndex 3,
    DecisionShape
-     (NodeIndex 3,
+     (NodeIndex 4,
       DecisionShape
-        (NodeIndex 4, RejectionShape (NodeIndex 5),
+        (NodeIndex 5, RejectionShape (NodeIndex 6),
          DecisionShape
-           (NodeIndex 6,
-            GradeShape (NodeIndex 7, OrRecommendationShape (NodeIndex 8)),
-            RejectionShape (NodeIndex 5))), RejectionShape (NodeIndex 5)),
-   RejectionShape (NodeIndex 5))
+           (NodeIndex 7,
+            GradeShape (NodeIndex 8, OrRecommendationShape (NodeIndex 9)),
+            RejectionShape (NodeIndex 6))), RejectionShape (NodeIndex 6)),
+   RejectionShape (NodeIndex 6))

@@ -1,4 +1,4 @@
 DecisionShape
-  (NodeIndex 11,
-   GradeShape (NodeIndex 10, AndRecommendationShape (NodeIndex 13)),
-   GradeShape (NodeIndex 7, RejectionShape (NodeIndex 8)))
+  (NodeIndex 12,
+   GradeShape (NodeIndex 11, AndRecommendationShape (NodeIndex 14)),
+   GradeShape (NodeIndex 8, RejectionShape (NodeIndex 9)))

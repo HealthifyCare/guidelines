@@ -1,0 +1,46 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10,Comments
+1,Document,,,,,,,,,,Sexually Transmited Disease,,,,,,,,,,
+2,Page,,,,,,,,,,Page 1,,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,,USPSTF all through,,,,,,,,,,
+4,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B,,,,,,,,,,
+5,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+6,Terminator,Flowchart Shapes,2,,,,,,,,"[Z70: Counseling related to sexual attitude, behavior and orientation]",,,,,,,,,,
+7,Text,Standard,2,,,,,,,,"General information about the disease
+
+Approximately 20 million new cases of STIs occur each year in the United States half of which occur in persons aged 15 to 24 years. 
+Sexually transmitted infections are frequently asymptomatic, which leads persons to unknowingly transmit STIs to others. Serious sequelae of STIs include pelvic inﬂammatory disease, infertility, and cancer. 
+Untreated STIs present during pregnancy or birth may cause harms to the infant, including perinatal infection, death, and serious physical and mental disabilities.
+African Americans have the highest STI prevalence of any racial/ethnic group, and prevalence is higher in American Indians, Alaska Natives, and Latinos than in white persons. 
+
+Increased STI prevalence rates are  found in men who have sex with men, persons with low incomes living in urban settings, current or former inmates, military recruits, persons who exchange sex for money or drugs, persons with mental illness or a disability, current or former intravenous drug users, persons with a history of sexual abuse, and patients at public STI clinics. ",,,,,,,,,,
+8,Text,Standard,2,,,,,,,,"
+Details about intervention
+
+Successful approaches provide basic information about STIs and STI transmission; assessed the person’s risk for transmission; and provided training in pertinent skills, such as condom use, communication about safe sex, problem solving, and goal setting.
+Many successful interventions used a targeted approach to the age, sex, and ethnicity of the participants and also aimed to increase motivation or commitment to safe sex practices. Intervention methods included face-to-face counseling, videos, written materials, and telephone support. 
+ Advice includes :  abstinence, correct and consistent condom use, and limiting the number of sex partners
+
+www.cdc.gov/std/prevention /default.htm.
+www.thecommunityguide.org/hiv/index.html
+www.cdc.gov/hiv/prevention /research/compendium
+www.cdc.gov/vaccines /hcp/acip-recs/index.html
+www.ncsddc .org/publications/optimal-care-checklists-providers-msm -patients)
+",,,,,,,,,,
+9,Text,Standard,2,,,,,,,,"Benefits and Harms sexual counseling intervention
+Intensive behavioral counseling interventions reduce the likelihood of STIs in sexually active adolescents and in adults who are at increased risk, resulting in a moderate net beneﬁt.
+The harms of behavioral interventions to reduce the likelihood of STIs are small at most. The primary harm is the opportunity cost associated with intensive behavioral counseling interventions.",,,,,,,,,,
+10,Decision,Flowchart Shapes,2,,,,,,,,Age <= 19,,,,,,,,,,
+11,Decision,Flowchart Shapes,2,,,,,,,,Sexually active,,,,,,,,,,
+12,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+13,Note,Flowchart Shapes,2,,,,,,,,Adolescent,,,,,,,,,,
+14,Decision,Flowchart Shapes,2,,,,,,,,[partner with concurrent partners] OR [new sex partners] OR [multiple sex partners] OR [Z20.2: Contact with and (suspected) exposure to infections with a predominantly sexual mode of transmission] OR [history of sexually transmitted infections within the past year] OR (NOT in mutually monogamous relationship AND inconsistent condom use) OR {|MS| - 017 - High prevalence STDs groups ~ [persons who seek STD testing] OR [persons who attend STD clinics] OR [B20: Human immunodeficiency virus (HIV) disease] OR [F19.10: Injection drug user] OR [transactional sex] OR [entered correctional facilities] OR [Black or American Indian/Alaska Native or Native Hawaiian/Other Pacific Islander]} ,,,,,,,,,,
+15,Table,Tables,2,,,,,,,,Z70,Title: STIs,OneLiner: Approximately 20 million new cases of sexually transmited diseases (STIs) occur each year in the United States half of which occur in persons aged 15 to 24 years.,Importance: Life Saving,Category: Screening,"Why: Factors that put a person at increased risk to get infected include being diagnosed with an STI within the past year, not consistently using condoms, having multiple sex partners or having a partner(s) at high risk for STIs, belonging to a population that has a high STI prevalence (such as persons seeking STI testing or attending an STI clinic, sexual and gender minorities, persons living with HIV, persons with injection drug use, persons who exchange sex for money or drugs, persons who have recently been in a correctional facility, and some racial/ethnic minority groups).","What: Behavioral counseling. Successful approaches provide basic information about STIs and STI transmission; assessed the person’s risk for transmission; and provided training in pertinent skills, such as condom use, communication about safe sex, problem solving, and goal setting. Many successful interventions use a targeted approach to the age, sex, and ethnicity of the participants and also aimed to increase motivation or commitment to safe sex practices. Intervention methods included face-to-face counseling, videos, written materials, and telephone support. Primary care clinicians can deliver in-person behavioral counseling interventions, refer patients to behavioral counseling interventions in other settings, or inform patients about media-based interventions.
+Advice includes: abstinence, correct and consistent condom use, and limiting the number of sex partners.",ScreeningBenefits: Intensive behavioral counseling interventions reduce the likelihood of STIs in sexually active adolescents and in adults who are at increased risk.,ScreeningRisks: ,"Description: Sexually transmitted infections are frequently asymptomatic, which leads persons to unknowingly transmit STIs to others. Serious consequences of STIs include pelvic inﬂammatory disease, infertility, and cancer. 
+Untreated STIs present during pregnancy or birth may cause harms to the infant, including perinatal infection, death, and serious physical and mental disabilities.",
+16,Line,,2,,,4,6,None,Arrow,,,,,,,,,,,,
+17,Line,,2,,,10,11,None,Arrow,,Yes,,,,,,,,,,
+18,Line,,2,,,10,14,None,Arrow,,No,,,,,,,,,,
+19,Line,,2,,,14,4,None,Arrow,,Yes,,,,,,,,,,
+20,Line,,2,,,11,5,None,Arrow,,No,,,,,,,,,,
+21,Line,,2,,,11,4,None,Arrow,,Yes,,,,,,,,,,
+22,Line,,2,,,14,12,None,Arrow,,No,,,,,,,,,,

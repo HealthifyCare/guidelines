@@ -42,7 +42,7 @@
                   {
                     "Singlet": {
                       "MedicalCondition": {
-                        "Other": "community-dwelling"
+                        "Other": "Community-dwelling"
                       }
                     }
                   }
@@ -80,7 +80,7 @@
                         {
                           "Singlet": {
                             "Biometric": [
-                              "TUG TEST",
+                              "Tug test",
                               ">=",
                               {
                                 "Value": 13.5,
@@ -123,13 +123,13 @@
                                 {
                                   "SimpleRecommendation": {
                                     "Id": "R.00038",
-                                    "Title": "Multifactiorial Interventions",
+                                    "Title": "Multifactorial Interventions",
                                     "OneLiner": "In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity.",
                                     "Category": "Behavior",
                                     "Importance": "WellBeing",
                                     "Description": "In 2014, approximately 2.8 million older adults sought treatment in emergency departments for falls; approximately 800,000 older adults experiencing a fall were hospitalized, and more than 27,000 older adults died from a fall. More than 90% of hip fractures are caused by falls, and 25% of older adults who sustain a hip fracture die within6months.16,17 Risk for falls increases with age; in 2014, 27% of adults aged 65 to 74 years and 37% of adults 85 years or older reported a fall.",
-                                    "Why": "This recommendation applies to community-dwelling adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
-                                    "What": "Multifactiorial interventions. Multifactorial interventions include an initial assessment of modifiable risk factors for falls based on which customized interventioned for each patient are designed. Intervention components vary based on the initial assessment and could include group or individual exercise, psychological interventions (cognitive behavioral therapy), nutrition therapy, education, medication management, urinary incontinence management, environmental modification, physical or occupational therapy, social or community services, and referral to specialists (eg, ophthalmologist, neurologist, or cardiologist).",
+                                    "Why": "This recommendation applies to community-dwelling (living outside of nursing homes) adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
+                                    "What": "Multifactorial interventions. These include an initial assessment of modifiable risk factors for falls based on which customized interventions for each patient are designed. Intervention components vary based on the initial assessment and could include group or individual exercise, psychological interventions (cognitive behavioral therapy), nutrition therapy, education, medication management, urinary incontinence management, environmental modification, physical or occupational therapy, social or community services, and referral to specialists (eg, ophthalmologist, neurologist, or cardiologist).",
                                     "ScreeningRisks": "Studies found\nreductions in the number of falls among participants who received multifactorial interventions, but not in the number of persons experiencing a fall, or number of persons experiencing an injurious fall.",
                                     "ScreeningBenefits": "",
                                     "Grade": "Grade B",
@@ -143,8 +143,8 @@
                                     "OneLiner": "In 2014, 28.7% of community- dwelling adults 65 years or older reported falling, resulting in 29 million falls, 37.5% of which needed medical treatment or restricted activity.",
                                     "Category": "Behavior",
                                     "Importance": "WellBeing",
-                                    "Description": "In 2014, approximately 2.8 million older adults sought treatment in emergency departments for falls; approximately 800,000 older adults experiencing a fall were hospitalized, and more than 27,000 older adults died from a fall. More than 90% of hip fractures are caused by falls, and 25% of older adults who sustain a hip fracture die within6months.16,17 Risk for falls increases with age; in 2014, 27% of adults aged 65 to 74 years and 37% of adults 85 years or older reported a fall.",
-                                    "Why": "This recommendation applies to community-dwelling adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
+                                    "Description": "In 2014, approximately 2.8 million older adults sought treatment in emergency departments for falls; approximately 800,000 older adults experiencing a fall were hospitalized, and more than 27,000 older adults died from a fall. More than 90% of hip fractures are caused by falls, and 25% of older adults who sustain a hip fracture die within 6 months. Risk for falls increases with age; in 2014, 27% of adults aged 65 to 74 years and 37% of adults 85 years or older reported a fall.",
+                                    "Why": "This recommendation applies to community-dwelling (living outside of nursing homes) adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
                                     "What": "Exercise Interventions. Effective exercise interventions include supervised individual and\ngroup classes and physical therapy. One of the most common exercise component is gait, balance,\nand functional training, followed by resistance training, flexibility, and endurance training. The most common frequency and duration for exercise interventions in studies is 3 sessions per week for 12 months, although duration of exercise interventions range from 2 to 42 months. The 2008 US Department of Health and Human Services guidelines recommended that older adults get at least 150 minutes per week of moderate-intensity or 75 minutes per week of vigorous intensity aerobic physical activity, as well as muscle-strengthening activities twice per week. It also recommended performing balance training on 3 or more days per week for older adults at risk for falls because of a recent fall or difficulty walking.",
                                     "ScreeningRisks": "Studies found that exercise improved several fall-related outcomes.\nExercise interventions reduced the number of persons experiencing a fall, and the number of injurious falls experienced by participants undergoing exercise interventions.",
                                     "ScreeningBenefits": "The most common adverse events include pain or bruising related to exercise.",
@@ -163,7 +163,7 @@
                               "Category": "Behavior",
                               "Importance": "WellBeing",
                               "Description": "In 2014, approximately 2.8 million older adults sought treatment in emergency departments for falls; approximately 800,000 older adults experiencing a fall were hospitalized, and more than 27,000 older adults died from a fall. More than 90% of hip fractures are caused by falls, and 25% of older adults who sustain a hip fracture die within6months.16,17 Risk for falls increases with age; in 2014, 27% of adults aged 65 to 74 years and 37% of adults 85 years or older reported a fall.",
-                              "Why": "This recommendation applies to community-dwelling adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
+                              "Why": "This recommendation applies to community-dwelling (living outside of nursing homes) adults 65 years or older who are not known to have osteoporosis or vitamin D deficiency. The risk factors for falls include age, history of falls, and impairments in mobility, gait, and balance.",
                               "What": "No Vitamin D Supplementation. Studies showed neither a significant reduction in falls, nor a significant effect on the number of persons experiencing a fall with vitamin D supplementation.",
                               "ScreeningRisks": "",
                               "ScreeningBenefits": "Five studies on vitamin D supplementation reported no difference in the frequency of harms between intervention and control groups. However, the study using the highest dose of vitamin D (500 000 IU per year) reported an increase in falls, injurious falls, and the number of persons experiencing falls.",

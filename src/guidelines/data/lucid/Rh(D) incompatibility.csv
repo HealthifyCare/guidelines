@@ -1,0 +1,39 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10,Comments
+1,Document,,,,,,,,,,Rh(D) incompatibility,,,,,,,,,,
+2,Page,,,,,,,,,,Page 1,,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,,https://www.nhs.uk/conditions/blood-groups/,,,,,,,,,,
+4,Decision,Flowchart Shapes,2,,,,,,,,"Sex=F AND [Z33.1: Pregnant state, incidental]",,,,,,,,,,
+5,Decision,Flowchart Shapes,2,,,,,,,,first prenatal visit done,,,,,,,,,,
+6,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+7,Process,Flowchart Shapes,2,,,,,,,,[Z34: Encounter for supervision of normal pregnancy],,,,,,,,,,
+8,Decision,Flowchart Shapes,2,,,,,,,,"[Z67.91: Unspecified blood type, Rh negative] AND [unsensitized]",,,,,,,,,,
+9,Decision,Flowchart Shapes,2,,,,,,,,[Rh(D) negative biological father],,,,,,,,,,
+10,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
+11,Text,Standard,2,,,,,,,,Rh incompatibility,,,,,,,,,,
+12,Preparation,Flowchart Shapes,2,,,,,,,,[AR.00008: Rh(D) Testing] ([Z01.83: Encounter for blood typing] AND [O36.01: Maternal care for anti-D [Rh] antibodies]),,,,,,,,,,
+13,Terminator,Flowchart Shapes,2,,,,,,,,[O36.01: Maternal care for anti-D [Rh] antibodies],,,,,,,,,,
+14,Decision,Flowchart Shapes,2,,,,,,,,weeks of gestation >= 24 weeks AND  weeks of gestation <= 28 weeks,,,,,,,,,,
+15,Table,Tables,2,,,,,,,,Z01.83,Title: Blood Typing,OneLiner: Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns.,Importance: Life Saving,Category: Screening,Why: It is strongly recommended that all pregnant women have their Rh (D) blood typing done during their first visit for pregnancy-related care.,What: Blood typing.,ScreeningBenefits:,ScreeningRisks: ,"Description: There are 4 main blood groups (types of blood) – A, B, AB and O. Your blood group is determined by the genes you inherit from your parents.
+Each group can be either RhD positive or RhD negative, which means in total there are 8 blood groups. Pregnant women are always given a blood group test. This is because if the mother is RhD negative but the child has inherited RhD-positive blood from the father, it could cause complications, in the baby's development or even his life if left uninvestigated. In the case when your blood and the blood of your baby mix, your body will start making antibodies that can damage your baby's red blood cells, causing the baby to develop anemia or other problems.",
+16,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade A,,,,,,,,,,
+17,Table,Tables,2,,,,,,,,O36.01,Title: Rh Antibody Testing,OneLiner: Rh (D) blood typing and antibody testing prevents maternal sensitization and improves outcomes for newborns.,Importance: Life Saving,Category: Screening,"Why: All pregnant women are strongly recommended to have their antibody testing done during their first visit for pregnancy-related care.  Repeated antibody testing for unsensitized Rh (D)-negative women (unless the father is also known to be Rh (D)-negative) and intervention with Rh (D) immunoglobulin, as appropriate, provides additional benefit over a single test at the first prenatal visit in preventing maternal sensitization and improving outcomes for newborns.",What: Antibody testing.,ScreeningBenefits:,ScreeningRisks: ,"Description: There are 4 main blood groups (types of blood) – A, B, AB and O. Your blood group is determined by the genes you inherit from your parents.
+Each group can be either RhD positive or RhD negative, which means in total there are 8 blood groups. Pregnant women are always given a blood group test. This is because if the mother is RhD negative but the child has inherited RhD-positive blood from the father, it could cause complications, in the baby's development or even his life if left uninvestigated. In the case when your blood and the blood of your baby mix, your body will start making antibodies that can damage your baby's red blood cells, causing the baby to develop anemia or other problems.",
+18,Table,Tables,2,,,,,,,,AR.00008,Title: Rh(D) Testing,OneLiner: Determination of the blood type and antibody testing are strongly recommended for all pregnant women during their first visit for pregnancy-related care.,Importance: Life Saving,"Description: Rhesus disease is caused by a specific mix of blood types between a pregnant mother and her unborn baby.
+It can only occur where all of the following happen, where: the mother has a rhesus negative (RhD negative) blood type, the
+baby has a rhesus positive (RhD positive) blood type, and the mother has previously been exposed to RhD positive blood and has developed an immune response to it (known as sensitisation).",,,,,,
+19,Decision,Flowchart Shapes,2,,,,,,,,weeks of gestation < 24 weeks,,,,,,,,,,
+20,Delay,Flowchart Shapes,2,,,,,,,,Delay,,,,,,,,,,
+21,Text,Standard,2,,,,,,,,"OneLiner: Rh (D) blood typing (determination of an individual's blood group) and antibody testing prevents maternal sensitization (in pregnant women with Rh-, after the first pregnancy with a Rh+ baby, the next fetuses are at risk for the development of hemolytic disease of the neonate, secondary to Rh incompatibility if the fetus is Rh-positive)  and improves outcomes for newborns due to an intervention with Rh (D) immunoglobulin administred in case of a  Rh+ pregnancy to a RH- pregnant woman, which is a simple procedure, an intramuscular or intravenous injection.",,,,,,,,,,
+22,Line,,2,,,4,6,None,Arrow,,No,,,,,,,,,,
+23,Line,,2,,,5,8,None,Arrow,,Yes,,,,,,,,,,
+24,Line,,2,,,5,7,None,Arrow,,No,,,,,,,,,,
+25,Line,,2,,,7,16,None,Arrow,,,,,,,,,,,,
+26,Line,,2,,,16,12,None,Arrow,,,,,,,,,,,,
+27,Line,,2,,,8,9,None,Arrow,,Yes,,,,,,,,,,
+28,Line,,2,,,9,10,None,Arrow,,Yes,,,,,,,,,,
+29,Line,,2,,,9,14,None,Arrow,,No,,,,,,,,,,
+30,Line,,2,,,8,10,None,Arrow,,No,,,,,,,,,,
+31,Line,,2,,,4,5,None,Arrow,,Yes,,,,,,,,,,
+32,Line,,2,,,14,13,None,Arrow,,Yes,,,,,,,,,,
+33,Line,,2,,,14,10,None,Arrow,,No,,,,,,,,,,
+34,Line,,2,,,19,20,None,Arrow,,Yes,,,,,,,,,,

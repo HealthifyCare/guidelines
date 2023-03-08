@@ -1,31 +1,33 @@
 Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Text Area 1,Text Area 2,Text Area 3,Text Area 4,Text Area 5,Text Area 6,Text Area 7,Text Area 8,Text Area 9,Text Area 10
-1,Page,,,,,,,,,Page 1,,,,,,,,,
-2,MinimalTextBlock,Standard,1,,,,,,,Astea au fost decizii inainte,,,,,,,,,
-3,Text,Standard,1,,,,,,,Preeclampsia,,,,,,,,,
-4,Sticky Note,Standard,1,,,,,,,"Benefits and Harms of Screening
+1,Document,,,,,,,,,Preeclampsia,,,,,,,,,
+2,Page,,,,,,,,,Page 1,,,,,,,,,
+3,MinimalTextBlock,Standard,2,,,,,,,Astea au fost decizii inainte,,,,,,,,,
+4,MinimalTextBlock,Standard,2,,,,,,,"Preeclampsia is defined as a systolic blood pressure of 140 mm Hg or more or diastolic blood pressure of 90 mm Hg or more on two occasions at least 4 hours apart; or shorter interval timing of systolic blood pressure of 160 mm Hg or more or diastolic blood pressure of 110 mm Hg or more,  identified after 20 weeks of gestation.In addition to the blood pressure criteria, proteinuria of greater than or equal to 0.3 grams in a 24-hour urine specimen is required for the diagnosis of preeclampsia.",,,,,,,,,
+5,Text,Standard,2,,,,,,,Preeclampsia,,,,,,,,,
+6,Sticky Note,Standard,2,,,,,,,"Benefits and Harms of Screening
 Benefits: There is a substantial net benefit of screening for preeclampsia in pregnant women.",,,,,,,,,
-5,Sticky Note,Standard,1,,,,,,,"Disease Risk Factors
+7,Sticky Note,Standard,2,,,,,,,"Disease Risk Factors
 All pregnant women are at risk for preeclampsia and should be screened. Important clinical conditions associated with increased risk include a history of eclampsia or preeclampsia (particularly early-onset preeclampsia), previous adverse pregnancy outcome, maternal comorbid conditions (type 1 or 2 diabetes, gestational diabetes, chronic hypertension, renal disease, and autoimmune diseases), and multifetal gestation. Other risk factors include nulliparity, obesity, African American race, low socioeconomic status, and advanced maternal age.",,,,,,,,,
-6,Sticky Note,Standard,1,,,,,,,"Screening Methods and Treatment
+8,Sticky Note,Standard,2,,,,,,,"Screening Methods and Treatment
 Screening Methods: Blood pressure measurements are routinely used to screen for preeclampsia. The patient’s blood pressure should be measured while she is relaxed, quiet, and in a sitting position, with her legs uncrossed and her back supported. The patient’s arm should be at the level of the right atrium of the heart. Treatment: Management strategies for diagnosed preeclampsia may include close fetal and maternal monitoring, antihypertension medications, and magnesium sulfate.",,,,,,,,,
-7,Sticky Note,Standard,1,,,,,,,"Prevalence and Importance
+9,Sticky Note,Standard,2,,,,,,,"Prevalence and Importance
 Preeclampsia, a relatively common hypertensive disorder occurring during pregnancy, affects approximately 4% of pregnancies in the United States. It has multiple subtypes and potentially serious, even fatal health outcomes. Although pregnant women can have other hypertensive conditions along with preeclampsia, preeclampsia is defined as new-onset hypertension (or, in patients with existing hypertension, worsening hypertension) occurring after 20 weeks of gestation, combined with either new-onset proteinuria (excess protein in the urine) or other signs or symptoms involving multiple organ systems. Preeclampsia can lead to poor health outcomes in both the mother and infant. It is the second leading cause of maternal mortality worldwide7,8and may also lead to other serious maternal complications, including stroke, eclampsia, and organ failure. Adverse perinatal outcomes for the fetus and newborn include intrauterine growth restriction, low birth weight, and stillbirth. Many of the complications associated with preeclampsia lead to early induction of labor or cesarean delivery and subsequent preterm birth.",,,,,,,,,
-8,Decision,Flowchart Shapes,1,,,,,,,"Sex = F AND [Z33.1:Pregnant state, incidental]",,,,,,,,,
-9,Merge,Flowchart Shapes,1,,,,,,,Rejection,,,,,,,,,
-10,Process,Flowchart Shapes,1,,,,,,,"[Z34.90: Encounter for supervision of normal pregnancy, unspecified, unspecified trimester]",,,,,,,,,
-11,Process,Flowchart Shapes,1,,,,,,,Blood pressure measurement,,,,,,,,,
-12,Process,Flowchart Shapes,1,,,,,,,each prenatal care visit,,,,,,,,,
-13,Terminator,Flowchart Shapes,1,,,,,,,"[R.00016: Blood pressure measurement] Repeated - Blood pressure measurements should be obtained during each prenatal
+10,Decision,Flowchart Shapes,2,,,,,,,"Sex = F AND [Z33.1:Pregnant state, incidental]",,,,,,,,,
+11,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
+12,Process,Flowchart Shapes,2,,,,,,,"[Z34.90: Encounter for supervision of normal pregnancy, unspecified, unspecified trimester]",,,,,,,,,
+13,Process,Flowchart Shapes,2,,,,,,,Blood pressure measurement,,,,,,,,,
+14,Process,Flowchart Shapes,2,,,,,,,each prenatal care visit,,,,,,,,,
+15,Terminator,Flowchart Shapes,2,,,,,,,"[R.00016: Blood pressure measurement] Repeated - Blood pressure measurements should be obtained during each prenatal
 care visit throughout pregnancy.",,,,,,,,,
-14,Paper Tape,Flowchart Shapes,1,,,,,,,Grade B,,,,,,,,,
-15,Decision,Flowchart Shapes,1,,,,,,,"[R03.0: Elevated blood-presure reading, without diagnosis of hypertension]",,,,,,,,,
-16,Table,Tables,1,,,,,,,R.00016,Title: Preeclampsia,OneLiner: Preeclampsia affects approximately 4% of pregnancies in the United States.,Importance: Life Saving,Category: Screening,Why: All pregnant women are at risk for preeclampsia and should be screened.,"What: Blood pressure measurements are routinely used as a screening tool for preeclampsia. Sphygmomanometry is the recommended
-method for blood pressure measurement during pregnancy. The patient should be relaxed prior to measurement. After 5 minutes has elapsed, the patient’s blood pressure should be read while she is in a sitting position, with her legs uncrossedandher back supported.The patient’s arm should be at the level of the right atrium of the heart. If the patient’s upper arm circumference is 33 cm or greater, a large blood pressure cuff should be used. Clinicians should avoid measuring blood pressure in the upper arm in the left lateral position because this position falsely lowers blood pressure readings. Blood pressure measurements should be obtained during each prenatal care visit throughout pregnancy.",ScreeningBenefits:,ScreeningRisks: ,"Description: Preeclampsia is a condition that affects some pregnant women, usually during the second half of pregnancy (from around 20 weeks) or soon after their baby is delivered. It has multiple subtypes and potentially serious, even fatal health outcomes. Preeclampsia can lead to poor health outcomes in both the mother and infant. It is the second leading cause of maternal mortality worldwide and may also lead to other serious maternal complications, including stroke, eclampsia, and organ failure. Adverse perinatal
-outcomes for the fetus and newborn include intrauterine growth restriction, low birth weight, and stillbirth. Many of the complications associated with preeclampsia lead to early induction of labor or cesarean delivery and subsequent preterm birth. More <a href=""https://medlineplus.gov/ency/article/000898.htm"" target=""_blank"">info</a>."
-17,Decision,Flowchart Shapes,1,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,,,,
-18,Line,,1,,,8,12,None,Arrow,Yes,,,,,,,,,
-19,Line,,1,,,8,9,None,Arrow,No,,,,,,,,,
-20,Line,,1,,,10,11,None,Arrow,,,,,,,,,,
-21,Line,,1,,,11,14,None,Arrow,,,,,,,,,,
-22,Line,,1,,,12,10,None,Arrow,,,,,,,,,,
-23,Line,,1,,,14,13,None,Arrow,,,,,,,,,,
+16,Paper Tape,Flowchart Shapes,2,,,,,,,Grade B,,,,,,,,,
+17,Decision,Flowchart Shapes,2,,,,,,,"[R03.0: Elevated blood-presure reading, without diagnosis of hypertension]",,,,,,,,,
+18,Table,Tables,2,,,,,,,R.00016,Title: Preeclampsia,OneLiner: Preeclampsia affects approximately 4% of pregnancies in the United States.,Importance: Life Saving,Category: Screening,Why: All pregnant women are at risk for preeclampsia and should be screened.,"What: Blood pressure measurements are routinely used as a screening tool for preeclampsia. Sphygmomanometry is the recommended
+method for blood pressure measurement during pregnancy. The patient should be relaxed prior to measurement. After 5 minutes has elapsed, the patient’s blood pressure should be read while she is in a sitting position, with her legs uncrossed and her back supported.The patient’s arm should be at the level of the right atrium of the heart. If the patient’s upper arm circumference is 33 cm or greater, a large blood pressure cuff should be used. Clinicians should avoid measuring blood pressure in the upper arm in the left lateral position (a recommended position  to rest for pregnant women, lying on the left side of the body, because it allows the optimal blood flow from the inferior vena cava) because this position falsely lowers blood pressure readings. Blood pressure measurements should be obtained during each prenatal care visit throughout pregnancy.",ScreeningBenefits:,ScreeningRisks: ,"Description: Preeclampsia is a condition that affects some pregnant women, usually during the second half of pregnancy (from around 20 weeks) or soon after their baby is delivered. It has multiple subtypes and potentially serious, even fatal health outcomes. Preeclampsia can lead to poor health outcomes in both the mother and infant. It is the second leading cause of maternal mortality worldwide and may also lead to other serious maternal complications, including stroke, eclampsia, and organ failure. Adverse perinatal
+outcomes for the fetus and newborn include intrauterine growth restriction, low birth weight, and stillbirth (the death or loss of the baby before or during delivery). Many of the complications associated with preeclampsia lead to early induction of labor or cesarean delivery and subsequent preterm birth. More <a href=""https://medlineplus.gov/ency/article/000898.htm"" target=""_blank"">info</a>."
+19,Decision,Flowchart Shapes,2,,,,,,,Systolic blood pressure >= 120 mmHg AND Systolic blood pressure <= 129 mmHg AND NOT [I10: Essential (primary) hypertension],,,,,,,,,
+20,Line,,2,,,10,14,None,Arrow,Yes,,,,,,,,,
+21,Line,,2,,,10,11,None,Arrow,No,,,,,,,,,
+22,Line,,2,,,12,13,None,Arrow,,,,,,,,,,
+23,Line,,2,,,13,16,None,Arrow,,,,,,,,,,
+24,Line,,2,,,14,12,None,Arrow,,,,,,,,,,
+25,Line,,2,,,16,15,None,Arrow,,,,,,,,,,

@@ -1,30 +1,35 @@
 DecisionShape
-  (NodeIndex 3,
+  (NodeIndex 22, RejectionShape (NodeIndex 12),
    DecisionShape
-     (NodeIndex 8, RejectionShape (NodeIndex 11),
+     (NodeIndex 4,
       DecisionShape
-        (NodeIndex 5,
-         SequentialRecommendationShape
-           (NodeIndex 19,
-            [GradeShape (NodeIndex 9, SimpleRecommendationShape (NodeIndex 14));
-             GradeShape (NodeIndex 16, SimpleRecommendationShape (NodeIndex 15))]),
+        (NodeIndex 9, RejectionShape (NodeIndex 12),
          DecisionShape
-           (NodeIndex 4,
+           (NodeIndex 6,
+            SequentialRecommendationShape
+              (NodeIndex 20,
+               [GradeShape
+                  (NodeIndex 10, SimpleRecommendationShape (NodeIndex 15));
+                GradeShape
+                  (NodeIndex 17, SimpleRecommendationShape (NodeIndex 16))]),
             DecisionShape
-              (NodeIndex 6,
-               SequentialRecommendationShape
-                 (NodeIndex 19,
-                  [GradeShape
-                     (NodeIndex 9, SimpleRecommendationShape (NodeIndex 14));
-                   GradeShape
-                     (NodeIndex 16, SimpleRecommendationShape (NodeIndex 15))]),
-               RejectionShape (NodeIndex 11)),
-            DecisionShape
-              (NodeIndex 7,
-               SequentialRecommendationShape
-                 (NodeIndex 19,
-                  [GradeShape
-                     (NodeIndex 9, SimpleRecommendationShape (NodeIndex 14));
-                   GradeShape
-                     (NodeIndex 16, SimpleRecommendationShape (NodeIndex 15))]),
-               RejectionShape (NodeIndex 11))))), RejectionShape (NodeIndex 11))
+              (NodeIndex 5,
+               DecisionShape
+                 (NodeIndex 7,
+                  SequentialRecommendationShape
+                    (NodeIndex 20,
+                     [GradeShape
+                        (NodeIndex 10, SimpleRecommendationShape (NodeIndex 15));
+                      GradeShape
+                        (NodeIndex 17, SimpleRecommendationShape (NodeIndex 16))]),
+                  RejectionShape (NodeIndex 12)),
+               DecisionShape
+                 (NodeIndex 8,
+                  SequentialRecommendationShape
+                    (NodeIndex 20,
+                     [GradeShape
+                        (NodeIndex 10, SimpleRecommendationShape (NodeIndex 15));
+                      GradeShape
+                        (NodeIndex 17, SimpleRecommendationShape (NodeIndex 16))]),
+                  RejectionShape (NodeIndex 12))))),
+      RejectionShape (NodeIndex 12)))

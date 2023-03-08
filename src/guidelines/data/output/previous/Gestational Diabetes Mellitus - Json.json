@@ -55,7 +55,7 @@
                 "LogicalRules": {
                   "Singlet": {
                     "Biometric": [
-                      "WEEKS OF GESTATION",
+                      "Weeks of gestation",
                       ">",
                       {
                         "Value": 24.0,
@@ -165,7 +165,7 @@
                             "LogicalRules": {
                               "Singlet": {
                                 "Biometric": [
-                                  "WEEKS OF GESTATION",
+                                  "Weeks of gestation",
                                   "<",
                                   {
                                     "Value": 28.0,
@@ -241,9 +241,9 @@
                                     "Category": "Screening",
                                     "Importance": "WellBeing",
                                     "Description": "Gestational diabetes occurs when your body can’t make enough insulin during your pregnancy. Insulin is a hormone made by your pancreas that acts like a key to let blood sugar into the cells in your body for use as energy. </br>All pregnant women have some insulin resistance during late pregnancy. However, some women have insulin resistance even before they get pregnant. They start pregnancy with an increased need for insulin and are more likely to have gestational diabetes. Gestational diabetes affects about 240,000 (7%) of the 4 million annual births in the United States. Pregnant women who are diagnosed with gestational diabetes before 24 weeks may be at even greater risk for maternal and fetal complications and type 2 diabetes and may benefit from early identification and treatment. Women with gestational diabetes are at increased risk for type 2 diabetes mellitus. More <a href=\"https://www.cdc.gov/diabetes/basics/gestational.html\" target=\"_blank\">info</a>.",
-                                    "Why": "This recommendation applies to pregnant women who have not been previously diagnosed with type 1 or 2 diabetes mellitus. Several factors increase a woman’s risk for GDM, including obesity, increased maternal age, history of gestational diabetes, family history of diabetes, and belonging to an ethnic group at increased risk for gestational diabetes (Hispanic, Native American, South or East Asian, African American, or Pacific Island descent).",
+                                    "Why": "This recommendation applies to pregnant women who have not been previously diagnosed with type 1 or 2 diabetes mellitus. Several factors increase a woman’s risk for gestational diabetes, including obesity, increased maternal age, history of gestational diabetes, family history of diabetes, and belonging to an ethnic group at increased risk for gestational diabetes (Hispanic, Native American, South or East Asian, African American, or Pacific Island descent).",
                                     "What": "The oral glucose tolerance test. This measures your blood sugar before and after you drink a liquid that contains glucose. You’ll fast (not eat) overnight before the test and have your blood drawn to determine your fasting blood sugar level. Then you’ll drink the liquid and have your blood sugar level checked 1 and 2 hours afterward. Gestational diabetes mellitus is diagnosed if 1 glucose value falls at or above the specified glucose thresholds.",
-                                    "ScreeningRisks": "There is adequate evidence that treatment of screen-detected gestational diabetes with dietary modifications, glucose monitoring, and insulin (if needed) can significantly reduce the risk for preeclampsia, fetal macrosomia, and shoulder dystocia.",
+                                    "ScreeningRisks": "There is adequate evidence that treatment of screen-detected gestational diabetes with dietary modifications, glucose monitoring, and insulin (if needed) can significantly reduce the risk for preeclampsia  (also called toxemia, characterized by high blood pressure, protein in urine, and swelling in the legs that occurs after 20 weeks of pregnancy), fetal macrosomia (a newborn that weighs more than 8 pounds, 13 ounces, regardless of the gestational age), and shoulder dystocia (it happens when one or both of the baby's shoulders get stuck during vaginal delivery).",
                                     "ScreeningBenefits": "Potential harms of screening for gestational diabetes include psychological harms and intensive medical interventions (induction of labor, cesarean delivery, or admission to the neonatal intensive care unit). Possible adverse effects of treatment include neonatal or maternal hypoglycemia and maternal stress.",
                                     "Grade": "Grade B",
                                     "Periodicity": "NA"

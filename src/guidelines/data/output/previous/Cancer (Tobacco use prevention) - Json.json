@@ -14,7 +14,7 @@
           "LogicalRules": {
             "Singlet": {
               "MedicalCondition": {
-                "Other": "ever smoker"
+                "Other": "Ever smoker"
               }
             }
           },

@@ -25,6 +25,11 @@ the tests.
 [<Trait("Category", "FirestoreIntegrationTest")>]
 type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
+    let wait seconds = 
+        async {
+            do! Async.Sleep(seconds * 1000)
+        }
+        
     let writeExpected result = output.WriteLine (sprintf "Expected was %A" result)
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
         
@@ -161,6 +166,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Integration Testing - Firestore.UserConnector: saveUser & readUser `` () =
         
+        wait 2 |> ignore
+        
         // Pre-Setup
         let expectedUser = createTestUser(1)
         clearDB(Some(expectedUser.Id))
@@ -177,6 +184,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - NEW `` () =
+        
+        wait 2 |> ignore
         
         // Pre-Setup
         let inputUser = createTestUser(1)
@@ -205,6 +214,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
         
+        wait 2 |> ignore
+        
         // Pre-Setup
         let inputUser = createTestUser(2)
         clearDB(Some(inputUser.Id))
@@ -226,6 +237,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
+        
+        wait 2 |> ignore
         
         // Pre-Setup
         let inputUser = createTestUser(1)
@@ -254,6 +267,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.readUserQuestion`` () =
         
+        wait 2 |> ignore
+        
         // Pre-Setup
         let inputUser = createTestUser(1)
         clearDB(Some(inputUser.Id))
@@ -265,7 +280,11 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
         // Compare Questions
         match actualQuestionRaw with
-        | Some q -> Assert.True((inputUser.QuestionsStore.[0] = q))
+        | Some q ->
+            writeActual q
+            writeExpected inputUser.QuestionsStore.[0]
+            
+            Assert.True((inputUser.QuestionsStore.[0] = q))
         | _ -> Assert.Equal(false, true)
         
         // Post-Setup
@@ -273,6 +292,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
 
     [<Fact>]        
     let ``Integration Testing - Firestore.UserConnector: saveStateBackup & readStateBackup`` () =
+        
+        wait 2 |> ignore
         
         // Pre-Setup
         let inputUser = createTestUser(1)
