@@ -37,17 +37,25 @@ module UserDataExtender =
         let userBmiScore = deriveUserBMI userState.Weight userState.Height
         let userOstScore = deriveUserOST userState.Age userState.Weight
 
-        [userBmiScore; userOstScore] 
+        [userBmiScore; userOstScore]
         
-    let deriveWeightStatus (bmi: decimal) (age: AgeMeasure) (sexAtBirth: SexMeasure): GeneralMedicalConditionStore =
+    let addRejectedWeightStatusOption (rejectedWeightStatusOption: WeightStatus) =
+        RejectedMedicalConditionStore.FromString (rejectedWeightStatusOption.ToString())
+        
+    let addSelectedWeightStatusOption (selectedWeightStatusOption: WeightStatus) =
+        MedicalConditionStore.FromString (selectedWeightStatusOption.ToString())        
+        
+    let deriveWeightStatus (bmi: decimal) (age: AgeMeasure) (sexAtBirth: SexMeasure): MedicalConditionStore list * RejectedMedicalConditionStore list =
         logger.debug("deriveWeightStatus()")
-        let weightStatus = assessWeightStatus bmi age sexAtBirth
-        let medicalConditionString = "ICD E66.9 Obesity, unspecified";
-        match weightStatus with
-        | Obese ->
-            AsMedicalConditionStore (MedicalConditionStore.FromString medicalConditionString;)           
-        | _ ->
-            AsRejectedMedicalConditionStore (RejectedMedicalConditionStore.FromString medicalConditionString;)       
+        let selectedWeightStatusOption = Set.ofList [assessWeightStatus bmi age sexAtBirth]
+        let allWeightStatusOptions = Set.ofList [UnderWeight; NormalWeight; OverWeight; Obese]
+        
+        let rejectedWeightStatusOptions = Set.difference allWeightStatusOptions selectedWeightStatusOption
+        
+        let medicalConditionStore = selectedWeightStatusOption |> Set.map addSelectedWeightStatusOption |> Set.toList
+        let rejectedMedicalConditionStore = rejectedWeightStatusOptions |> Set.map addRejectedWeightStatusOption |> Set.toList
+        
+        medicalConditionStore, rejectedMedicalConditionStore
             
     let deriveHaveKids (children: int) =
         logger.debug("deriveHaveKids()")
@@ -108,7 +116,7 @@ module UserDataExtender =
             [], []
     
     let deriveMedicalConditions (bmi: decimal) (userState: User) =        
-        let weightStatus, rejectedWeightStatus = wrapMedicalCondition (deriveWeightStatus bmi userState.Age userState.SexAtBirth)
+        let weightStatus, rejectedWeightStatus = deriveWeightStatus bmi userState.Age userState.SexAtBirth
         let haveKids, rejectedHaveKids = wrapMedicalCondition (deriveHaveKids userState.Children)
         let manWhoHasSexWithMen, rejectedManWhoHasSexWithMen = wrapMedicalCondition (deriveManWhoHasSexWithMen userState.SexAtBirth userState.SexualOrientation)
         let ethnicBackground, rejectedEthnicBackgrounds = deriveEthnicBackgrounds userState.EthnicBackground

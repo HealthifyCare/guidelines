@@ -50,17 +50,17 @@ module Types =
     with
         override this.ToString() =
             match this with
-            | UnderWeight -> "Underweight"
-            | NormalWeight -> "Normalweight"
-            | OverWeight -> "Overweight"
-            | Obese -> "Obese"
+            | UnderWeight -> "ICD R63.6 Underweight"
+            | NormalWeight -> "Other Normalweight"
+            | OverWeight -> "ICD  R66.3 Overweight"
+            | Obese -> "ICD E66.9 Obesity, unspecified"
                 
         static member FromString (s: string) =
             match toTitleCase s with
-            | "Underweight" -> UnderWeight
-            | "Normalweight" -> NormalWeight
-            | "Overweight" -> OverWeight
-            | "Obese" -> Obese
+            | "ICD R63.6 Underweight" -> UnderWeight
+            | "Other Normalweight" -> NormalWeight
+            | "ICD R66.3 Overweight" -> OverWeight
+            | "ICD E66.9 Obesity, unspecified" -> Obese
             | _ ->
                 logger.error("WeightStatus.FromString()", [s], "Invalid WeightStatus:")
                 failwith (sprintf "Invalid WeightStatus: %s" s)

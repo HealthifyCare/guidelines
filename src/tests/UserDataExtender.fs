@@ -88,22 +88,41 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
     let ``Testing - UserDataExtender.generateWeightStatus`` () =        
         
         // Testing only type once as the actual algorithms are tested separately
-        
+        let buildExpectedSelectedOption (weightStatus: WeightStatus) = 
+          [{MedicalConditionStore.FromString (weightStatus.ToString()) with LastMod = MOCKED_DATE}]
+          
+        let buildExpectedRejectedOption (weightStatus: WeightStatus) = 
+          {RejectedMedicalConditionStore.FromString (weightStatus.ToString()) with LastMod = MOCKED_DATE}
+          
+        let buildExpectedRejectedOptions (weightStatus: WeightStatus list) =
+          weightStatus |> List.map buildExpectedRejectedOption
+          
+        let updatedActualSelectedOptionLastMod (medicalCondition: MedicalConditionStore) =
+          {medicalCondition with LastMod = MOCKED_DATE}
+          
+        let updatedActualRejectedOptionsLastMod (rejectedMedicalCondition: RejectedMedicalConditionStore) =
+          {rejectedMedicalCondition with LastMod = MOCKED_DATE}
+          
+        let mapOneActual (actual: MedicalConditionStore list * RejectedMedicalConditionStore list) =
+          let actualSelectedOption, actualRejectedOptions = actual
+          
+          actualSelectedOption |> List.map updatedActualSelectedOptionLastMod,
+          actualRejectedOptions |> List.map updatedActualRejectedOptionsLastMod
+          
         let bmiInputs = [30M; 26M]
         let ageInputs = [Years 21M; Years 21M]
         let sexAtBirthInputs = [SexMeasure.Female; SexMeasure.Female]
         
         let actualList = (List.zip3 bmiInputs ageInputs sexAtBirthInputs) |>
-                      List.map (fun (bmiInput, ageInput, sexAtBirthInput) -> generalMedicalConditionDateModifier (deriveWeightStatus bmiInput ageInput sexAtBirthInput))
+                      List.map (fun (bmiInput, ageInput, sexAtBirthInput) ->
+                        deriveWeightStatus bmiInput ageInput sexAtBirthInput)
                       
-        let firstActual, secondActual = actualList.[0], actualList.[1]
+        let firstActual  = mapOneActual actualList[0]
+        let secondActual  = mapOneActual actualList[1]
         
-        let firstExpected = AsMedicalConditionStore {MedicalCondition = MedicalCondition.ICD { Code="E66.9"; Description = "Obesity, unspecified"};
-                                                LastMod = MOCKED_DATE}
-        
-        let secondExpected = AsRejectedMedicalConditionStore {RejectedMedicalCondition = MedicalCondition.ICD { Code="E66.9"; Description = "Obesity, unspecified"};
-                                                LastMod = MOCKED_DATE}        
-                   
+        let firstExpected = buildExpectedSelectedOption Obese, buildExpectedRejectedOptions [OverWeight; UnderWeight; NormalWeight]
+        let secondExpected = buildExpectedSelectedOption OverWeight, buildExpectedRejectedOptions [UnderWeight; NormalWeight; Obese]
+
         writeExpected firstExpected
         writeActual firstActual
 
@@ -255,8 +274,11 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
                         ScoreMeasure = 12.2M;
                         LastMod = 1655679042L }]
         let rejectedMedicalConditions =
-            [{ RejectedMedicalCondition = MedicalCondition.ICD { Code = "E66.9";
-                                                                 Description = "Obesity, unspecified" };
+            [{ RejectedMedicalCondition = MedicalCondition.FromString (UnderWeight.ToString());
+               LastMod = 1655679042L };
+             { RejectedMedicalCondition = MedicalCondition.FromString (OverWeight.ToString());
+               LastMod = 1655679042L }
+             { RejectedMedicalCondition = MedicalCondition.FromString (Obese.ToString());
                LastMod = 1655679042L };
              { RejectedMedicalCondition = MedicalCondition.Other "American Indian"
                LastMod = 1655679042L }               
@@ -279,7 +301,9 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
              { RejectedMedicalCondition = MedicalCondition.Other "White"
                LastMod = 1655679042L }];                                     
                            
-        let medicalConditions = [{ MedicalCondition = MedicalCondition.Other "Have kids";
+        let medicalConditions = [{ MedicalCondition = MedicalCondition.FromString (NormalWeight.ToString());
+                                   LastMod = 1655679042L };
+                                  { MedicalCondition = MedicalCondition.Other "Have kids";
                                     LastMod = 1655679042L };
                                   { MedicalCondition = MedicalCondition.Other "Man who has sex with men"
                                     LastMod = 1655679042L };
@@ -358,7 +382,12 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
                         ScoreMeasure = 21.8M;
                         LastMod = 1655679042L }]
         let rejectedMedicalConditions =
-            [
+            [{ RejectedMedicalCondition = MedicalCondition.FromString (UnderWeight.ToString());
+               LastMod = 1655679042L };
+             { RejectedMedicalCondition = MedicalCondition.FromString (NormalWeight.ToString());
+               LastMod = 1655679042L }
+             { RejectedMedicalCondition = MedicalCondition.FromString (OverWeight.ToString());
+               LastMod = 1655679042L };
              { RejectedMedicalCondition = MedicalCondition.Other "Have kids";
                LastMod = 1655679042L }               
              { RejectedMedicalCondition = MedicalCondition.Other "American Indian"
@@ -382,11 +411,13 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
              { RejectedMedicalCondition = MedicalCondition.Other "Black"
                LastMod = 1655679042L }];                                     
                            
-        let medicalConditions = [{ MedicalCondition = MedicalCondition.ICD { Code = "E66.9";
-                                                                 Description = "Obesity, unspecified" };
-                                    LastMod = 1655679042L };
-                                  { MedicalCondition = MedicalCondition.Other "White"
-                                    LastMod = 1655679042L }]
+        let medicalConditions = [{ MedicalCondition = MedicalCondition.FromString (Obese.ToString());
+                                   LastMod = 1655679042L };
+                                 { MedicalCondition = MedicalCondition.ICD { Code = "E66.9";
+                                   Description = "Obesity, unspecified" };
+                                   LastMod = 1655679042L };
+                                 { MedicalCondition = MedicalCondition.Other "White"
+                                   LastMod = 1655679042L }]
         
         let userInput = { Id = "xOivH997vkM4IVVL3VML4aetvjE3";
               DateOfBirth = DateTime(2000, 04, 22);
@@ -461,7 +492,12 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
                         ScoreMeasure = 21.8M;
                         LastMod = 1655679042L }]
         let rejectedMedicalConditions =
-            [
+            [{ RejectedMedicalCondition = MedicalCondition.FromString (UnderWeight.ToString());
+               LastMod = 1655679042L };
+             { RejectedMedicalCondition = MedicalCondition.FromString (NormalWeight.ToString());
+               LastMod = 1655679042L }
+             { RejectedMedicalCondition = MedicalCondition.FromString (OverWeight.ToString());
+               LastMod = 1655679042L };
              { RejectedMedicalCondition = MedicalCondition.Other "American Indian"
                LastMod = 1655679042L }               
              { RejectedMedicalCondition = MedicalCondition.Other "Alaskan Native"
@@ -483,8 +519,10 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
              { RejectedMedicalCondition = MedicalCondition.Other "Black"
                LastMod = 1655679042L }];                                     
                            
-        let medicalConditions = [ { MedicalCondition = MedicalCondition.Other "Have kids";
-                                    LastMod = 1655679042L }  
+        let medicalConditions = [{ MedicalCondition = MedicalCondition.FromString (Obese.ToString());
+                                   LastMod = 1655679042L };
+                                  { MedicalCondition = MedicalCondition.Other "Have kids";
+                                    LastMod = 1655679042L };  
                                   { MedicalCondition = MedicalCondition.ICD { Code = "E66.9";
                                     Description = "Obesity, unspecified" };
                                     LastMod = 1655679042L };
