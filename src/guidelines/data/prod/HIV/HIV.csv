@@ -36,7 +36,7 @@ While AIDS cannot be transmitted from 1 person to another, the HIV virus can.
 There's currently no cure for HIV, but there are very effective drug treatments that enable most people with the virus to live a long and healthy life. 
 With an early diagnosis and effective treatments, most people with HIV will not develop any AIDS-related illnesses and will live a near-normal lifespan."
 23,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
-24,Decision,Flowchart Shapes,2,,,,,,,[B20: Human immunodeficiency virus [HIV] disease],,,,,,,,,
+24,Decision,Flowchart Shapes,2,,,,,,,[B20: Human immunodeficiency virus (HIV) disease],,,,,,,,,
 25,Line,,2,,,9,11,None,Arrow,Yes,,,,,,,,,
 26,Line,,2,,,11,12,None,Arrow,,,,,,,,,,
 27,Line,,2,,,19,13,None,Arrow,,,,,,,,,,

@@ -4,10 +4,8 @@ Decision
      { Yes =
         Decision
           { LogicalRules =
-             Singlet
-               (MedicalCondition
-                  (ICD { Code = "F17.21"
-                         Description = "Nicotine dependence, cigarettes" }))
+             Singlet (MedicalCondition (ICD { Code = "Z72.0"
+                                              Description = "Tobacco use" }))
             Branches =
              { Yes =
                 Decision
@@ -27,17 +25,17 @@ Decision
                                 GuidelineProposal
                                   (SimpleRecommendation
                                      { ID = "Z71.6"
-                                       Title = "Smoking Cessation"
+                                       Title = "Tobacco Cessation"
                                        OneLiner =
                                         "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
                                        Category = Behavior
                                        Importance = LifeSaving
                                        Description =
-                                        "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Although smoking cessation at any point during pregnancy yields substantial health benefits for the expectant mother and infant, quitting early in pregnancy provides the greatest benefit to the fetus."
+                                        "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Although smoking cessation at any point during pregnancy yields substantial health benefits for the expectant mother and infant, quitting early in pregnancy provides the greatest benefit to the fetus. Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                        Why =
                                         "This recommendation statement applies to adults 18 years or older, including pregnant persons."
                                        What =
-                                        "Behavioral interventions for smoking cessation. The intervention type most often used in pregnant persons who smoke is counseling. Behavioral interventions are more effective when they provide more intensive counseling, are augmented with messages and self help materials tailored for pregnant persons, and include messages about the effects of smoking on both maternal and fetal health and strong advice to quit as soon as possible. Here are some useful resources from the <a href="https://www.cdc.gov/tobacco/campaign/tips/partners/health/
+                                        "Behavioral interventions for tobacco cessation. The intervention type most often used in pregnant persons who smoke is counseling. Behavioral interventions are more effective when they provide more intensive counseling, are augmented with messages and self help materials tailored for pregnant persons, and include messages about the effects of smoking on both maternal and fetal health and strong advice to quit as soon as possible. Here are some useful resources from the <a href="https://www.cdc.gov/tobacco/campaign/tips/partners/health/
 index.html" target="_blank">CDC</a>, the <a href="http://women.smokefree.gov/pregnancy-motherhood" target="_blank">US Department of Health and Human Services</a>, <a href="https://millionhearts.hhs.gov/tools-protocols/tools/tobaccouse.
 html" target="_blank">Million Hearts</a>, the <a href="https://www.cdc.gov/tobacco/stateandcommunity/index.htm" target="_blank">CDC</a>, the <a href="https://www.mentalhealth.va.gov/quit-tobacco/docs/IB_10-565-
 Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department of Veterans Affairs</a>, the <a href="http://www.who.int/tobacco/publications/smoking_cessation/
@@ -56,7 +54,7 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                 GuidelineProposal
                                   (NestedRecommendation
                                      { ID = "NR.00003"
-                                       Title = "Smoking Cessation"
+                                       Title = "Tobacco Cessation"
                                        OneLiner =
                                         "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
                                        Importance = LifeSaving
@@ -76,11 +74,11 @@ Primary-Care-Smoking-Handbook-PROVIDERS-508.pdf" target="_blank">US Department o
                                              Category = Behavior
                                              Importance = LifeSaving
                                              Description =
-                                              "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                              "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                              Why =
                                               "This recommendation statement applies to adults 18 years or older, including pregnant persons."
                                              What =
-                                              "Behavioral interventions for smoking cessation. Most combination interventions include behavioral counseling involving several sessions (>=4), with planned total contact time usually ranging from 90 to 300 minutes. Effective behavioral interventions
+                                              "Behavioral interventions for tobacco cessation. Most combination interventions include behavioral counseling involving several sessions (>=4), with planned total contact time usually ranging from 90 to 300 minutes. Effective behavioral interventions
 include physician advice, nurse advice, individual counseling with a
 cessation specialist, group behavioral interventions, telephone
 counseling, and mobile phone–based interventions. Here are some useful resources from the <a href="https://www.cdc.gov/tobacco/campaign/tips/partners/health/
@@ -118,7 +116,7 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                    Category = Treatment
                                                    Importance = LifeSaving
                                                    Description =
-                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the child (including sudden infant death syndrome and impaired lung function in childhood)."
+                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the child (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                                    Why =
                                                     "This recommendation statement applies to adults 18 years or older."
                                                    What =
@@ -142,7 +140,7 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                    Category = Treatment
                                                    Importance = LifeSaving
                                                    Description =
-                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                                    Why =
                                                     "This recommendation statement applies to adults 18 years or older."
                                                    What =
@@ -166,11 +164,11 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                                    Category = Treatment
                                                    Importance = LifeSaving
                                                    Description =
-                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                                    "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                                    Why =
                                                     "This recommendation statement applies to adults 18 years or older."
                                                    What =
-                                                    "Varenicline. Based on a smaller number of studies,varenicline appears to bemore effective than NRT or bupropion SR."
+                                                    "Varenicline. Based on a smaller number of studies, varenicline appears to bemore effective than NRT or bupropion SR."
                                                    ScreeningRisks =
                                                     "All 3 types of pharmacotherapy increase tobacco smoking cessation rates, with or without behavioral counseling interventions."
                                                    ScreeningBenefits =
@@ -182,7 +180,7 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                         GuidelineProposal
                           (NestedRecommendation
                              { ID = "NR.00003"
-                               Title = "Smoking Cessation"
+                               Title = "Tobacco Cessation"
                                OneLiner =
                                 "In 2014, it was estimated that 480 000 deaths annually are attributed to cigarette smoking, including second hand smoke exposure."
                                Importance = LifeSaving
@@ -201,11 +199,11 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                      Category = Behavior
                                      Importance = LifeSaving
                                      Description =
-                                      "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                      "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                      Why =
                                       "This recommendation statement applies to adults 18 years or older, including pregnant persons."
                                      What =
-                                      "Behavioral interventions for smoking cessation. Most combination interventions include behavioral counseling involving several sessions (>=4), with planned total contact time usually ranging from 90 to 300 minutes. Effective behavioral interventions
+                                      "Behavioral interventions for tobacco cessation. Most combination interventions include behavioral counseling involving several sessions (>=4), with planned total contact time usually ranging from 90 to 300 minutes. Effective behavioral interventions
 include physician advice, nurse advice, individual counseling with a
 cessation specialist, group behavioral interventions, telephone
 counseling, and mobile phone–based interventions. Here are some useful resources from the <a href="https://www.cdc.gov/tobacco/campaign/tips/partners/health/
@@ -242,7 +240,7 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                            Category = Treatment
                                            Importance = LifeSaving
                                            Description =
-                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the child (including sudden infant death syndrome and impaired lung function in childhood)."
+                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the child (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                            Why =
                                             "This recommendation statement applies to adults 18 years or older."
                                            What =
@@ -266,7 +264,7 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                            Category = Treatment
                                            Importance = LifeSaving
                                            Description =
-                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                            Why =
                                             "This recommendation statement applies to adults 18 years or older."
                                            What = "Bupropion sustained-release."
@@ -287,11 +285,11 @@ by the FDA for the treatment of tobacco smoking dependence in adults. All 3 type
                                            Category = Treatment
                                            Importance = LifeSaving
                                            Description =
-                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood)."
+                                            "Tobacco use is the leading preventable cause of disease, disability, and death in the US. Smoking during pregnancy can increase the risk of numerous adverse pregnancy outcomes (eg, miscarriage and congenital anomalies) and complications in the offspring (including sudden infant death syndrome and impaired lung function in childhood). Tobacco use refers to use of any tobacco product, while smoking generally refers to the inhaling and exhaling of smoke produced by combustible tobacco products such as cigarettes, cigars, and pipes."
                                            Why =
                                             "This recommendation statement applies to adults 18 years or older."
                                            What =
-                                            "Varenicline. Based on a smaller number of studies,varenicline appears to bemore effective than NRT or bupropion SR."
+                                            "Varenicline. Based on a smaller number of studies, varenicline appears to bemore effective than NRT or bupropion SR."
                                            ScreeningRisks =
                                             "All 3 types of pharmacotherapy increase tobacco smoking cessation rates, with or without behavioral counseling interventions."
                                            ScreeningBenefits =

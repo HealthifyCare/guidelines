@@ -3,7 +3,9 @@ Decision
     Branches =
      { Yes =
         Decision
-          { LogicalRules = Singlet (MedicalCondition (Other "Ever smoker"))
+          { LogicalRules =
+             Singlet (MedicalCondition (ICD { Code = "Z72.0"
+                                              Description = "Tobacco use" }))
             Branches =
              { Yes = Rejection GradeI
                No =

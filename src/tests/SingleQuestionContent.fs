@@ -46,6 +46,9 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - Check all simple questions`` () =
+        //This test generates all Simple Questions for all the medical conditions in the GLs, then checks if there is any
+        //medical condition it could not find a question formulation for in QuestionMap. If the string with the medical
+        //conditions which represent a problem is empty, then the test is passed.
         let rec getProblemIndices strings acc lastIndex =
             match strings with
             | stringsList ->
@@ -92,13 +95,32 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         
         let problemMedicalConditions = [for idx in problemIndices -> medConditionsSimpleQuestions.[idx]]
         let problemQuestions = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
+        
+        //The exceptions are the conditions related to WeightStatus for which we do not need questions, as Obesity and
+        //Overweight will be determined by the UserExtender from Registration Data. The other exception conditions
+        //are used in the first Multi Select Question and will be determined from that answer and then stored, so a
+        //question will not pop up later in the Questionnaire related to those conditions.
+        let exceptions = [ICD { Code = "E66.9"; Description = "Obesity, unspecified" }
+                          ICD { Code = "E66.3"; Description = "Overweight" }
+                          ICD { Code = "A53.9"; Description = "Syphilis, unspecified" }
+                          ICD { Code = "B18.2"; Description = "Chronic viral hepatitis C" }
+                          ICD { Code = "C61"; Description = "Malignant neoplasm of prostate" }
+                          ICD { Code = "B18.1"; Description = "Chronic viral hepatitis B without delta-agent" }
+                          ICD { Code = "C53.9"; Description = "Malignant neoplasm of cervix uteri, unspecified" }
+                          ICD { Code = "C50"; Description = "Malignant neoplasm of breast" }]
+        
+        let containsAll list1 list2 =
+            List.forall (fun x -> List.contains x list2) list1
+            
+        let checkIfAllAreExceptions = containsAll problemMedicalConditions exceptions            
        
         writeActual problemMedicalConditions
         
-        Assert.True((problemMedicalConditions.Length <= 1))
+        Assert.True((checkIfAllAreExceptions))
         
     [<Fact>]
     let ``Testing - Check all specified biometric questions`` () =
+        
         let rec getProblemIndices strings acc lastIndex =
             match strings with
             | stringsList ->
@@ -146,9 +168,7 @@ type SingleQuestionContentTests(output: ITestOutputHelper) =
         
         let problemBiometrics = [for idx in problemIndices -> allSpecifiedBiometrics.[idx]]
         let problemQuestions = [for idx in problemIndices -> generatedQuestionsContent.[idx]]
-       
-        writeActual problemBiometrics
-        
+               
         Assert.True((problemBiometrics.Length <= 1))
         
     [<Fact>]

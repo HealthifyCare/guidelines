@@ -1,8 +1,10 @@
 Type	Description	YesToMC	YesToRMC	NoToMC	NoToRMC
-MedicalCondition	ICD Z72.0 Tobacco use		ICD F7.211 Nicotine dependence, cigarettes, in remission		
-MedicalCondition	ICD F7.211 Nicotine dependence, cigarettes, in remission				ICD Z72.0 Tobacco use
+MedicalCondition	ICD Z72.0 Tobacco use		"ICD F7.211 Nicotine dependence, cigarettes, in remission"		
+MedicalCondition	"ICD F17.200 Nicotine dependence, unspecified, uncomplicated"	Other Ever smoker			
+MedicalCondition	"ICD F7.211 Nicotine dependence, cigarettes, in remission"				ICD Z72.0 Tobacco use
+MedicalCondition	"ICD F7.211 Nicotine dependence, cigarettes, in remission"				"ICD F17.200 Nicotine dependence, unspecified, uncomplicated"
 MedicalCondition	Other Have kids between 3 and 5	Other Have kids between 0.5 and 5			
-MedicalCondition	Other Ever drink				ICD F10.10 Alcohol abuse, diagnosis | ICD Z71.4 Alcohol abuse counseling and surveillance
+MedicalCondition	Other Ever drink				"ICD F10.10 Alcohol abuse, diagnosis | ICD Z71.4 Alcohol abuse counseling and surveillance"
 MedicalCondition	ICD Z65.1 History of imprisonment and other incarceration	Other has lived in high risk TB congregate settings			
 MedicalCondition	ICD E08-E13 Diabetes mellitus	Other Chronic medical illness			
 MedicalCondition	ICD I25.10 Atherosclerotic heart disease of native coronary artery without angina pectoris	Other Chronic medical illness			
@@ -13,7 +15,7 @@ MedicalCondition	ICD Z85.43 Personal history of malignant neoplasm of ovary	Othe
 MedicalCondition	ICD Z85.44 Personal history of malignant neoplasm of other female genital organs	Other Chronic medical illness			
 MedicalCondition	ICD B20 Human immunodeficiency virus (HIV) disease	Other Chronic medical illness			
 MedicalCondition	ICD Z85.03 Personal history of malignant neoplasm of large intestine	Other Chronic medical illness			
-MedicalCondition	ICD 85.04 Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus	Other Chronic medical illness			
+MedicalCondition	"ICD 85.04 Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus"	Other Chronic medical illness			
 MedicalCondition	Other Lynch Syndrome	Other Chronic medical illness			
 MedicalCondition	ICD C18 Malignant neoplasm of colon	Other Chronic medical illness			
 MedicalCondition	ICD C19 Malignant neoplasm of rectosigmoid junction	Other Chronic medical illness			
@@ -24,15 +26,15 @@ MedicalCondition	ICD K51 Ulcerative colitis	Other Chronic medical illness
 MedicalCondition	ICD E28.2 Polycystic ovarian syndrome	Other Chronic medical illness			
 MedicalCondition	Other postpartum less than 6 weeks	Other Have kids | Other postpartum less than 1 year			
 MedicalCondition	Other postpartum less than 1 year	Other Have kids			
-MedicalCondition	ICD N95.1 Menopausal and female climacteric states		ICD Z33.1 Pregnant state, incidental | Other postpartum less than 6 weeks		
-MedicalCondition	ICD Z33.1 Pregnant state, incidental		ICD N95.1 Menopausal and female climacteric states | ICD Z90.710 Acquired absence of both cervix and uterus		
-MedicalCondition	ICD Z90.710 Acquired absence of both cervix and uterus		ICD Z33.1 Pregnant state, incidental		
+MedicalCondition	ICD N95.1 Menopausal and female climacteric states		"ICD Z33.1 Pregnant state, incidental | Other postpartum less than 6 weeks"		
+MedicalCondition	"ICD Z33.1 Pregnant state, incidental"		ICD N95.1 Menopausal and female climacteric states | ICD Z90.710 Acquired absence of both cervix and uterus		
+MedicalCondition	ICD Z90.710 Acquired absence of both cervix and uterus		"ICD Z33.1 Pregnant state, incidental"		
 MedicalCondition	Other in mutually monogamous relationship		Other partner with concurrent partners		
 MedicalCondition	Other partner with concurrent partners		Other in mutually monogamous relationship		
 MedicalCondition	Other Woman after birth	Other Have kids | Other postpartum			
 MedicalCondition	Other born in the USA		Other born in country with hepatitis B prevalence greater than or equal to 2%		
 MedicalCondition	Other born in country with hepatitis B prevalence greater than or equal to 2%		Other born in the USA		
-MedicalCondition	ICD B20 Human immunodeficiency virus (HIV) disease	ICD D84.9 Immunodeficiency, unspecified			
-MedicalCondition	ICD I71.3 Abdominal aortic aneurysm, ruptured	Other History of vascular aneurysms			
-MedicalCondition	ICD F33 Major depressive disorder, recurrent	ICD Z86.59 Personal history of other mental and behavioral disorders			
+MedicalCondition	ICD B20 Human immunodeficiency virus (HIV) disease	"ICD D84.9 Immunodeficiency, unspecified"			
+MedicalCondition	"ICD I71.3 Abdominal aortic aneurysm, ruptured"	Other History of vascular aneurysms			
+MedicalCondition	"ICD F33 Major depressive disorder, recurrent"	ICD Z86.59 Personal history of other mental and behavioral disorders			
 MedicalCondition	ICD M81.0 Age-related osteoporosis without current pathological fracture	Other metabolic bone disease			

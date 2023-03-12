@@ -28,8 +28,10 @@ Decision
                              OR
                                (Singlet
                                   (MedicalCondition
-                                     (ICD { Code = "Z72.0"
-                                            Description = "Tobacco use" })),
+                                     (ICD
+                                        { Code = "F17.200"
+                                          Description =
+                                           "Nicotine dependence, unspecified, uncomplicated" })),
                                 AND
                                   (Singlet
                                      (MedicalCondition

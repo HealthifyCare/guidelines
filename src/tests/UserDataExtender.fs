@@ -117,8 +117,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
                       List.map (fun (bmiInput, ageInput, sexAtBirthInput) ->
                         deriveWeightStatus bmiInput ageInput sexAtBirthInput)
                       
-        let firstActual  = mapOneActual actualList[0]
-        let secondActual  = mapOneActual actualList[1]
+        let firstActual  = mapOneActual actualList.[0]
+        let secondActual  = mapOneActual actualList.[1]
         
         let firstExpected = buildExpectedSelectedOption Obese, buildExpectedRejectedOptions [OverWeight; UnderWeight; NormalWeight]
         let secondExpected = buildExpectedSelectedOption OverWeight, buildExpectedRejectedOptions [UnderWeight; NormalWeight; Obese]

@@ -22,86 +22,99 @@ Decision
                                 OR
                                   (Singlet (Age (GreaterThan, Years 14M)),
                                    OR
-                                     (Singlet (Score (BMI, GreaterThan, 25M)),
+                                     (Singlet
+                                        (MedicalCondition
+                                           (ICD { Code = "E66.3"
+                                                  Description = "Overweight" })),
                                       OR
                                         (Singlet
-                                           (MedicalCondition (Other "Hispanic")),
+                                           (MedicalCondition
+                                              (ICD
+                                                 { Code = "E66.9"
+                                                   Description =
+                                                    "Obesity, unspecified" })),
                                          OR
                                            (Singlet
                                               (MedicalCondition
-                                                 (ICD
-                                                    { Code = "Z81.8"
-                                                      Description =
-                                                       "Family history of depression" })),
+                                                 (Other "Hispanic")),
                                             OR
-                                              (Any
-                                                 [Singlet
-                                                    (MedicalCondition
-                                                       (ICD
-                                                          { Code = "Z86.59"
-                                                            Description =
-                                                             "Prior episode of depression" }));
-                                                  Singlet
-                                                    (MedicalCondition
-                                                       (ICD
-                                                          { Code = "Z86.59"
-                                                            Description =
-                                                             "Personal history of other mental and behavioral disorders - depression in youth" }));
-                                                  Singlet
-                                                    (MedicalCondition
-                                                       (Other
-                                                          "Chronic medical illness"))],
+                                              (Singlet
+                                                 (MedicalCondition
+                                                    (ICD
+                                                       { Code = "Z81.8"
+                                                         Description =
+                                                          "Family history of depression" })),
                                                OR
                                                  (Any
                                                     [Singlet
                                                        (MedicalCondition
                                                           (ICD
-                                                             { Code = "Z62.810"
+                                                             { Code = "Z86.59"
                                                                Description =
-                                                                "Childhood abuse" }));
+                                                                "Prior episode of depression" }));
                                                      Singlet
                                                        (MedicalCondition
                                                           (ICD
-                                                             { Code = "Z62.812"
+                                                             { Code = "Z86.59"
                                                                Description =
-                                                                "Childhood neglect" }));
-                                                     Singlet
-                                                       (MedicalCondition
-                                                          (ICD
-                                                             { Code = "Z65.5"
-                                                               Description =
-                                                                "Exposure to traumatic events (including natural disasters)" }));
-                                                     Singlet
-                                                       (MedicalCondition
-                                                          (ICD
-                                                             { Code = "Z63.4"
-                                                               Description =
-                                                                "Loss of a loved one" }));
-                                                     Singlet
-                                                       (MedicalCondition
-                                                          (ICD
-                                                             { Code = "Z63.0"
-                                                               Description =
-                                                                "Loss of romantic relationship" }));
-                                                     Singlet
-                                                       (MedicalCondition
-                                                          (ICD
-                                                             { Code = "Z63.8"
-                                                               Description =
-                                                                "Family conflict" }))],
-                                                  Any
-                                                    [Singlet
-                                                       (MedicalCondition
-                                                          (Other
-                                                             "Uncertainty about sexual orientation"));
+                                                                "Personal history of other mental and behavioral disorders - depression in youth" }));
                                                      Singlet
                                                        (MedicalCondition
                                                           (Other
-                                                             "Low socioeconomic status"));
-                                                     Singlet
-                                                       (MedicalCondition
-                                                          (Other
-                                                             "Poor academic performance"))])))))))
+                                                             "Chronic medical illness"))],
+                                                  OR
+                                                    (Any
+                                                       [Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code =
+                                                                   "Z62.810"
+                                                                  Description =
+                                                                   "Childhood abuse" }));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code =
+                                                                   "Z62.812"
+                                                                  Description =
+                                                                   "Childhood neglect" }));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code = "Z65.5"
+                                                                  Description =
+                                                                   "Exposure to traumatic events (including natural disasters)" }));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code = "Z63.4"
+                                                                  Description =
+                                                                   "Loss of a loved one" }));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code = "Z63.0"
+                                                                  Description =
+                                                                   "Loss of romantic relationship" }));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (ICD
+                                                                { Code = "Z63.8"
+                                                                  Description =
+                                                                   "Family conflict" }))],
+                                                     Any
+                                                       [Singlet
+                                                          (MedicalCondition
+                                                             (Other
+                                                                "Uncertainty about sexual orientation"));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (Other
+                                                                "Low socioeconomic status"));
+                                                        Singlet
+                                                          (MedicalCondition
+                                                             (Other
+                                                                "Poor academic performance"))]))))))))
                             Branches =
                              { Yes =
                                 GuidelineProposal

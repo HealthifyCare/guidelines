@@ -1,6 +1,7 @@
 module Tests.ExportAllGuidelineEncodings
 
 open System.IO
+open FSharpPlus.Control
 open Xunit
 open Xunit.Abstractions
 open Guidelines
@@ -17,7 +18,12 @@ type NewGuidelinesTests(output: ITestOutputHelper) =
         | OSX | Linux-> __SOURCE_DIRECTORY__ + sprintf @"/../guidelines/data/test/%s" fileName    
         
     [<Fact>]
-    let ``Testing - Save Encodings to One File`` () =
+    let ``Testing - Save Encodings to One File`` () =        
         let fileName = "GUIDELINE_DATA.txt"
-        //for gl in GUIDELINES_DATA do
-        File.WriteAllText(makeOutputPath fileName, sprintf "%A" GUIDELINES_DATA)
+        
+        if File.Exists(makeOutputPath fileName) then
+            File.Delete(makeOutputPath fileName)
+        
+        for gl in GUIDELINES_DATA do
+            use writer = new StreamWriter(makeOutputPath fileName, append = true)
+            writer.Write(gl)
