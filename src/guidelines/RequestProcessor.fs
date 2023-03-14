@@ -76,13 +76,14 @@ module RequestProcessor =
                     return! loop()
                     
                 | PostSaveRegistrationData (userState, channel) ->
-                    logger.debug("PostSaveRegistrationData", [], "Posting Data")
-                        
+                    logger.debug("PostSaveRegistrationData", [userState], "Posting Data")
                     
                     let updatedUser = deriveDataFromRegistration userState
-                    let savedUser = userConnector.saveUser updatedUser
+                    logger.debug("PostSaveRegistrationData", [updatedUser], "After Data Derived")
                     
-                    logger.debug("PostSaveRegistrationData", [], "Saved updated user")
+                    let savedUser = userConnector.saveUser updatedUser
+                    logger.debug("PostSaveRegistrationData", [savedUser], "Saved updated user")
+                    
                     channel.Reply(Success savedUser)
                     return! loop()
                     

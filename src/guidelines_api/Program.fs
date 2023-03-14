@@ -30,7 +30,9 @@ let logger = Logger.Logger("Api")
 
 let validateApiKey (ctx : HttpContext) =
     match ctx.TryGetRequestHeader "X-API-Key" with
-    | Some key -> apiKey.Equals key
+    | Some key ->
+        logger.debug("validateApiKey()", [apiKey, key], "BE Key, FE Key")
+        apiKey.Equals key
     | None     -> false
     
 // TODO: Firebase storing and getting user state 
@@ -106,7 +108,7 @@ let configureApp (app : IApplicationBuilder) =
     let env = app.ApplicationServices.GetService<IHostingEnvironment>()
     
     // Development State can be set via ASPNETCORE_ENVIRONMENT Environment Variable. Checking it here.
-    let env_state = env.IsDevelopment()
+    let env_state = env.IsDevelopment() // TODO Check when and how should we set this?
     logger.debug("configureApp()", [env_state], "Environment State, Development:")
     
     (match env.IsDevelopment() with

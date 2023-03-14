@@ -34,7 +34,12 @@ module UserUpdater =
              options.``Option 5``
              options.``Option 6``
              options.``Option 7``
-             options.``Option 8``;] |> List.map (function option -> option.Replace("MedicalCondition ", "").Trim() |> firstLetterUp)
+             options.``Option 8``
+             options.``Option 9``
+             options.``Option 10``
+             options.``Option 11``
+             options.``Option 12``
+             options.``Option 13``;] |> List.map (function option -> option.Replace("MedicalCondition ", "").Trim() |> firstLetterUp)
         with
         | :? Exception as e ->
             logger.error("processQuestionOptions()", [e], "Error parsing from frontEndQuestionRow OR backEndQuestionRow:")
@@ -60,7 +65,18 @@ module UserUpdater =
         
         let UserAnswerToMedicalCondition = UserAnswerToMedicalConditionList |> createMedicalConditionsMapping 
         
-        (function (option:string) -> UserAnswerToMedicalCondition.GetValueOrDefault (option.Trim() |> firstLetterUp))
+        let deriveValueForOption (option: string) =
+            let optionKey = (option.Trim() |> firstLetterUp)
+            let valueOrDefault = UserAnswerToMedicalCondition.GetValueOrDefault optionKey
+            
+            match (UserAnswerToMedicalCondition.ContainsKey optionKey) with
+            | true ->
+                valueOrDefault
+            | false ->
+                logger.error("transformOptionsToMedicalConditions()", [optionKey], "Invalid Key in UserAnswerToMedicalCondition dictionary")
+                failwith (sprintf "Invalid Key in UserAnswerToMedicalCondition dictionary: %A" optionKey)
+            
+        (function (option: string) -> deriveValueForOption option)
         
     let updateGlycemia user answer =
         logger.debug("updateGlycemia()")

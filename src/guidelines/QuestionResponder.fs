@@ -1,12 +1,11 @@
 namespace Guidelines
 
-open Google.Rpc
 open Guidelines
 open Guidelines.Questions
 open Types
 open GuidelineUtils
 open Logger
-
+open GeneratorsUtils
 module QuestionResponder =
     
     let logger = Logger.Logger("QuestionResponder")
@@ -17,6 +16,17 @@ module QuestionResponder =
             match questionStore.BiometricRules with 
             | [Score (scoreType, _, _)] ->
                 match scoreType with
+                | BMI _ ->
+                    let comparisonResult =
+                        match compareBiometricRule userState questionStore.BiometricRules.[0] with
+                        | None -> false
+                        | Some comparisonValue -> comparisonValue
+                        
+                    {questionStore with Question =
+                        {questionStore.Question with AnswerRecipient =
+                            {questionStore.Question.AnswerRecipient with Content = AnswerContent.Bool(comparisonResult)}
+                        }
+                    }
                 | SCORE _ ->
                     let isNotBlack = not (userState.MedicalConditions |> List.exists (fun medicalConditionStore -> medicalConditionStore.MedicalCondition = MedicalCondition.Other "Black"))
                     let hasRheumatoidArthritis = userState.MedicalConditions |> List.exists (fun medicalConditionStore -> medicalConditionStore.MedicalCondition = MedicalCondition.ICD{Code = "M06.9"; Description = "Rheumatoid arthritis, unspecified"} )
