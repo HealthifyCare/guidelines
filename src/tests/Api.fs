@@ -84,8 +84,8 @@ type JsonTests(output: ITestOutputHelper) =
     let createEnvironmentVariables =     
         Environment.SetEnvironmentVariable("FIREBASE_API_KEY", "AIzaSyBFlsyr3qp9O_aqH7Hti0QSNGtobQiOdxw")
         Environment.SetEnvironmentVariable("X_API_KEY", "some-secret-key-1234")
-        Environment.SetEnvironmentVariable("EMAIL", "oantawilliam@gmail.com")
-        Environment.SetEnvironmentVariable("PASSWORD", "FadmaiDliadp1sf!")
+        Environment.SetEnvironmentVariable("EMAIL", "contact@healthify.care")
+        Environment.SetEnvironmentVariable("PASSWORD", "LKSAJDHCAS3922as!")
     
     let _ = createEnvironmentVariables
     let firebaseApiKey = Environment.GetEnvironmentVariable("FIREBASE_API_KEY")
