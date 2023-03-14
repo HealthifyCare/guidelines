@@ -3,7 +3,7 @@ Decision
      Singlet
        (MedicalCondition
           (ICD { Code = "B20"
-                 Description = "Human immunodeficiency virus HIV disease" }))
+                 Description = "Human immunodeficiency virus (HIV) disease" }))
     Branches =
      { Yes = Rejection NoGrade
        No =

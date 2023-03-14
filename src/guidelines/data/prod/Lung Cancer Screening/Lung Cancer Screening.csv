@@ -5,7 +5,7 @@ Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,So
 10 years of follow-up.",,,,,,,,,
 4,Decision,Flowchart Shapes,2,,,,,,,Age >= 50 AND Age <= 80,,,,,,,,,
 5,Decision,Flowchart Shapes,2,,,,,,,Pack-year >=20,,,,,,,,,
-6,Decision,Flowchart Shapes,2,,,,,,,"[Z72.0: Tobacco use] OR ([F17.211: Nicotine dependence, cigarettes, in remission] AND duration of [F17.211: Nicotine dependence, cigarettes, in remission] <= 15 years)",,,,,,,,,
+6,Decision,Flowchart Shapes,2,,,,,,,"[F17.200: Nicotine dependence, unspecified, uncomplicated] OR ([F17.211: Nicotine dependence, cigarettes, in remission] AND duration of [F17.211: Nicotine dependence, cigarettes, in remission] <= 15 years)",,,,,,,,,
 7,Merge,Flowchart Shapes,2,,,,,,,Rejection,,,,,,,,,
 8,Text,Standard,2,,,,,,,"Lung cancer is the third cancer responsible for mortality in the US and 85% of them are due to smoking. The critical element for lung cancer prevention is smoking cessation. Various helpful resources for quitting smoking are available at https://www.cdc.gov/tobacco/campaign/tips/.
 Starting at 30 pack-year, the benefit of screening is higher as the pack-year score increases.  
