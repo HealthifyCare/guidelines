@@ -1251,7 +1251,19 @@ Formula milk does not provide the same protection from illness and does not give
                            (Other "Family history of peritoneal cancer"));
                       Singlet
                         (MedicalCondition
-                           (Other "Family history of BRCA 1/2 gene mutations"))],
+                           (Other "Family history of BRCA 1/2 gene mutations"));
+                      Singlet
+                        (MedicalCondition
+                           (ICD
+                              { Code = "Z80.41"
+                                Description =
+                                 "Family history of malignant neoplasm of ovary" }));
+                      Singlet
+                        (MedicalCondition
+                           (ICD
+                              { Code = "Z80.49"
+                                Description =
+                                 "Family history of malignant neoplasm of other genital organs" }))],
                    Any
                      [Singlet
                         (MedicalCondition
@@ -1283,7 +1295,7 @@ BRCA1 and BRCA2 are examples of genes that raise your cancer risk if they become
                            "Risk assessment is recommended to women who have family members with breast, ovarian,
 tubal, or peritoneal cancer or have a personal history of these types of cancer."
                           What =
-                           "A brief familial risk assessment tool, such as the Ontario Family History Assessment Tool, Manchester Scoring System, Referral Screening Tool, Pedigree Assessment Tool, 7-Question Family History Screening Tool, International Breast Cancer Intervention Study instrument (Tyrer-Cuzick), and brief versions of BRCAPRO.  Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing."
+                           "The BRCA-related cancer risk assessment can be performed using a brief familial risk assessment tool (such as the Ontario Family History Assessment Tool, Manchester Scoring System, Referral Screening Tool, Pedigree Assessment Tool, 7-Question Family History Screening Tool, International Breast Cancer Intervention Study instrument (Tyrer-Cuzick), and brief versions of BRCAPRO).  Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing."
                           ScreeningRisks =
                            "A positive result means you can take steps to manage your risk of developing cancer.
 You can make certain lifestyle changes to lower your risk, have regular screening and have preventative treatment."
@@ -1314,7 +1326,7 @@ BRCA1 and BRCA2 are examples of genes that raise your cancer risk if they become
          "Risk assessment is recommended to women who have family members with breast, ovarian,
 tubal, or peritoneal cancer or have a personal history of these types of cancer."
         What =
-         "A brief familial risk assessment tool, such as the Ontario Family History Assessment Tool, Manchester Scoring System, Referral Screening Tool, Pedigree Assessment Tool, 7-Question Family History Screening Tool, International Breast Cancer Intervention Study instrument (Tyrer-Cuzick), and brief versions of BRCAPRO.  Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing."
+         "The BRCA-related cancer risk assessment can be performed using a brief familial risk assessment tool (such as the Ontario Family History Assessment Tool, Manchester Scoring System, Referral Screening Tool, Pedigree Assessment Tool, 7-Question Family History Screening Tool, International Breast Cancer Intervention Study instrument (Tyrer-Cuzick), and brief versions of BRCAPRO).  Women with a positive result on the risk assessment tool should receive genetic counseling and, if indicated after counseling, genetic testing."
         ScreeningRisks =
          "A positive result means you can take steps to manage your risk of developing cancer.
 You can make certain lifestyle changes to lower your risk, have regular screening and have preventative treatment."
@@ -4593,6 +4605,64 @@ treatment of HIV infection would result in substantial benefits."
                                 Periodicity = Nothing
                                 ICD = None };
                             SimpleRecommendation
+                              { ID = "R.00022"
+                                Title = "HITS"
+                                OneLiner =
+                                 "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+                                Category = Screening
+                                Importance = WellBeing
+                                Description =
+                                 "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+                                Why =
+                                 "This recommendation applies to women of reproductive age."
+                                What =
+                                 "The recommendation is to take the Hurt, Insult, Threaten, Scream (HITS) screening test, which can be requested from your primary care practitioner. HITS includes 4 items that assess the frequency
+of intimate partner violence."
+                                ScreeningRisks =
+                                 "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
+                                ScreeningBenefits = ""
+                                Grade = GradeB
+                                Periodicity = Nothing
+                                ICD = None };
+                            SimpleRecommendation
+                              { ID = "R.00023"
+                                Title = "E-HITS"
+                                OneLiner =
+                                 "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+                                Category = Screening
+                                Importance = WellBeing
+                                Description =
+                                 "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+                                Why =
+                                 "This recommendation applies to women of reproductive age."
+                                What =
+                                 "The recommendation is to take the Extended–Hurt, Insult, Threaten, Scream (E-HITS) screening test, which can be requested from your primary care practitioner. Compared to HITS, E-HITS includes an additional question to assess the frequency of sexual violence."
+                                ScreeningRisks =
+                                 "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
+                                ScreeningBenefits = ""
+                                Grade = GradeB
+                                Periodicity = Nothing
+                                ICD = None };
+                            SimpleRecommendation
+                              { ID = "R.00024"
+                                Title = "PVS"
+                                OneLiner =
+                                 "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+                                Category = Screening
+                                Importance = WellBeing
+                                Description =
+                                 "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+                                Why =
+                                 "This recommendation applies to women of reproductive age."
+                                What =
+                                 "Partner Violence Screen (PVS) test. PVS includes 3 items that assess physical abuse and safety."
+                                ScreeningRisks =
+                                 "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
+                                ScreeningBenefits = ""
+                                Grade = GradeB
+                                Periodicity = Nothing
+                                ICD = None };
+                            SimpleRecommendation
                               { ID = "R.00025"
                                 Title = "WAST"
                                 OneLiner =
@@ -4662,6 +4732,61 @@ treatment of HIV infection would result in substantial benefits."
                "The recommendation is to take the Humiliation, Afraid, Rape, Kick (HARK) screening test, which can be requested from your primary care practitioner. HARK includes 4 questions that assess emotional and physical intimate partner violence in the past year."
               ScreeningRisks =
                "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms in women of reproductive age."
+              ScreeningBenefits = ""
+              Grade = GradeB
+              Periodicity = Nothing
+              ICD = None };
+          SimpleRecommendation
+            { ID = "R.00022"
+              Title = "HITS"
+              OneLiner =
+               "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+              Category = Screening
+              Importance = WellBeing
+              Description =
+               "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+              Why = "This recommendation applies to women of reproductive age."
+              What =
+               "The recommendation is to take the Hurt, Insult, Threaten, Scream (HITS) screening test, which can be requested from your primary care practitioner. HITS includes 4 items that assess the frequency
+of intimate partner violence."
+              ScreeningRisks =
+               "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
+              ScreeningBenefits = ""
+              Grade = GradeB
+              Periodicity = Nothing
+              ICD = None };
+          SimpleRecommendation
+            { ID = "R.00023"
+              Title = "E-HITS"
+              OneLiner =
+               "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+              Category = Screening
+              Importance = WellBeing
+              Description =
+               "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+              Why = "This recommendation applies to women of reproductive age."
+              What =
+               "The recommendation is to take the Extended–Hurt, Insult, Threaten, Scream (E-HITS) screening test, which can be requested from your primary care practitioner. Compared to HITS, E-HITS includes an additional question to assess the frequency of sexual violence."
+              ScreeningRisks =
+               "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
+              ScreeningBenefits = ""
+              Grade = GradeB
+              Periodicity = Nothing
+              ICD = None };
+          SimpleRecommendation
+            { ID = "R.00024"
+              Title = "PVS"
+              OneLiner =
+               "Intimate Partner Violence (including sexual violence, physical violence, and stalking) is experienced by approximately 36% of US women and 33% of US men during their lifetime."
+              Category = Screening
+              Importance = WellBeing
+              Description =
+               "Intimate partner violence (IPV) and abuse of vulnerable adults are common in the United States but often remain undetected. In addition to the immediate effects of IPV, such as injury and death, there are other health consequences, many with long-term effects, including development of mental health conditions such as depression, posttraumatic stress disorder, anxiety disorders, substance abuse, and suicidal behavior; sexually transmitted infections; unintended pregnancy; and chronic pain and other disabilities."
+              Why = "This recommendation applies to women of reproductive age."
+              What =
+               "Partner Violence Screen (PVS) test. PVS includes 3 items that assess physical abuse and safety."
+              ScreeningRisks =
+               "There is adequate evidence that effective interventions that provide or refer women to ongoing support services can reduce violence, abuse, and physical or mental harms inwomen of reproductive age."
               ScreeningBenefits = ""
               Grade = GradeB
               Periodicity = Nothing
