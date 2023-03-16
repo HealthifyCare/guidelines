@@ -69,8 +69,8 @@ you can comment out the `validateToken` function in `Program.fs` for faster test
 * [Adding Firebase Admin SDK to Server](https://firebase.google.com/docs/admin/setup/?authuser=2)
   * [Library Used](https://github.com/Firebase/firebase-admin-dotnet)
 * [Uninstall VS MAC](https://raw.githubusercontent.com/MicrosoftDocs/visualstudio-docs/master/mac/resources/uninstall-vsmac.sh)
-
-
+* [Docker for DotNet - Aug 22](https://devblogs.microsoft.com/dotnet/announcing-builtin-container-support-for-the-dotnet-sdk/)
+* [DotNet Docker Sample](https://github.com/dotnet/dotnet-docker/blob/main/samples/aspnetapp/Dockerfile)
 ## ICD10
 * [ICD10_PCS Format](https://www.cms.gov/Medicare/Coding/ICD10/Downloads/2014-pcs-procedure-coding-system.pdf)
 * [ICD10_CM Format](https://www.medicalbillingandcoding.org/icd-10-cm/)
