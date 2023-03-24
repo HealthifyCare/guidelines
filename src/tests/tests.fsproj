@@ -20,6 +20,7 @@
         <Compile Include="GuidelineUtils.fs" />
         <Compile Include="BasicTypes.fs" />
         <Compile Include="UserDataExtender.fs" />
+        <Compile Include="UserDataExtenderRealOntology.fs" />
         <Compile Include="Types.fs" />
 <!--        <Compile Include="Parser.fs" />-->
         <Compile Include="GeneratorsUtils.fs" />

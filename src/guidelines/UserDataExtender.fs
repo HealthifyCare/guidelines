@@ -137,6 +137,11 @@ module UserDataExtender =
        
     let mutable PROCESSED_MEDICAL_CONDITIONS: MedicalConditionStore list = []
     let mutable PROCESSED_REJECTED_CONDITIONS: RejectedMedicalConditionStore list = []
+    let mutable ACCUMULATED_MEDICAL_CONDITIONS: MedicalConditionStore list = []
+    let mutable ACCUMULATED_REJECTED_CONDITIONS: RejectedMedicalConditionStore list = []
+    
+    let removeElements list1 list2 = 
+        List.filter (fun x -> not (List.contains x list2)) list1
     
     let deriveAndAccumulateConditions derivedConditionsStore (biometricsOntologyMap : Map<MedicalCondition,(MedicalConditionStore list * RejectedMedicalConditionStore list * MedicalConditionStore list * RejectedMedicalConditionStore list)>) currentMedicalCondition answer =
         logger.debug("deriveAndAccumulateConditions()")
@@ -146,8 +151,7 @@ module UserDataExtender =
             | false ->
                 [], []
             | true ->
-                let medicalConditionsForYesAnswer, rejectedConditionsForYesAnswer, medicalConditionsForNoAnswer, rejectedConditionsForNoAnswer = biometricsOntologyMap.[currentMedicalCondition];
-             
+                let medicalConditionsForYesAnswer, rejectedConditionsForYesAnswer, medicalConditionsForNoAnswer, rejectedConditionsForNoAnswer = biometricsOntologyMap.[currentMedicalCondition];           
                 // 2. Filter them based on answer's value
                 match answer with
                 | true ->
@@ -166,8 +170,16 @@ module UserDataExtender =
                         [], []
                     | false ->
                         medicalConditionsForNoAnswer, rejectedConditionsForNoAnswer
-                        
-            // 3. Store derived conditions in the derived conditions store
+        
+        // Remove the values from correspondingMedicalConditions if they were 'seen' before
+        let correspondingMedicalConditions = removeElements correspondingMedicalConditions ACCUMULATED_MEDICAL_CONDITIONS
+        let correspondingRejectedConditions = removeElements correspondingRejectedConditions ACCUMULATED_REJECTED_CONDITIONS
+        
+        // Add the corresponding values to the ACCUMULATOR
+        ACCUMULATED_MEDICAL_CONDITIONS <- correspondingMedicalConditions @ ACCUMULATED_MEDICAL_CONDITIONS
+        ACCUMULATED_REJECTED_CONDITIONS <- correspondingRejectedConditions @ ACCUMULATED_REJECTED_CONDITIONS
+        
+        // 3. Store derived conditions in the derived conditions store
         let accumulatedMedicalConditions = fst(derivedConditionsStore) @ correspondingMedicalConditions
         let accumulatedRejectedConditions = snd(derivedConditionsStore) @ correspondingRejectedConditions
             
@@ -213,6 +225,13 @@ module UserDataExtender =
         
     let deriveMedicalConditionsFromAnswer biometricsOntologyMap (conditionsStoreListChoice:Choice<MedicalConditionStore list, RejectedMedicalConditionStore list>) questionAnswer = 
         logger.debug("deriveMedicalConditionsFromAnswer()")
+        
+        match conditionsStoreListChoice with
+        | Choice1Of2 medicalConditionStoreList ->
+            ACCUMULATED_MEDICAL_CONDITIONS <- medicalConditionStoreList
+        | Choice2Of2 rejectedMedicalConditionStoreList ->
+            ACCUMULATED_REJECTED_CONDITIONS <- rejectedMedicalConditionStoreList
+            
         let derivedConditions, derivedRejectedConditions = deriveRecursivelyMedicalConditions biometricsOntologyMap conditionsStoreListChoice questionAnswer
             
         match conditionsStoreListChoice with

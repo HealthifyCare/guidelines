@@ -1006,4 +1006,4 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
       writeActual actual
       writeExpected expected
       
-      Assert.True ((actual = expected))                   
+      Assert.True ((actual = expected))     
