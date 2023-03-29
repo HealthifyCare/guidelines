@@ -52,7 +52,7 @@ TheAmerican Academy of Pediatrics recommends that pediatricians screen mothers f
 9,Merge,Flowchart Shapes,2,,,,,,,,Rejection,,,,,,,,,,
 10,Decision,Flowchart Shapes,2,,,,,,,,age >= 18 years,,,,,,,,,,
 11,Decision,Flowchart Shapes,2,,,,,,,,age >= 65 years,,,,,,,,,,
-12,Decision,Flowchart Shapes,2,,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Woman after birth]",,,,,,,,,,
+12,Decision,Flowchart Shapes,2,,,,,,,,"[Z33.1:Pregnant state, incidental] OR [Postpartum less than 1 year]",,,,,,,,,,
 13,Terminator,Flowchart Shapes,2,,,,,,,,[R.00052: Geriatric Depression Scale],,,,,,,,,,
 14,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade B,,,,,,,,,,
 15,Terminator,Flowchart Shapes,2,,,,,,,,[R.00053: Edinburgh Postnatal Depression Scale] ,,,,,,,,,,

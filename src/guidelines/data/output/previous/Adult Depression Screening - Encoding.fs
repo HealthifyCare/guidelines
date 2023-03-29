@@ -51,7 +51,8 @@ Decision
                                                    "Pregnant state, incidental" })),
                                         Singlet
                                           (MedicalCondition
-                                             (Other "Woman after birth")))
+                                             (Other
+                                                "Postpartum less than 1 year")))
                                     Branches =
                                      { Yes =
                                         GuidelineProposal
