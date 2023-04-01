@@ -19,11 +19,6 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
     let MOCKED_DATE = DateTimeOffset.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture).ToUnixTimeSeconds()
-        
-    let resetConditionsBetweenTests() =
-      // First, reset conditions. At least between unit tests, they remain populated.
-      PROCESSED_MEDICAL_CONDITIONS <-[]
-      PROCESSED_REJECTED_CONDITIONS <-[]
       
     [<Fact>]
     let ``Testing - UserDataExtender.generateUserBMI`` () =
@@ -944,6 +939,8 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
       
     [<Fact>]
     let ``Testing - UserDataExtender.deriveMedicalConditionsFromAnswer`` () =
+      
+      resetConditionsBetweenTests()
         
       let inputCurrentMedicalCondition = [ { MedicalCondition = MedicalCondition.ICD { Code = "Z72.0";
                                                                                  Description = "Tobacco use" };
@@ -977,9 +974,7 @@ type UserDataExtenderTests(output: ITestOutputHelper) =
                         { MedicalCondition = MedicalCondition.Other "N";
                           LastMod = 1656984045L };
                         { MedicalCondition = MedicalCondition.Other "Q";
-                          LastMod = 1656984045L };
-                        { MedicalCondition = MedicalCondition.Other "AB";
-                          LastMod = 1657040361L }],
+                          LastMod = 1656984045L }],
                        [{ RejectedMedicalCondition = ICD { Code = "F7.211"; Description = "Nicotine dependence, cigarettes, in remission" };
                           LastMod = 1656984045L }; 
                         { RejectedMedicalCondition = MedicalCondition.Other "BC";

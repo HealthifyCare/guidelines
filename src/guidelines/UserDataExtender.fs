@@ -140,6 +140,12 @@ module UserDataExtender =
     let mutable ACCUMULATED_MEDICAL_CONDITIONS: MedicalConditionStore list = []
     let mutable ACCUMULATED_REJECTED_CONDITIONS: RejectedMedicalConditionStore list = []
     
+    let resetConditionsBetweenTests() =
+        PROCESSED_MEDICAL_CONDITIONS <- []
+        PROCESSED_REJECTED_CONDITIONS <- []
+        ACCUMULATED_MEDICAL_CONDITIONS <- []
+        ACCUMULATED_REJECTED_CONDITIONS <- []
+        
     let removeElements list1 list2 = 
         List.filter (fun x -> not (List.contains x list2)) list1
     

@@ -21,11 +21,6 @@ type UserDataExtenderRealOntologyTests(output: ITestOutputHelper) =
     let writeActual result = output.WriteLine (sprintf "Actual was %A \n" result)
     
     let MOCKED_DATE = DateTimeOffset.Parse("4/26/1987", System.Globalization.CultureInfo.InvariantCulture).ToUnixTimeSeconds()
-        
-    let resetConditionsBetweenTests() =
-      // First, reset conditions. At least between unit tests, they remain populated.
-      PROCESSED_MEDICAL_CONDITIONS <-[]
-      PROCESSED_REJECTED_CONDITIONS <-[]
       
     [<Fact>]
     let ``Testing - UserDataExtenderRealOntology - Check all keys are distinct`` () =
@@ -51,6 +46,8 @@ type UserDataExtenderRealOntologyTests(output: ITestOutputHelper) =
         
     [<Fact>]
     let ``Testing - UserDataExtenderRealOntology.deriveMedicalConditionsFromAnswer - ICD Z72.0 Tobacco use`` () =
+      
+      resetConditionsBetweenTests();
         
       let inputCurrentMedicalCondition = [ { MedicalCondition = MedicalCondition.ICD { Code = "Z72.0";
                                                                                  Description = "Tobacco use" };
@@ -113,6 +110,8 @@ type UserDataExtenderRealOntologyTests(output: ITestOutputHelper) =
     [<Fact>]
     let ``Testing - UserDataExtenderRealOntology.deriveMedicalConditionsFromAnswer - ICD F7.211 Nicotine dependence, cigarettes, in remission - No`` () =
         
+      resetConditionsBetweenTests()
+      
       let inputCurrentMedicalCondition = [ { RejectedMedicalCondition = MedicalCondition.ICD { Code = "F7.211";
                                                                                  Description = "Nicotine dependence, cigarettes, in remission" };
                                              LastMod = 1655679042L };

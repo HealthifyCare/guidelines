@@ -13,6 +13,7 @@ open Firestore
 open Types
 open FlowTypes
 open BasicTypes
+open UserDataExtender
 // open Fixtures // uncomment when we will use FirestoreEmulatorFixture. 
 
 
@@ -214,6 +215,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.deleteUserQuestion `` () =
         
+        resetConditionsBetweenTests()
+        
         wait 2 |> ignore
         
         // Pre-Setup
@@ -237,6 +240,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.saveUserQuestion - UPDATE `` () =
+        
+        resetConditionsBetweenTests()
         
         wait 2 |> ignore
         
@@ -266,6 +271,8 @@ type FirestoreIntegrationTests(output: ITestOutputHelper) =
         
     [<Fact>]        
     let ``Integration Testing - Firestore.QuestionConnector.readUserQuestion`` () =
+        
+        resetConditionsBetweenTests()
         
         wait 2 |> ignore
         
