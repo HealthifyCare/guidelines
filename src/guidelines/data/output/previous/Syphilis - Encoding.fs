@@ -55,9 +55,12 @@ Decision
                                 Decision
                                   { LogicalRules =
                                      OR
-                                       (Singlet
-                                          (MedicalCondition
-                                             (Other "Man who has sex with men")),
+                                       (AND
+                                          (Singlet (Sex Male),
+                                           Singlet
+                                             (MedicalCondition
+                                                (Other
+                                                   "Man who has sex with men"))),
                                         Singlet
                                           (MedicalCondition
                                              (ICD

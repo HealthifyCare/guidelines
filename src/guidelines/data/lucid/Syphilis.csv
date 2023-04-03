@@ -24,7 +24,7 @@ There are different incidences of syphilis  in different ethnic/racial groups wh
 
 Screening is recommended to be done at least every 1 year, however, detection and benefit is higher if screening is done every 3 months. Men who have sex with men or individuals with HIV benefit from more frequent screening than at yearly intervals. ",,,,,,,,,,
 10,Process,Flowchart Shapes,2,,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 1 years,,,,,,,,,,
-11,Decision,Flowchart Shapes,2,,,,,,,,[man who has sex with men] OR [B20: Human immunodeficiency virus (HIV) disease] ,,,,,,,,,,
+11,Decision,Flowchart Shapes,2,,,,,,,,(sex=M AND [man who has sex with men]) OR [B20: Human immunodeficiency virus (HIV) disease] ,,,,,,,,,,
 12,Process,Flowchart Shapes,2,,,,,,,,[Z11.3: Encounter for screening for infections with a predominantly sexual mode of transmission] every 3 months,,,,,,,,,,
 13,Note,Flowchart Shapes,2,,,,,,,,Adult OR Adolescent,,,,,,,,,,
 14,Paper Tape,Flowchart Shapes,2,,,,,,,,Grade A,,,,,,,,,,
